@@ -47,8 +47,11 @@ def extend(book,db,load,lock,labels):
 
     skills=defaultdict(list)
     mods={r['game']:k for k,r in entries.items() if r.get('source')=='ExportUpgrades'}
+    from mod_notes import annotate
+    upgrades={key:(x,y) for key,x,y in paired('ExportUpgrades')}
+    annotate(book,upgrades)
     effects=defaultdict(list)
-    for gid,x,y in paired('ExportUpgrades'):
+    for gid,(x,y) in upgrades.items():
         if gid in mods and x.get('levelStats'):
             line=x['levelStats'][0].get('stats') or ['']
             effects[x['name'],x.get('compatName'),line[0].split(':')[0].casefold()].append(mods[gid])

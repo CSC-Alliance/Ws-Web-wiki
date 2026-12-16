@@ -38,6 +38,22 @@ for (const id of result.ids) console.log(client.get(id))
 
 通过 HTTPS 读取时，Python 使用 `Query(root)`，现代浏览器或 Node 20+ 使用 `await createQuery(root)`。root 为 `https://raw.githubusercontent.com/CSC-Alliance/Ws-Web-wiki/<完整提交号>/`，末尾保留斜线。浏览器需要安全上下文提供 Web Crypto。发布包不读玩家账号、Cookie、存储和交易服务。
 
+## 读取 Mod 的满级效果
+
+用 `resolve` 选定版本后，读取 `get(id)` 返回的可选 `tip`。当前 51 张 Mod 卡沿用已有的 `title`、`text` 和 `url` 字段。机器人可将标题和正文一起发送并保留引用链接。标题明确适用对象与满级等级。缺少该字段的同名版本不能借用别张卡的效果。多档数值仅供本机阅读，客户端不可根据满级数值作线性推算。
+
+```python
+from examples.unified import Query
+
+q = Query('.')
+for key in q.resolve('星体切砍')['ids']:
+    card = q.get(key)
+    if card.get('tip'):
+        print(card['zh'], card['tip']['title'], card['tip']['text'], card['tip']['url'])
+```
+
+[PC 更新 45](https://www.warframe.com/en/patch-notes/pc/45-0-0) 的 40 项物理伤害 Mod 调整中，39 张已有公开卡获补充。重创 Prime 在锁定导出中为隐藏记录。穿甲口径、破裂填装、枪膛、螺钻打击的公告伤害类型与双语导出不同，保留分歧说明。未来可能增加的效果不算作已有加成。
+
 ## 返回值与同名
 
 - resolve 支持中英文、已维护的别名、游戏 ID 和完整查询 ID。输入先进行 NFKC、转小写、去空白及末尾问号。显式 `id:racket` 获取机制词条，`wiki:Disruption` 或 `wiki:1421156` 限定历史目录。

@@ -35,6 +35,7 @@ def metrics():
 
 
 def localized(cards,db):
+    from mod_notes import RANKS,reviewed_ranks
     from atlas import paired
     from ingest import clean
     import re
@@ -46,12 +47,18 @@ def localized(cards,db):
         if game not in ids or x['codexSecret'] or y['codexSecret']:
             continue
         en,zh=x.get('levelStats',[]),y.get('levelStats',[])
+        if game in RANKS:
+            out[game]=dict(ranks=reviewed_ranks(game,en,zh),compat=clean(y.get('compatName')))
+            continue
         if not len(en)==len(zh)==x['fusionLimit']+1 or len(en)<2:
             continue
         def rows(levels):
             return [clean(' · '.join(r.get('stats',[]))) for r in levels]
         a,b=rows(en),rows(zh)
         if not all(i and j and numbers(i)==numbers(j) for i,j in zip(a,b)):
+            continue
+        if any([numbers(clean(t)) for t in left['stats']] != [numbers(clean(t)) for t in right['stats']]
+               for left,right in zip(en,zh)):
             continue
         out[game]=dict(ranks=b,compat=clean(y.get('compatName')))
     for game,x,y in paired('ExportWarframes'):

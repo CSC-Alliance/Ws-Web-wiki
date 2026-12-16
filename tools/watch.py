@@ -19,7 +19,7 @@ def patches():
     versions={k for k in re.findall(r'/patch-notes/pc/(\d+(?:-\d+){2,3})"',html)}
     require('45-0-0' in versions and len(versions)>=4,'patch index missing')
     last=max(versions,key=lambda v:tuple(map(int,v.split('-'))))
-    keys=set(['45-0-'+str(i) for i in range(4)]+[last])
+    keys=set(data('patches.json')['notes']) | {last}
     keys.update(k for k in versions if tuple(map(int,k.split('-')))>(45,0,3))
     out={}
     for v in sorted(keys):
@@ -28,7 +28,7 @@ def patches():
         payload=page.split('<div class="content">',1)
         require(len(payload)==2 and 'detail-navigation' in payload[1],v)
         text=' '.join(unescape(re.sub('<[^>]*>',' ',payload[1].split('detail-navigation')[0])).split())
-        require((len(text)>100 and v.replace('-','.') in page) or (len(text)>10000 and v=='45-0-0'),v)
+        require((len(text)>100 and v.replace('-','.') in page) or (len(text)>10000 and v in ('34-0-0','35-5-0','37-0-0','45-0-0')),v)
         out[v]=dict(url=url,sha256=hashlib.sha256(text.encode()).hexdigest())
     return dict(latest=last,notes=out)
 
