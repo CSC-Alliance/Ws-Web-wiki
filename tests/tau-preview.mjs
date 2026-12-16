@@ -138,6 +138,7 @@ try{
  await m.emulateMedia({reducedMotion:'reduce'});
  const topics=JSON.parse(await bytes('data/tau.json'));
  const registry=JSON.parse(await bytes('data/tau-mods.json'));
+ const damage=JSON.parse(await bytes('data/tau-damage.json'));
  const specimens=['拉沙利鞘翅虫','食粪饕客','蜚蠊疾行者','螳螂女皇','顶级开膛手','拉沙利胡蜂'];
  for(const width of [320,390,844,1440]){
   await m.setViewportSize({width,height:850});
@@ -182,6 +183,19 @@ try{
     [r.origin,'进入奖励池 '+r.gate.split(': ')[1]+'池内 '+r.percent+'%']));
    await fits(m,item.zh);
    modCards++;modRows+=rendered.length;
+  }
+  for(const entry of damage){
+   const query=entry.aliases.find(name=>name.startsWith('Tau + '))||entry.zh;
+   await search(m,query);
+   await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,entry.zh);
+   const card=api.get(entry.id);
+   assert.equal(await m.innerText('#answer .lead'),card.summary);
+   for(const [,body] of card.reading.steps){
+    assert.ok((await m.innerText('#answer .lex')).includes(body),entry.id);
+   }
+   await fits(m,entry.id);
+   if(entry.id==='tau-marrow'&&[390,1440].includes(width))await snap(m,'marrow-'+width);
+   if(entry.id==='tau-damage'&&[390,1440].includes(width))await snap(m,'tau-damage-'+width);
   }
  }
  await m.close();

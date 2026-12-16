@@ -1,0 +1,56 @@
+[
+  {
+    "id": "tau-damage",
+    "zh": "Tau 伤害",
+    "en": "Tau Damage",
+    "summary": "Tau 异常状态让目标后续受到异常状态的几率每层相对提高 10%，10 层时翻倍。用 Tau 伤害 Mod 搭配冲击、穿刺或切割 Mod，可分别组成束缚、穿骨和撕裂。",
+    "aliases": ["Tau 状态", "Tau 异常状态", "Tau 触发几率易伤", "Tau 伤害怎么组合", "Tau 怎么组合"],
+    "links": ["tau-bind", "tau-marrow", "tau-rend", "tau-sensate-mods", "ab12b8600402b914", "e72fcbb62a6af4fd"],
+    "steps": [
+      ["几率示例", "如果一次攻击原本有 50% 的触发几率，命中已有 1 层 Tau 异常的目标时，按该层易伤加成计算为 55%。"],
+      ["组合条件", "武器须自带物理伤害，同时装备 Tau 伤害 Mod 和对应的物理伤害 Mod。只装备 Tau 伤害 Mod，即使武器自带很高的穿刺伤害，也不会生成穿骨。"],
+      ["配装例外", "哈尔武和魔典没有基础物理伤害，不能用冲击、穿刺或切割 Mod 实现这些组合。裂罅 Mod 也无法通过循环获得 Tau 伤害词条。"],
+      ["野兽利爪", "感知之爪搭配蛮力调控可生成束缚，搭配伤残调控生成穿骨，搭配精准调控生成撕裂。"]
+    ]
+  },
+  {
+    "id": "tau-bind",
+    "zh": "束缚伤害",
+    "en": "Bind Damage",
+    "summary": "Tau 与冲击组合。受束缚异常状态影响的敌人被击杀时，将附近的敌人拉向尸体。",
+    "aliases": ["Tau + 冲击", "Tau 冲击", "束缚异常状态"],
+    "links": ["tau-damage"],
+    "physical": ["BeastBruteConditioningMod", "Brute Conditioning", "蛮力调控", "Impact", "冲击"],
+    "steps": [
+      ["拉拽范围", "基础拉拽范围为 5 米。每多叠加一层，范围增加 1 米，最多叠加 10 层。"],
+      ["利爪配装", "同时装备感知之爪和蛮力调控。"]
+    ]
+  },
+  {
+    "id": "tau-marrow",
+    "zh": "穿骨伤害",
+    "en": "Marrow Damage",
+    "summary": "Tau 与穿刺组合。穿骨会把施加者受到的部分伤害转移给受影响的敌人。每名施加者各自结算。",
+    "aliases": ["Tau + 穿刺", "Tau 穿刺", "穿骨异常状态"],
+    "links": ["tau-damage"],
+    "physical": ["BeastDisablingConditioningMod", "Disabling Conditioning", "伤残调控", "Puncture", "穿刺"],
+    "steps": [
+      ["转移比例", "官方说明列出 15% 转移比例，最多叠加 8 层，对所有受影响的敌人合计最多转移 80%。"],
+      ["独立结算", "你和同伴若都对同一目标施加穿骨，各自受到的伤害分别转移给该目标。同伴单独施加时，转移的是它自己受到的伤害。"],
+      ["利爪配装", "同时装备感知之爪和伤残调控。"]
+    ]
+  },
+  {
+    "id": "tau-rend",
+    "zh": "撕裂伤害",
+    "en": "Rend Damage",
+    "summary": "Tau 与切割组合。撕裂异常状态提供掉落生命球和能量球的几率，最多叠加 10 层。",
+    "aliases": ["Tau + 切割", "Tau 切割", "撕裂异常状态"],
+    "links": ["tau-damage"],
+    "physical": ["BeastPrecisionConditioningMod", "Precision Conditioning", "精准调控", "Slash", "切割"],
+    "steps": [
+      ["每层几率", "每层提供 20% 的生命球掉落几率、5% 的能量球掉落几率。"],
+      ["利爪配装", "同时装备感知之爪和精准调控。"]
+    ]
+  }
+]

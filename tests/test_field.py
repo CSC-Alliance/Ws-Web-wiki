@@ -210,6 +210,37 @@ class Field(unittest.TestCase):
         self.assertIn('8 件赋能中给 1 件',vor)
         self.assertNotIn('%',vor)
 
+    def test_tau_damage_combinations(self):
+        q=self.q
+        guide=q.get('tau-damage')
+        self.assertEqual(q.resolve('Tau 伤害')['ids'],['tau-damage'])
+        self.assertEqual(q.resolve('Tau 伤害 Mod')['ids'],['tau-sensate-mods'])
+        self.assertIn('每层相对提高 10%，10 层时翻倍',guide['summary'])
+        base=dict(guide['reading']['steps'])
+        self.assertIn('55%',base['几率示例'])
+        self.assertIn('同时装备 Tau 伤害 Mod 和对应的物理伤害 Mod',base['组合条件'])
+        self.assertIn('哈尔武和魔典没有基础物理伤害',base['配装例外'])
+        for damage,query,claw,detail,value in (
+            ('bind','冲击','蛮力调控','拉拽范围','5 米'),
+            ('marrow','穿刺','伤残调控','转移比例','合计最多转移 80%'),
+            ('rend','切割','精准调控','每层几率','20% 的生命球掉落几率、5% 的能量球掉落几率'),
+        ):
+            key='tau-'+damage
+            self.assertEqual(q.resolve('Tau + '+query)['ids'],[key])
+            card=q.get(key)
+            steps=dict(card['reading']['steps'])
+            self.assertIn(claw,steps['利爪配装'])
+            self.assertIn(value,steps[detail])
+            self.assertIn(key,guide['links'])
+            self.assertIn('tau-damage',card['links'])
+            self.assertIn('https://forums.warframe.com/topic/1534725/',card['reading']['sources'])
+            self.assertIn(key,q.get(q.resolve(claw)['ids'][0])['links'])
+        caliber=q.get(q.resolve('Piercing Caliber')['ids'][0])
+        note=dict(caliber['reading']['steps'])['穿骨层数']
+        self.assertIn('穿刺异常上限 +1',note)
+        self.assertIn('穿骨上限 +1 列为后续改动',note)
+        self.assertEqual(note,dict(q.get('tau-marrow')['reading']['steps'])['穿甲口径'])
+
     def test_tau_mod_acquisition(self):
         from wiki import data
         q=self.q

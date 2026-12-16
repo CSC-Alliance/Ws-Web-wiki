@@ -84,6 +84,34 @@ def extend(book,db,load,lock,labels):
         for target in related:
             bridge(key,target)
             bridge(target,key)
+    from tau_mods import UPDATE as TAU_UPDATE
+    tau_zh='https://forums.warframe.com/topic/1534725/'
+    tau_damage_sources=[TAU_UPDATE,tau_zh]
+    claws=mods['/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod']
+    damage_notes=data('tau-damage.json')
+    for note in damage_notes:
+        register(note['id'],dict(zh=note['zh'],en=note['en'],type='机制',summary=note['summary'],
+            reading=dict(sources=tau_damage_sources,steps=note['steps'])),note['aliases'])
+    for note in damage_notes:
+        key=note['id']
+        targets=[*note['links'],claws]
+        if physical:=note.get('physical'):
+            suffix,en_name,zh_name,en_type,zh_type=physical
+            game='/Lotus/Upgrades/Mods/Sentinel/Kubrow/BeastWeapon/'+suffix
+            en,zh=upgrades[game]
+            require((en['name'],zh['name'])==(en_name,zh_name)
+                and en['levelStats'][-1]['stats'][-1].endswith('>'+en_type+' Damage')
+                and zh['levelStats'][-1]['stats'][-1].endswith('>'+zh_type+'伤害'),game)
+            targets.append(mods[game])
+        for target in targets:
+            bridge(key,target)
+            bridge(target,key)
+    caliber=mods['/Lotus/Upgrades/Mods/Rifle/WeaponEventPunctureDamageMod']
+    piercing_caveat='目前游戏导出写的是穿刺异常上限 +1。PC 45.0.0 将穿骨上限 +1 列为后续改动，至已核对的 45.0.3 未见生效公告。'
+    entries[caliber]['reading']=dict(sources=tau_damage_sources,steps=[['穿骨层数',piercing_caveat]])
+    entries['tau-marrow']['reading']['steps'].append(['穿甲口径',piercing_caveat])
+    bridge(caliber,'tau-marrow')
+    bridge('tau-marrow',caliber)
     effects=defaultdict(list)
     for gid,(x,y) in upgrades.items():
         if gid in mods and x.get('levelStats'):
