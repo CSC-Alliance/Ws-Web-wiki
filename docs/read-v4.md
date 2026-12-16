@@ -83,3 +83,39 @@ const reward = q.recall('Dactolyst', 'B');
 - skill 接受战甲条目 ID 和 1 到 4 的整数。未知战甲返回空，非法槽位报错。战甲的 skillSlots 以槽位字符串为键，共用同一 DE 技能 ID 时共用技能条目。skill.owners 包含该技能对应的全部已收录战甲。matched 表示与 Wiki 技能模块的一致性。augments 是已绑定的 Mod 条目 ID，空数组不能推断没有强化。byEffect 是其中经 DE 英文技能强化说明、适用战甲及名称唯一交叉确认的子集。其余关联按模块标识核对。来源见 skillSource 和 [署名与复用](../NOTICE.md)。
 - recall 接受 Hunhullus、Dactolyst 或 Vanguard 和大写 A、B 或 C，非法参数报错。每行依次为显示名、英文名、百分数字符串、DE 原表块和行位置。origin、sources 和 path 分别给出原表入口、出处与选中状态链接。每次遭遇战结算 B，每满三次另结算 A，任务完成时结算 C。三场回忆各自保留全部行，不跨入口合并。结算条件查[英文 Wiki](https://wiki.warframe.com/w/The_Perita_Rebellion#Rewards)，入口及名称查[DE 简中](https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0)，数值以 [DE 掉落表](https://www.warframe.com/droptables)固定快照为准。
 - 机器人可以先展示 summary，再附上 path。应用自行提供站点基址。原始正文与 DE 长文仍仅在本机阅读。
+
+## 普通战甲的蓝图与制作清单
+
+从包含 foundry 字段的固定版本读取。Python 和 JavaScript 实例均支持以下操作。
+
+| 调用 | 用途 |
+|---|---|
+| `q.frames()` | 按英文名排序的 67 套普通战甲 ID |
+| `q.frames("dojo")` | 整套从道场取得，包含不需要研究的祭台 |
+| `q.frames("dojo-parts")` | 部件在道场，主蓝图从其他地方取得 |
+| `q.frames("research")` | 至少一张需要道场实验室研究的蓝图 |
+| `q.blueprints("loki")` | 按知识条目 ID 查询整套和用料 |
+| `q.blueprint("Loki 系统蓝图")` | 保留精确查询结果，并在 foundry 中指向具体部件 |
+| `q.blueprint("Loki 制作材料")` | 在 foundry.path 中返回用料页深链接 |
+
+```js
+const hit = q.blueprint('Brysko 机体蓝图');
+if (hit.foundry) {
+  const {parts, selected, path} = hit.foundry;
+  const piece = parts.find(p => p.entry === selected);
+  console.log(path, piece?.caution, piece?.routes, piece?.drops);
+}
+```
+
+```python
+hit = q.blueprint('Yareli')
+if hit['foundry']:
+    plan = hit['foundry']['plan']
+    print(plan['credits'], plan['materials'])
+```
+
+- resolve、lookup 和历史词条 ID 保持兼容。blueprint 保留相同的 status、ids 和冲突建议。非普通战甲或未唯一匹配时 foundry 为空，不能把 Prime 关联到普通战甲。blueprints 直接接收条目 ID。核对版本后再使用新增方法。
+- plan.credits 为每张配方各制作一次的费用总和，不包括购买、研究或加速。材料按游戏 ID 汇总，排除同一套内的中间产物，其他战甲成品保留为外部用料。ingredients 对应的材料保存在各 part.materials，entry 可以为空，仍有游戏 ID 与数量。Equinox 的 parent 关系保留两层子配方。
+- 所有 parts 均给出 recipe、reward、entry、parent、path、label、seconds、credits、materials、routes、drops 和 caution。routes 的 condition 表示额外条件，不能单独作为获取方式。circuit 只表示普通无尽回廊的目标档位，不保证当周开放。replacement 为补领。来源链接见 source。
+- drops 保留原表 section、origin、stage、gate、block、pos、percent，display 用于展示。percent 为百分数字符串。gate 非空时须单独展示表头条件与池内概率。archive 标记历史、活动或旧入口，其余行也不能据此推断实时开放状态。遇到 caution 应同时展示说明。不能合并行概率或将掉落率解释为时间效率。
+- 直接消费原始包时，foundry.frames 的 routes 为规则 ID，需要查 foundry.rules；客户端方法会自动关联规则及部件路径。筛选顺序和中文标签由 foundry.order 与 foundry.filters 提供。

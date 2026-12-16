@@ -56,3 +56,26 @@ for(const x of Object.values(publicData.entries)){
   assert.ok(skill.skill.augments.every(id=>client.get(id).links.includes(skill.id)));
  }
 }
+
+assert.equal(client.frames().length,67);
+assert.deepEqual(client.frames('dojo-parts'),['yareli']);
+assert.throws(()=>client.frames('constructor'));
+assert.equal(client.blueprints('forma'),null);
+assert.equal(client.blueprints('loki').plan.credits,70000);
+assert.equal(client.blueprints('loki-system').parts.length,4);
+for(const family of client.frames()){
+ const {parts,plan}=client.blueprints(family);
+ assert.equal(parts[0].entry,family);
+ assert.equal(plan.credits,parts.reduce((sum,p)=>sum+p.credits,0));
+ for(const p of parts){
+  assert.equal(client.blueprints(p.entry).frame,family);
+  assert.ok(p.routes.length||p.drops.length);
+  assert.equal(p.path,'#entry/'+family+'?piece='+p.entry);
+ }
+}
+for(const frame of client.frames()){
+ for(const p of client.blueprints(frame).parts)assert.equal(client.blueprint(p.reward).foundry.path,p.path);
+}
+assert.equal(client.blueprint('Yareli 主蓝图 道场').foundry,null);
+assert.equal(client.blueprint('Loki Prime').foundry,null);
+assert.equal(client.blueprint('Brysko 头部蓝图').foundry.selected,client.blueprints('brysko').parts[1].entry);

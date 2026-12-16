@@ -41,7 +41,7 @@ def supplement(bundle,lex):
     topics={k:c['details'] for k,c in public['entries'].items() if 'details' in c and not c.get('guide')}
     decorate(bundle,topics)
     for k,c in public['entries'].items():
-        if 'skill' in c or 'reading' in c:
+        if 'skill' in c or 'reading' in c or k=='frame-atlas':
             bundle['entries'][k]=dict(c,alias=[])
     if set(bundle['entries'])!=set(public['entries']):
         raise ValueError('mixed versions')
@@ -50,13 +50,14 @@ def supplement(bundle,lex):
         if (e['en'],e['zh'],e['summary'])!=(c['en'],c['zh'],c['summary']):
             raise ValueError('summary mismatch '+k)
         e['links']=c.get('links',[])
-        for attr in ('tip','skillSlots'):
+        for attr in ('tip','skillSlots','family'):
             if attr in c:
                 e[attr]=c[attr]
         if k in topics:
             t=topics[k]
             if 'origin' in t:
                 lex['origins'][t['origin']]=('熔城' if t['node']=='熔城' else '佩里塔 · '+t['node'])+' · '+t['zh']
+    bundle['foundry']=public['foundry']
     bundle['index']=public['index']
     return topics
 
@@ -142,9 +143,9 @@ def render(db):
         if token=='__SDK__':
             s=s[s.index('export function normalize'):].replace('export function','function')
         if token=='__APP__':
-            s=(ROOT/'tools/reading.js').read_text('utf8')+'\n'+s
+            s=(ROOT/'tools/foundry.js').read_text('utf8')+'\n'+(ROOT/'tools/reading.js').read_text('utf8')+'\n'+s
         if token=='__CSS__':
-            s+='\n'+(ROOT/'tools/reading.css').read_text('utf8')
+            s+='\n'+(ROOT/'tools/reading.css').read_text('utf8')+'\n'+(ROOT/'tools/foundry.css').read_text('utf8')
         tpl=tpl.replace(token,s)
     html=tpl.replace('__PACK__',json.dumps(pack,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
     dest=LOCAL/'index.html'

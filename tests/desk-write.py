@@ -46,6 +46,13 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  await p.check('#confirm');await p.click('#approve');
  await p.waitForFunction(()=>!busy&&current.status==='approved');
  await p.reload();await p.waitForFunction(()=>current?.status==='approved');
+ await p.click('[data-t=guide]');
+ await p.selectOption('#flag','patterns');
+ await p.waitForSelector('#usePattern');
+ await p.check('#confirm');
+ await p.click('#usePattern');
+ assert.equal(await p.isChecked('#confirm'),false);
+ assert.equal(await p.locator('#edit').inputValue(),await p.evaluate(()=>current.memory.candidate[1]));
  console.log('Isolated write/read, 24 rows, reopen, numeric guard, stale and origin rejection passed.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

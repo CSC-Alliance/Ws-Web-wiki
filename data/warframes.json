@@ -1,0 +1,3451 @@
+{
+  "rules": {
+    "market-1": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://wiki.warframe.com/w/Ash#Acquisition"
+    },
+    "circuit-2": {
+      "kind": "circuit",
+      "value": 10,
+      "source": "https://www.warframe.com/en/patch-notes/pc/33-0-0"
+    },
+    "circuit-3": {
+      "kind": "circuit",
+      "value": 2,
+      "source": "https://www.warframe.com/en/patch-notes/pc/33-0-0"
+    },
+    "circuit-4": {
+      "kind": "circuit",
+      "value": 5,
+      "source": "https://www.warframe.com/en/patch-notes/pc/33-0-0"
+    },
+    "circuit-5": {
+      "kind": "circuit",
+      "value": 8,
+      "source": "https://www.warframe.com/en/patch-notes/pc/33-0-0"
+    },
+    "quest-6": {
+      "kind": "quest",
+      "value": "Jordas 枢律",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "replacement-7": {
+      "kind": "replacement",
+      "value": "中继站 · 中枢 Simaris",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "dojo-8": {
+      "kind": "dojo",
+      "value": "Tenno 实验室",
+      "source": "https://www.warframe.com/en/patch-notes/pc/12-0-0"
+    },
+    "standing-9": {
+      "kind": "standing",
+      "value": "福尔图娜 · 小鸭子",
+      "source": "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "rank": 2
+    },
+    "standing-10": {
+      "kind": "standing",
+      "value": "福尔图娜 · 小鸭子",
+      "source": "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "rank": 3
+    },
+    "quest-11": {
+      "kind": "quest",
+      "value": "Tau",
+      "source": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    "standing-12": {
+      "kind": "standing",
+      "value": "终绽休息室 · 塔卡塔玛",
+      "source": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    "market-13": {
+      "kind": "market",
+      "value": 50000,
+      "source": "https://www.warframe.com/en/patch-notes/pc/31-0-0"
+    },
+    "condition-14": {
+      "kind": "condition",
+      "value": "完成《新纪之战》，确认当前合一众赏金列出此物品。",
+      "source": "https://wiki.warframe.com/w/Caliban#Acquisition"
+    },
+    "quest-15": {
+      "kind": "quest",
+      "value": "新疑谜团",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "junction-16": {
+      "kind": "junction",
+      "value": "土星 → 天王星",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "junction-17": {
+      "kind": "junction",
+      "value": "天王星 → 海王星",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "junction-18": {
+      "kind": "junction",
+      "value": "海王星 → 冥王星",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "exchange-19": {
+      "kind": "exchange",
+      "value": "殁世幽都 · 奥塔 · 贝里克和拉尼娅水晶碎片",
+      "source": "https://www.warframe.com/en/patch-notes/pc/32-3-0"
+    },
+    "quest-20": {
+      "kind": "quest",
+      "value": "六人组",
+      "source": "https://www.warframe.com/en/patch-notes/pc/38-0-0"
+    },
+    "standing-21": {
+      "kind": "standing",
+      "value": "霍瓦尼亚中央商场 · 阿米尔",
+      "source": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "rank": 4
+    },
+    "standing-22": {
+      "kind": "standing",
+      "value": "霍瓦尼亚中央商场 · 阿米尔",
+      "source": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "rank": 2
+    },
+    "dojo-23": {
+      "kind": "dojo",
+      "value": "Dagath 的空阁",
+      "source": "https://www.warframe.com/en/patch-notes/pc/34-0-0"
+    },
+    "exchange-24": {
+      "kind": "exchange",
+      "value": "解剖圣所 · 洛德 · 承载体毛细血管",
+      "source": "https://www.warframe.com/en/patch-notes/pc/35-5-0"
+    },
+    "market-25": {
+      "kind": "market",
+      "value": 25000,
+      "source": "https://wiki.warframe.com/w/Ember#Acquisition"
+    },
+    "market-26": {
+      "kind": "market",
+      "value": 25000,
+      "source": "https://wiki.warframe.com/w/Equinox#Acquisition"
+    },
+    "condition-27": {
+      "kind": "condition",
+      "value": "击败 Tyl Regor 后，白昼面与黑夜面各抽取一次。A、B 在此区分两个池。",
+      "source": "https://www.warframe.com/en/patch-notes/pc/42-0-0"
+    },
+    "market-28": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://www.warframe.com/en/news/come-ottenere-excalibur-in-warframe"
+    },
+    "exchange-29": {
+      "kind": "exchange",
+      "value": "中继站 · Aspirant Zorba · 墨痕",
+      "source": "https://www.warframe.com/en/patch-notes/pc/42-0-0"
+    },
+    "market-30": {
+      "kind": "market",
+      "value": 25000,
+      "source": "https://www.warframe.com/en/news/frost-warframe"
+    },
+    "quest-31": {
+      "kind": "quest",
+      "value": "萨娅的守夜",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "quest-32": {
+      "kind": "quest",
+      "value": "索拉里斯之声",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "market-33": {
+      "kind": "market",
+      "value": 30000,
+      "source": "https://wiki.warframe.com/w/Gauss#Acquisition"
+    },
+    "market-34": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://wiki.warframe.com/w/Grendel#Acquisition"
+    },
+    "mission-35": {
+      "kind": "mission",
+      "value": "Archaeo-freighter",
+      "source": "https://www.warframe.com/en/patch-notes/pc/26-0-0"
+    },
+    "mission-36": {
+      "kind": "mission",
+      "value": "Icefields of Riddah",
+      "source": "https://www.warframe.com/en/patch-notes/pc/26-0-0"
+    },
+    "mission-37": {
+      "kind": "mission",
+      "value": "Mines of Karishh",
+      "source": "https://www.warframe.com/en/patch-notes/pc/26-0-0"
+    },
+    "quest-38": {
+      "kind": "quest",
+      "value": "Harrow 的枷锁",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/9503863772557"
+    },
+    "replacement-39": {
+      "kind": "replacement",
+      "value": "中继站 · 中枢 Simaris",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/9503863772557"
+    },
+    "standing-40": {
+      "kind": "standing",
+      "value": "福尔图娜 · 小鸭子",
+      "source": "https://www.warframe.com/en/patch-notes/pc/24-4-2",
+      "rank": 2
+    },
+    "condition-41": {
+      "kind": "condition",
+      "value": "携带稀释的热美亚前往奥布山谷 12 号甲板。",
+      "source": "https://wiki.warframe.com/w/Exploiter_Orb"
+    },
+    "market-42": {
+      "kind": "market",
+      "value": 50000,
+      "source": "https://wiki.warframe.com/w/Hydroid#Acquisition"
+    },
+    "quest-43": {
+      "kind": "quest",
+      "value": "Inaros 之沙",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "market-44": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://www.warframe.com/en/patch-notes/pc/42-0-0"
+    },
+    "condition-45": {
+      "kind": "condition",
+      "value": "三个资料库全部破解成功才会结算 C 池。",
+      "source": "https://wiki.warframe.com/w/Ivara#Acquisition"
+    },
+    "quest-46": {
+      "kind": "quest",
+      "value": "Jade 之影",
+      "source": "https://www.warframe.com/en/patch-notes/pc/36-0-0"
+    },
+    "exchange-47": {
+      "kind": "exchange",
+      "value": "《Jade 之影》后 · 漂泊者营地 · 奥迪斯 · 残存微粒",
+      "source": "https://www.warframe.com/en/patch-notes/pc/36-0-0"
+    },
+    "exchange-48": {
+      "kind": "exchange",
+      "value": "希图斯 · Koumei 祈运坛 · 命运之珠",
+      "source": "https://www.warframe.com/en/patch-notes/pc/37-0-0"
+    },
+    "exchange-49": {
+      "kind": "exchange",
+      "value": "居住舱 · 言录使 · Kullervo 的灾刃",
+      "source": "https://www.warframe.com/en/patch-notes/pc/33-5-0"
+    },
+    "standing-50": {
+      "kind": "standing",
+      "value": "殁世幽都 · 父亲",
+      "source": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+      "rank": 2
+    },
+    "standing-51": {
+      "kind": "standing",
+      "value": "殁世幽都 · 父亲",
+      "source": "https://forums.warframe.com/topic/1246499-orphix-venom-hotfix-2968-29681/",
+      "rank": 3
+    },
+    "market-52": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "quest-53": {
+      "kind": "quest",
+      "value": "Limbo 定理",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "market-54": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://wiki.warframe.com/w/Loki#Acquisition"
+    },
+    "market-55": {
+      "kind": "market",
+      "value": 25000,
+      "source": "https://www.warframe.com/en/news/how-to-earn-mag-in-warframe"
+    },
+    "market-56": {
+      "kind": "market",
+      "value": 30000,
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "condition-57": {
+      "kind": "condition",
+      "value": "完成《零号病患》并制作对应刺杀钥匙。",
+      "source": "https://wiki.warframe.com/w/Mesa#Acquisition"
+    },
+    "quest-58": {
+      "kind": "quest",
+      "value": "被隐藏的信息",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "exchange-59": {
+      "kind": "exchange",
+      "value": "《扎里曼的天使》和《墙中低语》后 · 青春峰顶或扎里曼号 · 中枢梅丽卡 · 熵之赤毒",
+      "source": "https://www.warframe.com/en/patch-notes/pc/44-0-0"
+    },
+    "market-60": {
+      "kind": "market",
+      "value": 100000,
+      "source": "https://wiki.warframe.com/w/Nekros#Acquisition"
+    },
+    "dojo-61": {
+      "kind": "dojo",
+      "value": "Tenno 实验室",
+      "source": "https://www.warframe.com/en/patch-notes/pc/19-0-0"
+    },
+    "quest-62": {
+      "kind": "quest",
+      "value": "Glast 的千钧一策",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/9503863772557"
+    },
+    "exchange-63": {
+      "kind": "exchange",
+      "value": "《新纪之战》后 · 福尔图娜 · 夜帽 · 铁离石",
+      "source": "https://www.warframe.com/en/patch-notes/pc/40-0-0"
+    },
+    "market-64": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://www.warframe.com/en/news/so-verdient-ihr-euch-nova-in-warframe"
+    },
+    "market-65": {
+      "kind": "market",
+      "value": 25000,
+      "source": "https://www.warframe.com/en/news/como-obtener-a-nyx-en-warframe"
+    },
+    "condition-66": {
+      "kind": "condition",
+      "value": "等待 Infested 入侵中的 Phorid 刺杀开放。",
+      "source": "https://wiki.warframe.com/w/Nyx#Acquisition"
+    },
+    "market-67": {
+      "kind": "market",
+      "value": 30000,
+      "source": "https://wiki.warframe.com/w/Oberon#Acquisition"
+    },
+    "quest-68": {
+      "kind": "quest",
+      "value": "Octavia 的赞歌",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/9503863772557"
+    },
+    "condition-69": {
+      "kind": "condition",
+      "value": "先解开月球音乐谜题，再开对应奖励箱。仅限谜题奖励箱。",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/9503863772557"
+    },
+    "exchange-70": {
+      "kind": "exchange",
+      "value": "《六人组》后 · 居住舱 · 言录使 · 急行蛛外壳",
+      "source": "https://www.warframe.com/en/patch-notes/pc/39-0-0"
+    },
+    "quest-71": {
+      "kind": "quest",
+      "value": "僵局协议",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "quest-72": {
+      "kind": "quest",
+      "value": "墙中低语",
+      "source": "https://www.warframe.com/en/patch-notes/pc/35-0-0"
+    },
+    "standing-73": {
+      "kind": "standing",
+      "value": "解剖圣所 · 鸟三",
+      "source": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+      "rank": 4
+    },
+    "standing-74": {
+      "kind": "standing",
+      "value": "解剖圣所 · 鸟三",
+      "source": "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+      "rank": 2
+    },
+    "quest-75": {
+      "kind": "quest",
+      "value": "Revenant 的面具",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/9503863772557"
+    },
+    "market-76": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://www.warframe.com/en/patch-notes/pc/39-0-0"
+    },
+    "market-77": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://www.warframe.com/en/news/jak-zdobyc-saryn-w-warframe"
+    },
+    "condition-78": {
+      "kind": "condition",
+      "value": "需在赛德娜竞技场积累裁定点数。",
+      "source": "https://wiki.warframe.com/w/Kela_De_Thaym"
+    },
+    "quest-79": {
+      "kind": "quest",
+      "value": "风暴的呼唤",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/9503863772557"
+    },
+    "quest-80": {
+      "kind": "quest",
+      "value": "Jade 之影：众星",
+      "source": "https://www.warframe.com/en/patch-notes/pc/43-0-0"
+    },
+    "exchange-81": {
+      "kind": "exchange",
+      "value": "完成系列任务后 · 天王星渡界之塔 · 秘密商人 · 猩红天赋或翠绿天赋",
+      "source": "https://www.warframe.com/en/patch-notes/pc/43-0-0"
+    },
+    "exchange-82": {
+      "kind": "exchange",
+      "value": "《破障者》后 · 卡尔驻军 · 切片哥 · 存货储备",
+      "source": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+      "rank": 5
+    },
+    "exchange-83": {
+      "kind": "exchange",
+      "value": "《破障者》后 · 卡尔驻军 · 切片哥 · 存货储备",
+      "source": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+      "rank": 3
+    },
+    "exchange-84": {
+      "kind": "exchange",
+      "value": "《破障者》后 · 卡尔驻军 · 切片哥 · 存货储备",
+      "source": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+      "rank": 4
+    },
+    "exchange-85": {
+      "kind": "exchange",
+      "value": "《破障者》后 · 卡尔驻军 · 切片哥 · 存货储备",
+      "source": "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+      "rank": 2
+    },
+    "exchange-86": {
+      "kind": "exchange",
+      "value": "霍瓦尼亚中央商场 · 弗莱尔 · 律动心弦（六人组 4 级）",
+      "source": "https://www.warframe.com/en/patch-notes/pc/38-5-0"
+    },
+    "quest-87": {
+      "kind": "quest",
+      "value": "落银树庭",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/9503863772557"
+    },
+    "market-88": {
+      "kind": "market",
+      "value": 25000,
+      "source": "https://www.warframe.com/en/news/trinity-warframe"
+    },
+    "condition-89": {
+      "kind": "condition",
+      "value": "在冥王星击倒并入侵 Ambulas，获取 Animo 导航信标。",
+      "source": "https://wiki.warframe.com/w/Ambulas"
+    },
+    "quest-90": {
+      "kind": "quest",
+      "value": "旧日和平",
+      "source": "https://www.warframe.com/en/patch-notes/pc/41-0-0"
+    },
+    "exchange-91": {
+      "kind": "exchange",
+      "value": "大教堂 · 罗瑟 · 怒火核",
+      "source": "https://www.warframe.com/en/patch-notes/pc/41-0-0"
+    },
+    "market-92": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://wiki.warframe.com/w/Valkyr#Acquisition"
+    },
+    "market-93": {
+      "kind": "market",
+      "value": 35000,
+      "source": "https://wiki.warframe.com/w/Vauban#Acquisition"
+    },
+    "nightwave-94": {
+      "kind": "nightwave",
+      "value": "当期代币",
+      "source": "https://www.warframe.com/en/patch-notes/pc/43-5-0"
+    },
+    "dojo-95": {
+      "kind": "dojo",
+      "value": "Tenno 实验室",
+      "source": "https://www.warframe.com/en/news/how-to-earn-volt-in-warframe"
+    },
+    "exchange-96": {
+      "kind": "exchange",
+      "value": "扎里曼号 · 哲士扬塔 · 月球凶魂浆质",
+      "source": "https://www.warframe.com/en/patch-notes/pc/32-2-0"
+    },
+    "dojo-97": {
+      "kind": "dojo",
+      "value": "Tenno 实验室",
+      "source": "https://www.warframe.com/en/patch-notes/pc/17-12-0"
+    },
+    "quest-98": {
+      "kind": "quest",
+      "value": "惊惧之心",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "quest-99": {
+      "kind": "quest",
+      "value": "驭浪者",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "dojo-100": {
+      "kind": "dojo",
+      "value": "通风小子重工实验室",
+      "source": "https://support.warframe.com/hc/zh-cn/articles/218290327"
+    },
+    "dojo-101": {
+      "kind": "dojo",
+      "value": "Tenno 实验室",
+      "source": "https://www.warframe.com/en/news/update-12-zephyr-rises-0-es"
+    }
+  },
+  "frames": [
+    {
+      "game": "/Lotus/Powersuits/Ninja/Ninja",
+      "name": "Ash",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
+          "drop": "Ash Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-1",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AshHelmetBlueprint",
+          "drop": "Ash Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AshChassisBlueprint",
+          "drop": "Ash Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AshSystemsBlueprint",
+          "drop": "Ash Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Brawler/Brawler",
+      "name": "Atlas",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerBlueprint",
+          "drop": "Atlas Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-6",
+            "replacement-7",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerHelmetBlueprint",
+          "drop": "Atlas Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerChassisBlueprint",
+          "drop": "Atlas Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BrawlerSystemsBlueprint",
+          "drop": "Atlas Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Banshee/Banshee",
+      "name": "Banshee",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BansheeBlueprint",
+          "drop": "Banshee Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "dojo-8"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BansheeHelmetBlueprint",
+          "drop": "Banshee Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "dojo-8"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BansheeChassisBlueprint",
+          "drop": "Banshee Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "dojo-8"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BansheeSystemsBlueprint",
+          "drop": "Banshee Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "dojo-8"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Pacifist/Pacifist",
+      "name": "Baruuk",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PacifistBlueprint",
+          "drop": "Baruuk Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "standing-9",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PacifistHelmetBlueprint",
+          "drop": "Baruuk Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "standing-10",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PacifistChassisBlueprint",
+          "drop": "Baruuk Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "standing-10",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PacifistSystemsBlueprint",
+          "drop": "Baruuk Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "standing-10",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Brysko/Brysko",
+      "name": "Brysko",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+          "drop": "Brysko Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-11",
+            "standing-12"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint",
+          "drop": "Brysko Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "standing-12"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisBlueprint",
+          "drop": "Brysko Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "standing-12"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint",
+          "drop": "Brysko Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "standing-12"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Sentient/Sentient",
+      "name": "Caliban",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SentientBlueprint",
+          "drop": "Caliban Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-13"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SentientHelmetBlueprint",
+          "drop": "Caliban Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-14"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SentientChassisBlueprint",
+          "drop": "Caliban Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "condition-14"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SentientSystemsBlueprint",
+          "drop": "Caliban Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "condition-14"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Dragon/Dragon",
+      "name": "Chroma",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ChromaBlueprint",
+          "drop": "Chroma Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-15",
+            "replacement-7",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ChromaHelmetBlueprint",
+          "drop": "Chroma Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "junction-16",
+            "replacement-7",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ChromaChassisBlueprint",
+          "drop": "Chroma Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "junction-17",
+            "replacement-7",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ChromaSystemsBlueprint",
+          "drop": "Chroma Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "junction-18",
+            "replacement-7",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Geode/Geode",
+      "name": "Citrine",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+          "drop": "Citrine Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-19"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GeodeHelmetBlueprint",
+          "drop": "Citrine Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-19"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GeodeChassisBlueprint",
+          "drop": "Citrine Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-19"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GeodeSystemsBlueprint",
+          "drop": "Citrine Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-19"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Frumentarius/Frumentarius",
+      "name": "Cyte-09",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09Blueprint",
+          "drop": "Cyte-09 Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-20",
+            "standing-21"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint",
+          "drop": "Cyte-09 Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "standing-22"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint",
+          "drop": "Cyte-09 Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "standing-22"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint",
+          "drop": "Cyte-09 Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "standing-22"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Dagath/Dagath",
+      "name": "Dagath",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/DagathBlueprint",
+          "drop": "Dagath Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "dojo-23"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/DagathHelmetBlueprint",
+          "drop": "Dagath Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "dojo-23"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/DagathChassisBlueprint",
+          "drop": "Dagath Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "dojo-23"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/DagathSystemsBlueprint",
+          "drop": "Dagath Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "dojo-23"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Pagemaster/Pagemaster",
+      "name": "Dante",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterBlueprint",
+          "drop": "Dante Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-24"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterHelmetBlueprint",
+          "drop": "Dante Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-24"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterChassisBlueprint",
+          "drop": "Dante Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-24"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PagemasterSystemsBlueprint",
+          "drop": "Dante Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-24"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Ember/Ember",
+      "name": "Ember",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/EmberBlueprint",
+          "drop": "Ember Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-25",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/EmberHelmetBlueprint",
+          "drop": "Ember Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/EmberChassisBlueprint",
+          "drop": "Ember Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/EmberSystemsBlueprint",
+          "drop": "Ember Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/YinYang/YinYang",
+      "name": "Equinox",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimaAnimusBlueprint",
+          "drop": "Equinox Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-26"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimusBlueprint",
+          "drop": "Equinox Day Aspect Blueprint",
+          "label": "白昼面",
+          "random": true,
+          "rules": [
+            "condition-27"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimusHelmetBlueprint",
+          "drop": "Equinox Day Neuroptics Blueprint",
+          "label": "白昼 头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-27"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimusChassisBlueprint",
+          "drop": "Equinox Day Chassis Blueprint",
+          "label": "白昼机体",
+          "random": true,
+          "rules": [
+            "condition-27"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimusSystemsBlueprint",
+          "drop": "Equinox Day Systems Blueprint",
+          "label": "白昼系统",
+          "random": true,
+          "rules": [
+            "condition-27"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimaBlueprint",
+          "drop": "Equinox Night Aspect Blueprint",
+          "label": "黑夜面",
+          "random": true,
+          "rules": [
+            "condition-27"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimaHelmetBlueprint",
+          "drop": "Equinox Night Neuroptics Blueprint",
+          "label": "黑夜 头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-27"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimaChassisBlueprint",
+          "drop": "Equinox Night Chassis Blueprint",
+          "label": "黑夜机体",
+          "random": true,
+          "rules": [
+            "condition-27"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/AnimaSystemsBlueprint",
+          "drop": "Equinox Night Systems Blueprint",
+          "label": "黑夜系统",
+          "random": true,
+          "rules": [
+            "condition-27"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Excalibur/Excalibur",
+      "name": "Excalibur",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
+          "drop": "Excalibur Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-28",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburHelmetBlueprint",
+          "drop": "Excalibur Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburChassisBlueprint",
+          "drop": "Excalibur Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ExcaliburSystemsBlueprint",
+          "drop": "Excalibur Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Inkblot/Inkblot",
+      "name": "Follie",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FollieBlueprint",
+          "drop": "Follie Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-29"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FollieHelmetBlueprint",
+          "drop": "Follie Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-29"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FollieChassisBlueprint",
+          "drop": "Follie Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-29"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FollieSystemsBlueprint",
+          "drop": "Follie Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-29"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Frost/Frost",
+      "name": "Frost",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FrostBlueprint",
+          "drop": "Frost Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-30",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FrostHelmetBlueprint",
+          "drop": "Frost Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FrostChassisBlueprint",
+          "drop": "Frost Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FrostSystemsBlueprint",
+          "drop": "Frost Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Glass/Glass",
+      "name": "Gara",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GlassBlueprint",
+          "drop": "Gara Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-31",
+            "replacement-7",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GlassHelmetBlueprint",
+          "drop": "Gara Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GlassChassisBlueprint",
+          "drop": "Gara Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GlassSystemsBlueprint",
+          "drop": "Gara Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Garuda/Garuda",
+      "name": "Garuda",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GarudaBlueprint",
+          "drop": "Garuda Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-32",
+            "replacement-7",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GarudaHelmetBlueprint",
+          "drop": "Garuda Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GarudaChassisBlueprint",
+          "drop": "Garuda Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GarudaSystemsBlueprint",
+          "drop": "Garuda Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Runner/Runner",
+      "name": "Gauss",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GaussBlueprint",
+          "drop": "Gauss Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-33"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GaussHelmetBlueprint",
+          "drop": "Gauss Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GaussChassisBlueprint",
+          "drop": "Gauss Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GaussSystemsBlueprint",
+          "drop": "Gauss Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": []
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Devourer/Devourer",
+      "name": "Grendel",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GrendelBlueprint",
+          "drop": "Grendel Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-34"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GrendelHelmetBlueprint",
+          "drop": "Grendel Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "mission-35"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GrendelChassisBlueprint",
+          "drop": "Grendel Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "mission-36"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GrendelSystemsBlueprint",
+          "drop": "Grendel Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "mission-37"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Gyre/Gyre",
+      "name": "Gyre",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GyreBlueprint",
+          "drop": "Gyre Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GyreHelmetBlueprint",
+          "drop": "Gyre Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GyreChassisBlueprint",
+          "drop": "Gyre Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GyreSystemsBlueprint",
+          "drop": "Gyre Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": []
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Priest/Priest",
+      "name": "Harrow",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PriestBlueprint",
+          "drop": "Harrow Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-38",
+            "replacement-39",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PriestHelmetBlueprint",
+          "drop": "Harrow Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PriestChassisBlueprint",
+          "drop": "Harrow Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PriestSystemsBlueprint",
+          "drop": "Harrow Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/IronFrame/IronFrame",
+      "name": "Hildryn",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/IronframeBlueprint",
+          "drop": "Hildryn Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "standing-40",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/IronframeHelmetBlueprint",
+          "drop": "Hildryn Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-41",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/IronframeChassisBlueprint",
+          "drop": "Hildryn Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "condition-41",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/IronframeSystemsBlueprint",
+          "drop": "Hildryn Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "condition-41",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Pirate/Pirate",
+      "name": "Hydroid",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/HydroidBlueprint",
+          "drop": "Hydroid Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-42",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/HydroidHelmetBlueprint",
+          "drop": "Hydroid Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/HydroidChassisBlueprint",
+          "drop": "Hydroid Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/HydroidSystemsBlueprint",
+          "drop": "Hydroid Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Sandman/Sandman",
+      "name": "Inaros",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MummyBlueprint",
+          "drop": "Inaros Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-43",
+            "replacement-7",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MummyHelmetBlueprint",
+          "drop": "Inaros Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "quest-43",
+            "replacement-7",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MummyChassisBlueprint",
+          "drop": "Inaros Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "quest-43",
+            "replacement-7",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MummySystemsBlueprint",
+          "drop": "Inaros Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "quest-43",
+            "replacement-7",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Ranger/Ranger",
+      "name": "Ivara",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RangerBlueprint",
+          "drop": "Ivara Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-44",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RangerHelmetBlueprint",
+          "drop": "Ivara Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-45",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RangerChassisBlueprint",
+          "drop": "Ivara Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "condition-45",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RangerSystemsBlueprint",
+          "drop": "Ivara Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "condition-45",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Choir/Choir",
+      "name": "Jade",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ChoirBlueprint",
+          "drop": "Jade Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-46",
+            "exchange-47"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ChoirHelmetBlueprint",
+          "drop": "Jade Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-47"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ChoirChassisBlueprint",
+          "drop": "Jade Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-47"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ChoirSystemsBlueprint",
+          "drop": "Jade Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-47"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Khora/Khora",
+      "name": "Khora",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/KhoraBlueprint",
+          "drop": "Khora Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-44",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/KhoraHelmetBlueprint",
+          "drop": "Khora Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/KhoraChassisBlueprint",
+          "drop": "Khora Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/KhoraSystemsBlueprint",
+          "drop": "Khora Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Koumei/Koumei",
+      "name": "Koumei",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/KoumeiBlueprint",
+          "drop": "Koumei Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-48"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/KoumeiHelmetBlueprint",
+          "drop": "Koumei Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-48"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/KoumeiChassisBlueprint",
+          "drop": "Koumei Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-48"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/KoumeiSystemsBlueprint",
+          "drop": "Koumei Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-48"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/PaxDuviricus/PaxDuviricus",
+      "name": "Kullervo",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint",
+          "drop": "Kullervo Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "exchange-49"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusHelmetBlueprint",
+          "drop": "Kullervo Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "exchange-49"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusChassisBlueprint",
+          "drop": "Kullervo Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "exchange-49"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusSystemsBlueprint",
+          "drop": "Kullervo Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "exchange-49"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Alchemist/Alchemist",
+      "name": "Lavos",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/LavosBlueprint",
+          "drop": "Lavos Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "standing-50"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/LavosHelmetBlueprint",
+          "drop": "Lavos Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "standing-51"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/LavosChassisBlueprint",
+          "drop": "Lavos Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "standing-51"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/LavosSystemsBlueprint",
+          "drop": "Lavos Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "standing-51"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Magician/Magician",
+      "name": "Limbo",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MagicianBlueprint",
+          "drop": "Limbo Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-52",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MagicianHelmetBlueprint",
+          "drop": "Limbo Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "quest-53",
+            "replacement-7",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MagicianChassisBlueprint",
+          "drop": "Limbo Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "quest-53",
+            "replacement-7",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MagicianSystemsBlueprint",
+          "drop": "Limbo Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "quest-53",
+            "replacement-7",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Loki/Loki",
+      "name": "Loki",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/LOKIBlueprint",
+          "drop": "Loki Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-54",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/LOKIHelmetBlueprint",
+          "drop": "Loki Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/LOKIChassisBlueprint",
+          "drop": "Loki Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+          "drop": "Loki Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Mag/Mag",
+      "name": "Mag",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MagBlueprint",
+          "drop": "Mag Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-55",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MagHelmetBlueprint",
+          "drop": "Mag Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MagChassisBlueprint",
+          "drop": "Mag Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/MagSystemsBlueprint",
+          "drop": "Mag Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Cowgirl/Cowgirl",
+      "name": "Mesa",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GunslingerBlueprint",
+          "drop": "Mesa Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-56",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GunslingerHelmetBlueprint",
+          "drop": "Mesa Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-57",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GunslingerChassisBlueprint",
+          "drop": "Mesa Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "condition-57",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/GunslingerSystemsBlueprint",
+          "drop": "Mesa Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "condition-57",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Harlequin/Harlequin",
+      "name": "Mirage",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/HarlequinBlueprint",
+          "drop": "Mirage Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-52",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/HarlequinHelmetBlueprint",
+          "drop": "Mirage Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "quest-58",
+            "replacement-7",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/HarlequinChassisBlueprint",
+          "drop": "Mirage Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "quest-58",
+            "replacement-7",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/HarlequinSystemsBlueprint",
+          "drop": "Mirage Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "quest-58",
+            "replacement-7",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Duelist/Duelist",
+      "name": "Narin",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+          "drop": "Narin Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-59"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "drop": "Narin Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-59"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "drop": "Narin Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-59"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "drop": "Narin Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-59"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Necro/Necro",
+      "name": "Nekros",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NecroBlueprint",
+          "drop": "Nekros Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-60",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NecroHelmetBlueprint",
+          "drop": "Nekros Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NecroChassisBlueprint",
+          "drop": "Nekros Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NecroSystemsBlueprint",
+          "drop": "Nekros Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Nezha/Nezha",
+      "name": "Nezha",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
+          "drop": "Nezha Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "dojo-61"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NezhaHelmetBlueprint",
+          "drop": "Nezha Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "dojo-61"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NezhaChassisBlueprint",
+          "drop": "Nezha Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "dojo-61"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NezhaSystemsBlueprint",
+          "drop": "Nezha Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "dojo-61"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Infestation/Infestation",
+      "name": "Nidus",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NidusBlueprint",
+          "drop": "Nidus Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-62",
+            "replacement-39",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NidusHelmetBlueprint",
+          "drop": "Nidus Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NidusChassisBlueprint",
+          "drop": "Nidus Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NidusSystemsBlueprint",
+          "drop": "Nidus Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Nokko/Nokko",
+      "name": "Nokko",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NokkoBlueprint",
+          "drop": "Nokko Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-63"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NokkoHelmetBlueprint",
+          "drop": "Nokko Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-63"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NokkoChassisBlueprint",
+          "drop": "Nokko Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-63"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NokkoSystemsBlueprint",
+          "drop": "Nokko Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-63"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/AntiMatter/Anti",
+      "name": "Nova",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NovaBlueprint",
+          "drop": "Nova Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-64",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NovaHelmetBlueprint",
+          "drop": "Nova Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NovaChassisBlueprint",
+          "drop": "Nova Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NovaSystemsBlueprint",
+          "drop": "Nova Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Jade/Jade",
+      "name": "Nyx",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NyxBlueprint",
+          "drop": "Nyx Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-65",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NyxHelmetBlueprint",
+          "drop": "Nyx Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-66",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NyxChassisBlueprint",
+          "drop": "Nyx Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "condition-66",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/NyxSystemsBlueprint",
+          "drop": "Nyx Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "condition-66",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Paladin/Paladin",
+      "name": "Oberon",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PaladinBlueprint",
+          "drop": "Oberon Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-67",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PaladinHelmetBlueprint",
+          "drop": "Oberon Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PaladinChassisBlueprint",
+          "drop": "Oberon Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/PaladinSystemsBlueprint",
+          "drop": "Oberon Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Bard/Bard",
+      "name": "Octavia",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaBlueprint",
+          "drop": "Octavia Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-68",
+            "replacement-39",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaHelmetBlueprint",
+          "drop": "Octavia Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaChassisBlueprint",
+          "drop": "Octavia Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "condition-69",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/OctaviaSystemsBlueprint",
+          "drop": "Octavia Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Oraxia/Oraxia",
+      "name": "Oraxia",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaBlueprint",
+          "drop": "Oraxia Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-70"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaHelmetBlueprint",
+          "drop": "Oraxia Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-70"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaChassisBlueprint",
+          "drop": "Oraxia Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-70"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/OraxiaSystemsBlueprint",
+          "drop": "Oraxia Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-70"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Odalisk/Odalisk",
+      "name": "Protea",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ProteaBlueprint",
+          "drop": "Protea Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-71",
+            "replacement-7"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ProteaHelmetBlueprint",
+          "drop": "Protea Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ProteaChassisBlueprint",
+          "drop": "Protea Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ProteaSystemsBlueprint",
+          "drop": "Protea Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": []
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/ConcreteFrame/ConcreteFrame",
+      "name": "Qorvex",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameBlueprint",
+          "drop": "Qorvex Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-72",
+            "standing-73"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameHelmetBlueprint",
+          "drop": "Qorvex Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "standing-74"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameChassisBlueprint",
+          "drop": "Qorvex Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "standing-74"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/ConcreteFrameSystemsBlueprint",
+          "drop": "Qorvex Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "standing-74"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Revenant/Revenant",
+      "name": "Revenant",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RevenantBlueprint",
+          "drop": "Revenant Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-75",
+            "replacement-39",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RevenantHelmetBlueprint",
+          "drop": "Revenant Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RevenantChassisBlueprint",
+          "drop": "Revenant Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RevenantSystemsBlueprint",
+          "drop": "Revenant Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Rhino/Rhino",
+      "name": "Rhino",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RhinoBlueprint",
+          "drop": "Rhino Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-76",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint",
+          "drop": "Rhino Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RhinoChassisBlueprint",
+          "drop": "Rhino Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/RhinoSystemsBlueprint",
+          "drop": "Rhino Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Saryn/Saryn",
+      "name": "Saryn",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SarynBlueprint",
+          "drop": "Saryn Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-77",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SarynHelmetBlueprint",
+          "drop": "Saryn Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-78",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SarynChassisBlueprint",
+          "drop": "Saryn Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "condition-78",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SarynSystemsBlueprint",
+          "drop": "Saryn Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "condition-78",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Wraith/Wraith",
+      "name": "Sevagoth",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+          "drop": "Sevagoth Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-79",
+            "replacement-39"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WraithHelmetBlueprint",
+          "drop": "Sevagoth Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WraithChassisBlueprint",
+          "drop": "Sevagoth Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WraithSystemsBlueprint",
+          "drop": "Sevagoth Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": []
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/SiriusOrion/SiriusSuit",
+      "name": "Sirius & Orion",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint",
+          "drop": "Sirius & Orion Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "quest-80",
+            "exchange-81"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionHelmetBlueprint",
+          "drop": "Sirius & Orion Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-81"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionChassisBlueprint",
+          "drop": "Sirius & Orion Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-81"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionSystemsBlueprint",
+          "drop": "Sirius & Orion Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-81"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Hoplite/Hoplite",
+      "name": "Styanax",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxBlueprint",
+          "drop": "Styanax Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "exchange-82"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxHelmetBlueprint",
+          "drop": "Styanax Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "exchange-83"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxChassisBlueprint",
+          "drop": "Styanax Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "exchange-84"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/StyanaxSystemsBlueprint",
+          "drop": "Styanax Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "exchange-85"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Temple/Temple",
+      "name": "Temple",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TempleBlueprint",
+          "drop": "Temple Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-86"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TempleHelmetBlueprint",
+          "drop": "Temple Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-86"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TempleChassisBlueprint",
+          "drop": "Temple Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-86"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TempleSystemsBlueprint",
+          "drop": "Temple Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-86"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Fairy/Fairy",
+      "name": "Titania",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
+          "drop": "Titania Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-87",
+            "replacement-39",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FairyHelmetBlueprint",
+          "drop": "Titania Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "quest-87",
+            "replacement-39",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FairyChassisBlueprint",
+          "drop": "Titania Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "quest-87",
+            "replacement-39",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/FairySystemsBlueprint",
+          "drop": "Titania Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "quest-87",
+            "replacement-39",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Trinity/Trinity",
+      "name": "Trinity",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TrinityBlueprint",
+          "drop": "Trinity Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-88",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TrinityHelmetBlueprint",
+          "drop": "Trinity Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "condition-89",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TrinityChassisBlueprint",
+          "drop": "Trinity Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "condition-89",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TrinitySystemsBlueprint",
+          "drop": "Trinity Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "condition-89",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/DemonFrame/DemonFrame",
+      "name": "Uriel",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/UrielBlueprint",
+          "drop": "Uriel Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-90",
+            "exchange-91"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetBlueprint",
+          "drop": "Uriel Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-91"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/UrielChassisBlueprint",
+          "drop": "Uriel Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-91"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsBlueprint",
+          "drop": "Uriel Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-91"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Berserker/Berserker",
+      "name": "Valkyr",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",
+          "drop": "Valkyr Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-92",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BerserkerHelmetBlueprint",
+          "drop": "Valkyr Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint",
+          "drop": "Valkyr Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BerserkerSystemsBlueprint",
+          "drop": "Valkyr Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Trapper/Trapper",
+      "name": "Vauban",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TrapperBlueprint",
+          "drop": "Vauban Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "market-93",
+            "circuit-2"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TrapperHelmetBlueprint",
+          "drop": "Vauban Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "nightwave-94",
+            "circuit-3"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TrapperChassisBlueprint",
+          "drop": "Vauban Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "nightwave-94",
+            "circuit-4"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TrapperSystemsBlueprint",
+          "drop": "Vauban Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "nightwave-94",
+            "circuit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Volt/Volt",
+      "name": "Volt",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
+          "drop": "Volt Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "dojo-95"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/VOLTHelmetBlueprint",
+          "drop": "Volt Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "dojo-95"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/VOLTChassisBlueprint",
+          "drop": "Volt Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "dojo-95"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/VOLTSystemsBlueprint",
+          "drop": "Volt Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "dojo-95"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Werewolf/Werewolf",
+      "name": "Voruna",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WolfFrameBlueprint",
+          "drop": "Voruna Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": [
+            "exchange-96"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WolfFrameHelmetBlueprint",
+          "drop": "Voruna Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": [
+            "exchange-96"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WolfFrameChassisBlueprint",
+          "drop": "Voruna Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": [
+            "exchange-96"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WolfFrameSystemsBlueprint",
+          "drop": "Voruna Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": [
+            "exchange-96"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Wisp/Wisp",
+      "name": "Wisp",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WispBlueprint",
+          "drop": "Wisp Blueprint",
+          "label": "主蓝图",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WispHelmetBlueprint",
+          "drop": "Wisp Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint",
+          "drop": "Wisp Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WispSystemsBlueprint",
+          "drop": "Wisp Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": []
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/MonkeyKing/MonkeyKing",
+      "name": "Wukong",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
+          "drop": "Wukong Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "dojo-97"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WukongHelmetBlueprint",
+          "drop": "Wukong Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "dojo-97"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WukongChassisBlueprint",
+          "drop": "Wukong Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "dojo-97"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/WukongSystemsBlueprint",
+          "drop": "Wukong Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "dojo-97"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/BrokenFrame/BrokenFrame",
+      "name": "Xaku",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameBlueprint",
+          "drop": "Xaku Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-98",
+            "replacement-7"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameHelmetBlueprint",
+          "drop": "Xaku Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameChassisBlueprint",
+          "drop": "Xaku Chassis Blueprint",
+          "label": "机体",
+          "random": true,
+          "rules": []
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsBlueprint",
+          "drop": "Xaku Systems Blueprint",
+          "label": "系统",
+          "random": true,
+          "rules": []
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Yareli/Yareli",
+      "name": "Yareli",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/YareliBlueprint",
+          "drop": "Yareli Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "quest-99",
+            "replacement-7"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/YareliHelmetBlueprint",
+          "drop": "Yareli Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "dojo-100"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/YareliChassisBlueprint",
+          "drop": "Yareli Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "dojo-100"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/YareliSystemsBlueprint",
+          "drop": "Yareli Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "dojo-100"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "/Lotus/Powersuits/Tengu/Tengu",
+      "name": "Zephyr",
+      "parts": [
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
+          "drop": "Zephyr Blueprint",
+          "label": "主蓝图",
+          "random": false,
+          "rules": [
+            "dojo-101"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TenguHelmetBlueprint",
+          "drop": "Zephyr Neuroptics Blueprint",
+          "label": "头部神经光元",
+          "random": false,
+          "rules": [
+            "dojo-101"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TenguChassisBlueprint",
+          "drop": "Zephyr Chassis Blueprint",
+          "label": "机体",
+          "random": false,
+          "rules": [
+            "dojo-101"
+          ]
+        },
+        {
+          "recipe": "/Lotus/Types/Recipes/WarframeRecipes/TenguSystemsBlueprint",
+          "drop": "Zephyr Systems Blueprint",
+          "label": "系统",
+          "random": false,
+          "rules": [
+            "dojo-101"
+          ]
+        }
+      ]
+    }
+  ]
+}

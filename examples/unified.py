@@ -61,6 +61,37 @@ class Query:
         return dict(id=key,en=r[0],zh=r[3],revision=r[1],target=r[2],anchor=r[4],type='维基索引',
             path='#wiki/'+quote(r[0],safe="~()*!.'-_"))
 
+    def frames(self,filter_id='all'):
+        """Filter only explicitly reviewed families, without guessing by item names."""
+        info=self.book['foundry']
+        if filter_id not in info['filters']:
+            raise ValueError('filter')
+        return sorted((key for key,p in info['plans'].items() if filter_id=='all' or filter_id in p['filters']),
+                      key=lambda k:self.get(k)['en'])
+
+    def blueprints(self,entry_id):
+        info=self.book['foundry']
+        item=self.get(entry_id)
+        if not item or not item.get('family'):
+            return None
+        k=item['family']
+        parts=[dict(p,routes=[info['rules'][t] for t in p['routes']],
+                    path='#entry/'+k+'?piece='+p['entry']) for p in info['frames'][k]]
+        selected=next((p['entry'] for p in parts if entry_id==p['entry'] or item.get('game')==p['recipe']),None)
+        return dict(frame=k,parts=parts,selected=selected if k!=entry_id else None,plan=info['plans'][k])
+
+    def blueprint(self,query):
+        match=self.resolve(query)
+        if match['status']!='match':
+            return dict(**match,foundry=None)
+        result=self.blueprints(match['ids'][0])
+        if result:
+            key=norm(query)
+            selected=self.book['foundry']['targets'].get(key,result['selected'])
+            result['selected']=selected
+            result['path']='#entry/'+result['frame']+('?piece='+selected if selected else '')
+        return dict(**match,foundry=result)
+
     def skill(self,frame_id,slot):
         if not isinstance(frame_id,str) or type(slot) is not int or not 1<=slot<=4:
             raise ValueError('skill')

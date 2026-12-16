@@ -74,5 +74,29 @@ export async function createQuery(root, read=async path=>{
     return {origin:path.origin,pool,rows:path.pools[pool],sources:entry.reading.sources,
       path:entry.path+'?recall='+key+'&pool='+pool};
   }
-  return {resolve,get,lookup,skill,recall,skillSource:book.skillSource,manifest:m,sources:book.sources};
+  function frames(filterId='all'){
+    const {plans,filters}=book.foundry;
+    if(!Object.hasOwn(filters,filterId))throw Error('filter');
+    return Object.keys(plans).filter(k=>filterId==='all'||plans[k].filters.includes(filterId))
+      .sort((a,b)=>get(a).en<get(b).en?-1:get(a).en>get(b).en?1:0);
+  }
+  function blueprints(entryId){
+    const item=get(entryId),frame=item?.family;
+    if(!frame)return null;
+    const {rules,plans,frames}=book.foundry;
+    const parts=frames[frame].map(p=>({...p,routes:p.routes.map(t=>rules[t]),path:'#entry/'+frame+'?piece='+p.entry}));
+    const selected=entryId===frame?null:parts.find(p=>p.entry===entryId||p.recipe===item.game)?.entry??null;
+    return {frame,parts,selected,plan:plans[frame]};
+  }
+  function blueprint(query){
+    const match=resolve(query);
+    const foundry=match.status==='match'?blueprints(match.ids[0]):null;
+    if(foundry){
+      const targets=book.foundry.targets,key=norm(query);
+      if(Object.hasOwn(targets,key))foundry.selected=targets[key];
+      foundry.path='#entry/'+foundry.frame+(foundry.selected?'?piece='+foundry.selected:'');
+    }
+    return {...match,foundry};
+  }
+  return {resolve,get,lookup,skill,recall,frames,blueprints,blueprint,skillSource:book.skillSource,manifest:m,sources:book.sources};
 }

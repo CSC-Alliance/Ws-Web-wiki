@@ -1,0 +1,96 @@
+from pathlib import Path
+import os
+import sqlite3
+import sys
+import unittest
+from contextlib import closing
+from collections import Counter
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'examples')]
+from unified import Query
+from wiki import DB
+
+
+class Foundry(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.q=Query(ROOT)
+
+    def test_scope(self):
+        q=self.q
+        self.assertEqual(len(q.frames()),67)
+        self.assertEqual(len(q.frames('market')),25)
+        self.assertEqual(len(q.frames('dojo')),6)
+        self.assertEqual([q.get(k)['en'] for k in q.frames('dojo-parts')],['Yareli'])
+        self.assertEqual(sorted(q.get(k)['en'] for k in q.frames('research')),
+                         ['Banshee','Nezha','Volt','Wukong','Yareli','Zephyr'])
+        self.assertEqual(len(q.frames('circuit')),33)
+        self.assertRaises(ValueError,q.frames,'unknown')
+        self.assertIsNone(q.blueprints(q.resolve('Loki Prime')['ids'][0]))
+        self.assertIsNone(q.blueprints('forma'))
+        self.assertEqual(q.resolve('Yareli 主蓝图 道场')['status'],'conflict')
+
+    def test_products(self):
+        q=self.q
+        seen=set()
+        kinds=Counter()
+        current=archived=random=warnings=0
+        for owner in q.frames():
+            card=q.blueprints(owner)
+            self.assertEqual(card['frame'],owner)
+            self.assertEqual(card['parts'][0]['entry'],owner)
+            self.assertIsNone(card['parts'][0]['parent'])
+            self.assertIsNone(card['selected'])
+            self.assertEqual(sum(p['credits'] for p in card['parts']),card['plan']['credits'])
+            for part in card['parts']:
+                product=part['entry']
+                self.assertNotIn(product,seen)
+                seen.add(product)
+                self.assertEqual(q.blueprints(product)['frame'],owner)
+                self.assertEqual(part['reward'],q.get(product)['en']+' Blueprint')
+                self.assertTrue(part['drops'] or any(x['kind']!='condition' for x in part['routes']))
+                kinds.update(x['kind'] for x in part['routes'])
+                warnings+=bool(part['caution'])
+                random+=bool(part['drops'])
+                for row in part['drops']:
+                    current+=not row['archive']
+                    archived+=row['archive']
+        self.assertEqual((len(seen),random,current,archived,warnings),(273,168,389,36,7))
+        self.assertEqual(sum(kinds.values())-kinds['condition'],331)
+        self.assertEqual(kinds['dojo'],27)
+        self.assertEqual(kinds['circuit'],132)
+
+    def test_legacy_alias(self):
+        q=self.q
+        self.assertEqual(q.blueprint('Brysko 头部蓝图')['foundry']['selected'],q.blueprints('brysko')['parts'][1]['entry'])
+        self.assertEqual(q.blueprint('Loki 系统蓝图')['foundry']['selected'],q.blueprints('loki')['parts'][3]['entry'])
+        self.assertEqual(q.blueprint('Loki')['foundry']['path'],'#entry/loki')
+        self.assertEqual(q.blueprint('Loki 制作材料')['foundry']['selected'],'bill')
+        self.assertEqual(q.blueprint('Yareli 主蓝图 道场')['status'],'conflict')
+        self.assertIsNone(q.blueprint('Loki Prime')['foundry'])
+        for frame in q.frames():
+            for p in q.blueprints(frame)['parts']:
+                self.assertEqual(q.blueprint(p['reward'])['foundry']['path'],p['path'])
+
+    def test_materials(self):
+        q=self.q
+        def named(n):
+            return q.blueprints(q.resolve(n)['ids'][0])
+        self.assertEqual(q.blueprints('loki')['plan']['credits'],70000)
+        self.assertEqual(q.blueprints('loki-system')['selected'],q.blueprints('loki')['parts'][3]['entry'])
+        self.assertEqual(len(named('Equinox')['parts']),9)
+        roots=[r['en'] for r in named('Chroma')['plan']['materials'] if r['entry'] and q.get(r['entry']).get('family')]
+        self.assertEqual(sorted(roots),['Ember Neuroptics','Frost Chassis','Saryn Systems','Volt Neuroptics'])
+        self.assertIn('Mandachord',[r['en'] for r in named('Octavia')['plan']['materials']])
+        self.assertEqual([p['label'] for p in named('Yareli')['parts'] if p['drops']],[])
+        self.assertEqual(named('Harrow')['parts'][2]['drops'][0]['gate'],'Blueprint/Item Drop Chance: 3.00%')
+        self.assertEqual(named('Harrow')['parts'][2]['drops'][0]['percent'],'100.00')
+
+    @unittest.skipUnless(os.environ.get('FULL')=='1','locked DE rows')
+    def test_original_records(self):
+        with closing(sqlite3.connect(DB.as_uri()+'?mode=ro',uri=True)) as db:
+            for owner in self.q.frames():
+                for p in self.q.blueprints(owner)['parts']:
+                    self.assertEqual([(r['origin'],r['section'],r['gate'],r['stage'],r['percent'],r['block'],r['pos'])
+                            for r in p['drops']],list(db.execute('select origin,section,gate,stage,percent,block,pos from rewards where reward=? order by block,pos',(p['reward'],))))

@@ -53,3 +53,11 @@ python tools/translate.py --device cpu --limit 128
 ## 简中来源与模块读取
 
 [简中公告基线](../data/zh-patches.json)单独记录 DE 41.0.0 正文指纹。watch 先核对文章结构和中文正文规模，英文回退或明显残缺记为不可用。更改进入复核队列，需对照深溯池、佩里塔叛乱与 Tauron 打击术语后再更新基线。技能或 Mod 模块有变化时检查 skillReview、重新生成本机 skill-gaps.json 并复查技能关联。若匿名 GitHub API 不可用，在已经配置 gh 的维护机上可运行 `python tools/watch.py --github-cli`。此选项只对固定模块库的 dev 提交与 Git 树发出读取请求，未启用写入或排程。
+
+## 普通战甲蓝图
+
+[维护数据](../data/warframes.json)逐项登记普通战甲的 DE 游戏 ID、配方 ID、英文原表奖励键和来源依据。非随机记录整理自 WFSpeed 既有战甲核验资料。构建时只需要 Wiki 固定输入，不依赖其他站点的脚本、API 或运行环境。新战甲与替换配方须按游戏 ID 逐项增补，不能仅凭名称生成。逐条追踪规则的 source、Wiki 页面历史、更新说明和游戏版本，避免把旧活动和补领当成首次奖励。
+
+运行 `python tools/companion.py --write` 前先核对锁定输入。变更后重建 `python tools/expand.py`，并按原流程预览。更新规则时检查维护数据、受影响的部件、原表新增或删除记录、嵌套材料和旧链接。当前基线 273 张，168 张有原表记录，105 张没有随机行，425 行中 36 行作为历史及活动单列。331 条固定路线与 30 条前置说明按件登记。Chroma 另有 4 件跨战甲成品用料。Cyte-09 与 Brysko 的档位差异、Sirius & Orion 主蓝图的前哨战结算范围保留原表注记。未逐件实机兑换或刷取。
+
+在回环服务 18569 运行 `node tests/foundry-preview.mjs`，逐件检验桌面与窄屏，覆盖筛选、部件切换、历史回退和链接复制。另运行 tests/test_foundry.py 与 tests/unified.test.mjs 中的完整关系检查。

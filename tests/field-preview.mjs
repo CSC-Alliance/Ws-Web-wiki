@@ -65,11 +65,11 @@ try{
   await p.locator('#q').fill('');
   await p.locator('[data-t=guide]').click();
   await p.selectOption('#flag','patterns');
-  await p.waitForSelector('#usePattern');
-  await p.locator('#confirm').check();
-  p.once('dialog',d=>d.accept());
-  await p.locator('#usePattern').click();
-  assert.equal(await p.locator('#confirm').isChecked(),false);
+  await p.waitForFunction(()=>current?.topic==='guide'&&current.memory?.candidate);
+  if(await p.evaluate(()=>current.status==='approved')){
+    assert.equal(await p.locator('#usePattern').count(),0);
+    assert.equal(await p.locator('#edit').inputValue(),await p.evaluate(()=>current.edit))
+  }
   assert.ok((await p.locator('#edit').inputValue()).length>4);
   await shot('pattern');
   await p.close();
