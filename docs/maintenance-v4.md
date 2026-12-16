@@ -57,7 +57,7 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 [DE 2026 简中活动说明](https://www.warframe.com/zh-hans/news/dog-days-2026)与[官方论坛结束公告](https://forums.warframe.com/topic/1518944/)确认活动、日期与四个任务的娜卡珍珠。重玩第 4 个警报的 30 颗基础珍珠，和每次击杀 2 颗、助攻 1 颗的奖励分别记录。单次加成对照 [DE 2024 规则](https://www.warframe.com/en/news/kanikuly-2024)与[英文 Wiki 2026 活动记录](https://wiki.warframe.com/w/Dog_Days)。周末「愤怒的浮具」警报的 175 颗不加入主活动的重复结算。
 
-救赎者深渊与烈焰外观各由一组独立的双语 ExportCustoms 游戏 ID 和描述指纹核对。早期旧价分别为 200 与 450 颗，[DE 2025 公告](https://forums.warframe.com/topic/1465469/?do=findComment&comment=13366682)调为各 225 颗；2026 款目金额采用同一期的英文 Wiki 货单。两款同价不代表同一物品。固定历史正文中，烈焰和深渊两个页面曾复用深海描述，校订台的跨页候选保留复核；公开词条按各自的游戏字段分开。2026 活动已结束，后续以每期活动公告和实际货单为准。
+救赎者深渊与烈焰外观各由一组独立的双语 ExportCustoms 游戏 ID 和描述指纹核对。早期旧价分别为 200 与 450 颗，[DE 2025 公告](https://forums.warframe.com/topic/1465469/?do=findComment&comment=13366682)调为各 225 颗。2026 款目金额采用同一期的英文 Wiki 货单。固定历史正文中，烈焰和深渊两个页面曾复用深海描述，校订台的跨页候选保留复核，公开词条按各自的游戏字段分开。2026 活动已结束，后续以每期活动公告和实际货单为准。
 
 ## 荣誉称号
 

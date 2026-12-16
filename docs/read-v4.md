@@ -60,7 +60,7 @@ console.log(q.manifest.version, q.resolve('穿甲口径'))
 
 ## 查询三伏天的历史奖励
 
-`三伏天` 的 `reading.season` 记录所收录档期，`endTime` 为 UTC。`reading.pearls` 分别记录每个警报的首通和重玩基础珍珠数，`reading.replayBonus` 单列警报 4 重玩的击杀和助攻。不能把当期货单外推到未来复刻。
+`三伏天` 的 `reading.season` 记录所收录档期，`endTime` 为 UTC。`reading.pearls` 分别记录每个警报的首通和重玩基础珍珠数，`reading.replayBonus` 单列警报 4 重玩的击杀和助攻。后续复刻按对应档期的货单另查。
 
 `救赎者 深渊外观` 与 `救赎者 烈焰外观` 对应两个稳定游戏 ID。`reading.exchange` 中的 `item` 和 `currency` 均是可传给 `get` 的 ID，`price` 对应该条记录的 `year`。两件暂载 2026 年的兑换依据；2025 年的价格变化可在词条的证据链接核对。
 

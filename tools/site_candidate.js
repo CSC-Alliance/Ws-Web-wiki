@@ -46,9 +46,18 @@ function external(url,label=url){
  if(typeof url!=='string'||!url.startsWith('https://'))return escapeText(label);
  return '<a href="'+escapeText(url)+'" target="_blank" rel="noopener noreferrer">'+escapeText(label)+'</a>';
 }
+const dogDaysSources={
+ '/zh-hans/news/dog-days-2026':'DE · 三伏天 2026',
+ '/en/news/kanikuly-2024':'DE · 三伏天击杀与助攻奖励',
+ '/topic/1518944/':'DE · 三伏天 2026 档期与警报',
+ '/topic/1465469/':'DE · 三伏天 2025 价格调整',
+};
 function sourceTitle(url){
  if(typeof url!=='string'||!url.startsWith('https://'))return url;
  const site=new URL(url);
+ if((site.hostname==='www.warframe.com'||site.hostname==='forums.warframe.com')&&dogDaysSources[site.pathname]){
+  return dogDaysSources[site.pathname];
+ }
  const patch=site.pathname.match(/\/patch-notes\/pc\/(\d+(?:-\d+)+)$/);
  if(site.hostname==='www.warframe.com'&&patch){
   const locale={'zh-hans':'简中',en:'英文'}[site.pathname.split('/')[1]];
@@ -57,13 +66,15 @@ function sourceTitle(url){
  if(site.hostname==='forums.warframe.com')return 'DE 论坛公告';
  if(site.hostname==='www.warframe.com'&&site.pathname==='/droptables')return 'DE 官方掉落表';
  if(site.hostname==='www.youtube.com'&&site.pathname==='/watch')return '公开游戏实录';
- const exportName=site.pathname.match(/\/Export(Resources|Recipes)_(en|zh)\.json!/);
+ const exportName=site.pathname.match(/\/Export(Resources|Recipes|Customs)_(en|zh)\.json!/);
  if(site.hostname==='content.warframe.com'&&exportName){
-  return 'DE '+(exportName[1]==='Resources'?'物品导出':'配方导出')+' · '+(exportName[2]==='zh'?'简中':'英文');
+  const kinds={Resources:'物品',Recipes:'配方',Customs:'外观'};
+  return 'DE '+kinds[exportName[1]]+'导出 · '+(exportName[2]==='zh'?'简中':'英文');
  }
  if(site.hostname==='wiki.warframe.com'){
   const title={'/w/Marie':'玛丽的轮换商店','/w/Tektolyst_Artifact':'工匠使文物',
-   '/w/The_Perita_Rebellion':'佩里塔叛乱','/w/The_Guilty':'有罪之人'}[site.pathname];
+   '/w/The_Perita_Rebellion':'佩里塔叛乱','/w/The_Guilty':'有罪之人','/w/Dog_Days':'三伏天货单',
+   '/w/Redeemer_Abysso_Skin':'救赎者深渊外观','/w/Redeemer_Pyrus_Skin':'救赎者烈焰外观'}[site.pathname];
   return title?'英文 Wiki · '+title:'英文 WARFRAME Wiki';
  }
  return site.hostname;
