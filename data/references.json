@@ -1,0 +1,26 @@
+{
+  "wiki-racket": {
+    "url": "https://wiki.warframe.com/w/Racket?oldid=2831556#Rewards",
+    "history": "https://wiki.warframe.com/w/Racket?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2831556",
+    "sections": [
+      "Rewards",
+      "Notes"
+    ],
+    "licenseReview": "Factual reference only. Article rights not cleared for translated redistribution."
+  },
+  "loki-market": {
+    "url": "https://wiki.warframe.com/w/Loki#Acquisition",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": null,
+    "licenseReview": "Reference link; market route also documented by Item PC recipe review. No text copied."
+  },
+  "de-forum": {
+    "url": "https://forums.warframe.com/topic/1439599-wiki-updates-bug-reporting-discord/",
+    "credit": "[DE]Ronnie",
+    "revision": null,
+    "published": "2025-02-19",
+    "licenseReview": "Manual public announcement metadata only."
+  }
+}

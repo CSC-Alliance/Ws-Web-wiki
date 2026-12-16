@@ -1,0 +1,71 @@
+{
+  "de_date": "10 December, 2026",
+  "articles": 19,
+  "edges": 34,
+  "identities": 16,
+  "sources": 42,
+  "citations": 82,
+  "terms": 18682,
+  "rewards": 45323,
+  "recipes": 1913,
+  "comparison": {
+    "different": 4,
+    "no-reference": 368,
+    "same": 17425,
+    "short-label": 885
+  },
+  "reason": {
+    "EN variant": 5,
+    "WFCD vs DE": 4,
+    "non-probability header": 15
+  },
+  "section": {
+    "Additional Item Drops by Source": 76,
+    "Albrecht's Laboratories Bounty Rewards": 41,
+    "Blueprint/Item Drops by Source": 575,
+    "Cambion Drift Bounty Rewards": 893,
+    "Cetus Bounty Rewards": 711,
+    "Dynamic Location Rewards": 781,
+    "Hex Bounty Rewards": 59,
+    "Keys": 668,
+    "Missions": 11263,
+    "Mod Drops by Source": 7512,
+    "Orb Vallis Bounty Rewards": 474,
+    "Relic Drops by Source": 11,
+    "Relics": 20150,
+    "Resource Drops by Source": 1872,
+    "Sigil Drops by Source": 81,
+    "Sorties": 17,
+    "Tau Fornax Bounty Rewards": 96,
+    "Zariman Bounty Rewards": 43
+  },
+  "unique_rewards": 2900,
+  "same_language": 491,
+  "ambiguous_en": 1480,
+  "term_deltas": [
+    [
+      "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+      "Arcane Excision",
+      "赋能·切除",
+      "赋能·剔除"
+    ],
+    [
+      "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+      "Shotgun Chipflip",
+      "霰弹·逆转",
+      "霰弹枪逆转"
+    ],
+    [
+      "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit",
+      "Primary Debilitate",
+      "主要·衰变",
+      "主要·衰弱"
+    ],
+    [
+      "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy",
+      "Arcane Transposition",
+      "赋能·转化",
+      "赋能·移位"
+    ]
+  ]
+}

@@ -1,0 +1,1089 @@
+[
+  {
+    "id": "racket",
+    "type": "任务",
+    "zh": "黑产",
+    "en": "Racket",
+    "game": null,
+    "summary": "从熔城星图进入普通黑产，每帮助两组同胞结算一次。第二组可撤离，继续到第八组首次结算 C 轮。赏金版不适用。",
+    "rows": [
+      {
+        "title": "普通星图",
+        "value": "累计 2、4、6、8 组依次结算 A、A、B、C。",
+        "sources": [
+          "wiki-racket"
+        ]
+      },
+      {
+        "title": "撤离",
+        "value": "交给两组同胞后即可撤离。选择继续，才能推进后续结算。",
+        "sources": [
+          "pc45.html"
+        ]
+      },
+      {
+        "title": "赏金",
+        "value": "赏金版无法沿用普通无尽轮换。跨据点的同名表也应单独查询。",
+        "sources": [
+          "wiki-racket",
+          "drops.html"
+        ]
+      },
+      {
+        "title": "万噩枪托蓝图",
+        "value": "普通黑产 C 轮单次 4.67%，达到轮次只代表获得抽取机会。",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "pc45.html",
+      "wiki-racket"
+    ],
+    "links": [
+      "stock",
+      "tau",
+      "u45"
+    ],
+    "alias": [
+      "熔城黑产",
+      "黑产C轮",
+      "黑产C轮怎么打",
+      "黑产C轮怎么达成"
+    ],
+    "reviewed": "2026-12-16",
+    "cycle": {
+      "groups": 2,
+      "order": [
+        "A",
+        "A",
+        "B",
+        "C"
+      ],
+      "firstC": 8,
+      "task": "Fornax/Racket (Racket)"
+    },
+    "proof": [
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "3500 Endo",
+        "10.00"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "4000X Chips",
+        "10.00"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "6X 10,000 Bits Cache",
+        "10.00"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Axi A24 Relic",
+        "6.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Axi A25 Relic",
+        "6.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Axi C12 Relic",
+        "6.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Axi C13 Relic",
+        "6.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Axi K13 Relic",
+        "6.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Axi K14 Relic",
+        "6.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Axi V14 Relic",
+        "6.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Dabormu Blade Blueprint",
+        "4.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Dabormu Blueprint",
+        "4.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Dabormu Handle Blueprint",
+        "4.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Rain & Shine Left Gauntlet Blueprint",
+        "4.67"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Vondar Stock Blueprint",
+        "4.67"
+      ]
+    ]
+  },
+  {
+    "id": "stock",
+    "type": "蓝图",
+    "zh": "万噩枪托蓝图",
+    "en": "Vondar Stock Blueprint",
+    "game": "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint",
+    "summary": "熔城普通黑产 C 轮有 4.67% 的单次机会。若从星图进普通黑产，首次 C 轮要累计帮助八组同胞。",
+    "rows": [
+      {
+        "title": "星图刺杀",
+        "value": "熔城刺杀 4.70%。",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "虚空覆涌",
+        "value": "熔城 A、B、C 轮分别为 0.77%、1.96%、4.46%。",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "生存",
+        "value": "熔城生存 A 轮 0.78%。",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "跨据点",
+        "value": "长者锈园至终绽休息室的黑产表另列 4.70%，没有轮次字段。此处不推断开放状态。",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "drops.html",
+      "wiki-racket",
+      "ExportRecipes_en.json"
+    ],
+    "links": [
+      "racket",
+      "vondar"
+    ],
+    "alias": [
+      "Vondar 枪托蓝图",
+      "萬噩槍托藍圖"
+    ],
+    "reviewed": "2026-12-16",
+    "proof": [
+      [
+        "Event: Fornax/Elder Rustgarden To Lastbloom Lounge (Racket)",
+        "",
+        "Vondar Stock Blueprint",
+        "4.70"
+      ],
+      [
+        "Event: Fornax/Elder Rustgarden To Lastbloom Lounge (Spy)",
+        "Rotation A",
+        "Vondar Stock Blueprint",
+        "0.78"
+      ],
+      [
+        "Event: Fornax/Manifold 90-Bf To Elder Rustgarden (Survival)",
+        "Rotation A",
+        "Vondar Stock Blueprint",
+        "0.77"
+      ],
+      [
+        "Event: Fornax/Manifold 90-Bf To Elder Rustgarden (Survival)",
+        "Rotation B",
+        "Vondar Stock Blueprint",
+        "1.96"
+      ],
+      [
+        "Event: Fornax/Manifold 90-Bf To Elder Rustgarden (Survival)",
+        "Rotation C",
+        "Vondar Stock Blueprint",
+        "4.46"
+      ],
+      [
+        "Event: Fornax/Manifold 90-Bf To Lastbloom Lounge (Mayhem)",
+        "Rotation C",
+        "Vondar Stock Blueprint",
+        "4.67"
+      ],
+      [
+        "Fornax/Assassination (Assassination)",
+        "",
+        "Vondar Stock Blueprint",
+        "4.70"
+      ],
+      [
+        "Fornax/Racket (Racket)",
+        "Rotation C",
+        "Vondar Stock Blueprint",
+        "4.67"
+      ],
+      [
+        "Fornax/Survival (Survival)",
+        "Rotation A",
+        "Vondar Stock Blueprint",
+        "0.78"
+      ],
+      [
+        "Fornax/Void Cascade (Void Cascade)",
+        "Rotation A",
+        "Vondar Stock Blueprint",
+        "0.77"
+      ],
+      [
+        "Fornax/Void Cascade (Void Cascade)",
+        "Rotation B",
+        "Vondar Stock Blueprint",
+        "1.96"
+      ],
+      [
+        "Fornax/Void Cascade (Void Cascade)",
+        "Rotation C",
+        "Vondar Stock Blueprint",
+        "4.46"
+      ]
+    ]
+  },
+  {
+    "id": "vondar",
+    "type": "装备",
+    "zh": "万噩",
+    "en": "Vondar",
+    "game": "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
+    "summary": "万噩是 Tau 更新加入的 Sentient 霰弹枪。查询组件时请区分枪托、枪管和枪机的蓝图。",
+    "rows": [
+      {
+        "title": "段位需求",
+        "value": "公开导出列为 14 段。",
+        "sources": [
+          "ExportWeapons_zh.json"
+        ]
+      },
+      {
+        "title": "名称",
+        "value": "游戏简中保留英文 Sentient。万噩对应 Vondar。",
+        "sources": [
+          "tau.html"
+        ]
+      }
+    ],
+    "sources": [
+      "tau.html",
+      "ExportWeapons_zh.json"
+    ],
+    "links": [
+      "stock",
+      "u45"
+    ],
+    "alias": [
+      "萬噩"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "brysko",
+    "type": "战甲",
+    "zh": "Brysko",
+    "en": "Brysko",
+    "game": "/Lotus/Powersuits/Brysko/Brysko",
+    "summary": "完成《Tau》可获主蓝图。头部在终绽休息室，机体在长者锈园，系统在万生巢 90-BF。主蓝图和组件也可用声望兑换。",
+    "rows": [
+      {
+        "title": "四档赏金",
+        "value": "按接取地点选择部件。DE 原表的四档最终阶段都列有对应部件。",
+        "sources": [
+          "drops.html",
+          "pc45.html"
+        ]
+      },
+      {
+        "title": "兑换",
+        "value": "终绽休息室的塔卡塔玛提供蓝图兑换。",
+        "sources": [
+          "pc45.html"
+        ]
+      },
+      {
+        "title": "档位",
+        "value": "按接取面板选档，表内等级只表示原表标签，不能直接换算成面板等级。",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "pc45.html"
+    ],
+    "links": [
+      "tau",
+      "u45"
+    ],
+    "alias": [
+      "Brysko机体",
+      "Brysko系统",
+      "Brysko头部"
+    ],
+    "reviewed": "2026-12-16",
+    "proof": [
+      [
+        "Level  55 - 60 Tau Fornax Casino Bounty",
+        "Final stage",
+        "Brysko Neuroptics Blueprint",
+        "13.16"
+      ],
+      [
+        "Level  55 - 60 Tau Fornax Docks Bounty",
+        "Final stage",
+        "Brysko Systems Blueprint",
+        "13.16"
+      ],
+      [
+        "Level  55 - 60 Tau Fornax Junkyard Bounty",
+        "Final stage",
+        "Brysko Chassis Blueprint",
+        "13.16"
+      ],
+      [
+        "Level  65 - 70 Tau Fornax Casino Bounty",
+        "Final stage",
+        "Brysko Neuroptics Blueprint",
+        "13.16"
+      ],
+      [
+        "Level  65 - 70 Tau Fornax Docks Bounty",
+        "Final stage",
+        "Brysko Systems Blueprint",
+        "13.16"
+      ],
+      [
+        "Level  65 - 70 Tau Fornax Junkyard Bounty",
+        "Final stage",
+        "Brysko Chassis Blueprint",
+        "13.16"
+      ],
+      [
+        "Level  75 - 80 Tau Fornax Casino Bounty",
+        "Final stage",
+        "Brysko Neuroptics Blueprint",
+        "13.89"
+      ],
+      [
+        "Level  75 - 80 Tau Fornax Docks Bounty",
+        "Final stage",
+        "Brysko Systems Blueprint",
+        "13.89"
+      ],
+      [
+        "Level  75 - 80 Tau Fornax Junkyard Bounty",
+        "Final stage",
+        "Brysko Chassis Blueprint",
+        "13.89"
+      ],
+      [
+        "Level  85 - 90 Tau Fornax Casino Bounty",
+        "Final stage",
+        "Brysko Neuroptics Blueprint",
+        "13.89"
+      ],
+      [
+        "Level  85 - 90 Tau Fornax Docks Bounty",
+        "Final stage",
+        "Brysko Systems Blueprint",
+        "13.89"
+      ],
+      [
+        "Level  85 - 90 Tau Fornax Junkyard Bounty",
+        "Final stage",
+        "Brysko Chassis Blueprint",
+        "13.89"
+      ]
+    ]
+  },
+  {
+    "id": "loki",
+    "type": "战甲",
+    "zh": "Loki",
+    "en": "Loki",
+    "game": "/Lotus/Powersuits/Loki/Loki",
+    "summary": "主蓝图可从游戏内商城取得，三个部件蓝图来自海王星 Psamathe 刺杀。仅适用于普通 Loki。",
+    "rows": [
+      {
+        "title": "头部神经光元",
+        "value": "38.72%",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "机体",
+        "value": "38.72%",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "系统",
+        "value": "22.56%",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "制作",
+        "value": "普通战甲本体配方基础制作时间为 72 小时。",
+        "sources": [
+          "ExportRecipes_en.json"
+        ]
+      }
+    ],
+    "sources": [
+      "loki-market",
+      "drops.html"
+    ],
+    "links": [
+      "psamathe",
+      "loki-system"
+    ],
+    "alias": [],
+    "reviewed": "2026-12-16",
+    "proof": [
+      [
+        "Neptune/Psamathe (Assassination)",
+        "",
+        "Loki Chassis Blueprint",
+        "38.72"
+      ],
+      [
+        "Neptune/Psamathe (Assassination)",
+        "",
+        "Loki Neuroptics Blueprint",
+        "38.72"
+      ],
+      [
+        "Neptune/Psamathe (Assassination)",
+        "",
+        "Loki Systems Blueprint",
+        "22.56"
+      ]
+    ]
+  },
+  {
+    "id": "loki-system",
+    "type": "蓝图",
+    "zh": "Loki 系统蓝图",
+    "en": "Loki Systems Blueprint",
+    "game": "/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+    "summary": "海王星 Psamathe 刺杀结算有 22.56% 的机会获得普通 Loki 系统蓝图。",
+    "rows": [
+      {
+        "title": "奖励归属",
+        "value": "这是任务结算奖励，不能解释为击杀任意敌人时掉落。",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "drops.html"
+    ],
+    "links": [
+      "loki",
+      "psamathe"
+    ],
+    "alias": [],
+    "reviewed": "2026-12-16",
+    "proof": [
+      [
+        "Neptune/Psamathe (Assassination)",
+        "",
+        "Loki Systems Blueprint",
+        "22.56"
+      ]
+    ]
+  },
+  {
+    "id": "psamathe",
+    "type": "地图",
+    "zh": "Psamathe",
+    "en": "Psamathe",
+    "game": "SolNode127",
+    "summary": "海王星刺杀节点。普通 Loki 的头部神经光元、机体和系统蓝图都列在这里的结算表中。",
+    "rows": [
+      {
+        "title": "星球",
+        "value": "海王星 · Neptune",
+        "sources": [
+          "ExportRegions_zh.json"
+        ]
+      },
+      {
+        "title": "任务原键",
+        "value": "Neptune/Psamathe (Assassination)",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "drops.html",
+      "ExportRegions_zh.json"
+    ],
+    "links": [
+      "loki",
+      "loki-system"
+    ],
+    "alias": [
+      "海王星刺杀"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "rhino",
+    "type": "战甲",
+    "zh": "Rhino",
+    "en": "Rhino",
+    "game": "/Lotus/Powersuits/Rhino/Rhino",
+    "summary": "普通 Rhino 的三件组件来自金星 Fossa 刺杀。三张蓝图各自对应同一张任务奖励表中的一个结果。",
+    "rows": [
+      {
+        "title": "头部神经光元",
+        "value": "38.72%",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "机体",
+        "value": "38.72%",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "系统",
+        "value": "22.56%",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "drops.html"
+    ],
+    "links": [
+      "loki"
+    ],
+    "alias": [],
+    "reviewed": "2026-12-16",
+    "proof": [
+      [
+        "Venus/Fossa (Assassination)",
+        "",
+        "Rhino Chassis Blueprint",
+        "38.72"
+      ],
+      [
+        "Venus/Fossa (Assassination)",
+        "",
+        "Rhino Neuroptics Blueprint",
+        "38.72"
+      ],
+      [
+        "Venus/Fossa (Assassination)",
+        "",
+        "Rhino Systems Blueprint",
+        "22.56"
+      ]
+    ]
+  },
+  {
+    "id": "yareli",
+    "type": "战甲",
+    "zh": "Yareli",
+    "en": "Yareli",
+    "game": "/Lotus/Powersuits/Yareli/Yareli",
+    "summary": "完成《驭浪者》获得 Yareli 主蓝图，三张组件蓝图在氏族道场的通风小子重工实验室研究后复制。",
+    "rows": [
+      {
+        "title": "主蓝图补领",
+        "value": "完成任务后可检查中枢 Simaris 的兑换列表。",
+        "sources": [
+          "pc305.html"
+        ]
+      },
+      {
+        "title": "三个部件",
+        "value": "头部神经光元、机体、系统都走道场研究。无需寻找对应的随机任务奖励池。",
+        "sources": [
+          "pc305.html"
+        ]
+      }
+    ],
+    "sources": [
+      "pc305.html"
+    ],
+    "links": [
+      "waverider"
+    ],
+    "alias": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "waverider",
+    "type": "剧情",
+    "zh": "驭浪者",
+    "en": "The Waverider",
+    "game": "/Lotus/Types/Keys/YareliQuest/YareliQuestKeyChain",
+    "summary": "与通风小子有关的系列任务。完成后可获得普通 Yareli 主蓝图。",
+    "rows": [
+      {
+        "title": "后续制作",
+        "value": "三件组件需另行前往氏族道场。",
+        "sources": [
+          "pc305.html",
+          "ExportKeys_zh.json"
+        ]
+      }
+    ],
+    "sources": [
+      "pc305.html",
+      "ExportKeys_zh.json"
+    ],
+    "links": [
+      "yareli"
+    ],
+    "alias": [],
+    "reviewed": "2026-12-16",
+    "spoiler": false
+  },
+  {
+    "id": "tau",
+    "type": "剧情",
+    "zh": "Tau",
+    "en": "Tau",
+    "game": "/Lotus/Types/Keys/TauFornaxQuest/TauFornaxQuestKeyChain",
+    "summary": "系列任务《Tau》完成后，通过收件箱取得 Brysko 主蓝图，后续可在熔城继续收集部件。",
+    "rows": [
+      {
+        "title": "故事范围",
+        "value": "本条仅介绍奖励和后续入口，不披露结局。",
+        "sources": [
+          "pc45.html"
+        ]
+      },
+      {
+        "title": "后续入口",
+        "value": "星图任务与据点赏金分别查看。",
+        "sources": [
+          "pc45.html"
+        ]
+      }
+    ],
+    "sources": [
+      "pc45.html"
+    ],
+    "links": [
+      "brysko",
+      "racket",
+      "u45"
+    ],
+    "alias": [
+      "Tau系列任务"
+    ],
+    "reviewed": "2026-12-16",
+    "spoiler": false
+  },
+  {
+    "id": "u45",
+    "type": "更新",
+    "zh": "更新 45 · Tau",
+    "en": "Update 45: Tau",
+    "game": null,
+    "summary": "国际服 PC 更新 45 引入 Tau 系列任务、熔城、Brysko 和万噩。查找具体奖励时应区分星图任务、据点赏金和声望兑换。",
+    "rows": [
+      {
+        "title": "资料范围",
+        "value": "本条概述更新发布时的内容。后续变更需要查阅相应热修复记录。",
+        "sources": [
+          "pc45.html",
+          "tau.html"
+        ]
+      },
+      {
+        "title": "简中专名",
+        "value": "万噩对应 Vondar。",
+        "sources": [
+          "tau.html"
+        ]
+      }
+    ],
+    "sources": [
+      "pc45.html",
+      "tau.html"
+    ],
+    "links": [
+      "tau",
+      "brysko",
+      "vondar"
+    ],
+    "alias": [
+      "Tau",
+      "U45"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "serration",
+    "type": "Mod",
+    "zh": "膛线",
+    "en": "Serration",
+    "game": "/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod",
+    "summary": "标准版膛线是步枪伤害 Mod，最高 10 级，满级提供 +165% 伤害。",
+    "rows": [
+      {
+        "title": "同名版本",
+        "value": "公开导出另有最高 3 级及 5 级的同名记录，这里的数值仅对应标准版。",
+        "sources": [
+          "ExportUpgrades_zh.json"
+        ]
+      }
+    ],
+    "sources": [
+      "ExportUpgrades_zh.json"
+    ],
+    "links": [
+      "energize"
+    ],
+    "alias": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "energize",
+    "type": "赋能",
+    "zh": "赋能·充沛",
+    "en": "Arcane Energize",
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+    "summary": "满级拾取能量时，有 60% 几率为本人和 15 米内友军恢复 150 能量，冷却 15 秒。",
+    "rows": [
+      {
+        "title": "触发条件",
+        "value": "拾取能量。",
+        "sources": [
+          "ExportRelicArcane_zh.json"
+        ]
+      },
+      {
+        "title": "数值范围",
+        "value": "仅展示最高等级效果。",
+        "sources": [
+          "ExportRelicArcane_zh.json"
+        ]
+      }
+    ],
+    "sources": [
+      "ExportRelicArcane_zh.json"
+    ],
+    "links": [
+      "serration"
+    ],
+    "alias": [
+      "充沛"
+    ],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "neurodes",
+    "type": "材料",
+    "zh": "神经元",
+    "en": "Neurodes",
+    "game": "/Lotus/Types/Items/MiscItems/Neurode",
+    "summary": "可在地球、月球、死之阋神星和火卫二寻找神经元。这里只说明资源分布区域。",
+    "rows": [
+      {
+        "title": "地图范围",
+        "value": "资源说明没有给出逐个节点的掉率，不能据此计算刷取效率。",
+        "sources": [
+          "ExportResources_zh.json"
+        ]
+      }
+    ],
+    "sources": [
+      "ExportResources_zh.json"
+    ],
+    "links": [
+      "forma"
+    ],
+    "alias": [],
+    "reviewed": "2026-12-16"
+  },
+  {
+    "id": "lith-a1",
+    "type": "遗物",
+    "zh": "古纪 A1 遗物",
+    "en": "Lith A1 Relic",
+    "game": "/Lotus/Types/Game/Projections/T1VoidProjectionGBronze",
+    "summary": "古纪 A1 完整品质的 Forma 蓝图为单张，表列概率 25.33%。不同品质应分别查表。",
+    "rows": [
+      {
+        "title": "奖励示例",
+        "value": "Akstiletto Prime 蓝图 2.00%。",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "范围",
+        "value": "只表示开启已有遗物的奖励，不据此推断当前遗物是否出库。",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "drops.html"
+    ],
+    "links": [
+      "forma",
+      "axi-a22"
+    ],
+    "alias": [
+      "古纪A1",
+      "Lith A1"
+    ],
+    "reviewed": "2026-12-16",
+    "proof": [
+      [
+        "Lith A1 Relic (Intact)",
+        "",
+        "Akstiletto Prime Blueprint",
+        "2.00"
+      ],
+      [
+        "Lith A1 Relic (Intact)",
+        "",
+        "Braton Prime Barrel",
+        "25.33"
+      ],
+      [
+        "Lith A1 Relic (Intact)",
+        "",
+        "Forma Blueprint",
+        "25.33"
+      ],
+      [
+        "Lith A1 Relic (Intact)",
+        "",
+        "Saryn Prime Neuroptics Blueprint",
+        "11.00"
+      ],
+      [
+        "Lith A1 Relic (Intact)",
+        "",
+        "Vasto Prime Receiver",
+        "25.33"
+      ],
+      [
+        "Lith A1 Relic (Intact)",
+        "",
+        "Vectis Prime Blueprint",
+        "11.00"
+      ]
+    ]
+  },
+  {
+    "id": "axi-a22",
+    "type": "遗物",
+    "zh": "后纪 A22 遗物",
+    "en": "Axi A22 Relic",
+    "game": "/Lotus/Types/Game/Projections/T4VoidProjectionStyanaxPrimeCBronze",
+    "summary": "后纪 A22 完整品质中，一次抽中 Forma 蓝图可获得两张，该奖励项概率为 11.00%。",
+    "rows": [
+      {
+        "title": "数量",
+        "value": "×2 表示一次结算的数量，不会将概率翻倍。",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "范围",
+        "value": "仅对应完整品质，不表示获取该遗物的概率。",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "drops.html"
+    ],
+    "links": [
+      "forma",
+      "lith-a1"
+    ],
+    "alias": [
+      "后纪A22",
+      "Axi A22",
+      "Forma×2"
+    ],
+    "reviewed": "2026-12-16",
+    "proof": [
+      [
+        "Axi A22 Relic (Intact)",
+        "",
+        "2X Forma Blueprint",
+        "11.00"
+      ],
+      [
+        "Axi A22 Relic (Intact)",
+        "",
+        "Afentis Prime Blueprint",
+        "2.00"
+      ],
+      [
+        "Axi A22 Relic (Intact)",
+        "",
+        "Burston Prime Blueprint",
+        "25.33"
+      ],
+      [
+        "Axi A22 Relic (Intact)",
+        "",
+        "Dual Zoren Prime Handle",
+        "25.33"
+      ],
+      [
+        "Axi A22 Relic (Intact)",
+        "",
+        "Kompressa Prime Receiver",
+        "11.00"
+      ],
+      [
+        "Axi A22 Relic (Intact)",
+        "",
+        "Venato Prime Handle",
+        "25.33"
+      ]
+    ]
+  },
+  {
+    "id": "forma",
+    "type": "材料",
+    "zh": "Forma",
+    "en": "Forma",
+    "game": "/Lotus/Types/Items/MiscItems/Forma",
+    "summary": "遗物奖励中的 Forma 蓝图有单张和两张两种数量。请同时核对遗物编号、品质、数量与概率。",
+    "rows": [
+      {
+        "title": "古纪 A1 · 完整",
+        "value": "Forma 蓝图 ×1　25.33%",
+        "sources": [
+          "drops.html"
+        ]
+      },
+      {
+        "title": "后纪 A22 · 完整",
+        "value": "Forma 蓝图 ×2　11.00%",
+        "sources": [
+          "drops.html"
+        ]
+      }
+    ],
+    "sources": [
+      "drops.html"
+    ],
+    "links": [
+      "lith-a1",
+      "axi-a22"
+    ],
+    "alias": [
+      "Forma蓝图",
+      "Forma Blueprint"
+    ],
+    "reviewed": "2026-12-16",
+    "proof": [
+      [
+        "Axi A22 Relic (Intact)",
+        "",
+        "2X Forma Blueprint",
+        "11.00"
+      ],
+      [
+        "Lith A1 Relic (Intact)",
+        "",
+        "Forma Blueprint",
+        "25.33"
+      ]
+    ]
+  },
+  {
+    "id": "wiki-move",
+    "type": "公告",
+    "zh": "英文 Wiki 迁移",
+    "en": "Wiki Updates & Bug Reporting",
+    "game": null,
+    "summary": "DE 员工 [DE]Ronnie 在官方论坛确认英文 Wiki 与 Weird Gloop 合作迁移，英文资料入口为 wiki.warframe.com。",
+    "rows": [
+      {
+        "title": "公告日期",
+        "value": "2025 年 2 月 19 日。",
+        "sources": [
+          "de-forum"
+        ]
+      },
+      {
+        "title": "适用范围",
+        "value": "本条记录官方社区公告，不能作为批量访问或再分发授权。",
+        "sources": [
+          "de-forum"
+        ]
+      }
+    ],
+    "sources": [
+      "de-forum"
+    ],
+    "links": [
+      "u45"
+    ],
+    "alias": [],
+    "reviewed": "2026-12-16"
+  }
+]

@@ -1,0 +1,43 @@
+# Ws-Web-wiki
+
+CSC-Alliance 维护的 Warframe 双语知识库试点。为中文玩家、机器人和工具作者提供可回查的简短回答和结构化依据。社区项目，与 Digital Extremes 无隶属关系。
+
+**2026-12-16 · 试点阶段**　[19 个原创中文条目](data/entries.json)覆盖战甲、武器、Mod、遗物、赋能、资源、任务、地图、剧情及公告。可直接查看[术语差异与规模](data/baseline.json)、[来源清单](data/sources.lock.json)、[引用索引](data/wiki-index.json)和[数据结构](data/schema.sql)。英文 Wiki 索引只含公开页面定位信息。未启用全站抓取、翻译发布、定时邮件、公共 API 或线上部署。
+
+## 一个查询
+
+搜「黑产 C 轮怎么打？」时，摘要直接解释首次 C 轮所需的累计组数和赏金限制，详情展示各阶段、奖励表及引用。查「Tau」会得到剧情与更新两个候选项。查「膛线」时，完整词典仍保留不同等级的同名游戏 ID。调用方需明确选择，不能取第一个模糊结果。
+
+## 快速体验
+
+Python 3.11 或更高版本，仅使用标准库。无需令牌。先运行离线检查，直接读取公开试点。输出不含外部脚本或访问凭据。
+
+```sh
+python -m unittest discover -s tests -v
+python -c "import json; print(json.load(open('data/entries.json',encoding='utf8'))[0]['summary'])"
+```
+
+在允许访问上游资料的环境中，可按版本清单重建本地数据库。部分 DE 公开地址是滚动更新的。若远端字节变化，重建会停止并保留旧库。持有匹配输入时可以完全离线。请勿将原始输入、生成的本地预览或数据库重新上传。
+
+```sh
+python tools/collect.py
+python tools/wiki.py build
+python tools/wiki.py preview
+python tools/wiki.py query "黑产 C 轮怎么打？"
+python tools/wiki.py terms "Serration"
+python tools/wiki.py rewards "Vondar Stock Blueprint"
+```
+
+浏览器打开生成的 `.local/index.html`。在 Windows PowerShell 中运行完整核验：
+
+```powershell
+$env:FULL='1'
+python -m unittest discover -s tests -v
+```
+
+## 版本与维护
+
+- 本机试点构建对比 18,682 个中英文身份，保留 1,913 张配方与 45,323 行来源。DE 掉落表自述日期为 2026-12-10。18 个正向分区独立处理，排除三个反向视图。条目展示的核对项按相同四字段列出，原表块和行数始终在本地保存。
+- [数据处理与复核](docs/maintenance.md)说明获取边界、版本变化、受控输入和翻译检查。[来源与复用](NOTICE.md)说明各类内容的使用范围。
+- 固定版测试须同时检查来源哈希、数据规模、主键关系、同名分歧、奖励原键及措辞。GitHub Actions 默认只运行离线部分，使用只读权限，无自动写入或部署。
+- 稳定查询以条目 id 为准，具体装备对应 game 字段，词条与游戏对象并非总是一一对应。字段仍属试点。使用方请按提交锁定版本。
