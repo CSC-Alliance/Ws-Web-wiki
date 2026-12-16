@@ -422,6 +422,20 @@ class Field(unittest.TestCase):
         self.assertIn('tau-damage',bulletin['links'])
         self.assertNotIn('tip',q.get('tau-bind'))
 
+    def test_tau_quest_chips_keep_quest_and_post_quest_bounties_distinct(self):
+        q=self.q
+        key,=q.resolve('Tau剧情筹码')['ids']
+        self.assertEqual(key,'tau-start')
+        card=q.get(key)
+        steps=dict(card['reading']['steps'])
+        self.assertIn('参加波陶牌局',steps['剧情要筹码时'])
+        self.assertIn('完成《Tau》后，再从常驻据点',steps['剧情里的赏金'])
+        self.assertIn('bounties',card['links'])
+        bounties=q.get('bounties')
+        self.assertIn(key,bounties['links'])
+        self.assertTrue(all(len(rows)==4 for _,_,_,rows in bounties['details']['parts']))
+        self.assertEqual(bounties['details']['knownIssue']['version'],'45.0.3')
+
     def test_fornax_bounty_hubs_and_standing_vendor(self):
         q=self.q
         modes={

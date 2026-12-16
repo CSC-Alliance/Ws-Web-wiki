@@ -97,6 +97,8 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 [PC 45 公告](https://www.warframe.com/en/patch-notes/pc/45-0-0)列出三处接取地点及每处四种可接模式。三张据点卡分别用已固定 DE 原表所对应的 Brysko 部件核对。可接模式是据点能力范围，当前生效的任务和难度档位以接取面板为准。跨据点任务以接取点区别部件。[长者锈园接取画面](https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/05-warframe-brysko-mantanimax-chassis-reward.jpg)与 [45.0.3 公告](https://www.warframe.com/en/patch-notes/pc/45-0-3)共同支持发布人 Mantanimax 的用名。
 
+[系列任务实录 09:45](https://www.youtube.com/watch?v=_7IpaY1gHTo&t=585s)可核实剧情阶段的赏金和跨点结算。该录像处于《Tau》任务内，不能用于常驻普通四档映射。[45.0.2 公告](https://www.warframe.com/en/patch-notes/pc/45-0-2)确认此前剧情筹码花掉后仍可用波陶牌局赚回，并限制了部分剧情商人。攻略提示归入 Tau 入门，部件概率仍从常驻接取面板与 DE 原表核对。
+
 [Helamek 货单录像 00:56](https://www.youtube.com/watch?v=KymEjZkfEzA&t=56s)可核对兑换人及四种赋能。录像为已拥有状态，价格和等级未显示。[社区攻略](https://progametalk.com/warframe/elder-rustgarden-npc-guide/)列每份 5,000 声望，保留为后续核价线索。PC 世界状态中的熔城联盟无赏金档位字段。后续热修重新核对名字、货单和赏金档位，钢铁赏金的固定附奖与声望兑换分开记录。
 
 ## Tau 赋能与热修效果

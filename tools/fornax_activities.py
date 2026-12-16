@@ -16,6 +16,7 @@ CASE_TIMING='先找案发据点的报纸。当记事本提示夜游时，到对�
 CASE_PERSON='PC 45.0.3 起，线索只登记给拾取的玩家。组队夜游时可同行找位置，需各自拾取线索。'
 
 
+TAU_QUEST_BOUNTY='https://www.youtube.com/watch?v=_7IpaY1gHTo&t=585s'
 RUSTGARDEN_PANEL='https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/05-warframe-brysko-mantanimax-chassis-reward.jpg'
 BOUNTY_HUBS=(
     ('lastbloom-lounge','Lastbloom Lounge','终绽休息室','拉琳德（Larynde）',
@@ -62,6 +63,12 @@ def bounty_hubs(entries,register,bridge):
 
 def extend(entries,register,bridge):
     bounty_hubs(entries,register,bridge)
+    entries['tau-start']['reading']=dict(sources=[FIX2,TAU_QUEST_BOUNTY],steps=[
+        ['剧情要筹码时','在终绽休息室参加波陶牌局，可以继续赚取筹码。PC 45.0.2 已限制剧情里的部分商人，避免提前花掉所需筹码。'],
+        ['剧情里的赏金','系列任务内也有赏金。完成《Tau》后，再从常驻据点的接取面板选择难度，并按奖励预览找 Brysko 部件。'],
+    ])
+    bridge('tau-start','bounties')
+    bridge('bounties','tau-start')
     book=data('fornax-activities.json')
     resources={game:(en,zh) for game,en,zh in paired('ExportResources') if '/TauFornax/' in game}
     lock=data('sources.lock.json')
