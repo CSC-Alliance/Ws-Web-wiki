@@ -483,6 +483,8 @@ def extend(book,db,load,lock,labels):
     standing_cards(entries,register,bridge)
     from prime_legends import extend as extend_prime_legends
     extend_prime_legends(db,entries,register,bridge)
+    from research_rewards import extend as extend_research_rewards
+    extend_research_rewards(db,entries,load,register,bridge)
     fissure_rule='https://www.warframe.com/en/patch-notes/pc/35-5-0'
     entries['tau-fissure']['reading']=dict(sources=[fissure_rule,tau_zh,HOTFIX,
         'https://www.warframe.com/en/patch-notes/pc/32-0-0'],steps=[

@@ -944,6 +944,63 @@ class Field(unittest.TestCase):
                 self.assertIn(key,card['links'])
                 self.assertIn('natahgasa',q.get(key)['links'])
 
+    def test_research_weekly_thresholds_and_distinct_resource_rewards(self):
+        from collections import Counter
+        q=self.q
+        cases=[
+            ('时光科研','temporal-archimedea','贴纸芯片',6,9,(11,17,10)),
+            ('精英深层科研','deep-archimedea','荧尘',20,50,(9,9,5)),
+        ]
+        for query,key,currency,at28,at37,pool_sizes in cases:
+            self.assertEqual(q.resolve(query)['ids'],[key])
+            resource,=q.resolve(currency)['ids']
+            reading=q.get(key)['reading']
+            self.assertEqual(reading['eliteUnlockPoints'],25)
+            self.assertEqual(reading['guaranteed'],[
+                {'item':resource,'points':28,'quantity':at28},
+                {'item':resource,'points':37,'quantity':at37},
+            ])
+            self.assertEqual(Counter((row['stageLabel'],tuple(row['researchPoints'])) for row in reading['drops']),
+                             dict(zip([('白银',(5,10)),('黄金',(20,31)),('钻石',(34,))],pool_sizes)))
+            self.assertTrue(all(row['gate'] is None and row['stage']=='' for row in reading['drops']))
+            self.assertIn('https://www.warframe.com/en/patch-notes/pc/44-0-3',reading['sources'])
+            self.assertIn(key,q.get(resource)['links'])
+        pix,=q.resolve('贴纸芯片')['ids']
+        self.assertIn('6 个贴纸芯片兑换 200 荧尘',dict(q.get(pix)['reading']['steps'])['兑换荧尘'])
+
+    def test_omni_forma_items_keep_built_blueprints_and_historical_offers_apart(self):
+        q=self.q
+        built,=q.resolve('全能 Forma')['ids']
+        blueprint,=q.resolve('全能 Forma 蓝图')['ids']
+        self.assertNotEqual(built,blueprint)
+        self.assertEqual(q.resolve('Forma')['ids'],['forma'])
+        self.assertEqual(q.resolve('光环 Forma')['ids'],[built])
+        obj,recipe=q.get(built),q.get(blueprint)
+        self.assertEqual(q.resolve(obj['game'])['ids'],[built])
+        self.assertEqual(q.resolve(recipe['game'])['ids'],[blueprint])
+        self.assertIn(blueprint,obj['links'])
+        self.assertIn(built,recipe['links'])
+        self.assertEqual([(r['origin'],r['stage'],r['reward'],r['percent']) for r in obj['reading']['drops']],[
+            ('Temporal Archimedea Gold Rewards','','Omni Forma','7.09'),
+            ('Temporal Archimedea Legendary Rewards','','Omni Forma','11.20'),
+            ('The Icebind: Crested Frozen Chests','Rotation A','Omni Forma','10.00'),
+            ('Void Surplus','','Omni Forma','2.50'),
+        ])
+        self.assertEqual([(r['origin'],r['stage'],r['reward'],r['percent']) for r in recipe['reading']['drops']],[
+            ('Temporal Archimedea Silver Rewards','','Omni Forma Blueprint','3.65'),
+            ('Arbitrations','Rotation A','Omni Forma Blueprint','1.00'),
+            ('Arbitrations','Rotation B','Omni Forma Blueprint','2.00'),
+            ('Arbitrations','Rotation C','Omni Forma Blueprint','4.50'),
+            ('The Descendia: Rare Rewards (Steel Path)','','Omni Forma Blueprint','19.36'),
+        ])
+        self.assertIn('24 小时',dict(recipe['reading']['steps'])['铸造'])
+        self.assertIn('已结束',dict(obj['reading']['steps'])['历史活动'])
+        self.assertEqual(len(q.get('void-surplus')['reading']['drops']),17)
+        self.assertEqual(len(q.get('descendia-steel-final')['reading']['drops']),7)
+        ordinary,=[r for r in q.get('void-surplus')['reading']['drops'] if r['reward']=='2X Forma']
+        self.assertEqual(ordinary['quantity'],2)
+        self.assertEqual(ordinary['percent'],'10.00')
+
     def test_fornax_resources_and_standing(self):
         from collections import Counter
         q=self.q

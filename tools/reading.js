@@ -156,7 +156,7 @@ function skillDetails(c){
  (mods?'<div class="part"><h3>'+icon('mod')+'技能强化</h3>'+mods+'</div><div class="cite">DE 游戏导出 · '+aLink('https://github.com/420gaming420/wf-wiki-module-data/tree/'+db.modules,'WARFRAME Wiki contributors · 模块快照')+'　'+aLink('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')+'</div>':'')+refDetails(c)
 }
 function readingCard(c){
- const {sources,steps,paths,drops,separateSourceRows}=c.reading;
+ const {sources,steps,paths,drops,separateSourceRows,eliteUnlockPoints}=c.reading;
  const pool=norm($('q').value).match(/([abc])轮?$/i)?.[1].toUpperCase()||'B';
  const tabs=paths?'<div class="part recall"><h3>'+icon('map')+'选择回忆</h3><div class="pool-tabs" role="group" aria-label="回忆">'+paths.map((x,i)=>
  '<button aria-pressed="'+(i===0)+'" data-recall="'+x.key+'">'+html(x.zh)+'<small>'+html(x.pools.B[0][0])+'</small></button>').join('')+
@@ -172,13 +172,21 @@ function readingCard(c){
   else if(announcements.includes(u))label='DE 更新说明'+(announcements.length>1?' '+(announcements.indexOf(u)+1):'');
   return aLink(u,label)
  }).join('');
- const verified=drops?.length?[
+ const research=eliteUnlockPoints?[...new Set(drops.map(row=>row.stageLabel))].map((label,index)=>{
+  const rows=drops.filter(row=>row.stageLabel===label);
+  return '<details'+(index===0?' open':'')+'><summary>'+icon('box')+
+   html(label+' · '+rows[0].researchPoints.join('／')+' 点')+icon('down',14)+'</summary><div class="fold">'+
+   rewardRows(rows.map(row=>({...row,stageLabel:''})))+'</div></details>';
+ }).join(''):'';
+ const verified=research?'<section class="part"><h3>'+icon('list')+'科研奖励</h3>'+research+'</section>':drops?.length?[
   ['任务结算',drops.filter(r=>r.section==='Missions')],
   ['熔城赏金',drops.filter(r=>r.section==='Tau Fornax Bounty Rewards')],
   ['动态地点奖励',drops.filter(r=>r.section==='Dynamic Location Rewards')],
   ['六人组赏金',drops.filter(r=>r.section==='Hex Bounty Rewards')],
   ['开启奖励 · 完整档',drops.filter(r=>r.section==='Relics'&&c.type!=='遗物')],
-  ['敌人掉落',drops.filter(r=>!['Missions','Tau Fornax Bounty Rewards','Dynamic Location Rewards','Hex Bounty Rewards','Relics'].includes(r.section))]
+  ['虚空余货',drops.filter(r=>r.origin==='Void Surplus')],
+  ['敌人掉落',drops.filter(r=>r.origin!=='Void Surplus'&&
+   !['Missions','Tau Fornax Bounty Rewards','Dynamic Location Rewards','Hex Bounty Rewards','Relics'].includes(r.section))]
  ].filter(([,rows])=>rows.length).map(([label,rows])=>
   '<section class="part"><div class="origin-header"><span>'+label+'</span><span>原表概率</span></div>'+rewardRows(rows)+'</section>'
  ).join(''):'';

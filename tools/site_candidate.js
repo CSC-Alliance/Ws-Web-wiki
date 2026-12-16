@@ -57,6 +57,10 @@ function sourceTitle(url){
  if(site.hostname==='forums.warframe.com')return 'DE 论坛公告';
  if(site.hostname==='www.warframe.com'&&site.pathname==='/droptables')return 'DE 官方掉落表';
  if(site.hostname==='www.youtube.com'&&site.pathname==='/watch')return '公开游戏实录';
+ const exportName=site.pathname.match(/\/Export(Resources|Recipes)_(en|zh)\.json!/);
+ if(site.hostname==='content.warframe.com'&&exportName){
+  return 'DE '+(exportName[1]==='Resources'?'物品导出':'配方导出')+' · '+(exportName[2]==='zh'?'简中':'英文');
+ }
  if(site.hostname==='wiki.warframe.com'){
   const title={'/w/Marie':'玛丽的轮换商店','/w/Tektolyst_Artifact':'工匠使文物',
    '/w/The_Perita_Rebellion':'佩里塔叛乱','/w/The_Guilty':'有罪之人'}[site.pathname];
@@ -74,7 +78,7 @@ function pools(map,selected){
 }
 function drops(rows){
  return table(rows.map(r=>{
-  const chance=r.gate?.match(/^(?:Mod|Resource) Drop Chance: ([0-9]+(?:\.[0-9]+)?%)$/)?.[1];
+  const chance=r.gate?.match(/^(?:Mod|Resource|Additional Item) Drop Chance: ([0-9]+(?:\.[0-9]+)?%)$/)?.[1];
   const gate=r.gate?(chance?'进入奖励池 '+chance:'进入奖励池条件 '+r.gate):'';
   return [[r.display??r.origin,r.stageLabel??r.stage,r.quantity>1?'×'+Number(r.quantity).toLocaleString('zh-CN'):'',gate,
    r.gate?'池内概率':''].filter(Boolean).join(' · '),r.percent];
@@ -158,6 +162,13 @@ function article(entry,sourceIndex,foundry,params){
  const issues=d.knownIssue?heading('已知问题',cell(d.knownIssue.version,d.knownIssue.text)):'';
  const rewards=r.drops??[];
  const relicRows=rewards.filter(row=>row.section==='Relics');
+ const researchRows=r.eliteUnlockPoints?rewards:[];
+ const research=[...new Set(researchRows.map(row=>row.stageLabel))].map((label,index)=>{
+  const rows=researchRows.filter(row=>row.stageLabel===label);
+  return '<details'+(index===0?' open':'')+'><summary>'+escapeText(label+' · '+rows[0].researchPoints.join('／')+' 点')+
+   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+
+   '<path d="m6 9 6 6 6-6"/></svg></summary>'+drops(rows.map(({stageLabel,...row})=>row))+'</details>';
+ }).join('');
  const opening=[...new Set(relicRows.map(row=>row.stageLabel))].map((label,index)=>
   '<details'+(index===0?' open':'')+'><summary>'+escapeText(label)+'</summary>'+
   drops(relicRows.filter(row=>row.stageLabel===label).map(({stageLabel,...row})=>row))+'</details>'
@@ -167,7 +178,7 @@ function article(entry,sourceIndex,foundry,params){
   '<p class="lead">'+escapeText(entry.summary)+'</p>'+issues+(facts?'<div class="lex facts">'+facts+'</div>':'')+
   (entry.tip?heading(entry.tip.title,'<p>'+escapeText(entry.tip.text)+'</p>'):'')+
   foundryView(entry,foundry,params)+heading('任务结算',pools(d.pools,params.get('pool'))+recalls(entry,r.paths??[],params))+
-  heading('据点赏金',bounties(d.parts??[]))+heading('获取记录',drops(rewards.filter(row=>row.section!=='Relics')))+
+  heading('据点赏金',bounties(d.parts??[]))+heading('获取记录',research||drops(rewards.filter(row=>row.section!=='Relics')))+
   heading('开启奖励',opening)+
   (r.separateSourceRows?.length?heading('原表附注','<p>适用条件仍待查证。以下记录独立列示。</p>'+drops(r.separateSourceRows)):'')+
   sourceBlock(entry,sourceIndex)+heading('继续阅读',related?'<div class="links">'+related+'</div>':'')+'</article>';

@@ -45,6 +45,14 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 三条活动按原有稳定筹码 ID 关联，两向链接延伸到三个据点、前注及对应玩法。[PC 45.0.3](https://www.warframe.com/en/patch-notes/pc/45-0-3)分条核对对战提示、环道统计、三眼小丑的主机迁移和骑乘交互修复。
 
+## 科研奖励、1999 日历与全能 Forma
+
+[时光科研首发](https://www.warframe.com/en/patch-notes/pc/38-5-0)、[简中公告](https://forums.warframe.com/topic/1443074/)与[深层科研首发](https://www.warframe.com/en/patch-notes/pc/35-5-3)分别核对入场和两种资源。两项科研与衰退室共用每周搜寻脉冲，各用 2 个开启当周入口。5／10 点各抽白银，20／31 点各抽黄金，34 点抽钻石。PC 44.0.0 曾把传奇池推到 37 点，[PC 44.0.3](https://www.warframe.com/en/patch-notes/pc/44-0-3)恢复 34 点传奇池和 37 点资源奖励。时光科研的 28／37 点是 6／9 个贴纸芯片，深层科研同档是 20／50 荧尘。固定 12 月 10 日 [DE 原表](https://www.warframe.com/droptables)核对六池 61 行。界面显示的「钻石」对应原表 Legendary，各档概率独立列出。
+
+全能 Forma 成品与配方按双语游戏 ID，普通 Forma 使用不同身份。成品虽然继承了导出中的 Codex 隐藏标记，但 [PC 38.5.2](https://www.warframe.com/en/patch-notes/pc/38-5-2)和[虚空余货公告](https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0)明确公开发放成品。只按该 ID 例外收录，保留原始导出标记。研究白银、仲裁三轮及钢铁沉沦之地终层给蓝图；时光科研黄金与钻石、凝寒冰冠宝箱、虚空余货给成品。兼容用旧称「光环 Forma」搜索。[PC 38.5](https://www.warframe.com/en/patch-notes/pc/38-5-0)把日历奖励改为蓝图并改稀有度，没有给出具体概率。2026 [瘟疫之星的成品](https://forums.warframe.com/topic/1522892-operation-plague-star-returns-2026-concluded/)按已结束活动处理。
+
+六个科研奖池之外，核对 7 条钢铁终层和 17 条虚空余货常规记录。虚空余货的头环是额外机会，不加入常规池。虚空余货的普通 Forma 成组发放两件。卡娅用 6 芯片换 200 荧尘及六人组 5 级门槛来自固定商人模块。各当周商店库存与奖励轨实际结算未在账号内操作。
+
 ## 荣誉称号
 
 [称号登记](../data/honoria.json)使用站内稳定 ID。装备步骤对照 [DE PC 41 简中说明](https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0)的「荣誉称号」。七个已点名称号和《Tau》系列任务奖励对照 [DE PC 45 英文公告](https://www.warframe.com/en/patch-notes/pc/45-0-0)的「NEW HONORIA」与 [DE PC 45 简中公告](https://forums.warframe.com/topic/1534725/)的「全新荣誉称号」。维亚坦所属据点以两种公告的商人章节为准，使用「万生巢 90-BF」。

@@ -52,6 +52,12 @@ console.log(q.manifest.version, q.resolve('穿甲口径'))
 
 三个前注详情的 `reading.challenges` 每行含挑战条件和两项可选效果，`reading.final` 提供完成全部五项后取得的升级。前注数值适用于熔城任务和赏金。查询一般技能或伤害机制时，可通过关联词条识别此地区限定条件。
 
+## 查询科研奖励与全能 Forma
+
+`时光科研`、`深层科研` 的 `reading.drops` 来自三组独立奖池。每行的 `researchPoints` 是解锁这组奖池的档位列表。例如 `[5, 10]` 对应两次白银奖励机会，行中 `percent` 是其中一次抽取的原表概率。钻石的档位为 `[34]`，原表 `origin` 保留 Legendary。 `reading.guaranteed` 按 `item`、`points`、`quantity` 记录两档固定资源奖励。 `reading.eliteUnlockPoints` 是永久解锁精英所需的普通模式点数。
+
+`全能 Forma` 和 `全能 Forma 蓝图` 有独立条目、游戏 ID 和概率列表。旧称 `光环 Forma` 解析到成品。查蓝图时保留科研白银、仲裁、沉沦之地钢铁终层三个原表入口；日历属于条件奖励，在说明与关联条目中读取。成品的日期限定或历史活动同样只在说明列出。虚空余货的 `2X Forma` 指两件普通 Forma，使用 `quantity: 2`。
+
 ## 查询熔城的声望和资源
 
 波陶奖章可按名称或游戏 ID 读取。每张牌兑换的声望在 `reading.standing`，赏金记录的单次结算数量在 `reading.drops[].quantity`。例如原表 55–60 级赏金结果中的 J 牌是一次 4 张，每张向加尔文兑换 1,000 声望。赏金的原表等级不替代接取面板。
