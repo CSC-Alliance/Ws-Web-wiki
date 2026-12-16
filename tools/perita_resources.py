@@ -1,6 +1,6 @@
 """Reviewed Perita medallions, with DE mission and defeated-enemy rows kept separate."""
 from collections import defaultdict
-from atlas import digest,encode
+from atlas import digest,encode,paired
 from wiki import require
 
 
@@ -94,6 +94,56 @@ def cards(db,entries):
         ])),['珍稀标本','稀有标本','Rare Specimens']
 
 
+def dazannah_cards(entries,register,bridge):
+    faction='sump-dazannah'
+    chief='chief-neressh'
+    sources=[UPDATE_ZH,UPDATE]
+    register(faction,dict(en='Sump Dazannah',zh='污沼派达扎纳',type='阵营',
+        summary='佩里塔的敌对派系。扫描其中 30% 的单位后，可在幻影装置使用「达扎纳战斗部队」。',
+        reading=dict(sources=sources,steps=[
+            ['出现地点','在 Tau 星图的佩里塔任务中遭遇。下方单位按资料所列阵营关联，具体出场以各自词条与任务为准。'],
+            ['练习与测试','在任务中扫描敌人。完成相应扫描后，可在资料库查看资料，并在幻影装置生成已解锁的敌人。'],
+        ])),['达扎纳战斗部队','污沼派','佩里塔敌人派系','Dazannah Battlegroup'])
+    units=[key for key,card in entries.items() if card.get('details',{}).get('faction')=='Sump Dazannah']
+    require(units,'Perita Sump Dazannah members')
+    for key in ['perita',*units]:
+        bridge(faction,key)
+        bridge(key,faction)
+
+    family='/Lotus/Upgrades/Skins/Dax/SumpDax'
+    expected={
+        'Archgun':'Dazannah Archgun Skin',
+        'Bow':'Dazannah Bow Skin',
+        'Hammer':'Dazannah Hammer Skin',
+        'Katana':'Dazannah Nikana Skin',
+        'Kunai':'Dazannah Kunai Skin',
+        'LeverRifle':'Dazannah Lever Rifle Skin',
+        'MageStaff':'Dazannah Staff Skin',
+        'TeshinGlaive':'Dazannah Glaive Skin',
+    }
+    games={family+part+'Skin':label for part,label in expected.items()}
+    exported={game:(en,zh) for game,en,zh in paired('ExportCustoms') if game in games
+              and not en.get('codexSecret') and not zh.get('codexSecret')}
+    require(exported.keys()==games.keys(),'Chief Neressh Dazannah skin roster')
+    for game,label in games.items():
+        en,zh=exported[game]
+        require(en['name']==label,game)
+        key=digest(game.encode())[:16]
+        steps=[['从哪兑换','到佩里塔的世界播种器绿洲，向奈雷诗酋长花裂刃部落声望兑换。商品会随集团等级解锁，费用和等级以游戏商店面板为准。']]
+        if game in {family+'ArchgunSkin',family+'TeshinGlaiveSkin'}:
+            steps.append(['晋升备选','晋升裂刃部落 5 级时，这件外观也曾出现在可选奖励中。每次晋升只能从当次选项领取一件，具体以晋升面板为准。'])
+        reading=dict(sources=[*sources,RANK_VIDEO] if len(steps)>1 else sources,steps=steps)
+        if key in entries:
+            require(entries[key].get('game')==game and 'reading' not in entries[key],game)
+            entries[key]['reading']=reading
+        else:
+            register(key,dict(en=label,zh=zh['name'],type='外观',game=game,source='ExportCustoms',
+                summary='在佩里塔世界播种器绿洲找奈雷诗酋长，用裂刃部落声望兑换。',
+                reading=reading),[game])
+        bridge(chief,key)
+        bridge(key,chief)
+
+
 def standing_cards(entries,register,bridge):
     sources=[UPDATE_ZH,UPDATE]
     syndicate='cleaving-glaive'
@@ -153,3 +203,5 @@ def standing_cards(entries,register,bridge):
         for target in targets:
             bridge(source,target)
             bridge(target,source)
+
+    dazannah_cards(entries,register,bridge)

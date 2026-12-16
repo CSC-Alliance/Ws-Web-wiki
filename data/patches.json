@@ -21,9 +21,17 @@
       "sha256": "d6982e190277ec0140fb906ccda26c889cd25baae9bcac8e49b2e692322fc53c",
       "url": "https://www.warframe.com/en/patch-notes/pc/38-5-1"
     },
+    "38-5-2": {
+      "sha256": "64b0e2c70811bf143a43dd4c68c827ed2e470c3d4fe8ed5dd7925ff0aaf656d4",
+      "url": "https://www.warframe.com/en/patch-notes/pc/38-5-2"
+    },
     "38-5-6": {
       "sha256": "dd9c6e31aec870f836ac9a9c136bff5b0de903aaa96cc7cad6cb7e0bfb631560",
       "url": "https://www.warframe.com/en/patch-notes/pc/38-5-6"
+    },
+    "38-5-7": {
+      "sha256": "f8c4a8a2eedf4f34c25fd5f81d8f6ae3e28dd67e2775438ea6a4b378e4b14fd4",
+      "url": "https://www.warframe.com/en/patch-notes/pc/38-5-7"
     },
     "42-0-0": {
       "sha256": "d8349249e4c664a51c8ee9d24e02ef001c8a36e560da5fac9b11b0a7e7cc014e",

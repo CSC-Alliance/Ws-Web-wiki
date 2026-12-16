@@ -16,6 +16,68 @@ class Field(unittest.TestCase):
     def setUpClass(cls):
         cls.q=Query(ROOT)
 
+    def test_coda_exchange_separates_drop_currency_bonus_and_batch(self):
+        q=self.q
+        shop=q.get(q.resolve('埃莉诺终幕武器')['ids'][0])
+        self.assertEqual(shop['id'],'coda-weapons')
+        self.assertIn('每把 10 个活体心肌细胞',shop['summary'])
+        self.assertIn('精通段位 17',shop['summary'])
+        steps=dict(shop['reading']['steps'])
+        self.assertEqual((len(steps['A 批 · 7 把'].split('、')),len(steps['B 批 · 7 把'].split('、'))),(7,7))
+        self.assertNotIn('横痃重炮',steps['A 批 · 7 把'])
+        self.assertIn('横痃重炮',steps['B 批 · 7 把'])
+        self.assertIn('终幕·血肢',steps['A 批 · 7 把'])
+        weapons=[q.get(key) for key in shop['links'] if q.get(key).get('source')=='ExportWeapons']
+        self.assertEqual(len(weapons),14)
+        for item in weapons:
+            with self.subTest(item=item['id']):
+                route=dict(item['reading']['steps'])['从哪兑换']
+                batch='A' if item['zh'] in steps['A 批 · 7 把'] else 'B'
+                self.assertIn(batch+' 批',route)
+                self.assertIn('需精通段位 17', route)
+                self.assertNotIn('drops',item['reading'])
+        currency=q.get(q.resolve('Live Heartcell')['ids'][0])
+        currency_steps=dict(currency['reading']['steps'])
+        self.assertIn('10–15 个',currency_steps['基础奖励'])
+        self.assertIn('每击败一名队友',currency_steps['联机额外奖励'])
+        self.assertIn('38-5-7',currency['reading']['sources'][-1])
+        self.assertIn('10% 几率',currency_steps['快速修正'])
+        self.assertNotIn('25%',currency_steps['快速修正'])
+        coda_steps=dict(q.get('technocyte-coda')['reading']['steps'])
+        self.assertIn('最多到 95%',coda_steps['查杀进度'])
+        self.assertIn('要到 100%',coda_steps['查杀进度'])
+
+    def test_antivirus_mods_keep_the_bounty_final_stage(self):
+        q=self.q
+        search=q.resolve('防病毒科腐者赏金')
+        self.assertEqual(search['ids'],['coda-antivirus-bounty'])
+        bounty=q.get(search['ids'][0])
+        drops=bounty['reading']['drops']
+        self.assertEqual(len(drops),8)
+        self.assertEqual(len({row['block'] for row in drops}),1)
+        self.assertEqual({(row['section'],row['stage'],row['percent']) for row in drops},
+                         {('Hex Bounty Rewards','Final stage','12.50')})
+        for row in drops:
+            mod=q.get(q.resolve(row['display'])['ids'][0])
+            origin,=mod['reading']['drops']
+            self.assertEqual((origin['origin'],origin['block'],origin['pos']),
+                             (row['origin'],row['block'],row['pos']))
+
+    def test_perita_skins_use_chief_and_faction_uses_stable_enemy_links(self):
+        q=self.q
+        skin=q.get(q.resolve('达扎纳杠杆式步枪外观')['ids'][0])
+        self.assertEqual(skin['game'],'/Lotus/Upgrades/Skins/Dax/SumpDaxLeverRifleSkin')
+        self.assertIn('chief-neressh',skin['links'])
+        self.assertNotIn('catulast',skin['links'])
+        chief=q.get('chief-neressh')
+        self.assertEqual(sum(q.get(key).get('source')=='ExportCustoms' for key in chief['links']),8)
+        faction=q.get(q.resolve('污沼派达扎纳')['ids'][0])
+        self.assertIn('30%',faction['summary'])
+        units=[q.get(key) for key in faction['links'] if key.startswith('unit-')]
+        self.assertGreaterEqual(len(units),16)
+        self.assertTrue(all(unit['details']['faction']==faction['en'] for unit in units))
+        self.assertIn('sump-dazannah',q.get('perita')['links'])
+
     def test_uranus_proxima_outposts_keep_talents_and_pools_separate(self):
         q=self.q
         self.assertEqual(q.resolve('天王星比邻星域')['ids'], ['pontis-tower'])
