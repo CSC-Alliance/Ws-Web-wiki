@@ -13,6 +13,14 @@ RECALL=[
     ('Hunhullus','英魂统使','Lyroic Bridge','抒情桥'),
     ('Dactolyst','指节使','Ren Hypercore','人格超核'),
     ('Vanguard','先锋','Ascaris Prime','蛔虫 Prime')]
+SKILL_HOTFIX={
+    '/Lotus/Powersuits/Brysko/Abilities/BryskoHoundAbility':
+        '围剿分摊的伤害不再被敌人的护甲重复减免。此项在 45.0.3 改为类似群体诅咒的结算方式。',
+    '/Lotus/Powersuits/Ranger/Abilities/RangerQuiverAbility':
+        '45.0.3 恢复更新 45 前的操作。使用月神狩弓时，按次要开火可直接发射选中的战术箭袋箭矢。',
+    '/Lotus/Powersuits/Mag/Abilities/BulletAttractorAbility':
+        '45.0.3 暂时恢复多数弹体在磁吸力场中更新前的交互。只能命中敌人一次的弹体会更快衰减。',
+}
 NOTES={
     'forma':('极化卡槽','在军械库的升级界面选择极化，先对照常用 Mod 的极性。普通 Forma 改变槽位极性，匹配时可减少容量消耗。',CAPACITY,['极化','Forma 怎么用','怎么改极性']),
     '0131dd654f158b41':('用于武器','奥罗金催化剂使武器的 Mod 容量翻倍。需要改变某个槽位的极性时，另查 Forma。',CAPACITY,['武器扩容','武器怎么扩容','蓝土豆']),
@@ -160,6 +168,27 @@ def extend(book,db,load,lock,labels):
         ['奖励示例','若完成 6 次遭遇战并通关，共结算 6 次 B 池、2 次 A 池、1 次 C 池。这里只计算任务奖励池。']])),
         ['佩里塔叛乱 C 轮','佩里塔叛乱怎么打','深溯池 佩里塔','佩里塔叛乱奖励','The Perita Rebellion C','佩里塔叛乱 B 轮','佩里塔叛乱 A 轮'])
     bridge('perita','perita-rebellion')
+    from tau_arcanes import HOTFIX, cards as arcane_cards
+    for game, summary in SKILL_HOTFIX.items():
+        key='skill-'+digest(game.encode())[:16]
+        require(entries[key]['game']==game, game)
+        entries[key]['tip']=dict(title='PC 热修 45.0.3',text=summary,url=HOTFIX)
+        bridge(key,'tau-fixes')
+        bridge('tau-fixes',key)
+    lashali='b24bb7558e8f056b'
+    require(entries[lashali]['game']=='/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon',lashali)
+    entries[lashali]['tip']=dict(title='石榴石刺杀 · 固定获取',url=HOTFIX,
+        text='击败远古重击者后，普通难度固定掉落 5 份提纯拉沙利，钢铁之路固定掉落 10 份。与任务随机结算分开。')
+    key=normalize('提纯拉沙利 固定获取')
+    require(key not in index,key)
+    index[key]=[lashali]
+    bridge(lashali,'garnet')
+    bridge('garnet',lashali)
+    for key, card, aliases, links in arcane_cards(db):
+        register(key,card,aliases)
+        for target in links:
+            bridge(key,target)
+            bridge(target,key)
     for note in data('mission-notes.json'):
         key=note['id']
         for origin in note['origins']:

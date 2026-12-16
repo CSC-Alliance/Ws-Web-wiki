@@ -70,6 +70,31 @@ class Field(unittest.TestCase):
         self.assertEqual(set(self.q.resolve('虚空覆涌')['ids']),
                          {'f11b4c0914a6cc3d','mission-zariman-cascade'})
 
+    def test_tau_arcane_sources_and_hotfixes(self):
+        from wiki import data
+        notes=data('tau-arcanes.json')
+        self.assertEqual(len(notes),13)
+        self.assertEqual({n['region'] for n in notes},{'perita','fornax','hokra'})
+        cards={}
+        for note in notes:
+            key,=self.q.resolve(note['zh'])['ids']
+            card=self.q.get(key)
+            cards[note['en']]=card
+            self.assertEqual(self.q.resolve(note['en'])['ids'],[key])
+            self.assertEqual((card['game'],card['type'],card['variant']),
+                             (note['game'],'赋能',note['slot']))
+            self.assertTrue(all(key in self.q.get(k)['links'] for k in card['links']))
+        excision=cards['Arcane Excision']
+        self.assertIn('每秒恢复最大生命值的 12%，持续 6 秒',excision['summary'])
+        self.assertIn('技能切割伤害',excision['summary'])
+        self.assertEqual(self.q.resolve('赋能·剔除')['ids'],[excision['id']])
+        self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-3',excision['reading']['sources'])
+        self.assertIn('https://forums.warframe.com/topic/1538614/',cards['Shotgun Chipflip']['reading']['sources'])
+        self.assertNotIn('https://www.warframe.com/droptables',cards['Shotgun Chipflip']['reading']['sources'])
+        self.assertEqual(len(self.q.get('garnet')['details']['pools']['single']),8)
+        key,=self.q.resolve('Brysko 2 技能')['ids']
+        self.assertIn('护甲重复减免',self.q.get(key)['tip']['text'])
+
     def test_closed(self):
         s="The Gunsen's blueprint can be researched from the Tenno Lab in the dojo."
         self.assertIn('军扇',closed(s,[['Gunsen','军扇']])[1])

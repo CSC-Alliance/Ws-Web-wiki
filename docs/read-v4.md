@@ -86,6 +86,8 @@ v4 以 DE 表为概率依据。2026-12-16 对照 Wiki 模块时，橄榄石与�
 
 通过现有的 resolve 和 get 可读到五个任务说明。例如「异化区 C 轮」定位 mission-alchemy，「仲裁挖掘」定位 mission-arbitrations，「Harrow 系统 叛逃」定位 mission-defection，「墓垒 镜像防御」定位 mission-mirror-defense，「涂沃主厅 C 轮」定位 mission-zariman-cascade。简明答复读取 summary，分步说明和出处读取 reading.steps 与 reading.sources。「虚空覆涌」可返回多个候选。只要查询指定了扎里曼节点，就能定位其单独的词条。
 
+公开的 13 件 Tau 赋能使用稳定的 arcane 条目 ID，game 是 DE 游戏 ID，variant 为适用装备。以 `resolve('赋能·切除')` 或 `resolve('Arcane Excision')` 查 ID，再用 get 取得 summary、reading 和 links。「赋能·剔除」也是同一 ID 的历史译名。霰弹·逆转的条目将生效版本和后续公告分行，读取时保留这一条件。熔城四件赋能的获得说明引自官方公告，无独立 DE 原表概率。
+
 敌人模块只提供有依据的区域、派系和已知档案字段。扫描数不明确时省略。项目名称对照来自 [固定词表](../data/tau-labels.json)。引用与改编的模块数据按 [模块源说明](../NOTICE.md) 保留来源和署名。
 
 ## 一次查询多个名称

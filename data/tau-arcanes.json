@@ -1,0 +1,218 @@
+[
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy",
+    "en": "Arcane Transposition",
+    "zh": "赋能·转化",
+    "region": "fornax",
+    "slot": "战甲",
+    "summary": "生命值高于 1,000 时，以每秒 6 点的速率将生命值转化为能量。",
+    "aliases": [
+      "赋能·移位",
+      "Arcane Transposition 获取"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "87768eb74248e28bcd8dad6e7a949aa5cec1ef6d8977c144f86267dd0455e343"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
+    "en": "Melee Scourge",
+    "zh": "近战·灾祸",
+    "region": "fornax",
+    "slot": "近战",
+    "summary": "连击倍率低于 5 倍时，近战命中有 15% 几率施加 7 个随机异常状态。",
+    "aliases": [
+      "近战灾祸怎么刷"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "4887b020bd6c8a31bb49b81558950116d17623b0671d8245bcaa1c0e979c3908"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
+    "en": "Secondary Dauntless",
+    "zh": "次要·英勇",
+    "region": "fornax",
+    "slot": "次要武器",
+    "summary": "每次命中消耗 18 点超宏防护。武器基础伤害的增加量为本次所消耗防护的 200%。",
+    "aliases": [
+      "次要英勇怎么刷"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "e699caa7512020e6a43ff3123972b0023bcbb3123baae0a9372af4543b367d14"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+    "en": "Shotgun Chipflip",
+    "zh": "霰弹·逆转",
+    "region": "fornax",
+    "slot": "霰弹枪",
+    "summary": "PC 45.0.3 的霰弹·逆转仍有弱点与非弱点两种触发。DE 已预告将重做该赋能。",
+    "aliases": [
+      "霰弹枪逆转",
+      "霰弹逆转45.0.3",
+      "Shotgun Chipflip rework"
+    ],
+    "steps": [
+      [
+        "45.0.3 的满级效果",
+        "3 颗弹丸命中弱点时，非弱点触发几率提高 200%，持续 4 秒。3 颗弹丸命中非弱点时，弱点伤害提高 200%，持续 4 秒。"
+      ],
+      [
+        "已公布的后续计划",
+        "DE 表示将在后续热修重做此赋能，并回退 45.0.3 对异常状态递归触发的全局改动。新效果与版本以正式热修为准。"
+      ]
+    ],
+    "notes": [
+      "chipflip"
+    ],
+    "sha256": "3bc0b5a04ced35ca7c528d68e7d02266b07b652de17b32bb38b8f94f1030d182"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+    "en": "Arcane Excision",
+    "zh": "赋能·切除",
+    "region": "perita",
+    "slot": "战甲",
+    "summary": "造成技能切割伤害时，满级每秒恢复最大生命值的 12%，持续 6 秒。",
+    "aliases": [
+      "赋能·剔除",
+      "切除 12%",
+      "切除 获取"
+    ],
+    "steps": [
+      [
+        "治疗数值",
+        "从 0 到 5 级的每秒恢复比例依次为 2%、4%、6%、8%、10%、12%。45.0.3 修复了实装小数点错误，治疗比例曾异常放大至 200%–1,200%。"
+      ]
+    ],
+    "notes": [
+      "hotfix"
+    ],
+    "sha256": "297b73a4874632ceb58a79618c44790f610aaf941a2cc451ac3ce7afc06e6b60"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+    "en": "Arcane Glacier",
+    "zh": "赋能·冰川",
+    "region": "perita",
+    "slot": "战甲",
+    "summary": "用技能触发冰冻异常状态后，对受冰冻异常状态影响的目标造成的技能伤害提高 60%，持续 7 秒。",
+    "aliases": [
+      "赋能冰川获取"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "3d17c67810cd95de299042ab86cb866147a2c92d5398bb98a1c191ebbafcdac1"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+    "en": "Arcane Rapport",
+    "zh": "赋能·亲善",
+    "region": "perita",
+    "slot": "战甲",
+    "summary": "造成技能爆炸伤害时，同伴的武器伤害提高 300%，持续 5 秒。",
+    "aliases": [
+      "赋能亲善获取"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "6193d17d9ce53ccd8888c5ea5a2f87288f09d5db4c87c564dae40f32974c3be3"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+    "en": "Primary Darkshot",
+    "zh": "主要·影击",
+    "region": "perita",
+    "slot": "主要武器",
+    "summary": "隐身时对超宏防护造成伤害，暴击几率提高 300%，持续 24 秒。",
+    "aliases": [
+      "主要影击获取"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "38c02e1eec92a5a192b31ed9fae331a06c86fc895dda8e488138c2bc78c9a8d9"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageReductionWhileExalted",
+    "en": "Arcane Barricade",
+    "zh": "赋能·屏障",
+    "region": "hokra",
+    "slot": "战甲",
+    "summary": "装备显赫武器时，伤害减免设为 70%。这一效果忽略其他伤害减免来源。",
+    "aliases": [
+      "赋能屏障获取"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "6d4cd335a91c517c5a8ccca3bb533dfdcb15b856c35695d6112188b64856f2c0"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyPickupIncreaseMaxEnergy",
+    "en": "Arcane Investment",
+    "zh": "赋能·积蓄",
+    "region": "hokra",
+    "slot": "战甲",
+    "summary": "拾起能量时，最大能量提高 12 点。满级说明将上限标为 600。",
+    "aliases": [
+      "赋能积蓄获取"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "50303198344a3df3fa620eaef96f1a0c19c27a1fbbc83defa7ec40e94c10b36f"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff",
+    "en": "Arcane Thermodynamic",
+    "zh": "赋能·热学",
+    "region": "hokra",
+    "slot": "战甲",
+    "summary": "拾起能量提高 24% 武器冰冻伤害。拾起生命提高 24% 武器火焰伤害。",
+    "aliases": [
+      "Arcane Thermodynamics",
+      "赋能热学获取"
+    ],
+    "steps": [
+      [
+        "叠加条件",
+        "两种触发对应不同元素，每种加成最多叠加 10 层，持续 20 秒。"
+      ]
+    ],
+    "notes": [],
+    "sha256": "8751606a5fbb0a65d0132c71d4928f25e8cc6f5a6e9899fabf8c168b790aa325"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/VoidSlingDamageImpact",
+    "en": "Magus Phase",
+    "zh": "魔导·相位",
+    "region": "hokra",
+    "slot": "指挥官",
+    "summary": "虚空弹射穿过敌人时，该敌人会对 15 米内的其他敌人造成伤害。",
+    "aliases": [
+      "魔导相位获取"
+    ],
+    "steps": [
+      [
+        "计算基准",
+        "被穿过的敌人身上每有 1 层冲击异常状态，伤害相当于该敌人最大生命值的 6%。"
+      ]
+    ],
+    "notes": [],
+    "sha256": "be5641ef488c1fd18be4dd8d3322a80114e6220957ad9fedecab8d612e2f125e"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
+    "en": "Secondary Targe",
+    "zh": "次要·圆盾",
+    "region": "hokra",
+    "slot": "次要武器",
+    "summary": "护盾被打破后的 3 秒内，弱点击杀可恢复最大护盾值的 48%。",
+    "aliases": [
+      "次要圆盾获取"
+    ],
+    "steps": [],
+    "notes": [],
+    "sha256": "505aee194efd824b4f485f45d533f1bfae406f0fa032b14f72297cdd89995f60"
+  }
+]
