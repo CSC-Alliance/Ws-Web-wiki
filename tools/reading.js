@@ -177,13 +177,15 @@ function readingCard(c){
   ['熔城赏金',drops.filter(r=>r.section==='Tau Fornax Bounty Rewards')],
   ['动态地点奖励',drops.filter(r=>r.section==='Dynamic Location Rewards')],
   ['六人组赏金',drops.filter(r=>r.section==='Hex Bounty Rewards')],
-  ['敌人掉落',drops.filter(r=>!['Missions','Tau Fornax Bounty Rewards','Dynamic Location Rewards','Hex Bounty Rewards'].includes(r.section))]
+  ['开启奖励 · 完整档',drops.filter(r=>r.section==='Relics'&&c.type!=='遗物')],
+  ['敌人掉落',drops.filter(r=>!['Missions','Tau Fornax Bounty Rewards','Dynamic Location Rewards','Hex Bounty Rewards','Relics'].includes(r.section))]
  ].filter(([,rows])=>rows.length).map(([label,rows])=>
   '<section class="part"><div class="origin-header"><span>'+label+'</span><span>原表概率</span></div>'+rewardRows(rows)+'</section>'
  ).join(''):'';
  const caveats=separateSourceRows?.length?'<section class="part"><div class="origin-header"><span>原表附注</span><span>原表概率</span></div>'+
   '<p class="note">适用条件仍待查证。以下记录独立列示。</p>'+rewardRows(separateSourceRows)+'</section>':'';
- return tabs+(steps.length?'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div>':'')+verified+caveats+
+ const relic=c.type==='遗物'&&drops?.some(r=>r.section==='Relics')?db.relics[c.en.replace(/ Relic$/,'').replaceAll(' ','_')]:null;
+ return tabs+(steps.length?'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div>':'')+verified+(relic?relicTable(relic):'')+caveats+
     '<div class="cite links">'+references+'</div>'+refDetails(c,c.links)
 }
 function recallValue(k){

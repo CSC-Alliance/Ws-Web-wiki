@@ -156,12 +156,19 @@ function article(entry,sourceIndex,foundry,params){
  const facts=rows.map(([key,value])=>cell(key,value)).join('');
  const related=(entry.links??[]).filter(key=>byId.has(key)).map(key=>link('entry',key,byId.get(key)[1])).join('');
  const issues=d.knownIssue?heading('已知问题',cell(d.knownIssue.version,d.knownIssue.text)):'';
+ const rewards=r.drops??[];
+ const relicRows=rewards.filter(row=>row.section==='Relics');
+ const opening=[...new Set(relicRows.map(row=>row.stageLabel))].map((label,index)=>
+  '<details'+(index===0?' open':'')+'><summary>'+escapeText(label)+'</summary>'+
+  drops(relicRows.filter(row=>row.stageLabel===label).map(({stageLabel,...row})=>row))+'</details>'
+ ).join('');
  return '<article><div class="mast"><span class="smallcap">'+escapeText(entry.type)+'</span><button type="button" id="copy">复制链接</button></div>'+
   '<div class="title"><h2>'+escapeText(entry.zh)+'</h2>'+(entry.en!==entry.zh?'<em lang="en">'+escapeText(entry.en)+'</em>':'')+'</div>'+
   '<p class="lead">'+escapeText(entry.summary)+'</p>'+issues+(facts?'<div class="lex facts">'+facts+'</div>':'')+
   (entry.tip?heading(entry.tip.title,'<p>'+escapeText(entry.tip.text)+'</p>'):'')+
   foundryView(entry,foundry,params)+heading('任务结算',pools(d.pools,params.get('pool'))+recalls(entry,r.paths??[],params))+
-  heading('据点赏金',bounties(d.parts??[]))+heading('获取记录',drops(r.drops??[]))+
+  heading('据点赏金',bounties(d.parts??[]))+heading('获取记录',drops(rewards.filter(row=>row.section!=='Relics')))+
+  heading('开启奖励',opening)+
   (r.separateSourceRows?.length?heading('原表附注','<p>适用条件仍待查证。以下记录独立列示。</p>'+drops(r.separateSourceRows)):'')+
   sourceBlock(entry,sourceIndex)+heading('继续阅读',related?'<div class="links">'+related+'</div>':'')+'</article>';
 }

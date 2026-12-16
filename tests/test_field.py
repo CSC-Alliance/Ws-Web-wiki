@@ -421,6 +421,52 @@ class Field(unittest.TestCase):
         self.assertIn('单个目标由传染连结获得的异常层数总上限为 100 层',contagious['tip']['text'])
         self.assertIn('每跳伤害的 50%',dict(contagious['reading']['steps'])['层数与伤害'])
 
+    def test_prime_legends_keeps_acquisition_opening_and_same_number_relics_distinct(self):
+        q=self.q
+        guide=q.get('prime-legends')
+        cards=[q.get(k) for k in guide['links']]
+        relics=[c for c in cards if c.get('source')=='ExportRelicArcane']
+        frames=[c for c in cards if c['type']=='战甲']
+        self.assertEqual((len(relics),len(frames)),(22,10))
+        acquisition=[]
+        opened=[]
+        for relic in relics:
+            rows=relic['reading']['drops']
+            mission=[r for r in rows if r['section']=='Missions']
+            reward=[r for r in rows if r['section']=='Relics']
+            self.assertEqual({r['stageLabel'] for r in reward},{'完整','优良','无暇','光辉'})
+            self.assertTrue(all(len([r for r in reward if r['stageLabel']==grade])==6
+                                for grade in ('完整','优良','无暇','光辉')))
+            self.assertEqual({r['reward'] for r in mission},{relic['en']})
+            self.assertTrue(all(r['origin'].startswith('Perita/') for r in mission))
+            self.assertIn(relic['id'],q.resolve(relic['game'])['ids'])
+            acquisition.extend(mission)
+            opened.extend(reward)
+        self.assertEqual((len(acquisition),len(opened)),(46,528))
+        self.assertEqual(len({(r['block'],r['pos']) for r in opened}),528)
+        for frame in frames:
+            rows=frame['reading']['drops']
+            self.assertEqual(len({r['rewardGame'] for r in rows}),4)
+            self.assertEqual({r['stageLabel'] for r in rows},{'完整'})
+        for name,blueprint,game in [
+            ('Meso V19','Wyrm Prime Blueprint','/Lotus/Types/Recipes/SentinelRecipes/PrimeWyrmSentinelBlueprint'),
+            ('Axi B13','Carrier Prime Blueprint','/Lotus/Types/Recipes/SentinelRecipes/PrimeCarrierSentinelBlueprint'),
+        ]:
+            key,=q.resolve(name)['ids']
+            rows=q.get(key)['reading']['drops']
+            selected=[r for r in rows if r['reward']==blueprint]
+            self.assertEqual(len(selected),4)
+            self.assertEqual({r['rewardGame'] for r in selected},{game})
+            self.assertEqual({r['quantity'] for r in rows if r['reward']=='2X Forma Blueprint'},{2})
+        lith,=q.resolve('古纪 V20')['ids']
+        self.assertEqual(q.get(lith)['en'],'Lith V20 Relic')
+        self.assertEqual(q.resolve('Meso V20')['ids'],['meso-change'])
+        self.assertIn('meso-change',q.get(lith)['links'])
+        self.assertIn('裂刃部落 3 级，每份 7,500 声望',
+                      dict(q.get(q.resolve('Axi B13')['ids'][0])['reading']['steps'])['兑换'])
+        self.assertNotIn('裂刃部落 3 级',
+                         dict(q.get(q.resolve('Axi F6')['ids'][0])['reading']['steps'])['兑换'])
+
     def test_hex_bounties_distinguish_board_levels_from_de_pool_labels(self):
         q=self.q
         self.assertEqual(q.resolve('霍瓦尼亚赏金')['ids'],['hex-bounties'])

@@ -191,6 +191,12 @@ python tools/translate.py --device cpu --limit 128
 
 本机等级面板对七张省略条件、单位有误或作用对象不明确的卡使用逐级校订，保留原始导出。用 `node tests/mod-preview.mjs` 验证四种视口、中英搜索、同名版本选择、满级说明与原始链接，再点选 34 个等级。历史表差异另外按[工作台说明](studio.md)核对。
 
+## Prime 传奇遗物
+
+[DE PC 45](https://www.warframe.com/en/patch-notes/pc/45-0-0) 列出 22 枚计划遗物与十套 Prime 战甲。构建按双语 ExportRelicArcane 的四档游戏 ID 绑定各遗物，以奖励游戏 ID、蓝图配方、DE 奖励名和数量核对 528 条开启记录，另读 46 条佩里塔来源记录。战甲的主蓝图和三个部件通过 ExportRecipes 的产物和用料关联，每项指向对应遗物。页面分别列取得与开启概率，接口保留原始节点、精炼档、数量和 DE 行号。
+
+[PC 45.0.2](https://www.warframe.com/en/patch-notes/pc/45-0-2) 修正 Axi B13 与 Meso V19 的成品误发并将前纪 Meso V20 的掉落由 V21 接替。古纪 Lith V20 保留现行佩里塔来源。卡图拉斯特的公开货单图只足以核准 12 枚遗物的单价，其中 11 枚同时可见集团等级；其余仅按 DE 公告列可兑换途径。未实际开遗物或进行声望交易。
+
 ## 六人组赏金蓝图
 
 [DE PC 38](https://www.warframe.com/en/patch-notes/pc/38-0-0) 确认霍瓦尼亚中央商场的赏金入口及三类装备来源。[英文 Wiki 的普通赏金档位](https://wiki.warframe.com/w/Bounty#Höllvania) 与逐物品页提供接取参考。Cyte-09 三件另核对两套历史普通面板录像，首发期可查[机体 03:51](https://www.youtube.com/watch?v=KgbwYgFy04o&t=231s)、[头部 04:00](https://www.youtube.com/watch?v=KgbwYgFy04o&t=240s)、[系统 04:40](https://www.youtube.com/watch?v=KgbwYgFy04o&t=280s)。DE 原表五处索引依次为 55–60、65–70、75–80、85–90、95–100，当前参考的普通接取档依次为 65–70、75–80、85–90、95–100、105–110。两组分别维护，不能把等级偏差外推到其他六人组档、钢铁之路或 Tau。概率由五条独立 DE 原表行读取，赏金最终阶段与无尽任务的奖励轮次分别说明。阿米尔的三种装备价格、声望档及蓝图种类对照锁定商人模块。

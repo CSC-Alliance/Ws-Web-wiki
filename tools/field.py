@@ -463,6 +463,8 @@ def extend(book,db,load,lock,labels):
     extend_coda(db,entries,load,register,bridge)
     from perita_resources import standing_cards
     standing_cards(entries,register,bridge)
+    from prime_legends import extend as extend_prime_legends
+    extend_prime_legends(db,entries,register,bridge)
     catalyzing,dragon_key='5492a5db0ed94200','317bc29f463009a6'
     require(entries[catalyzing]['zh']=='催化护盾' and entries[dragon_key]['zh']=='腐朽龙钥',
             'shield gate equipment identity')
