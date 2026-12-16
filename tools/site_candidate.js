@@ -46,18 +46,32 @@ function external(url,label=url){
  if(typeof url!=='string'||!url.startsWith('https://'))return escapeText(label);
  return '<a href="'+escapeText(url)+'" target="_blank" rel="noopener noreferrer">'+escapeText(label)+'</a>';
 }
-const dogDaysSources={
+const eventSources={
  '/zh-hans/news/dog-days-2026':'DE · 三伏天 2026',
  '/en/news/kanikuly-2024':'DE · 三伏天击杀与助攻奖励',
  '/topic/1518944/':'DE · 三伏天 2026 档期与警报',
  '/topic/1465469/':'DE · 三伏天 2025 价格调整',
+ '/zh-hans/news/operatsiya-aloe-kope-ru':'DE · 猩红之矛简中公告',
+ '/topic/1181437-scarlet-spear-1-week-later-top-items/':'DE · 猩红之矛延长日期',
+ '/zh-hans/news/operacao-veneno-orphixiano':'DE · 奥影之毒简中公告',
+ '/en/news/operation-orphix-venom':'DE · 奥影之毒 PC 档期',
+ '/zh-hans/news/operation-gargoyles-cry':'DE · 合成兽像的悲鸣简中公告',
+ '/topic/1375452-operation-gargoyles-cry-has-concluded/':'DE · 合成兽像的悲鸣玩法',
+ '/topic/1375452-operation-gargoyles-cry-has-concluded/page/7/':'DE · 任务结束与商店关闭',
+ '/topic/1405885/':'DE · 兽之腹首期延期',
+ '/en/news/operation-belly-of-the-beast':'DE · 兽之腹 2025',
+ '/zh-hans/news/torna-loperazione-belly-of-the-beast':'DE · 兽之腹 2026',
 };
 function sourceTitle(url){
  if(typeof url!=='string'||!url.startsWith('https://'))return url;
  const site=new URL(url);
- if((site.hostname==='www.warframe.com'||site.hostname==='forums.warframe.com')&&dogDaysSources[site.pathname]){
-  return dogDaysSources[site.pathname];
+ if((site.hostname==='www.warframe.com'||site.hostname==='forums.warframe.com')&&eventSources[site.pathname]){
+  return eventSources[site.pathname];
  }
+ if(site.hostname==='progametalk.com'&&site.pathname==='/warframes/operation-gargoyles-cry-event/')return '同期攻略 · 兽像货单';
+ if(site.hostname==='warplantool.com'&&site.pathname==='/activities/belly-of-the-beast')return 'Warplan · 兽之腹 2026 货单';
+ if(site.hostname==='www.reddit.com'&&site.pathname.startsWith('/r/Warframe/comments/1ijasjj/'))return '社区存档 · 兽之腹复刻调价';
+ if(site.hostname==='github.com'&&site.pathname.startsWith('/420gaming420/wf-wiki-module-data/blob/')&&site.pathname.endsWith('/json/Module-Vendors-data.json'))return '英文 Wiki · 锁定商人模块';
  const patch=site.pathname.match(/\/patch-notes\/pc\/(\d+(?:-\d+)+)$/);
  if(site.hostname==='www.warframe.com'&&patch){
   const locale={'zh-hans':'简中',en:'英文'}[site.pathname.split('/')[1]];
@@ -74,7 +88,9 @@ function sourceTitle(url){
  if(site.hostname==='wiki.warframe.com'){
   const title={'/w/Marie':'玛丽的轮换商店','/w/Tektolyst_Artifact':'工匠使文物',
    '/w/The_Perita_Rebellion':'佩里塔叛乱','/w/The_Guilty':'有罪之人','/w/Dog_Days':'三伏天货单',
-   '/w/Redeemer_Abysso_Skin':'救赎者深渊外观','/w/Redeemer_Pyrus_Skin':'救赎者烈焰外观'}[site.pathname];
+   '/w/Redeemer_Abysso_Skin':'救赎者深渊外观','/w/Redeemer_Pyrus_Skin':'救赎者烈焰外观',
+   '/w/Operation%3A_Gargoyle%27s_Cry':'兽像货单','/w/Operation%3A_Belly_of_the_Beast':'兽之腹历次档期',
+   '/w/Arcane_Healing':'赋能·复原物品页','/w/Arcane_Resistance':'赋能·抗毒物品页'}[site.pathname];
   return title?'英文 Wiki · '+title:'英文 WARFRAME Wiki';
  }
  return site.hostname;

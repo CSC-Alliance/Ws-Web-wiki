@@ -64,6 +64,12 @@ console.log(q.manifest.version, q.resolve('穿甲口径'))
 
 `救赎者 深渊外观` 与 `救赎者 烈焰外观` 对应两个稳定游戏 ID。`reading.exchange` 中的 `item` 和 `currency` 均是可传给 `get` 的 ID，`price` 对应该条记录的 `year`。两件暂载 2026 年的兑换依据；2025 年的价格变化可在词条的证据链接核对。
 
+## 查询历次行动的赋能货单
+
+可按中文或英文搜索猩红之矛、奥影之毒、合成兽像的悲鸣和兽之腹，也可先查赋能，再跟随关联条目回到历史活动。活动详情的 `reading.offers` 和赋能详情的 `reading.archiveOffers` 使用相同记录。每条以 `event`、`year` 与 `item` 区分。可用 `get` 读取 `event`、`item` 和 `currency` 指向的条目。
+
+`price` 是每 `quantity` 份所需的货币数量，`source` 是当期价格证据。`status` 为 `historical` 的记录属于已结束的档期。兽之腹另有每种赋能的玩家限购 `limit` 和是否需氏族商店的 `clan`。活动的 `reading.seasons` 记录各期日期与 UTC 结束时间，兽像商店另有 `shopEndDate`。当前掉落仍查 `reading.drops`，常规扬升兑换的是残存微粒。
+
 ## 查询熔城的声望和资源
 
 波陶奖章可按名称或游戏 ID 读取。每张牌兑换的声望在 `reading.standing`，赏金记录的单次结算数量在 `reading.drops[].quantity`。例如原表 55–60 级赏金结果中的 J 牌是一次 4 张，每张向加尔文兑换 1,000 声望。赏金的原表等级不替代接取面板。

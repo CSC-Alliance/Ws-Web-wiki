@@ -16,6 +16,48 @@ class Field(unittest.TestCase):
     def setUpClass(cls):
         cls.q=Query(ROOT)
 
+    def test_historical_arcane_shops_bind_each_currency_and_keep_drops_separate(self):
+        q=self.q
+        expected={
+            'scarlet-spear': ('猩红代币',{2020:4000}),
+            'orphix-venom': ('相位电池',{2020:800}),
+            'gargoyles-cry': ('怪异碎片',{2023:12}),
+            'belly-of-the-beast': ('不稳定微粒',{2024:46,2025:30,2026:30}),
+        }
+        for event,(currency,price_by_year) in expected.items():
+            with self.subTest(event=event):
+                guide=q.get(event)
+                reading=guide['reading']
+                offers=reading['offers']
+                self.assertEqual({season['year'] for season in reading['seasons']},set(price_by_year))
+                self.assertEqual(len(offers),30*len(price_by_year))
+                self.assertEqual(len({(o['item'],o['year']) for o in offers}),len(offers))
+                self.assertEqual({(o['event'],o['status'],o['quantity']) for o in offers},
+                                 {(event,'historical',1)})
+                for o in offers:
+                    self.assertEqual(q.get(o['currency'])['zh'],currency)
+                    self.assertIn(o,q.get(o['item'])['reading']['archiveOffers'])
+                    self.assertIn(o['item'],guide['links'])
+                    self.assertIn(event,q.get(o['item'])['links'])
+                    self.assertIn(o['source'],reading['sources'])
+                featured=[o for o in offers if o['item']=='energize']
+                self.assertEqual({o['year']:o['price'] for o in featured},price_by_year)
+                if event=='belly-of-the-beast':
+                    self.assertEqual({(o['limit'],o['clan']) for o in featured},{(42,True)})
+                    regular=[o for o in offers if o['item']=='arcane-b5ed7ff58847f0d5']
+                    self.assertEqual({o['year']:o['price'] for o in regular},{2024:1,2025:2,2026:2})
+                    self.assertEqual({(o['limit'],o['clan']) for o in regular},{(42,False)})
+        gargoyle=q.get('gargoyles-cry')['reading']
+        self.assertEqual(gargoyle['seasons'][0]['endTime'],'2024-01-15T19:00:00Z')
+        self.assertEqual(gargoyle['seasons'][0]['shopEndDate'],'2024-02-15')
+        for name in ('Arcane Healing','Arcane Resistance'):
+            entry=q.get(q.resolve(name)['ids'][0])
+            row,=[o for o in entry['reading']['archiveOffers'] if o['event']=='gargoyles-cry']
+            self.assertEqual(row['price'],5)
+            self.assertIn('物品页标 3',dict(entry['reading']['steps'])['历史活动 · 合成兽像的悲鸣'])
+        self.assertIn('ascension',q.get('belly-of-the-beast')['links'])
+        self.assertNotIn('drops',q.get('belly-of-the-beast')['reading'])
+
     def test_coda_exchange_separates_drop_currency_bonus_and_batch(self):
         q=self.q
         shop=q.get(q.resolve('埃莉诺终幕武器')['ids'][0])

@@ -59,6 +59,12 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 救赎者深渊与烈焰外观各由一组独立的双语 ExportCustoms 游戏 ID 和描述指纹核对。早期旧价分别为 200 与 450 颗，[DE 2025 公告](https://forums.warframe.com/topic/1465469/?do=findComment&comment=13366682)调为各 225 颗。2026 款目金额采用同一期的英文 Wiki 货单。固定历史正文中，烈焰和深渊两个页面曾复用深海描述，校订台的跨页候选保留复核，公开词条按各自的游戏字段分开。2026 活动已结束，后续以每期活动公告和实际货单为准。
 
+## 历史行动的赋能兑换
+
+[活动构建模块](../tools/arcane_events.py)按游戏 ID 生成四个活动、三种新增货币和 30 个已有赋能的关联。猩红之矛和奥影之毒核对 DE 活动公告及固定 Vendors 模块，保留 PC 档期。合成兽像的悲鸣按 [DE 结案](https://forums.warframe.com/topic/1375452-operation-gargoyles-cry-has-concluded/page/7/)区分任务结束与商店关门。赋能·复原及赋能·抗毒按 [活动 Wiki 货单](https://wiki.warframe.com/w/Operation%3A_Gargoyle%27s_Cry#Grotesque_Splinters_Rewards)和[同期攻略](https://progametalk.com/warframes/operation-gargoyles-cry-event/)记录 5 个怪异碎片，来源栏也保留物品页标 3 的差异。
+
+兽之腹从 [2025 复刻调价记录](https://www.reddit.com/r/Warframe/comments/1ijasjj/operation_belly_of_the_beast_returns_live_now/)核对首期与首次复刻价格，从 [2026 活动货单](https://warplantool.com/activities/belly-of-the-beast)核对第二次复刻的逐项价格，并用 [DE 2026 简中公告](https://www.warframe.com/zh-hans/news/torna-loperazione-belly-of-the-beast)核对商品范围、氏族商店与每种每位玩家限购 42。将来增加档期时，先查当期名单和价格，再增加独立年份记录。
+
 ## 荣誉称号
 
 [称号登记](../data/honoria.json)使用站内稳定 ID。装备步骤对照 [DE PC 41 简中说明](https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0)的「荣誉称号」。七个已点名称号和《Tau》系列任务奖励对照 [DE PC 45 英文公告](https://www.warframe.com/en/patch-notes/pc/45-0-0)的「NEW HONORIA」与 [DE PC 45 简中公告](https://forums.warframe.com/topic/1534725/)的「全新荣誉称号」。维亚坦所属据点以两种公告的商人章节为准，使用「万生巢 90-BF」。
