@@ -24,6 +24,8 @@ ATTRIBUTES = (
     ("damage resistance", "伤害抗性"),
     ("damage", "伤害"),
     ("multishot", "多重射击"),
+    ("zoom", "变焦"),
+    ("recoil", "武器后坐力", "后坐力"),
     ("fire rate", "射速"),
     ("reload speed", "装填速度", "换弹速度"),
     ("attack speed", "攻击速度", "攻速"),
@@ -123,6 +125,8 @@ def ranked(text, lang, extra):
     if Counter(values[0] for values in amounts) != Counter(VALUE.findall(text)):
         return None
     key = labels[0]
+    if LOWER.search(text) and UPPER.search(text):
+        return None
     direction = -1 if LOWER.search(text) else int(bool(UPPER.search(text)))
     return {(key, role): Binding(DISPLAY[key] + ' · ' + role, value, direction)
             for role, (value,) in zip(('每级', '上限', '等级'), amounts)}
@@ -134,6 +138,22 @@ def parse(text, lang, extra):
         if parsed:
             return parsed
     names, pattern = vocabulary(extra, lang)
+    # A stated initial penetration depth and a ceiling are not per-rank increments.
+    effect = text.removeprefix('「穿透力」') if lang == 'zh' else text
+    if [names.get(m[0]) for m in pattern.finditer(effect)] == ['punch through']:
+        if lang == 'en':
+            trio = re.search(r'\bstarting at (\d+(?:\.\d+)?) meters?, with a maximum of '
+                             r'(\d+(?:\.\d+)?) meters? at rank (\d+)\b', text, re.ASCII)
+        else:
+            trio = re.search(r'初始(?:增加)?\s*(\d+(?:\.\d+)?)\s*米穿透,\s*(\d+)\s*级时'
+                             r'最高(?:增加)?\s*(\d+(?:\.\d+)?)\s*米', text)
+        if trio and Counter(trio.groups()) == Counter(VALUE.findall(text)):
+            start, end, rank = trio.groups() if lang == 'en' else trio.group(1, 3, 2)
+            if LOWER.search(text) and UPPER.search(text):
+                return None
+            direction = -1 if LOWER.search(text) else int(bool(UPPER.search(text)))
+            return {('punch through', role): Binding('穿透 · ' + role, value, direction)
+                    for role, value in (('初始', start+'米'), ('上限', end+'米'), ('等级', rank))}
     found = {}
     previous = None
     for clause in BREAK.split(text):

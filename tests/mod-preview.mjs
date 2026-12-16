@@ -8,7 +8,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const dir=new URL('../.local/desk-review/',import.meta.url);
 const bytes=file=>readFile(new URL('../'+file,import.meta.url));
 const client=await createQuery('',bytes);
-const notes=JSON.parse(await bytes('data/mod-notes.json'));
+const notes={...JSON.parse(await bytes('data/mod-notes.json')),...JSON.parse(await bytes('data/mod-effects.json'))};
 const entries=Object.values(JSON.parse(await bytes('v4/lookup.json')).entries).filter(c=>notes[c.game]);
 assert.equal(entries.length,Object.keys(notes).length);
 await mkdir(dir,{recursive:true});
@@ -62,7 +62,7 @@ try{
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),query);
    assert.ok(await tip.evaluate(e=>e.scrollWidth<=e.clientWidth+1),query);
    counts.checked++;
-   if(['Piercing Caliber','Argon Plating','Anabolic Pollination','Astral Slash'].includes(row.en)){
+   if(['Piercing Caliber','Argon Plating','Anabolic Pollination','Astral Slash','Intruder','Shrapnel Rounds'].includes(row.en)){
     await p.evaluate(()=>document.fonts.ready);
     await p.screenshot({path:fileURLToPath(new URL('mod-'+row.id+'-'+width+'.png',dir)),fullPage:true,animations:'disabled'});
    }
@@ -70,6 +70,7 @@ try{
   await p.reload();
   await p.locator('#answer .official').first().waitFor();
   const sequences={
+   'c1c711c931df85e9':[[0.5],[1],[1.5],[2]],
    '3dba7250631bb191':[25,50,75,100].map(n=>[10,n,15]),
    '0ac65a0406ab4010':[[30,10,2.5,25,40],[25,20,5,50,40],[20,30,7.5,75,40],[15,40,10,100,40]],
    'ec174cdc8cf4f805':[35,50,70,100].map(n=>[n,2]),

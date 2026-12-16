@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'examples')]
-from mod_notes import tip, RANKS, reviewed_ranks
+from mod_notes import export_tip, tip, RANKS, reviewed_ranks
 from verify_mods import literal_table, compare_table, inspect, inspect_levels
 from unified import Query
 from wiki import data
@@ -76,15 +76,30 @@ class Review(unittest.TestCase):
         notes = data('mod-notes.json')
         entries = q.book['entries']
         cards = {v['game']: v for v in entries.values() if v.get('type') == 'Mod' and 'tip' in v}
-        self.assertEqual(set(cards), set(notes))
-        self.assertEqual(len(cards), 51)
+        direct = data('mod-effects.json')
+        self.assertFalse(set(direct) & set(notes))
+        self.assertEqual(set(cards), set(notes) | set(direct))
+        self.assertEqual(len(cards), 110)
+        self.assertEqual(sum(rule[4] == 0 for rule in direct.values()), 21)
         for game, c in cards.items():
-            en, zh, owner, rank, kind = notes[game]
+            if game in direct:
+                en, zh, _, owner, rank, text, _ = direct[game]
+                self.assertEqual(c['tip']['text'], text)
+                self.assertEqual(c['tip']['url'], data('sources.lock.json')['ExportUpgrades_en.json']['url'])
+                self.assertIn('满级效果' if rank else '固定效果', c['tip']['title'])
+            else:
+                en, zh, owner, rank, kind = notes[game]
             self.assertEqual([c['en'], c['zh'], c['attributes']['maxRank']], [en, zh, rank])
             for query in (game, en, zh):
                 self.assertIn(c['id'], q.resolve(query)['ids'])
             self.assertIn(owner, c['tip']['title'])
             self.assertEqual(q.get(c['id'])['tip'], c['tip'])
+        for key, text in [('ebd3b58ef19fc15c', '入侵时间延长 8 秒。'), ('c1c711c931df85e9', '入侵时间延长 2 秒。'),
+                          ('93b356fb834087c2', '伤害提高 40%。'), ('499d87003237c5d9', '伤害提高 90%。'),
+                          ('826d5b73d6e93641', '护盾恢复速度提高 40%。'),
+                          ('389a856b3080cbc7', '护盾恢复速度提高 90%，恢复延迟缩短 45%。'),
+                          ('def68696f4582483', '多重射击提高 200%，伤害降低 66%。')]:
+            self.assertEqual(q.get(key)['tip']['text'], text)
         effects = {v['en']:v['tip']['text'] for v in cards.values()}
         self.assertEqual(effects['Argon Plating'], '护甲提高 100%。')
         self.assertEqual(effects['Auxiliary Power'], '最大能量提高 100%。')
@@ -104,10 +119,28 @@ class Review(unittest.TestCase):
         from atlas import paired
         levels = {k: (x['levelStats'], y['levelStats']) for k, x, y in paired('ExportUpgrades') if k in RANKS}
         self.assertEqual(set(levels), set(RANKS))
-        self.assertEqual(sum(len(reviewed_ranks(k, *v)) for k, v in levels.items()), 30)
+        self.assertEqual(sum(len(reviewed_ranks(k, *v)) for k, v in levels.items()), 34)
         for key, (en, zh) in levels.items():
             with self.assertRaises(ValueError):
                 reviewed_ranks(key, en, list(reversed(zh)))
+        direct = data('mod-effects.json')
+        checked = set()
+        for k, en, zh in paired('ExportUpgrades'):
+            if k not in direct:
+                continue
+            rule = direct[k]
+            self.assertEqual(export_tip(k, rule, en, zh)['text'], rule[5])
+            checked.add(k)
+            with self.assertRaises(ValueError):
+                export_tip(k, [*rule[:5], rule[5] + '0', rule[6]], en, zh)
+            with self.assertRaises(ValueError):
+                export_tip(k, rule, en, dict(zh, compatName='其他'))
+            if k.endswith('MarelokMultishot'):
+                with self.assertRaises(ValueError):
+                    export_tip(k, [*rule[:5], '多重射击提高 66%，伤害降低 200%。', rule[6]], en, zh)
+                with self.assertRaises(ValueError):
+                    export_tip(k, rule, en, dict(zh, levelStats=[dict(stats=['+200% 伤害', '-66% 多重射击'])]))
+        self.assertEqual(checked, set(direct))
         report = inspect()
         rows = {t['name']: t for t in report['tables']}
         self.assertEqual(len(rows), 1583)

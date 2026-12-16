@@ -24,8 +24,8 @@ const variants=new Map(Object.values(book.entries).filter(a=>a.variant).map(a=>[
 const snapshotKey=book.sources['drops.html'].revision.slice(0,12);
 const {labels,origins,stages,sections}=db.lex;
 const {pages,notes}=db.directory,titleToId=new Map(db.directory.rows.map(([t,i])=>[t,i]));
-const prepared = [Object.values(book.entries).map(a=>[a.id,a.zh,a.variant||(a.zh===a.en?a.type:a.en),types[a.type],[a.zh,a.en,a.type,...a.alias,...(db.topics[a.id]?['Tau',db.topics[a.id].zone||db.topics[a.id].node||'',db.topics[a.id].faction||'']:[]),...(a.variant?[a.variant]:[])]]),
- db.terms.map(([zh,en,id,cat,,alt])=>[id,zh,variants.get(id)||en+(db.extra[id]&&cat==='ExportUpgrades'?' · '+(db.extra[id].match(/最高等级为 (\d+ 级)/)?.[1]||''):''),'globe',[zh,en,id,alt||'']]),
+const prepared = [Object.values(book.entries).map(a=>[a.id,a.zh,a.zh===a.en?a.type:a.en,types[a.type],[a.zh,a.en,a.type,...a.alias,...(db.topics[a.id]?['Tau',db.topics[a.id].zone||db.topics[a.id].node||'',db.topics[a.id].faction||'']:[]),...(a.variant?[a.variant]:[])]]),
+ db.terms.map(([zh,en,id,cat,,alt])=>[id,zh,[en,!variants.has(id)&&cat==='ExportUpgrades'&&db.extra[id]?.match(/最高等级为 (\d+ 级)/)?.[1]].filter(Boolean).join(' · '),'globe',[zh,en,id,alt||'']]),
  db.drops.map(([name,origin,stage,ch,sec,gate,block,pos])=>[snapshotKey+'-'+block+'-'+pos,labels[name]?.[0]||name,[origins[origin]||origin,stages[stage]||stage,ch+'%'].filter(Boolean).join(' · '),'box',[name,origin,stage,labels[name]?.[0]||'',origins[origin]||'',stages[stage]||'',sections[sec]||'']]),
  db.directory.rows.map(([t,id,refs,heads])=>{
   const r=pages[id],en=t.replaceAll('_',' '),label=db.relics[t]?.zh||r?.[3];
@@ -104,7 +104,7 @@ function facts(c){
  if(p.levels)values.push(['所属区域',p.region],['敌人等级',[...new Set(p.levels)].join(' – ')]);
  if(p.visibleRecipeCount!==p.recipeCount)values.push(['全部关联配方',p.recipeCount],['可展开配方',p.visibleRecipeCount]);
  if('maxRank' in p)values.push(['最高等级',p.maxRank]);
- if('baseDrain' in p)values.push(['基础容量字段',p.baseDrain]);
+ if('baseDrain' in p)values.push([p.baseDrain<0?'原表容量消耗':'基础消耗',p.baseDrain]);
  if('mastery' in p)values.push(['段位要求',p.mastery],['装备分类',({Pistols:'次要武器',LongGuns:'主要武器',Melee:'近战武器',SentinelWeapons:'守护武器',SpaceGuns:'曲翼枪械',SpaceMelee:'曲翼近战武器'})[p.category]||p.category]);
  const rows=values.map(([a,b])=>'<div><small>'+html(a)+'</small><strong>'+html(b)+'</strong></div>').join('');
  const files=[c.source,...(byProduct.has(c.game)||p.recipeCount?['ExportRecipes']:[])];
@@ -272,7 +272,7 @@ function show(animate=false){
  }
  let [,zh,en,ico]=row,k=tabs[mode],lead='',body='';
  if(mode===0){
-   const c=book.entries[current];k=c.type;en=c.en;lead=html(c.summary);body=(c.family?framePanel(c):'')+(c.tip?'<div class="official"><div>'+html(c.tip.title)+'</div><p>'+html(c.tip.text)+'　'+aLink(c.tip.url,'查看依据')+'</p></div>':'')+content(c);
+   const c=book.entries[current];k=c.type;en=c.en;lead=html(c.summary);body=(c.family?framePanel(c):'')+(c.tip?'<div class="official"><div>'+html(c.tip.title)+'</div><p>'+html(c.tip.text)+'　'+aLink(c.tip.url,c.tip.url.startsWith('https://content.warframe.com/PublicExport/')?'DE 英文导出 · JSON':'查看依据')+'</p></div>':'')+content(c);
    if(c.auto&&c.family&&c.family!==c.id)lead=html(book.entries[c.family].zh)+' 的制作部件。可切换蓝图查看对应获取途径。';
    if(c.auto)lead=lead.replace(/[0-9][0-9,]* (?:现金|小时|项材料|张配方|级|段)/g,v=>'<span class="together">'+v+'</span>');
    if(c.cycle)lead=lead.replace('第二组可撤离','<span class="together">第二组可撤离</span>').replace('第八组首次结算 C 轮','<strong>第八组首次结算 <span class="together">C 轮</span></strong>');

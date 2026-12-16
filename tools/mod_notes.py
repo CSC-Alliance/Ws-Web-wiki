@@ -52,6 +52,9 @@ SPECIAL = {
 # Reviewed local text for cases in which a missing qualifier changes the effect.
 # Keep the full two-language rank sequence pinned, including original order.
 RANKS = {
+    '/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarTimeLimitIncreaseModBeginner': (
+        '15ae2b6b53668006f7593db7756c9bbae6898affb3dc8418672dc0804ab5dca5',
+        [f'入侵时间延长 {seconds} 秒。' for seconds in (0.5, 1, 1.5, 2)]),
     '/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePrecepts/InfestedPredatorBuffSporesPrecept': (
         'a4ada2d0524dea8a74b24e27d7291c69d762449e786937ac09845bc2719fbcfc',
         [f'孢子云存在 10 秒。接触后毒素伤害提高 {bonus}%，持续 15 秒。'
@@ -121,16 +124,39 @@ def tip(game, rule, en, zh, patches):
     return dict(title=f'{owner} · 满级效果（{rank} 级）', text=text, url=url)
 
 
+def export_tip(game, rule, en, zh):
+    name, label, owner_en, owner, rank, text, fingerprint = rule
+    for row, expected, compat in ((en, name, owner_en), (zh, label, owner)):
+        require(row['uniqueName'] == game and row['name'] == expected and row['compatName'] == compat
+                and not row.get('codexSecret') and row['fusionLimit'] == rank
+                and len(row['levelStats']) == rank + 1, game)
+    stats = [row['levelStats'][rank]['stats'] for row in (en, zh)]
+    # Lock the reviewed wording together with its subject and both ordered source fields.
+    bundle = [game, *rule[:-1], stats]
+    require(digest(json.dumps(bundle, ensure_ascii=False, separators=(',', ':')).encode()) == fingerprint,
+            'review effect ' + game)
+    url = data('sources.lock.json')['ExportUpgrades_en.json']['url']
+    require(url.startswith('https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!'), game)
+    subtitle = f'满级效果（{rank} 级）' if rank else '固定效果'
+    return dict(title=f'{owner} · {subtitle}', text=text, url=url)
+
+
 def annotate(book, exports):
     plans = data('mod-notes.json')
+    direct = data('mod-effects.json')
+    require(not plans.keys() & direct.keys(), 'duplicate mod note')
     matches = {}
     for entry in book['entries'].values():
         key = entry.get('game')
-        if key in plans:
+        if key in plans or key in direct:
             require(entry.get('source') == 'ExportUpgrades' and key not in matches and 'tip' not in entry, key)
             matches[key] = entry
-    require(matches.keys() == plans.keys(), 'missing mod note card')
-    for key, rule in plans.items():
-        card = matches[key]
-        require([card['en'], card['zh']] == rule[:2] and card['attributes']['maxRank'] == rule[3], key)
-        card['tip'] = tip(key, rule, *exports[key], book['patches'])
+    require(matches.keys() == plans.keys() | direct.keys(), 'missing mod note card')
+    for key, card in matches.items():
+        rule = direct[key] if key in direct else plans[key]
+        rank = rule[4] if key in direct else rule[3]
+        require([card['en'], card['zh']] == rule[:2] and card['attributes']['maxRank'] == rank, key)
+        if key in direct:
+            card['tip'] = export_tip(key, rule, *exports[key])
+        else:
+            card['tip'] = tip(key, rule, *exports[key], book['patches'])

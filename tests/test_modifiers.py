@@ -81,6 +81,23 @@ class ModifierTests(unittest.TestCase):
         self.assertEqual(issue.details[0], ('基础伤害 · 每级', '15%', '165%'))
         self.assertTrue(compare(en, '每级提高 15% 暴击伤害，10 级时最高 165%。'))
 
+    def test_recoil_zoom_and_penetration(self):
+        en = ('Stabilizer is a rifle mod that reduces the recoil produced from firing a weapon '
+              'by 15% per rank for a maximum of 60% at Rank 3.')
+        good = '「稳定」是步枪 Mod，每级降低 15% 武器后坐力，3 级时最高降低 60%。'
+        self.assertIsNone(compare(en, good))
+        self.assertTrue(compare(en, good.replace('降低', '提高')))
+        self.assertTrue(compare(en, good.replace('后坐力', '变焦')))
+        self.assertTrue(compare(en, good.replace('最高降低', '最高提高')))
+        self.assertTrue(compare(en, good.replace('15%', '60%').replace('最高降低 60%', '最高降低 15%')))
+        en = ('Seeking Force is a mod that increases punch through of a shotgun starting at 0.4 meters, '
+              'with a maximum of 2.1 meters at rank 5.')
+        good = '「穿透力」是霰弹枪 Mod，初始增加 0.4 米穿透，5 级时最高增加 2.1 米。'
+        self.assertIsNone(compare(en, good))
+        for bad in [good.replace('米穿透', '米射程'), good.replace('米', '秒'), good.replace('增加', '减少'),
+                    '「穿透力」初始增加 2.1 米穿透，5 级时最高增加 0.4 米。']:
+            self.assertTrue(compare(en, bad))
+
     def test_caller_terms(self):
         self.db.execute('create table terms(id, en, zh)')
         self.db.execute("insert into terms values (1,'Affinity','经验值')")
