@@ -125,6 +125,38 @@ class Field(unittest.TestCase):
         self.assertEqual(q.resolve("Perita's Entomologist")['ids'], ['honoria-perita-entomologist'])
         self.assertNotIn('honoria-perita-entomologist', q.get('fornax-standing')['links'])
 
+    def test_cleaving_glaive_rank_five_tribute(self):
+        q=self.q
+        card=q.get('cleaving-glaive')
+        self.assertEqual(q.resolve('裂刃部落 5 级')['ids'], [card['id']])
+        steps=dict(card['reading']['steps'])
+        self.assertIn('4 级声望达到 99,000 后', steps['晋升 5 级'])
+        self.assertIn('六种珍稀标本各 1 份、75 份提纯拉沙利和 200,000 位元币', steps['晋升 5 级'])
+        self.assertIn('https://www.youtube.com/watch?v=Um56Kd0k1EA&t=8s', card['reading']['sources'])
+        specimens=('拉沙利鞘翅虫','食粪饕客','蜚蠊疾行者','螳螂女皇','顶级开膛手','拉沙利胡蜂')
+        for name in specimens:
+            self.assertIn(name, steps['这一档的标本'])
+            specimen,=q.resolve(name)['ids']
+            self.assertIn(specimen, card['links'])
+            self.assertIn(card['id'], q.get(specimen)['links'])
+        for query, identity in (
+            ('Catulast','catulast'),
+            ('佩里塔 阿耶精华','catulast'),
+            ('珍稀标本','perita-specimens'),
+            ('Bits','tau-bits'),
+        ):
+            self.assertEqual(q.resolve(query)['ids'], [identity])
+        oasis=q.get('world-seeder-oasis')
+        self.assertIn('完成佩里塔歼灭任务开放绿洲', dict(oasis['reading']['steps'])['怎么去'])
+        merchant=q.get('catulast')
+        self.assertIn('5、10、15 个', dict(merchant['reading']['steps'])['每周阿耶精华'])
+        self.assertEqual(
+            {q.get(key)['en'] for key in merchant['links'] if q.get(key)['type']=='赋能'},
+            {'Arcane Excision','Arcane Glacier','Arcane Rapport','Primary Darkshot'},
+        )
+        self.assertIn('honoria-perita-entomologist', merchant['links'])
+        self.assertIn('0a057f9edba6574e', q.get('tau-bits')['links'])
+
     def test_slots(self):
         q=self.q
         frames=[v for v in q.book['entries'].values() if 'skillSlots' in v]
@@ -263,9 +295,9 @@ class Field(unittest.TestCase):
 
     def test_perita_specimens(self):
         q=self.q
-        key,=q.resolve('裂刃部落声望')['ids']
+        key,=q.resolve('珍稀标本')['ids']
         self.assertEqual(key,'perita-specimens')
-        self.assertEqual(q.resolve('提纯拉沙利 换阿耶精华')['ids'],[key])
+        self.assertEqual(q.resolve('裂刃部落声望')['ids'],['cleaving-glaive'])
         self.assertEqual(q.resolve('提纯拉沙利')['ids'],['b24bb7558e8f056b'])
         self.assertEqual(q.resolve('石榴石 提纯拉沙利')['ids'],['garnet'])
         expected=[

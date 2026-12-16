@@ -191,6 +191,26 @@ try{
  await page.screenshot({path:output+'/honoria-mobile.png',fullPage:true});
  await page.setViewportSize({width:1440,height:900});
 
+ await page.locator('#q').fill('裂刃部落 5 级');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'裂刃部落',exact:true}).waitFor();
+ const tribute=await page.locator('#answer').innerText();
+ assert.match(tribute,/4 级声望达到 99,000.*六种珍稀标本各 1 份、75 份提纯拉沙利和 200,000 位元币/);
+ assert.match(tribute,/拉沙利鞘翅虫.*拉沙利胡蜂/);
+ assert.match(tribute,/完成《Tau》及佩里塔歼灭/);
+ await page.screenshot({path:output+'/cleaving-glaive-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.getByRole('link',{name:'卡图拉斯特',exact:true}).click();
+ await page.getByRole('heading',{name:'卡图拉斯特',exact:true}).waitFor();
+ assert.match(await page.locator('#answer').innerText(),/5、10、15 个/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.screenshot({path:output+'/catulast-mobile.png',fullPage:true});
+ await page.getByRole('link',{name:'佩里塔昆虫学家',exact:true}).click();
+ await page.getByRole('heading',{name:'佩里塔昆虫学家',exact:true}).waitFor();
+ await page.goBack();
+ await page.getByRole('heading',{name:'卡图拉斯特',exact:true}).waitFor();
+ await page.setViewportSize({width:1440,height:900});
+
  await page.goto(base+'#entry/frame-atlas?filter=dojo');
  await page.locator('#answer a[aria-current]').filter({hasText:'道场整套'}).waitFor();
  assert.equal(await page.locator('#answer a[href="#entry/loki"]').count(),0);
@@ -408,7 +428,7 @@ try{
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
    openSessionOfflineRecovery:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
-   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,shieldGating:true,ascension:true,
+   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,cleavingGlaiveTribute:true,shieldGating:true,ascension:true,
    outpostPools:true,
    foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};

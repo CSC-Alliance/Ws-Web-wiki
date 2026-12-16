@@ -62,7 +62,7 @@
     "steps": [
       ["声望来源", "可在佩里塔任务中收集珍稀标本，回世界播种器绿洲交给卡图拉斯特来增加裂刃部落声望。"]
     ],
-    "links": ["honoria", "perita-specimens"]
+    "links": ["honoria", "catulast", "perita-specimens"]
   },
   {
     "id": "honoria-seven-crimes",

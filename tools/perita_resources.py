@@ -11,6 +11,7 @@ HOTFIX='https://www.warframe.com/en/patch-notes/pc/45-0-3'
 DE='https://www.warframe.com/droptables'
 BASE='/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallion'
 GUIDE='perita-specimens'
+RANK_VIDEO='https://www.youtube.com/watch?v=Um56Kd0k1EA&t=8s'
 SPECIMENS=(
     ('A','Coleoptera Lashalus','拉沙利鞘翅虫',500),
     ('B','Coprophage Feaster','食粪饕客',1000),
@@ -90,5 +91,65 @@ def cards(db,entries):
             ['其他敌人','英文更新公告也提到污沼派重骑兵可掉落标本。当前 DE 表未列该敌人的标本品种和概率。'],
             ['声望兑换',TURN_IN],
             ['阿耶精华','卡图拉斯特另用提纯拉沙利兑换每周组合包，三档分别含 5、10 和 15 个阿耶精华。所需提纯拉沙利以当期兑换界面为准。'],
-        ])),['珍稀标本','稀有标本','裂刃部落声望','裂刃部落怎么升级','卡图拉斯特',
-             'Rare Specimens','Cleaving Glaive Standing','Catulast','佩里塔 阿耶精华','提纯拉沙利 换阿耶精华']
+        ])),['珍稀标本','稀有标本','Rare Specimens']
+
+
+def standing_cards(entries,register,bridge):
+    sources=[UPDATE_ZH,UPDATE]
+    syndicate='cleaving-glaive'
+    oasis='world-seeder-oasis'
+    catulast='catulast'
+    chief='chief-neressh'
+    bits='tau-bits'
+    lashali='b24bb7558e8f056b'
+    specimens=[digest((BASE+variant).encode())[:16] for variant,_,_,_ in SPECIMENS]
+    require(all(entries[key]['zh']==stem[2] for key,stem in zip(specimens,SPECIMENS,strict=True)),
+            'Cleaving Glaive tribute specimen identity')
+    require(entries[lashali]['zh']=='提纯拉沙利','Cleaving Glaive tribute lashali identity')
+    register(syndicate,dict(zh='裂刃部落',en='Cleaving Glaive',type='集团',
+        summary='完成《Tau》及佩里塔歼灭，即可前往世界播种器绿洲。向卡图拉斯特交珍稀标本换声望，再找奈雷诗酋长晋升。',
+        reading=dict(sources=[*sources,RANK_VIDEO],steps=[
+            ['获取声望','六种标本每份可换 500 至 5,000 声望。要晋升时，先留下该等级所需的标本。'],
+            ['晋升 5 级','4 级声望达到 99,000 后，向奈雷诗酋长交付六种珍稀标本各 1 份、75 份提纯拉沙利和 200,000 位元币，晋升为「裂刃部落之友」。'],
+            ['这一档的标本','、'.join(entries[key]['zh'] for key in specimens)+'。可打开下方单个标本查看获取途径。'],
+            ['晋升后','可向奈雷诗酋长领取本次晋升的可选奖励，另可查看两名商人的新商品。'],
+        ])),['裂刃部落声望','裂刃部落怎么升级','Cleaving Glaive Standing','Glaive-Friend',
+              '裂刃部落之友','裂刃部落 5 级','佩里塔 集团'])
+    register(oasis,dict(zh='世界播种器绿洲',en='World-Seeder Oasis',type='地图',
+        summary='世界播种器绿洲是佩里塔的枢纽。可在这里找卡图拉斯特交标本或兑换，也可向奈雷诗酋长晋升。',
+        reading=dict(sources=sources,steps=[
+            ['怎么去','先完成《Tau》解锁佩里塔，再完成佩里塔歼灭任务开放绿洲。解锁后可走佩里塔星图，也可从行动基地的集团终端前往。'],
+            ['两位商人','找卡图拉斯特交付标本或兑换赋能等商品，找奈雷诗酋长查看集团进度和服饰。'],
+        ])),['World Seeder Oasis','佩里塔枢纽','佩里塔绿洲'])
+    register(catulast,dict(zh='卡图拉斯特',en='Catulast',type='商人',
+        summary='在佩里塔的世界播种器绿洲。可以交付珍稀标本换裂刃部落声望，或兑换赋能、遗物和称号。',
+        reading=dict(sources=sources,steps=[
+            ['标本','向他交付六种珍稀标本可获声望。保留晋升需要的标本，再兑换其余份数。'],
+            ['声望商品','可用裂刃部落声望兑换佩里塔赋能、Prime 传奇遗物及「佩里塔昆虫学家」。商品随集团等级解锁。'],
+            ['每周阿耶精华','另用提纯拉沙利兑换阿耶精华。官方公告列出 5、10、15 个的三种组合包。'],
+        ])),['卡图拉斯特商店','Catulast Shop','佩里塔 阿耶精华','提纯拉沙利 换阿耶精华'])
+    register(chief,dict(zh='奈雷诗酋长',en='Chief Neressh',type='商人',
+        summary='在世界播种器绿洲管理裂刃部落晋升，也提供外观、装饰与 Captura 场景。',
+        reading=dict(sources=[*sources,RANK_VIDEO],steps=[
+            ['集团晋升','攒满当前等级的声望后，在酋长处提交所需贡品。五级贡品与所需标本见裂刃部落词条。'],
+            ['五级奖励画面','晋升录像展示达扎纳曲翼枪械外观与达扎纳战刃外观二选一。'],
+        ])),['奈雷诗','Neressh','Chief Neressh Shop','佩里塔 晋升'])
+    register(bits,dict(zh='位元币',en='Bits',type='机制',
+        summary='位元币是在熔城和佩里塔显示的现金名称，共用同一余额。熔城的筹码和裂刃部落的声望各有独立用途。',
+        reading=dict(sources=sources,steps=[
+            ['在哪里显示','进入熔城或佩里塔时，现金余额以位元币显示。'],
+            ['在哪里用','位元币用于需要现金的 Tau 支出，例如向奈雷诗酋长交付裂刃部落晋升贡品。'],
+        ])),['Tau Bits','位元币是什么','现金 位元币'])
+
+    arcane_names={'Arcane Excision','Arcane Glacier','Arcane Rapport','Primary Darkshot'}
+    arcanes=[key for key,card in entries.items() if card.get('en') in arcane_names and card['type']=='赋能']
+    require({entries[key]['en'] for key in arcanes}==arcane_names,'Catulast official arcane names')
+    for source,targets in (
+        (syndicate,[GUIDE,*specimens,lashali,chief,bits]),
+        (oasis,['perita',catulast,chief,syndicate]),
+        (catulast,[GUIDE,syndicate,lashali,*arcanes]),
+        (bits,['perita','fornax','0a057f9edba6574e']),
+    ):
+        for target in targets:
+            bridge(source,target)
+            bridge(target,source)
