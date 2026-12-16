@@ -121,6 +121,10 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 [更新 34](https://www.warframe.com/en/patch-notes/pc/34-0-0)首次公布同伴连结系列。当前路线以固定 [Vendors-data](https://wiki.warframe.com/w/Module:Vendors/data) 的价格、等级、数量和商人关联校验，三家货单分别为希图斯 5 张、福尔图娜 5 张、殁世幽都 4 张。多种连结在首发 PC 公告列入殁世幽都，固定货单与[对应词条](https://wiki.warframe.com/w/Manifold_Bond)均列希图斯。空中连结对照原公告和现版卡，35% 是冰冻异常触发几率。坚韧连结现版双语卡面是最终倍率加 1.2×，首发公告记载的数值仅供查旧版本。未逐条实机购买。莱卡对双影连结的装备兼容及与其他同伴的叠加行为仍待现版配装复验。
 
+## 冰封羁绊
+
+[DE PC 44.1.0](https://www.warframe.com/en/patch-notes/pc/44-1-0) 和对应简中公告用于核对青春峰顶的入口、冰珠铃、通关保底及两种钥匙。投票规则按 [44.1.1](https://www.warframe.com/en/patch-notes/pc/44-1-1)。裂罅熔接器以双语 ExportResources 游戏 ID 对照，入场时不把可选支线当作保底条件。按 [DE 官方掉落表](https://www.warframe.com/droptables) 分别绑定 `The Icebind: Crested Frozen Chests` 和 `The Icebind: Frozen Chests`。每个原表入口 16 行，A 栏是额外奖励，B 栏是赤毒，保留字段和行号以供回查。保底熔接器另写在完成条件，既不并入宝箱抽取池，也不借用表内两栏添加轮次条件。裂罅转换器的中央宝箱概率直接复用同一奖励行。Palladino 与研究 Dante 的兑换价锁定商人模块，Palladino 的每周限额由 DE 42 公告确认；夜灵捕获奖励取英文 Wiki 证据。
+
 ## 裂罅倾向性与弹药效率
 
 当前条目以 [PC 44.1.3](https://www.warframe.com/en/patch-notes/pc/44-1-3) 为准：武器各自的裂罅倾向性已取消，旧系统 1.2 仅用于说明统一倍率。循环时的属性锁定与裂罅熔接分别追溯 [PC 44.0.0](https://www.warframe.com/en/patch-notes/pc/44-0-0) 和 [PC 44.1.0](https://www.warframe.com/en/patch-notes/pc/44-1-0)。效率类加成上限为 75%，明确授予无限弹药的增益仍按自身条件处理。历史卡面或模板有 100% 以上的效率字段时保留其版本语境，核对是否改为无限弹药或下调，避免把历史字符串当当前上限。

@@ -417,6 +417,9 @@ def extend(book,db,load,lock,labels):
             bridge(guide,target)
             bridge(target,guide)
 
+    from icebind import extend as extend_icebind
+    extend_icebind(db,entries,load,register,bridge)
+
     acid='2ae77ea734588cda'
     detonation_mods={
         acid:'Acid Shells',

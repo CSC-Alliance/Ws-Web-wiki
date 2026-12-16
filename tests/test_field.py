@@ -421,6 +421,51 @@ class Field(unittest.TestCase):
         self.assertIn('单个目标由传染连结获得的异常层数总上限为 100 层',contagious['tip']['text'])
         self.assertIn('每跳伤害的 50%',dict(contagious['reading']['steps'])['层数与伤害'])
 
+    def test_icebind_separates_completion_reward_and_both_chests(self):
+        q=self.q
+        for term,key in [('冰珠铃','icebind'),('Icebind','icebind'),
+                         ('裂罅熔接器哪里刷','cbca7dca558b50b5'),
+                         ('凝寒冰冠钥匙','icebind-crested-chest'),('Frozen Chests','icebind-frozen-chest')]:
+            self.assertEqual(q.resolve(term)['ids'],[key])
+        splicer=q.get('cbca7dca558b50b5')
+        self.assertEqual(splicer['game'],'/Lotus/Types/Items/MiscItems/RivenSplicer')
+        self.assertIn('每局保底 1 个',splicer['summary'])
+        self.assertNotIn('drops',splicer['reading'])
+        guide=q.get('icebind')
+        self.assertIn('每周刷新 3 颗，最多可持有 6 颗',dict(guide['reading']['steps'])['领铃与入场'])
+        self.assertIn('整局失败',dict(guide['reading']['steps'])['支线与钥匙'])
+        self.assertIn('icebind',q.get('riven-mods')['links'])
+        seen=set()
+        for card,amounts,forma in [
+            ('icebind-crested-chest',[(7500,'69.00'),(17500,'30.00'),(100000,'1.00')],('Forma Bundle','10.00')),
+            ('icebind-frozen-chest',[(1750,'65.00'),(3500,'30.00'),(7500,'5.00')],('Forma','16.88')),
+        ]:
+            reading=q.get(card)['reading']
+            self.assertIn('无需在任务里打到',dict(reading['steps'])['原表 A／B 栏'])
+            rows=reading['drops']
+            positions={(r['block'],r['pos']) for r in rows}
+            self.assertEqual(len(positions),16)
+            self.assertFalse(seen & positions)
+            seen.update(positions)
+            self.assertTrue(all(r['section']=='Dynamic Location Rewards' and r['gate'] is None for r in rows))
+            self.assertEqual([(r['quantity'],r['percent']) for r in rows if r['stage']=='Rotation B'],amounts)
+            rewards={(r['reward'],r['percent']) for r in rows if r['stage']=='Rotation A'}
+            self.assertEqual(len(rewards),13)
+            self.assertIn(forma,rewards)
+            self.assertNotIn('Riven Splicer',{r['reward'] for r in rows})
+        self.assertIn('icebind-crested-chest',q.get('f69169dd3517217c')['links'])
+        self.assertNotIn('icebind-frozen-chest',q.get('f69169dd3517217c')['links'])
+        transmuter,=q.resolve('裂罅转换器哪里刷')['ids']
+        self.assertEqual(transmuter,'21254e850f779622')
+        card=q.get(transmuter)
+        price=dict(card['reading']['steps'])
+        self.assertIn('10 个裂罅碎块，每周限购 3 个',price['钢铁守望'])
+        self.assertIn('180 个承载体毛细血管',price['解剖圣所'])
+        self.assertIn('捕获夜灵水力使可获得 2 个',price['夜灵平野'])
+        draw,=card['reading']['drops']
+        self.assertEqual((draw['origin'],draw['percent']),('The Icebind: Crested Frozen Chests','5.00'))
+        self.assertIn(splicer['id'],card['links'])
+
     def test_riven_and_ammo_efficiency_keep_the_current_patch_scopes(self):
         q=self.q
         riven=q.get('riven-mods')

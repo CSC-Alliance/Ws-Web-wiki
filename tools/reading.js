@@ -175,7 +175,8 @@ function readingCard(c){
  const verified=drops?.length?[
   ['任务结算',drops.filter(r=>r.section==='Missions')],
   ['熔城赏金',drops.filter(r=>r.section==='Tau Fornax Bounty Rewards')],
-  ['敌人掉落',drops.filter(r=>!['Missions','Tau Fornax Bounty Rewards'].includes(r.section))]
+  ['动态地点奖励',drops.filter(r=>r.section==='Dynamic Location Rewards')],
+  ['敌人掉落',drops.filter(r=>!['Missions','Tau Fornax Bounty Rewards','Dynamic Location Rewards'].includes(r.section))]
  ].filter(([,rows])=>rows.length).map(([label,rows])=>
   '<section class="part"><div class="origin-header"><span>'+label+'</span><span>原表概率</span></div>'+rewardRows(rows)+'</section>'
  ).join(''):'';
