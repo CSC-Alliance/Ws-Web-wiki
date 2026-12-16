@@ -40,8 +40,8 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  await p.click('#reopen');
  await p.waitForFunction(()=>!busy&&current.status==='open'&&current.seq>0);
  await p.fill('#edit','仅供本地隔离测试 999%');await p.fill('#reason','隔离测试');await p.check('#confirm');
- await p.click('#approve');await p.waitForFunction(()=>!busy&&document.querySelector('#message').textContent.includes('未保存'));
- await p.fill('#edit','仅供本地隔离测试 100%');
+ await p.click('#approve');await p.waitForFunction(()=>!busy&&document.querySelector('#correction').textContent.includes('未保存'));
+ await p.fill('#edit','多层 Tau 异常状态可使后续攻击的触发几率最高提高 100%。');
  assert.equal(await p.isChecked('#confirm'),false);
  await p.check('#confirm');await p.click('#approve');
  await p.waitForFunction(()=>!busy&&current.status==='approved');
@@ -53,6 +53,75 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  await p.click('#usePattern');
  assert.equal(await p.isChecked('#confirm'),false);
  assert.equal(await p.locator('#edit').inputValue(),await p.evaluate(()=>current.memory.candidate[1]));
+ await p.close({runBeforeUnload:false});
+ const fs=require('node:fs/promises');
+ const folder='.local/desk-review';
+ await fs.mkdir(folder,{recursive:true});
+ const checks=[];
+ for(const width of [1440,390,320,844]){
+  const view=await browser.newPage({viewport:{width,height:width===1440?1000:width===844?390:844},
+    isMobile:width<900,hasTouch:width<900,reducedMotion:width===320?'reduce':'no-preference'});
+  view.setDefaultTimeout(12000);
+  await view.goto(url);
+  await view.click('[data-t=core]');
+  const findSource=async()=>{
+   await view.fill('#q','100% Ammo Efficiency and have their damage');
+   await view.press('#q','Enter');
+   await view.waitForFunction(()=>current?.title==='Void Fissure'&&current.en.includes('100% Ammo Efficiency'));
+   assert.equal(await view.evaluate(()=>current.contexts[0].rev),2759896);
+  };
+  await findSource();
+  if(width===320||width===844)await view.click('#theme');
+  const stamp=await view.evaluate(()=>current.stamp);
+  const read=async()=>await (await view.request.get(url+'queue?stamp='+stamp)).json();
+  const before=await read();
+  const submit=async edit=>{
+   await view.fill('#edit',edit);
+   await view.fill('#reason','固定历史修订核对，隔离验收');
+   await view.check('#confirm');
+   const reply=view.waitForResponse(r=>r.url()===url+'queue'&&r.request().method()==='POST');
+   await view.click('#approve');
+   const response=await reply;
+   await view.waitForFunction(()=>!busy);
+   return response;
+  };
+  const shot=async state=>{
+   await view.evaluate(()=>document.fonts.ready);
+   assert.ok(await view.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await view.locator('#detail').screenshot({path:folder+'/binding-'+state+'-'+width+'.png',animations:'disabled'});
+  };
+  const wrong='主要和次要武器获得 25% 弹药效率，伤害提高 100%。';
+  const correct='主要和次要武器获得 100% 弹药效率，伤害提高 25%。';
+  const rejected=await submit(wrong);
+  assert.equal(rejected.status(),422);
+  assert.deepEqual((await rejected.json()).details,[['弹药效率','100%','25%'],['伤害','25%','100%']]);
+  const after=await read();
+  assert.deepEqual(after.history,before.history);
+  assert.equal(after.seq,before.seq);
+  assert.equal(await view.inputValue('#edit'),wrong);
+  assert.equal(await view.isChecked('#confirm'),false);
+  await view.locator('#correction').waitFor();
+  assert.equal(await view.textContent('#editState'),'未保存');
+  await shot('rejected');
+  const good=await submit(correct);
+  assert.equal(good.status(),200);
+  await view.reload();
+  await view.click('[data-t=core]');
+  await findSource();
+  assert.equal(await view.inputValue('#edit'),correct);
+  const saved=await read();
+  assert.equal(saved.status,'approved');
+  assert.equal(await view.textContent('#editState'),'已校订');
+  assert.equal(await view.locator('.review-risk').count(),0);
+  assert.equal(saved.history.length,before.history.length+1);
+  assert.equal(saved.edit,correct);
+  await shot('saved');
+  checks.push({width,stamp,rev:2759896,rejected:rejected.status(),saved:good.status(),
+    before:before.seq,afterRejection:after.seq,afterReload:saved.seq});
+  await view.close();
+ }
+ await fs.writeFile(folder+'/binding-browser.json',JSON.stringify(checks,null,2));
+ console.log(checks);
  console.log('Isolated write/read, 24 rows, reopen, numeric guard, stale and origin rejection passed.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

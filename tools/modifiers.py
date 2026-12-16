@@ -1,0 +1,218 @@
+"""Bilingual modifier checks for local translation and editorial review.
+
+Only bind a value when its clause identifies the attribute unambiguously.
+The English text and all expected values come from the stored source.
+"""
+from collections import Counter
+from dataclasses import dataclass
+from functools import lru_cache
+import re
+import unicodedata
+
+
+# The first Chinese name is used in the correction prompt. Longer aliases win.
+ATTRIBUTES = (
+    ("ammo efficiency", "弹药效率"),
+    ("ammo maximum", "弹药上限", "最大弹药量"),
+    ("magazine capacity", "弹匣容量", "弹夹容量"),
+    ("critical chance", "暴击几率", "暴击率", "暴击概率"),
+    ("critical damage", "暴击伤害", "暴伤"),
+    ("status chance", "触发几率", "触发率", "触发概率"),
+    ("status duration", "触发持续时间", "异常状态持续时间"),
+    ("base damage", "基础伤害"),
+    ("damage reduction", "伤害减免", "减伤"),
+    ("damage resistance", "伤害抗性"),
+    ("damage", "伤害"),
+    ("multishot", "多重射击"),
+    ("fire rate", "射速"),
+    ("reload speed", "装填速度", "换弹速度"),
+    ("attack speed", "攻击速度", "攻速"),
+    ("ability strength", "技能强度"),
+    ("ability efficiency", "技能效率"),
+    ("ability range", "技能范围"),
+    ("ability duration", "技能持续时间"),
+    ("casting speed", "施放速度", "施法速度", "技能施放速度"),
+    ("sprint speed", "冲刺速度"),
+    ("movement speed", "移动速度"),
+    ("health", "生命值", "生命"),
+    ("armor", "护甲"),
+    ("shields", "护盾", "护盾值"),
+    ("max shields", "最大护盾", "最大护盾值"),
+    ("base shields", "基础护盾", "基础护盾值"),
+    ("energy capacity", "能量容量", "能量上限", "最大能量"),
+    ("energy", "能量"),
+    ("duration", "持续时间"),
+    ("range", "范围"),
+    ("affinity range", "经验共享范围"),
+    ("radius", "半径"),
+    ("cooldown", "冷却时间", "冷却"),
+    ("punch through", "穿透"),
+    ("projectile speed", "弹道速度", "投射物速度"),
+    ("resource drop chance", "资源掉落几率", "资源掉落率"),
+    ("mod drop chance", "mod 掉落几率", "mod掉落几率", "mod 掉落率"),
+)
+DISPLAY = {key: name for key, name, *_ in ATTRIBUTES}
+VALUE = re.compile(r'[+-]?(?:[0-9]+(?:[.,][0-9]+)*|\.[0-9]+)%?')
+BREAK = re.compile(r'(?<!\d)[,.]|[,.](?!\d)|[;。！!、\n]|\b(?:and|while|but|whereas)\b|以及|并且|同时|和|与|及|并|且|而')
+LOWER = re.compile(r'\b(?:decreas\w*|reduc\w*|lose|loses|lost|lower\w*)\b|降低|下降|减少|损失|削减')
+UPPER = re.compile(r'\b(?:increas\w*|gain\w*|raise\w*|boost\w*)\b|提高|增加|提升|获得|加成|上升')
+UNITS = (
+    ('秒', re.compile(r'\s*(?:seconds?\b|s\b|秒)', re.ASCII)),
+    ('米', re.compile(r'\s*(?:meters?\b|m\b|米)', re.ASCII)),
+    ('分钟', re.compile(r'\s*(?:minutes?\b|min\b|分钟)', re.ASCII)),
+    ('倍', re.compile(r'\s*(?:x\b|×|倍)', re.ASCII)),
+)
+
+
+def normalize(text):
+    text = unicodedata.normalize('NFKC', text).casefold().replace('−', '-')
+    text = re.sub(r'(?<=\d)\s+%', '%', text)
+    return re.sub(r'([+-])[ \t]+(?=\d)', r'\1', text)
+
+
+@lru_cache(maxsize=32)
+def vocabulary(extra, lang):
+    names = {}
+    for key, *aliases in ATTRIBUTES:
+        for name in aliases if lang == 'zh' else [key]:
+            names[name] = key
+    if lang == 'en':
+        names['shield'] = 'shields'
+        names['ammunition efficiency'] = 'ammo efficiency'
+        names['critical multiplier'] = 'critical damage'
+        names['maximum energy reserve'] = 'energy capacity'
+        names['energy max'] = 'energy capacity'
+    else:
+        names['暴击倍率'] = 'critical damage'
+    for en, zh in extra:
+        if en and zh:
+            names.setdefault(normalize(zh if lang == 'zh' else en), normalize(en))
+    # Limit single-letter labels to explicit formula variables followed by numbers.
+    words = '|'.join(re.escape(name) for name in sorted(names, key=len, reverse=True))
+    if lang == 'en':
+        words = rf'(?<![a-z])(?:{words})(?![a-z])'
+    return names, re.compile(rf'{words}|(?<![a-z0-9])[a-z](?=\s*(?:[:=]|[+-]\s*\d))', re.ASCII)
+
+
+@dataclass(frozen=True)
+class Binding:
+    label: str
+    amount: str
+    direction: int
+
+
+def unit_for(text, value):
+    return next((unit for unit, rule in UNITS if rule.match(text, value.end())), '')
+
+
+def ranked(text, lang, extra):
+    """Recognize one modifier with an increment, a maximum and its rank."""
+    names, pattern = vocabulary(extra, lang)
+    labels = [names.get(m[0], m[0]) for m in pattern.finditer(text)]
+    if len(labels) != 1 or labels[0] not in DISPLAY:
+        return None
+    if lang == 'en':
+        roles = (r'([+-]?\d+(?:\.\d+)?%) per rank', r'maximum of ([+-]?\d+(?:\.\d+)?%)',
+                 r'at rank (\d+)\b')
+    else:
+        roles = (r'每级[^,。;0-9+-]*([+-]?\d+(?:\.\d+)?\s*%)', r'(?:最高|上限)[^,。;0-9+-]*([+-]?\d+(?:\.\d+)?%)',
+                 r'(?<!\d)(\d+)\s*级')
+    amounts = [re.findall(role, text) for role in roles]
+    if any(len(matches) != 1 for matches in amounts):
+        return None
+    if Counter(values[0] for values in amounts) != Counter(VALUE.findall(text)):
+        return None
+    key = labels[0]
+    direction = -1 if LOWER.search(text) else int(bool(UPPER.search(text)))
+    return {(key, role): Binding(DISPLAY[key] + ' · ' + role, value, direction)
+            for role, (value,) in zip(('每级', '上限', '等级'), amounts)}
+
+
+def parse(text, lang, extra):
+    if ('per rank' if lang == 'en' else '每级') in text:
+        parsed = ranked(text, lang, extra)
+        if parsed:
+            return parsed
+    names, pattern = vocabulary(extra, lang)
+    found = {}
+    previous = None
+    for clause in BREAK.split(text):
+        duration = re.search(r'(?:\bfor\s+|持续\s*|在\s*(?=\d+(?:\.\d+)?\s*秒内))(\d+(?:\.\d+)?)\s*(?:seconds?\b|s\b|秒)', clause, re.ASCII)
+        if duration:
+            clause = clause[:duration.start()] + clause[duration.end():]
+        values = list(VALUE.finditer(clause))
+        labels = [names.get(m[0], m[0]) for m in pattern.finditer(clause)]
+        if duration:
+            parent = labels[0] if labels else previous
+            if not parent or (parent, 'time') in found:
+                return None
+            time_label = DISPLAY.get(parent, parent.upper()) + ' · 持续时间'
+            found[parent, 'time'] = Binding(time_label, duration[1] + '秒', 0)
+        if not values and not labels:
+            continue
+        if len(labels) != 1 or labels[0] in found:
+            return None
+        key = labels[0]
+        previous = key
+        label = DISPLAY.get(key, key.upper())
+        if len(values) == 2 and all(v[0].endswith('%') for v in values):
+            # A range has ordered endpoints. A change, a threshold and its cap do not.
+            middle = clause[values[0].end():values[1].start()].strip()
+            if middle not in ('to', '至', '到', '–', '~'):
+                return None
+            amount = ' → '.join(v[0] for v in values)
+        elif len(values) == 1:
+            v = values[0]
+            amount = v[0] + unit_for(clause, v)
+        else:
+            return None
+        direction = -1 if LOWER.search(clause) else int(bool(UPPER.search(clause)))
+        found[key] = Binding(label, amount, direction)
+    return found
+
+
+@dataclass(frozen=True)
+class Issue:
+    code: str
+    details: tuple = ()
+
+
+def compare(en, zh, extra=()):
+    """Flag unresolved multi-stat clauses instead of guessing at their alignment."""
+    source, target = normalize(en), normalize(zh)
+    values = VALUE.findall(source)
+    if Counter(values) != Counter(VALUE.findall(target)):
+        return Issue('numbers')
+    if not values:
+        return None
+    if len(values) == 1:
+        # A single percentage can still migrate to a different named stat.
+        if '%' not in source:
+            return None
+        labels = vocabulary(extra, 'en')[1].findall(source)
+        if len(labels) != 1:
+            return None
+        # A single effect may have a comma before its limit in translation.
+        source = BREAK.sub(' ', source)
+        target = BREAK.sub(' ', target)
+    elif source.count('%') < 2 and len(re.findall(r'(?<!\d)[+-]\d', source)) < 2:
+        # Prices, dates, ranks and item IDs often use several numbers without stats.
+        terms = vocabulary(extra, 'en')[1].findall(source)
+        if not terms or (len(terms) == 1 and '%' not in source and
+                         not any(unit_for(source, v) for v in VALUE.finditer(source))):
+            return None
+    left = parse(source, 'en', extra)
+    right = parse(target, 'zh', extra)
+    if not left or not right:
+        return Issue('ambiguous')
+    differences = []
+    for key, original in left.items():
+        other = right.get(key)
+        if not other or original.amount != other.amount:
+            differences.append((original.label, original.amount, other.amount if other else '缺少对应项'))
+        elif original.direction * other.direction < 0:
+            differences.append((original.label, '提高' if original.direction > 0 else '降低',
+                                '提高' if other.direction > 0 else '降低'))
+    if differences:
+        return Issue('mismatch', tuple(differences))
+    return None

@@ -4,6 +4,7 @@ import json
 import re
 import unicodedata
 from collections import Counter
+from modifiers import compare
 
 def normalize(s):
     return ''.join(unicodedata.normalize('NFKC',s).casefold().split()).rstrip('?')
@@ -70,32 +71,15 @@ def check_translation(db, en, zh, ids):
 
 
 def check_attributes(db, en, zh, ids):
-    """Compare modifier/quantity pairs. Unknown multi-stat syntax needs a human."""
-    number = re.compile(r'(?<![\w.])([+-]?\d+(?:\.\d+)?%)', re.ASCII)
-    phrases = [('critical chance','暴击几率'),('damage','伤害'),('critical damage','暴击伤害'),
-               ('status chance','触发几率'),('multishot','多重射击'),('fire rate','射速')]
+    terms = []
     for key in ids:
-        row = db.execute('select en,zh from terms where id=?',(key,)).fetchone()
+        row = db.execute('select en,zh from terms where id=?', (key,)).fetchone()
         if row:
-            phrases.append(row)
-    def pairs(text, lang):
-        text = unicodedata.normalize('NFKC', text).casefold()
-        result = []
-        for clause in re.split(r'[,;，。；、\n]|\band\b|以及',text):
-            values = number.findall(clause)
-            if not values:
-                continue
-            tags = sorted((len(p[lang]),p[0]) for p in phrases if p[lang].casefold() in clause)
-            label = re.search(r'(?<![a-z])[a-z](?![a-z])',clause)
-            subject = tags[-1][1] if tags else label[0] if label else None
-            result.extend((subject, v) for v in values)
-        return result
-    left,right = pairs(en,0),pairs(zh,1)
-    if max(len(left),len(right))<2:
-        return []
-    if any(k is None for k,v in left+right) or len({k for k,v in left})!=len(left):
-        return ['multi-stat manual review']
-    return [] if Counter(left)==Counter(right) else ['attribute/value mismatch']
+            terms.append(tuple(row))
+    issue = compare(en, zh, tuple(terms))
+    if not issue or issue.code == 'numbers':
+        return []  # The caller already validates numbers and placeholders.
+    return ['multi-stat manual review' if issue.code == 'ambiguous' else 'attribute/value mismatch']
 
 
 def draft(db, record):

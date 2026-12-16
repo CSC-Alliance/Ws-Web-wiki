@@ -6,8 +6,8 @@ from contextlib import closing
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qsl
-from concordance import suggest
-from desk import connect,listing,change,INBOX,LOG
+from concordance import suggest, risk
+from desk import connect,listing,change,ModifierError,INBOX,LOG
 
 class Editor(BaseHTTPRequestHandler):
     def log_message(self,*args):
@@ -49,6 +49,10 @@ class Editor(BaseHTTPRequestHandler):
                     result=listing(db,dict(parse_qsl(u.query,max_num_fields=9)))
                     if 'stamp' in result:
                         result['memory']=suggest(db,result)
+                        if result['status'] == 'approved':
+                            result['memory']['checks'] = risk(result['en'], result['edit'])
+        except ModifierError as e:
+            return self.respond(422, dict(error='modifier', code=e.issue.code, details=e.issue.details))
         except (sqlite3.Error,ValueError,KeyError,TypeError,AttributeError) as e:
             return self.respond(409,{'error':str(e) if str(e) in ('stale','audit') else 'invalid'})
         self.respond(200,result)

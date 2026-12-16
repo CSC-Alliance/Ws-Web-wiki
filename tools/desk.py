@@ -10,6 +10,7 @@ from passages import STORE, digest
 from revise import VERSION, TARGET, JUNK, PAT, WORDS
 from translate import NUM, OUTPUT, VER
 from wiki import LOCAL, data, require
+from modifiers import compare
 
 INBOX=LOCAL/'inbox.sqlite'
 LOG=LOCAL/'decisions.sqlite'
@@ -143,7 +144,7 @@ def listing(db,params):
         if params.get(field):
             sql+=' and '+field+'=?'
             args.append(params[field])
-    if params.get('flag') in ('alerts','patterns'):
+    if params.get('flag') in ('alerts','patterns','modifiers'):
         from concordance import selection
         sql+=' and stamp in (select value from json_each(?))'
         args.append(selection(params['flag']))
@@ -163,6 +164,12 @@ def listing(db,params):
     return dict(total=count,rows=[dict(r) for r in rows],stats=dict(db.execute('select status,count(*) from jobs group by status')))
 
 
+class ModifierError(ValueError):
+    def __init__(self, issue):
+        super().__init__('check')
+        self.issue = issue
+
+
 def change(db,body):
     rows=body['rows']
     status=body['status']
@@ -178,11 +185,15 @@ def change(db,body):
                 raise ValueError('stale')
             edit=body.get('edit','').strip() if status=='approved' else ''
             if status=='approved' and (not edit or len(edit)>1600 or not re.search('[一-龥]',edit)
-                or old['flags']=='markup' or sorted(NUM.findall(old['en']))!=sorted(NUM.findall(edit))
+                or old['flags']=='markup'
                 or old['places']!=1 and body.get('positions')!=[list(v) for v in db.execute(
                     'select id,rev,part,line from context where key=? order by title!=?,id,part,line',(old['key'],old['title']))]
                 or body.get('checked') is not True):
                 raise ValueError('check')
+            if status == 'approved':
+                issue = compare(old['en'], edit)
+                if issue:
+                    raise ModifierError(issue)
             db.execute('insert into history(stamp,status,edit,reason) values(?,?,?,?)',(old['stamp'],status,edit,reason))
     return dict(saved=len(rows))
 

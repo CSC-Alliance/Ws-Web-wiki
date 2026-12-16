@@ -6,8 +6,9 @@ import json
 import re
 from collections import Counter
 from contextlib import closing
-from desk import connect,NUM,INBOX
+from desk import connect,INBOX
 from wiki import LOCAL
+from modifiers import compare
 
 LABS={'Tenno':'Tenno','Bio':'生物','Energy':'能源','Chem':'化学'}
 CHECKS=[
@@ -22,8 +23,10 @@ GUARDS=[(k,re.compile(a,re.I),re.compile(b)) for k,a,b in CHECKS]
 
 def risk(en,zh):
     flags=[name for name,pattern,expected in GUARDS if pattern.search(en) and not expected.search(zh)]
-    if sorted(NUM.findall(en))!=sorted(NUM.findall(zh)):
-        flags.append('数字或单位')
+    issue = compare(en, zh)
+    if issue:
+        flags.append({'numbers': '数字或单位', 'ambiguous': '属性归属待核对',
+                      'mismatch': '属性数值错位'}[issue.code])
     return flags
 
 
@@ -71,7 +74,7 @@ def suggest(db,row):
             join queue.item i on h.stamp=i.stamp where h.status='approved' and h.stamp!=?
             and h.seq=(select max(seq) from history where stamp=h.stamp)""",(row['stamp'],)):
         same=needles & phrases(r['en'])
-        if same:
+        if same and not compare(r['en'],r['edit']):
             hits.append((len(same),dict(r)))
     hits.sort(key=lambda p:(-p[0],p[1]['stamp']))
     examples=[]
@@ -85,11 +88,12 @@ INDEX=LOCAL/'desk-review'/'checks.json'
 
 
 def inputs():
-    return [hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),INBOX.stat().st_mtime_ns,INBOX.stat().st_size]
+    rules = Path(__file__).read_bytes() + Path(__file__).with_name('modifiers.py').read_bytes()
+    return [hashlib.sha256(rules).hexdigest(),INBOX.stat().st_mtime_ns,INBOX.stat().st_size]
 
 
 def selection(name):
-    if name not in ('alerts','patterns') or not INDEX.is_file():
+    if name not in ('alerts','patterns','modifiers') or not INDEX.is_file():
         raise ValueError('audit')
     record=json.loads(INDEX.read_bytes())
     if record['inputs']!=inputs():
@@ -101,7 +105,7 @@ def audit():
     out=LOCAL/'desk-review'
     out.mkdir(exist_ok=True,parents=True)
     totals=Counter()
-    index=dict(inputs=inputs(),alerts=[],patterns=[])
+    index=dict(inputs=inputs(),alerts=[],patterns=[],modifiers=[])
     with closing(connect()) as db,(out/'language.csv').open('w',newline='',encoding='utf-8-sig') as f:
         report=csv.writer(f)
         report.writerow(['stamp','topic','status','priority','scope','existing','risks','proposal','method'])
@@ -113,6 +117,9 @@ def audit():
             if flags:
                 index['alerts'].append(r['stamp'])
                 totals[scope+'-alerts']+=1
+            if any(label.startswith('属性') for label in flags):
+                index['modifiers'].append(r['stamp'])
+                totals[scope+'-modifiers']+=1
             if pattern:
                 index['patterns'].append(r['stamp'])
                 totals[pattern[0]]+=1

@@ -47,7 +47,7 @@ h2{font-size:26px;line-height:1.35;margin:5px 0 9px}
 section.copy{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .copy p,textarea{font-size:17px;line-height:1.7;color:var(--body);margin-top:7px}
 .copy .en{font-size:20px;font-family:Georgia,serif;color:var(--ink)}
-textarea{resize:vertical;padding:10px 14px}
+textarea{resize:vertical;padding:10px 14px;word-break:normal}
 input#reason{background:none;display:block;width:100%;border:0;border-bottom:1px solid var(--line);margin:10px 0 16px;padding:10px 0}
 .actions{margin-top:16px}
 .primary,.primary:hover:not(:disabled){background:var(--gold);color:var(--inv);font-weight:bold}
@@ -69,3 +69,19 @@ h2{font-size:22px}.copy .en{font-size:18px}article{scroll-margin-top:10px}
 .parallel section p{margin:5px 0;line-height:1.65}
 .parallel section small{line-height:1.65;opacity:.8}
 .review-risk{padding:10px 14px;border-left:2px solid currentColor;background:#b6843914;line-height:1.65}
+#correction{margin:8px 0 4px;padding:13px 17px;border-radius:10px;background:var(--bg);color:var(--ink);scroll-margin:16px}
+#correction strong{color:var(--gold);font-size:15px}
+#correction p{margin-top:4px;font-size:14px;color:var(--body)}
+#correction table{margin-top:8px;width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#correction th,#correction td{text-align:right;font-weight:500;padding:6px 0 6px 8px}
+#correction th:first-child{text-align:left;width:40%;padding-left:0}
+#correction thead th{font-size:13px;color:var(--muted)}
+#correction tbody tr{border-top:1px solid var(--line)}
+#correction td:first-of-type{color:var(--ok)}
+#correction td:last-child,textarea[aria-invalid]{--issue:#ffb093;color:var(--issue)}
+.light #correction td:last-child,.light textarea[aria-invalid]{--issue:#993f20}
+textarea[aria-invalid]{color:var(--ink);border-color:var(--issue)}
+@media(prefers-reduced-motion:no-preference){
+ #correction:not([hidden]){animation:reveal .2s ease-out}
+ @keyframes reveal{from{transform:translateY(-3px);opacity:0}}
+}

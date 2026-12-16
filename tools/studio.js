@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const flags={alerts:'语义风险提示',patterns:'同类句式',number:'数值',term:'术语',condition:'条件',unit:'单位',language:'语言',length:'截断',markup:'疑似标记',plain:'常规'};
+const flags={alerts:'语义风险提示',modifiers:'属性与数值',patterns:'同类句式',number:'数值',term:'术语',condition:'条件',unit:'单位',language:'语言',length:'截断',markup:'疑似标记',plain:'常规'};
 const states={open:'未处理',skip:'已排除',approved:'已校订',hold:'需复核'};
 let page,topic='tau',offset=0,epoch=0,current,dirty=false,timer,busy=false;
 const picked=new Set();
@@ -54,24 +54,25 @@ async function show(i,focus){
   current=r;dirty=false;
   document.querySelectorAll('.row').forEach((row,j)=>row.classList.toggle('active',i===j));
   const x=r.contexts[0],el=$('detail');
-  el.innerHTML='<small>EN　/　简体中文　　 '+states[r.status]+'</small><h2>'+esc(r.title)+'</h2>'+
+  el.innerHTML='<small>EN　/　简体中文　　 <span id="editState">'+states[r.status]+'</span></small><h2>'+esc(r.title)+'</h2>'+
    '<div class="muted">'+esc(x.heading||'导言')+'　·　修订 '+x.rev+'　·　'+r.places+' 处引用</div>'+
    '<div class="tagline">'+r.flags.split(',').map(k=>'<span>'+esc(flags[k])+'</span>').join('')+'</div>'+
    copy('英文原句',r.en,true)+copy('离线初译',r.zh)+
    (r.method?copy(r.method==='de'?'DE 简中原句匹配':r.method==='rule'?'固定句式 · 候选':'术语保护重译 · 候选',r.alt):'')+
    '<p class="muted">'+[...new Set(JSON.parse(r.terms).map(pair=>pair.join(' · ')))].map(esc).join('　')+'</p>'+
-   (r.memory.checks.length?'<p class="review-risk">核对初稿　'+esc(r.memory.checks.join(' · '))+'</p>':'')+
+   (r.memory.checks.length?'<p class="review-risk">'+(r.status==='approved'?'校订稿复查':'初译提示')+'　'+esc(r.memory.checks.join(' · '))+'</p>':'')+
    (r.memory.candidate?copy('同类句式 · '+esc(r.memory.candidate[0])+' · 仅供比对',r.memory.candidate[1])+(!r.edit?'<button id="usePattern" type="button">带入编辑框</button>':''):'')+
    (r.memory.examples.length?'<details class="parallel"><summary>相似校订例句　'+r.memory.examples.length+'</summary>'+
    r.memory.examples.map(e=>'<section><small>'+esc(e.title)+' · 修订 '+e.source.rev+' · 第 '+(e.source.line+1)+' 句</small><p lang="en">'+esc(e.en)+'</p><p>'+esc(e.edit)+'</p><small>'+esc(e.reason)+'</small></section>').join('')+'</details>':'')+
-   '<details><summary>查看引用与校订历史</summary>'+r.contexts.map(c=>'<p><a target="_blank" rel="noreferrer" href="http://127.0.0.1:18569/#wiki/'+encodeURIComponent(c.title.replaceAll(' ','_'))+'">'+esc(c.title)+'</a> · '+esc(c.heading||'导言')+' · '+c.rev+' / '+(c.line+1)+'</p>'+(c.before!=null?'<p class="muted">'+esc(c.before)+' <b>'+esc(r.en)+'</b> '+esc(c.after)+'</p>':'')).join('')+
+   '<details id="references"><summary>查看引用与校订历史</summary>'+r.contexts.map(c=>'<p><a target="_blank" rel="noreferrer" href="http://127.0.0.1:18569/#wiki/'+encodeURIComponent(c.title.replaceAll(' ','_'))+'">'+esc(c.title)+'</a> · '+esc(c.heading||'导言')+' · '+c.rev+' / '+(c.line+1)+'</p>'+(c.before!=null?'<p class="muted">'+esc(c.before)+' <b>'+esc(r.en)+'</b> '+esc(c.after)+'</p>':'')).join('')+
    r.history.map(v=>'<p>'+esc(v.time)+' UTC · '+states[v.status]+'　'+esc(v.reason)+'　'+esc(v.edit)+'</p>').join('')+'</details>'+
    '<section class="copy"><label for="edit">校订稿　·　仅本机保存</label><textarea id="edit" rows="3" maxlength="1600">'+esc(r.edit||r.alt||r.zh)+'</textarea></section>'+
+   '<div id="correction" role="alert" hidden></div>'+
    '<input id="reason" aria-label="依据" maxlength="400" placeholder="校订依据或复核原因（必填）"><label><input type="checkbox" id="confirm"> 已核对术语、数字、否定与适用条件</label>'+
    '<div class="actions"><button class="primary" id="approve">保存校订</button><button id="pause">需复核</button><button id="reopen">重新打开</button></div>';
   if(r.places>1){
-   el.querySelector('details').open=true;
-   el.querySelector('details').insertAdjacentHTML('beforeend','<label><input type="checkbox" id="positions"> 已逐处核对，所有引用适用同一译文</label>')
+   $('references').open=true;
+   $('references').insertAdjacentHTML('beforeend','<label><input type="checkbox" id="positions"> 已逐处核对，所有引用适用同一译文</label>')
   }
   if(r.flags==='markup'){
    $('approve').disabled=true;
@@ -79,9 +80,19 @@ async function show(i,focus){
   }
   if($('usePattern'))$('usePattern').onclick=()=>{
     if(dirty&&!confirm('用同类句式替换编辑框里的内容？'))return;
-    $('edit').value=r.memory.candidate[1];$('confirm').checked=false;dirty=true;$('edit').focus()
+    $('edit').value=r.memory.candidate[1];$('edit').dispatchEvent(new Event('input',{bubbles:true}));$('edit').focus()
   };
-  el.oninput=e=>{dirty=true;if(e.target.id==='edit')$('confirm').checked=false};
+  el.oninput=e=>{
+    dirty=true;
+    if(e.target.id==='edit'){
+      $('editState').textContent='编辑中';
+      $('confirm').checked=false;
+      if($('positions'))$('positions').checked=false;
+      $('correction').hidden=true;
+      $('edit').removeAttribute('aria-invalid');
+      $('edit').removeAttribute('aria-describedby');
+    }
+  };
   $('approve').onclick=()=>save('approved',[r],$('reason').value);
   $('pause').onclick=()=>{if(leave())save('hold',[r],$('reason').value)};
   $('reopen').onclick=()=>{if(leave())save('open',[r],'')};
@@ -89,17 +100,43 @@ async function show(i,focus){
   if(focus&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})
  }catch(e){say(e.message)}
 }
+function showCorrection(result){
+ const panel=$('correction');
+ const message=result.code==='numbers'
+   ?'请核对数字、正负号和百分号。'
+   :'请将每个属性和对应数值写在同一分句。若涉及多个阶段或条件，可选择「需复核」。';
+ const comparison=result.details.length
+   ?'<table><thead><tr><th>属性</th><th>原文</th><th>校订稿</th></tr></thead><tbody>'+
+     result.details.map(([label,expected,actual])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+esc(expected)+'</td><td>'+esc(actual)+'</td></tr>').join('')+
+     '</tbody></table>'
+   :'<p>'+message+'</p>';
+ panel.innerHTML='<strong>未保存 · '+(result.details.length?'属性与数值不符':'请核对数值')+'</strong>'+comparison;
+ panel.hidden=false;
+ $('editState').textContent='未保存';
+ $('confirm').checked=false;
+ $('edit').setAttribute('aria-invalid','true');
+ $('edit').setAttribute('aria-describedby','correction');
+ panel.scrollIntoView({block:'nearest'});
+}
 async function save(status,rows,reason){
  if(busy||!rows.length)return;
  if(status!=='open'&&!reason?.trim())return say('请填写依据或原因');
  if(status==='approved'&&!$('confirm').checked)return say('请先核对译文并勾选确认');
  busy=true;buttons();
+ const controls=Array.from(document.querySelectorAll('main input,main textarea,main select,main button')).filter(el=>!el.disabled);
+ controls.forEach(el=>el.disabled=true);
  try{
   const res=await fetch('/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,reason,rows:rows.map(({seq,stamp})=>({seq,stamp})),edit:$('edit').value,positions:$('positions')?.checked?current.contexts.map(c=>[c.id,c.rev,c.part,c.line]):null,checked:$('confirm').checked})});
   const result=await res.json();
+  if(res.status===422&&result.error==='modifier')return showCorrection(result);
   if(!res.ok)return say(result.error==='stale'?'记录已更新，请刷新后核对':'未保存，请核对数值和译文');
   dirty=false;say('本机已保存 '+result.saved+' 组');await load(current.stamp)
- }catch{say('写入状态未知，请刷新核对')}finally{busy=false;buttons()}
+ }catch{say('写入状态未知，请刷新核对')}finally{
+  controls.forEach(el=>el.disabled=false);
+  busy=false;buttons();
+  $('prev').disabled=!offset;
+  $('next').disabled=offset+page.rows.length>=page.total;
+ }
 }
 $('all').onclick=()=>{
  const fill=!picked.size;
