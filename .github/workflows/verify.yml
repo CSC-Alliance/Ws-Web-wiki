@@ -20,6 +20,7 @@ jobs:
         run: |
           node tests/reader.test.mjs
           node tests/atlas.test.mjs
+          node tests/reference.test.mjs
       - name: Verify public file boundaries
         run: |
           python3 - <<'PY'
@@ -27,6 +28,6 @@ jobs:
           tracked = subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
           for name in filter(None,tracked):
               p = pathlib.Path(name)
-              if '.local' in p.parts or p.name.startswith('.env') or p.suffix in {'.sqlite','.db','.pem','.key'}:
+              if '.local' in p.parts or p.name.startswith('.env') or p.suffix in {'.sqlite','.db','.pem','.key','.parquet','.duckdb'}:
                   raise SystemExit('Local file in public set')
           PY

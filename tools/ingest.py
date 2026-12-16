@@ -43,6 +43,14 @@ def clean(name):
 
 def terms(db, lock):
     loc = read('wfcd.json')
+    # Abilities live under multiple frames, including Prime variants. Require a single exact label.
+    ability_names = defaultdict(set)
+    for parent in loc.values():
+        for skill in parent.get('abilities',[]):
+            game = skill.get('abilityUniqueName')
+            name = clean(skill.get('abilityName'))
+            if game and name:
+                ability_names[game].add(name)
     wf_names = defaultdict(set)
     for f in ('frames.json','weapons.json'):
         for row in read(f):
@@ -70,6 +78,11 @@ def terms(db, lock):
             continue
         en,zh = [next(iter(language[l])) for l in ('en','zh')]
         wf = clean(loc.get(key,{}).get('name'))
+        if key in ability_names and any(cat=='Ability' for cat,_ in paths[key]):
+            names_for_id=ability_names[key] | ({wf} if wf else set())
+            if len(names_for_id)!=1:
+                raise ValueError('conflicting WFCD ability names '+key)
+            wf=next(iter(names_for_id))
         status = ('no-reference' if not wf else 'same' if wf == zh else 'different')
         if wf and zh.endswith(' '+wf):
             status = 'short-label'

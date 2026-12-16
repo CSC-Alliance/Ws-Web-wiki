@@ -56,4 +56,4 @@ FROM component c JOIN terms t ON t.id=c.material
 WHERE c.material='/Lotus/Types/Items/MiscItems/OrokinCell';
 ```
 
-本期 2,900 个不同奖励名称中有 2,886 个获得显示标签。按行计 45,263 行带标签，另 60 行保持英文。标签可能保留游戏内的英文写法。method 记录直接双语映射、蓝图、分类消歧、大小写对照、计量单位等依据。标签不能作为 ID。未匹配项的 zh 保持 NULL，读取时回退到 reward。原始记录以快照、block、pos 为准，gate 存在时区分表头条件和行内概率。
+本期 2,900 个不同奖励名称和 45,323 行均有显示标签。原先保留英文的 60 行采用项目词表或市场对照，见 data/drop-labels.json。标签可能保留游戏内的英文写法。method 记录直接双语映射、蓝图、分类消歧、大小写对照、计量单位等依据。标签不能作为 ID。未匹配项的 zh 保持 NULL，读取时回退到 reward。原始记录以快照、block、pos 为准，gate 存在时区分表头条件和行内概率。

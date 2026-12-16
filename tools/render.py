@@ -6,6 +6,7 @@ from wiki import data
 from release import catalog
 from calibrate import sample
 from atlas import derive, package, verify
+from directory import merge,localized
 from editor import normalize
 from urllib.parse import quote
 
@@ -42,7 +43,8 @@ def render(db):
     terms=sql('select zh,en,id,category,comparison,alternate from terms order by en,id')
     extra={s['game']:s['summary'] for s in sample(db) if s['state']=='local-probe'}
     pack=dict(book=bundle, version=data('baseline.json')['de_date'], terms=terms,extra=extra,
-              index=data('wiki-index.json'),lex=lex,recipes=recipes,atlas=manifest,
+              directory=merge(bundle,data('wiki-index.json')),lex=lex,recipes=recipes,atlas=manifest,
+              detail=localized(cards,db),
               drops=sql('select reward,origin,stage,percent,section,gate,block,pos from rewards order by block,pos'))
     tpl=(ROOT/'tools/preview.html').read_text('utf8')
     day,month,year=pack["version"].replace(',','').split()

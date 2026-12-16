@@ -44,3 +44,11 @@ draft 检查专名、数字、占位符、常见否定和时间距离单位。�
 2. `python tools/changes.py` 读取本机已导入的修订元数据，从已有 171 个标题寻找精确匹配。定位到页面 ID 后按 ID 跟踪改名、重定向、移除和嵌套依赖。修订 ID 不等于页面 ID。同名冲突会留下多个候选。首次报告只建对照。后续比较保存在 .local/atlas-review/changes.json，historical-only 表示没有可比的输入，不能证明页面未变化。报告不发布、不发送，也不访问 Wiki。修订输入沿用上方 inbox 格式。
 3. 可选 `python tools/changes.py --check-de` 额外下载 DE 两个导出索引和 PC 掉落表供本次比较。保留来源摘要和发生变化的文件名，不替换锁定输入。unavailable 对应退出码 2，changed 需要单独检查。在资料版本定稿前按需执行。
 4. 运行 `node tests/atlas.test.mjs` 核验公开文件。完整浏览器验收在已安装 Playwright 的开发机进行。启动 `python tools/serve.py`，另一个终端运行 `node tests/preview.mjs`。允许用 WIKI_CHROMIUM 指定本机可执行文件，截图只写入 .local/atlas-review。
+
+## 本地快照与术语补充
+
+[第三版读取说明](read-v3.md)独立描述第三方历史快照，不向英文 Wiki 发起自动请求。快照文件不进入原来 42 个锁定输入的自动导出范围。第三方数据集只提供历史定位依据和本机检索来源。保留已有独立引用，不能按标题覆盖较新修订。每次变更应检查缺页、模板变动与手工说明。
+
+WFCD 字典的战甲子表使用 abilityUniqueName 与 abilityName。跨版本同 ID 必须只有一个译名。312 个技能与 DE 精确一致。缺少同 ID 对照的 56 项继续使用 DE 简中。另有 14 个奖励名称的 60 行采用基于原名、分区清单与行数的显示对照。名称原文、游戏 ID、任务条件互不替代。data/drop-labels.json 中保留对应版本和摘要，来源变化后逐项复核。
+
+完整开发验收还应运行 node tests/reference.test.mjs，并在准备好本地历史快照后使用 FULL=1 及 ARCHIVE=1 同时测试。日常检查只记录状态和差异，不发送邮件。

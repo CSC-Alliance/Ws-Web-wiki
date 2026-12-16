@@ -16,17 +16,21 @@ const paths={
  arrow:'M4 12h16m-6-6 6 6-6 6',out:'M6 18 18 6M6 6h12v12',
  list:'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1'};
 const icon=(k,n=19)=>'<svg width="'+n+'" height="'+n+'" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+paths[k]+'"/></svg>';
-const types={'同伴':'frame','道具':'box','钥匙':'link','采集器':'stack','制作品':'box','任务':'star','蓝图':'paper','战甲':'frame','剧情':'book','装备':'box','更新':'stack','地图':'map','材料':'box','遗物':'box','Mod':'mod','赋能':'mod','公告':'paper'};
+const types={'机制':'book','同伴':'frame','道具':'box','钥匙':'link','采集器':'stack','制作品':'box','任务':'star','蓝图':'paper','战甲':'frame','剧情':'book','装备':'box','更新':'stack','地图':'map','材料':'box','遗物':'box','Mod':'mod','赋能':'mod','公告':'paper'};
 const tabs=['知识词条','双语术语','掉落表','维基索引'], modes=['entry','term','drop','wiki'],icons=['book','globe','box','stack'];
 const hints=['搜索词条、物品或问题','简中、英文或完整游戏 ID','奖励中英文名、任务或轮次','英文 Wiki 标题或章节'];
-const tries=[['黑产 C 轮','Loki','膛线','Forma','Tau'],['Serration','Loki','神经元'],['Vondar Stock','Forma Blueprint','Racket'],['Racket','Loki','Brysko']];
+const tries=[['黑产 C 轮','中断','生存','Loki','膛线'],['Serration','Loki','神经元'],['Vondar Stock','Forma Blueprint','Racket'],['中断','Loki','Brysko']];
 const variants=new Map(Object.values(book.entries).filter(a=>a.variant).map(a=>[a.game,a.variant]));
 const snapshotKey=book.sources['drops.html'].revision.slice(0,12);
 const {labels,origins,stages,sections}=db.lex;
+const {pages,notes}=db.directory,titleToId=new Map(db.directory.rows.map(([t,i])=>[t,i]));
 const prepared = [Object.values(book.entries).map(a=>[a.id,a.zh,a.variant||(a.zh===a.en?a.type:a.en),types[a.type],[a.zh,a.en,a.type,...a.alias]]),
  db.terms.map(([zh,en,id,cat,,alt])=>[id,zh,variants.get(id)||en+(db.extra[id]&&cat==='ExportUpgrades'?' · '+(db.extra[id].match(/最高等级为 (\d+ 级)/)?.[1]||''):''),'globe',[zh,en,id,alt||'']]),
  db.drops.map(([name,origin,stage,ch,sec,gate,block,pos])=>[snapshotKey+'-'+block+'-'+pos,labels[name]?.[0]||name,[origins[origin]||origin,stages[stage]||stage,ch+'%'].filter(Boolean).join(' · '),'box',[name,origin,stage,labels[name]?.[0]||'',origins[origin]||'',stages[stage]||'',sections[sec]||'']]),
- db.index.map(a=>[a.title,a.title.replaceAll('_',' '),a.sections.join(' · ')||'Wiki','stack',[a.title,a.title.replaceAll('_',' '),...a.sections]])];
+ db.directory.rows.map(([t,id,refs,heads])=>{
+  const r=pages[id],en=t.replaceAll('_',' '),label=r?.[3];
+  return [t,label||en,label?en:r?.[2]!=null?'重定向':r?'英文资料':'独立引用','stack',[t,en,label||'',id||'',...refs,...heads]];
+ })];
 const lookups=prepared.map(rows=>new Map(rows.map((r,i)=>[r[0],i])));
 const norm=s=>normalize(s).replaceAll('×','x');
 const words=prepared.map(rows=>rows.map(r=>r[4].map(norm)));
@@ -49,6 +53,7 @@ function navigation(){
  aside.dataset.range=modes[mode];
  Array.from(nav.children).forEach((b,i)=>{if(i===mode)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  indicator();$('q').placeholder=hints[mode];$('quick').innerHTML='<span>试试</span>'+tries[mode].map(x=>'<button data-query="'+x+'">'+x+'</button>').join('');
+ if(mode===3&&localLibrary)$('quick').insertAdjacentHTML('beforeend','<button id="fulltext">搜英文全文</button>');
 }
 const sourceNames={'wiki-racket':'英文 Wiki · 黑产','loki-market':'英文 Wiki · Loki','de-forum':'DE 官方论坛','drops.html':'DE 国际服 PC 掉落表','pc45.html':'DE · 更新 45','pc305.html':'DE · 更新 30.5','tau.html':'DE · Tau 简中公告'};
 const byProduct=new Map(),uses=new Map();
@@ -71,6 +76,27 @@ function craft(key){
  if(used)out+=fold('材料用途 · '+used.length+' 条配方','<p class="note">选择成品查看配方。数量为每次制作所需的当前材料。</p><div class="materials">'+used.map(material).join('')+'</div>','box');
  return out;
 }
+function detailsFor(c){
+ const data=db.detail[c.game];if(!data)return '';
+ let s='';
+ if(data.values){
+   const f=data.values,fmt=n=>Number(n.toFixed(4)),values='health' in f?
+    [['生命值',f.health],['护盾',f.shield],['护甲',f.armor],['能量',f.power]]:
+    [['暴击几率',fmt(f.criticalChance*100)+'%'],['暴击倍率',fmt(f.criticalMultiplier)+'×'],['触发几率',fmt(f.procChance*100)+'%']];
+   s+='<div class="part"><h3>'+icon('list')+'基础资料</h3><div class="specs values">'+values.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div><p class="note">DE 导出值 · '+('health' in f?'未计入配装与增益':'不同攻击模式的属性可能有差异')+'</p></div>';
+ }
+ if(data.abilities&&c.profile?.skills){
+   s+=fold('技能说明',data.abilities.map((v,i)=>'<section class="ability"><h4>'+html(c.profile.skills[i])+'</h4><p>'+html(v)+'</p><button class="minor" data-term="'+html(c.profile.abilityIds[i])+'">技能术语'+icon('arrow',15)+'</button></section>').join(''),'star');
+ }
+ if(data.ranks){
+   const n=data.ranks.length-1;
+   s+='<div class="part"><h3>'+icon('mod')+'等级效果</h3><div class="level-panel"><div role="group" aria-label="选择 Mod 等级">'+data.ranks.map((_,i)=>'<button data-rank="'+i+'" aria-label="'+i+' 级" aria-pressed="'+(i===n)+'">'+i+'</button>').join('')+'</div><div class="effect" aria-live="polite"><small>'+html(data.compat)+'　·　'+n+' 级</small><strong>'+html(data.ranks[n])+'</strong></div></div></div>';
+ }
+ if(data.locations){
+   s+='<div class="part"><h3>'+icon('map')+'查看任务掉落</h3><div class="links">'+data.locations.map(t=>'<button class="minor" data-location="'+html(t)+'">'+html(origins[t]||t)+icon('arrow',15)+'</button>').join('')+'</div></div>';
+ }
+ return s;
+}
 function facts(c){
  const p=c.profile,values=[];
  if(!p)return craft(c.game);
@@ -82,7 +108,7 @@ function facts(c){
  if('mastery' in p)values.push(['段位要求',p.mastery],['装备分类',({Pistols:'次要武器',LongGuns:'主要武器',Melee:'近战武器',SentinelWeapons:'守护武器',SpaceGuns:'曲翼枪械',SpaceMelee:'曲翼近战武器'})[p.category]||p.category]);
  const rows=values.map(([a,b])=>'<div><small>'+html(a)+'</small><strong>'+html(b)+'</strong></div>').join('');
  const files=[c.source,...(byProduct.has(c.game)||p.recipeCount?['ExportRecipes']:[])];
- return (rows?'<div class="specs">'+rows+'</div>':'')+craft(c.game)+fold('数据依据 · DE 公开导出',
+ return (rows?'<div class="specs">'+rows+'</div>':'')+detailsFor(c)+craft(c.game)+fold('数据依据 · DE 公开导出',
    '<p class="note">'+html(c.game)+'</p>'+files.map(f=>'<div class="cite">'+['zh','en'].map(lang=>{
      const file=f+'_'+lang+'.json',ref=db.atlas.sources[file];
      return aLink(ref.url,file)+' <small>'+html(ref.sha256.slice(0,12))+'</small>'
@@ -106,8 +132,91 @@ theme.onclick=()=>{
    try{history.replaceState(history.state,'',url)}catch{}
  }
 };
+const refBase=t=>'https://wiki.warframe.com/w/'+encodeURIComponent(t).replaceAll('%2F','/');
+const localLibrary=location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname);
+const refButton=(t,label)=>'<button class="minor" data-wiki="'+html(t)+'">'+html(label||t.replaceAll('_',' '))+icon('arrow',15)+'</button>';
+const refTopics=db.directory.headings;
+function guide(c){
+ const g=notes[c.guide],t=pages[c.guide][0];
+ let out='';
+ if(g.matrix&&g.page==='Disruption'){
+   out='<div class="matrix"><table><caption>本轮守住的导管数</caption><thead><tr><th scope="col">轮数</th>'+[1,2,3,4].map(n=>'<th scope="col">'+n+' 个</th>').join('')+'</tr></thead><tbody>'+g.matrix.map((r,i)=>'<tr><th scope="row">'+(i===3?'4+':i+1)+'</th>'+[...r].map(v=>'<td class="tier-'+v+'">'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ }else if(g.matrix){
+   out='<div class="timeline"><div class="caption"><b>普通星图 · 首次循环</b></div><div class="steps">'+g.matrix.map((v,i)=>'<div class="step"><i>'+'AABC'[i]+'</i><span>'+html(v)+'</span></div>').join('')+'</div></div>';
+ }
+ return out+'<div class="lex">'+cell('操作要点',g.how)+cell('适用范围',g.note)+'</div>'+
+   '<div class="cite">'+aLink(refBase(t)+'?oldid='+g.revision,'英文 Wiki · 依据版本 '+g.revision)+'<p>历史快照 '+html(db.directory.version)+'　·　WARFRAME Wiki contributors</p></div>'+
+   '<div class="part"><h3>'+icon('book')+'关联阅读</h3><div class="links">'+g.links.map(i=>jump('guide-'+i)).join('')+refButton(t,'核对页面版本')+'</div></div>';
+}
+function refDetails(c,related=[]){
+ const title=c.en.replaceAll(' ','_'),pid=titleToId.get(title);
+ const actions=related.map(jump);
+ if(pid)actions.push(refButton(title,'英文资料索引'));
+ if(c.game&&lookups[1].has(c.game))actions.push('<button class="minor" data-term="'+html(c.game)+'">双语术语'+icon('arrow',16)+'</button>');
+ if(notes[pid])actions.push(jump('guide-'+pid));
+ return actions.length?'<div class="part"><h3>'+icon('book')+'关联阅读</h3><div class="links">'+actions.join('')+'</div></div>':'';
+}
+function refView(index){
+ const [t,pid,refs,sections]=db.directory.rows[index],p=pages[pid],dst=p?.[2],url=refBase(t);
+ const matches=Object.values(book.entries).filter(c=>c.en.replaceAll(' ','_')===t);
+ const revisions=[...new Set([...refs.map(Number),...(p?[p[1]]:[])])].sort((a,b)=>b-a);
+ const lead=notes[pid]?.summary||(dst?'这个名称会跳转到「'+pages[dst][0].replaceAll('_',' ')+'」。':dst===0?'此跳转未在当前主条目索引中解析，请查看原始页面。':p?'这份历史快照记录于 '+db.directory.version+'。查看新机制时，请对照页面修订记录。':'收录自较新的独立引用，当前离线快照未包含此标题。');
+ let body='<div class="links">'+matches.map(c=>c.guide?'<button class="minor" data-link="'+html(c.id)+'">阅读中文说明'+icon('arrow',16)+'</button>':jump(c.id)).join('')+(dst?refButton(pages[dst][0],'前往 '+pages[dst][0].replaceAll('_',' ')):'')+'</div>';
+ if(dst&&p[4])body+='<p class="note">目标章节　'+html(p[4])+'</p>';
+ if(sections.length)body+='<div class="lex">'+cell('引用章节',sections.join(' · '))+'</div>';
+ if(p&&dst===null&&localLibrary)body+='<div id="reading" data-pid="'+pid+'"></div>';
+ body+='<div class="part"><h3>'+icon('stack')+'修订记录</h3><div class="links">'+revisions.map(r=>aLink(url+'?oldid='+r,(r===p?.[1]?'快照 ':'独立引用 ')+r)).join('')+'</div></div><div class="cite">'+aLink(url,'打开英文 Wiki')+'　'+aLink(url+'?action=history','贡献历史')+'<p>WARFRAME Wiki contributors · '+(pid?'页面 ID '+pid:'历史引用')+'</p></div>';
+ return {body,lead:html(lead),zh:p?.[3]||t.replaceAll('_',' '),en:p?.[3]?t.replaceAll('_',' '):'',k:dst!==null&&p?'重定向':'维基索引'};
+}
+async function requestLibrary(params){
+ const res=await fetch('/library?'+new URLSearchParams(params),{credentials:'omit'});
+ if(!res.ok)throw Error('unavailable');
+ const obj=await res.json();
+ if(obj.error)throw Error(obj.error);
+ return obj;
+}
+async function readSection(box,offset){
+ const id=box.dataset.pid,ref=pages[id];
+ try{
+   const info=await requestLibrary(offset===undefined?{id}:{id,offset});
+   if(!box.isConnected||info.revision!==ref[1])return;
+   if(offset!==undefined){
+     const pane=box.querySelector('.passages');
+     const text=document.createElement('pre');text.textContent=info.text;pane.append(text);
+     box.querySelector('[data-offset]')?.remove();
+     if(info.more)pane.insertAdjacentHTML('afterend','<button class="minor" data-offset="'+info.more+'">继续阅读</button>');
+     return
+   }
+   const url=refBase(ref[0])+'?oldid='+ref[1];
+   const heads=info.sections.slice(0,24).map(h=>aLink(url+'#'+encodeURIComponent(h.replaceAll(' ','_')),Object.hasOwn(refTopics,h)?refTopics[h]:h));
+   box.innerHTML=(heads.length?'<div class="part"><h3>'+icon('list')+'历史章节</h3><div class="links chapter">'+heads.join('')+'</div></div>':'')+
+     (info.bytes?'<div class="part"><div class="passages"></div><button class="minor" data-offset="0">查阅本地英文源文'+icon('down')+'</button></div>':'<p class="note">快照正文为空。</p>')+
+     (info.links.length?fold('文内关联 · 前 '+info.links.length+' 项','<div class="links">'+info.links.map(i=>refButton(pages[i][0])).join('')+'</div>','book'):'');
+ }catch{if(box.isConnected)box.innerHTML='<p class="note">本地正文暂不可用，可使用下方修订链接。</p>'}
+}
+let fullMatches=null,libraryRequest=0;
+function displayMatches(items,key=''){
+ fullMatches=items;
+ hits=items.filter(i=>pages[i]).map(i=>lookups[3].get(pages[i][0]));
+ current=key;limit=40;active=-1;aside.classList.toggle('choosing',!key);rows();
+ $('heading').textContent='英文全文 · 最多 40 条';
+ if(key){show();locate();return}
+ $('answer').innerHTML='<div class="empty"><h2>'+(hits.length?'选择正文匹配的页面':'未找到相同短语')+'</h2><p>按英文连续词组检索本地历史快照，含模板标记。</p></div>';
+}
+async function fullText(){
+ const raw=$('q').value.trim();
+ if(raw.length<2){toast('请先输入至少两个英文字符');$('q').focus();return}
+ clearTimeout(timer);
+ const stamp=location.href,request=++libraryRequest;
+ try{
+  const result=await requestLibrary({q:raw});
+  if(request!==libraryRequest||mode!==3||raw!==$('q').value.trim()||stamp!==location.href)return;
+  displayMatches(result.hits);push();
+ }catch{toast('本地全文检索暂不可用')}
+}
 function content(c){
- if(c.auto)return facts(c);
+ if(c.guide)return guide(c);
+ if(c.auto)return facts(c)+refDetails(c);
  let s='';
  if(c.cycle){
    const cycle=c.cycle;
@@ -124,7 +233,7 @@ function content(c){
   const f=book.sources[k];
   return '<div class="cite">'+aLink(f.url,sourceNames[k]||k)+(f.history?'　'+aLink(f.history,'贡献历史'):'')+'<p>'+html([...(c.sources.includes(k)?['摘要']:[]),...c.rows.filter(r=>r.sources.includes(k)).map(r=>r.title)].join(' · '))+'</p></div>'
  }).join('')+'<p class="note">复核于 '+html(c.reviewed)+(c.game?'　 /　'+html(c.game):'')+'</p>','book');
- return s+'<div class="part"><h3>关联阅读</h3><div class="links">'+c.links.map(jump).join('')+'</div></div>';
+ return s+refDetails(c,c.links);
 }
 function show(animate=false){
  const el=$('answer'),index=lookups[mode].get(current),row=prepared[mode][index];
@@ -152,14 +261,15 @@ function show(animate=false){
  }else if(mode===2){
    const [name,src,stage,ch,sec,gate,block,pos]=db.drops[index];en=name;k=sections[sec]||'原表记录';
    lead=gate?'本行数值只对应奖励池内记录，不能当作单次击杀获得率。':'按原始任务与条件列示，重复记录不叠加。';
+   const method=labels[name]?.[1];
    body='<div class="reward-row"><strong><small>来源</small>'+html(origins[src]||src)+'</strong><b><small>'+(gate?'池内行概率':'原表行概率')+'</small>'+html(ch)+'%</b></div>';
-   body+='<div class="lex">'+(stage?cell('轮次或阶段',stages[stage]||stage):'')+(gate?cell('表头原文',gate):'')+(origins[src]||stages[stage]?cell('英文原文',[src,stage].filter(Boolean).join(' · ')):'')+cell('快照位置',sec+'　 /　第 '+block+' 块 · 第 '+pos+' 行')+'</div>'+aLink(book.sources['drops.html'].url,'DE 国际服 PC 掉落表');
+   body+='<div class="lex">'+(stage?cell('轮次或阶段',stages[stage]||stage):'')+(gate?cell('表头原文',gate):'')+(origins[src]||stages[stage]?cell('英文原文',[src,stage].filter(Boolean).join(' · ')):'')+(['project','market'].includes(method)?cell('名称对照',method==='project'?'项目术语表':'Warframe Market'):'')+cell('快照位置',sec+'　 /　第 '+block+' 块 · 第 '+pos+' 行')+'</div>'+aLink(book.sources['drops.html'].url,'DE 国际服 PC 掉落表');
  }else{
-   const x=db.index[index];en='';lead='定位历史引用。记录的修订号不代表英文 Wiki 当前版本。';
-   body='<div class="lex">'+cell('引用章节',x.sections.join(' · ')||'整页')+cell('历史修订',x.revisions.join(' · ')||'仅页面引用')+'</div>'+aLink(x.url,'在英文 Wiki 查看')+'<div class="links">'+x.revisions.map(r=>aLink(x.url.split('#')[0]+'?oldid='+r,'版本 '+r)).join('')+'</div>';
+   ({zh,en,k,lead,body}=refView(index));
  }
  document.title=zh+' · 星际战甲知识库';
  el.innerHTML='<article><div class="mast"><span class="smallcap">'+icon(ico)+html(k)+'</span><div class="tools"><button id="copy">'+icon('link',17)+'复制链接</button></div></div><div class="title"><h2>'+html(zh)+'</h2>'+(en&&en!==zh?'<em lang="en">'+html(en)+'</em>':'')+'</div><p class="lead">'+lead+'</p>'+body+'</article>';
+ if($('reading'))readSection($('reading'));
  if(animate&&motion())el.animate([{opacity:.36,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.21,.77,.24,1)'});
 }
 function rows(){
@@ -181,6 +291,7 @@ function locate(){
  if(r.left<l.left||r.right>l.right)list.scrollLeft+=r.left-l.left-6;
 }
 function filter(id,animate=false){
+ fullMatches=null;libraryRequest++;
  const raw=$('q').value,q=norm(raw),match=mode===0?search(book,raw):null;
  const fixed=match?.ids.length?match.ids.map(k=>lookups[mode].get(k)):null;
  const exact=[],other=[],parts=raw.trim().split(/\s+/).map(norm);
@@ -201,16 +312,22 @@ function filter(id,animate=false){
  aside.classList.toggle('choosing',!!q&&(!current||typed)&&hits.length>1);
  rows();$('list').scrollTo(0,0);locate();show(animate)
 }
-const pathFor=(key,q='')=>'#'+modes[mode]+'/'+encodeURIComponent(key)+(q?'?q='+encodeURIComponent(q):'');
+function pathFor(key,q=''){
+ const args=[];
+ if(q)args.push('q='+encodeURIComponent(q));
+ const rank=document.querySelector('.level-panel [aria-pressed=true]');
+ if(rank&&key===current)args.push('rank='+rank.dataset.rank);
+ return '#'+modes[mode]+'/'+encodeURIComponent(key)+(args.length?'?'+args.join('&'):'');
+}
 function record(){
- const l=$('list');return {key:current,mode,q:$('q').value,y:scrollY,t:l.scrollTop,x:l.scrollLeft,limit,open:[...document.querySelectorAll('details')].map(x=>x.open),focus:document.activeElement?.id}
+ const l=$('list');return {key:current,mode,fullMatches,q:$('q').value,y:scrollY,t:l.scrollTop,x:l.scrollLeft,limit,open:[...document.querySelectorAll('details')].map(x=>x.open),focus:document.activeElement?.id}
 }
 function save(){if(!typed)history.replaceState(record(),'',location.href)}
 function push(){
  history.pushState(record(),'',pathFor(current,$('q').value));typed=false
 }
 function follow(id){
- save();typed=false;mode=0;navigation();filter(id,true);push();toArticle()
+ save();typed=false;mode=0;$('q').value='';navigation();filter(id,true);push();toArticle()
 }
 function toArticle(){
  const y=$('right').getBoundingClientRect().top;
@@ -234,6 +351,12 @@ function restore(state){
  let id;
  try{id=type&&!modes.includes(type)?'invalid':raw?decodeURIComponent(raw):undefined}catch{id='invalid'}
  navigation();filter(id);
+ const rank=new URLSearchParams(query).get('rank');
+ if(mode===0&&/^(0|[1-9][0-9]?)$/.test(rank)){
+   const b=document.querySelector('[data-rank="'+rank+'"]');
+   if(b)selectRank(b,false);
+ }
+ if(mode===3&&state?.fullMatches&&state.q===$('q').value)displayMatches(state.fullMatches,state.key);
  if(state?.mode===mode&&state.key===current&&state.q===$('q').value){
   limit=Math.max(limit,state.limit);rows();$('list').scrollTo(state.x,state.t);
   document.querySelectorAll('details').forEach((d,i)=>d.open=!!state.open[i]);
@@ -282,6 +405,14 @@ $('form').onsubmit=e=>{
 let noteTimer;
 function toast(s){$('state').textContent=s;clearTimeout(noteTimer);noteTimer=setTimeout(()=>$('state').textContent='',2300)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMeta(false)});
+function selectRank(b,animate){
+   const data=db.detail[book.entries[current].game],i=Number(b.dataset.rank),panel=b.closest('.level-panel');
+   panel.querySelectorAll('[data-rank]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
+   const el=panel.querySelector('.effect');
+   el.querySelector('small').textContent=data.compat+'　·　'+i+' 级';
+   el.querySelector('strong').textContent=data.ranks[i];
+   if(animate&&motion())el.animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'});
+}
 function toggleMeta(open){$('meta').hidden=!open;$('snapshot').setAttribute('aria-expanded',String(open))}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');
@@ -298,6 +429,15 @@ document.addEventListener('click',async e=>{
  if(b.dataset.mode!==undefined){change(+b.dataset.mode);return}
  if(b.dataset.query){change(mode,b.dataset.query);return}
  if(b.dataset.i!==undefined){save();submit(+b.dataset.i);$('answer').focus({preventScroll:true});return}
+ if(b.dataset.location){change(2,b.dataset.location);return}
+ if(b.dataset.rank!==undefined){
+   selectRank(b,true);
+   if(!typed)history.replaceState(record(),'',pathFor(current,q.value));
+   return
+ }
+ if(b.dataset.wiki){clearTimeout(timer);save();typed=false;mode=3;q.value='';navigation();filter(b.dataset.wiki,true);push();toArticle();return}
+ if(b.dataset.offset!==undefined){b.disabled=true;await readSection(b.closest('#reading'),Number(b.dataset.offset));return}
+ if(b.id==='fulltext'){await fullText();return}
  if(b.dataset.term){
    clearTimeout(timer);save();typed=false;mode=1;q.value='';navigation();filter(b.dataset.term,true);push();toArticle();$('answer').focus({preventScroll:true});return
  }

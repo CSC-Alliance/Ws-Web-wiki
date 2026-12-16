@@ -133,17 +133,30 @@ def dictionary(db,names,products):
             return m[1]+' '+UNITS[m[2]],'unit'
         return None,'unresolved'
     labels={}
+    additions=data('drop-labels.json')['labels']
+    checked=set()
     missing=[]
     reasons=Counter()
     for reward,n,sections in db.execute("select reward,count(*),group_concat(distinct section) from rewards group by reward order by reward"):
         m=re.fullmatch(r'([1-9]\d*)X (.+)',reward)
         base=m[2] if m else reward
         label,source=translate(base,sections.split(','))
+        if reward in additions:
+            ref=additions[reward]
+            require(label is None and sorted(sections.split(','))==ref['sections']
+                    and n==ref['count'],'recheck drop label '+reward)
+            if reward=='Lightning Dash':
+                require({z for e,z,c in names.values() if e==reward and c=='ExportUpgrades'}=={ref['zh']},
+                        'recheck Lightning Dash')
+            label=ref['zh']
+            source='market' if 'marketId' in ref else 'project'
+            checked.add(reward)
         reasons[source]+=n
         if label:
             labels[reward]=[label+(' ×'+m[1] if m else ''),source]
         else:
             missing.append(dict(en=reward,reason=source,occurrences=n))
+    require(checked==set(additions),'obsolete display mapping')
     origins={}
     for origin, in db.execute('select distinct origin from rewards order by origin'):
         if origin.endswith(tuple('('+s+')' for s in TIER)):

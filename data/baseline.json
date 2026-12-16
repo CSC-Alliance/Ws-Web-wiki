@@ -10,8 +10,8 @@
   "recipes": 1913,
   "comparison": {
     "different": 4,
-    "no-reference": 368,
-    "same": 17425,
+    "no-reference": 56,
+    "same": 17737,
     "short-label": 885
   },
   "reason": {

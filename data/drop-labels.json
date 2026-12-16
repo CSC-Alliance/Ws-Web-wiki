@@ -1,0 +1,140 @@
+{
+  "revision": "129e12b72a85471ff18ae4afc7ac3df6155be1c7",
+  "inputs": {
+    "item-i18n-harvest": "de85ff26b27a7826e0acf6c6b4f8f1d605ce8483040341532ec8e7fb2ea75dcc",
+    "item-names-zh": "eea41988739da48633f0d7b555104c7ddf78e73c29b6d69fedeacdb5cd66ec49",
+    "wm-items": "e6534809318dba3ce13f291a1bc7940fdee835f9ce3848321c7146dbdc78e51f"
+  },
+  "labels": {
+    "Albumchip": {
+      "sections": [
+        "Sigil Drops by Source"
+      ],
+      "count": 7,
+      "zh": "专辑芯片",
+      "source": "item-names-zh"
+    },
+    "Clashing Forest": {
+      "sections": [
+        "Missions",
+        "Mod Drops by Source"
+      ],
+      "count": 3,
+      "zh": "巨林冲击",
+      "marketId": "54a74454e779892d5e515622",
+      "source": "wm-items",
+      "label": "Clashing Forest"
+    },
+    "Encrypted Journal Fragment": {
+      "sections": [
+        "Cetus Bounty Rewards"
+      ],
+      "count": 6,
+      "zh": "加密的日记碎片",
+      "source": "item-names-zh"
+    },
+    "Forma Bundle": {
+      "sections": [
+        "Dynamic Location Rewards"
+      ],
+      "count": 1,
+      "zh": "Forma 组合包",
+      "source": "item-i18n-harvest"
+    },
+    "Gas Can": {
+      "sections": [
+        "Additional Item Drops by Source"
+      ],
+      "count": 2,
+      "zh": "汽油罐",
+      "source": "item-i18n-harvest"
+    },
+    "Legendary Core": {
+      "sections": [
+        "Additional Item Drops by Source",
+        "Sorties"
+      ],
+      "count": 2,
+      "zh": "传说核心",
+      "source": "item-names-zh"
+    },
+    "Lightning Dash": {
+      "sections": [
+        "Missions",
+        "Mod Drops by Source"
+      ],
+      "count": 6,
+      "zh": "电光冲刺",
+      "marketId": "55c153bfe779895d7c52cd96",
+      "source": "wm-items",
+      "label": "Lightning Dash"
+    },
+    "Powercell": {
+      "sections": [
+        "Additional Item Drops by Source",
+        "Resource Drops by Source"
+      ],
+      "count": 12,
+      "zh": "能量电池",
+      "source": "item-names-zh"
+    },
+    "Veil Resource Bundle": {
+      "sections": [
+        "Dynamic Location Rewards"
+      ],
+      "count": 1,
+      "zh": "面纱比邻星域资源包",
+      "source": "item-i18n-harvest"
+    },
+    "Zid-An Asheir": {
+      "sections": [
+        "Missions"
+      ],
+      "count": 4,
+      "zh": "齐阿",
+      "marketId": "69765a057b65a4e83d4ab4af",
+      "source": "wm-items",
+      "label": "Zid-an Asheir"
+    },
+    "Zid-An Haras": {
+      "sections": [
+        "Missions"
+      ],
+      "count": 4,
+      "zh": "齐哈",
+      "marketId": "69765a067b65a4e83d4ab4b1",
+      "source": "wm-items",
+      "label": "Zid-an Haras"
+    },
+    "Zid-An Osbok": {
+      "sections": [
+        "Missions"
+      ],
+      "count": 4,
+      "zh": "齐奥",
+      "marketId": "69765a067b65a4e83d4ab4b2",
+      "source": "wm-items",
+      "label": "Zid-an Osbok"
+    },
+    "Zid-An Sek-Eel": {
+      "sections": [
+        "Missions"
+      ],
+      "count": 4,
+      "zh": "齐塞",
+      "marketId": "69765a057b65a4e83d4ab4ae",
+      "source": "wm-items",
+      "label": "Zid-an Sek-eel"
+    },
+    "Zid-An Uskos": {
+      "sections": [
+        "Missions"
+      ],
+      "count": 4,
+      "zh": "齐乌",
+      "marketId": "69765a057b65a4e83d4ab4b0",
+      "source": "wm-items",
+      "label": "Zid-an Uskos"
+    }
+  }
+}
