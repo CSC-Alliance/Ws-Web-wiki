@@ -16,20 +16,20 @@ const paths={
  arrow:'M4 12h16m-6-6 6 6-6 6',out:'M6 18 18 6M6 6h12v12',
  list:'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1'};
 const icon=(k,n=19)=>'<svg width="'+n+'" height="'+n+'" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+paths[k]+'"/></svg>';
-const types={'机制':'book','同伴':'frame','道具':'box','钥匙':'link','采集器':'stack','制作品':'box','任务':'star','蓝图':'paper','战甲':'frame','剧情':'book','装备':'box','更新':'stack','地图':'map','材料':'box','遗物':'box','Mod':'mod','赋能':'mod','公告':'paper'};
+const types={'敌人':'frame','机制':'book','同伴':'frame','道具':'box','钥匙':'link','采集器':'stack','制作品':'box','任务':'star','蓝图':'paper','战甲':'frame','剧情':'book','装备':'box','更新':'stack','地图':'map','材料':'box','遗物':'box','Mod':'mod','赋能':'mod','公告':'paper'};
 const tabs=['知识词条','双语术语','掉落表','维基索引'], modes=['entry','term','drop','wiki'],icons=['book','globe','box','stack'];
 const hints=['搜索词条、物品或问题','简中、英文或完整游戏 ID','奖励中英文名、任务或轮次','英文 Wiki 标题或章节'];
-const tries=[['黑产 C 轮','中断','生存','Loki','膛线'],['Serration','Loki','神经元'],['Vondar Stock','Forma Blueprint','Racket'],['中断','Loki','Brysko']];
+const tries=[['Tau 入门','熔城','佩里塔','黑产 C 轮','膛线'],['Serration','Loki','神经元'],['Vondar Stock','Forma Blueprint','Racket'],['中断','Loki','Brysko']];
 const variants=new Map(Object.values(book.entries).filter(a=>a.variant).map(a=>[a.game,a.variant]));
 const snapshotKey=book.sources['drops.html'].revision.slice(0,12);
 const {labels,origins,stages,sections}=db.lex;
 const {pages,notes}=db.directory,titleToId=new Map(db.directory.rows.map(([t,i])=>[t,i]));
-const prepared = [Object.values(book.entries).map(a=>[a.id,a.zh,a.variant||(a.zh===a.en?a.type:a.en),types[a.type],[a.zh,a.en,a.type,...a.alias]]),
+const prepared = [Object.values(book.entries).map(a=>[a.id,a.zh,a.variant||(a.zh===a.en?a.type:a.en),types[a.type],[a.zh,a.en,a.type,...a.alias,...(db.topics[a.id]?['Tau',db.topics[a.id].zone||db.topics[a.id].node||'',db.topics[a.id].faction||'']:[])]]),
  db.terms.map(([zh,en,id,cat,,alt])=>[id,zh,variants.get(id)||en+(db.extra[id]&&cat==='ExportUpgrades'?' · '+(db.extra[id].match(/最高等级为 (\d+ 级)/)?.[1]||''):''),'globe',[zh,en,id,alt||'']]),
  db.drops.map(([name,origin,stage,ch,sec,gate,block,pos])=>[snapshotKey+'-'+block+'-'+pos,labels[name]?.[0]||name,[origins[origin]||origin,stages[stage]||stage,ch+'%'].filter(Boolean).join(' · '),'box',[name,origin,stage,labels[name]?.[0]||'',origins[origin]||'',stages[stage]||'',sections[sec]||'']]),
  db.directory.rows.map(([t,id,refs,heads])=>{
-  const r=pages[id],en=t.replaceAll('_',' '),label=r?.[3];
-  return [t,label||en,label?en:r?.[2]!=null?'重定向':r?'英文资料':'独立引用','stack',[t,en,label||'',id||'',...refs,...heads]];
+  const r=pages[id],en=t.replaceAll('_',' '),label=db.relics[t]?.zh||r?.[3];
+  return [t,label||en,label?en:r?.[2]!=null?'重定向':r?'英文资料':'独立引用','stack',[t,en,label||'',db.relics[t]?.en||'',db.relics[t]?.zh.replace(/ 遗物$/,'')||'',id||'',...refs,...heads]];
  })];
 const lookups=prepared.map(rows=>new Map(rows.map((r,i)=>[r[0],i])));
 const norm=s=>normalize(s).replaceAll('×','x');
@@ -150,7 +150,11 @@ function guide(c){
 }
 function refDetails(c,related=[]){
  const title=c.en.replaceAll(' ','_'),pid=titleToId.get(title);
- const actions=related.map(jump);
+ const actions=related.map(id=>{
+   const next=book.entries[id];
+   const k=next.type==='地图'&&next.zh===c.zh?'节点资料':next.type==='任务'&&next.zh===c.zh?'任务攻略':'';
+   return k?'<button class="minor" data-link="'+html(id)+'">'+k+icon('arrow',16)+'</button>':jump(id)
+ });
  if(pid)actions.push(refButton(title,'英文资料索引'));
  if(c.game&&lookups[1].has(c.game))actions.push('<button class="minor" data-term="'+html(c.game)+'">双语术语'+icon('arrow',16)+'</button>');
  if(notes[pid])actions.push(jump('guide-'+pid));
@@ -162,11 +166,12 @@ function refView(index){
  const revisions=[...new Set([...refs.map(Number),...(p?[p[1]]:[])])].sort((a,b)=>b-a);
  const lead=notes[pid]?.summary||(dst?'这个名称会跳转到「'+pages[dst][0].replaceAll('_',' ')+'」。':dst===0?'此跳转未在当前主条目索引中解析，请查看原始页面。':p?'这份历史快照记录于 '+db.directory.version+'。查看新机制时，请对照页面修订记录。':'收录自较新的独立引用，当前离线快照未包含此标题。');
  let body='<div class="links">'+matches.map(c=>c.guide?'<button class="minor" data-link="'+html(c.id)+'">阅读中文说明'+icon('arrow',16)+'</button>':jump(c.id)).join('')+(dst?refButton(pages[dst][0],'前往 '+pages[dst][0].replaceAll('_',' ')):'')+'</div>';
+ if(db.relics[t])body+=relicTable(db.relics[t]);
  if(dst&&p[4])body+='<p class="note">目标章节　'+html(p[4])+'</p>';
  if(sections.length)body+='<div class="lex">'+cell('引用章节',sections.join(' · '))+'</div>';
  if(p&&dst===null&&localLibrary)body+='<div id="reading" data-pid="'+pid+'"></div>';
  body+='<div class="part"><h3>'+icon('stack')+'修订记录</h3><div class="links">'+revisions.map(r=>aLink(url+'?oldid='+r,(r===p?.[1]?'快照 ':'独立引用 ')+r)).join('')+'</div></div><div class="cite">'+aLink(url,'打开英文 Wiki')+'　'+aLink(url+'?action=history','贡献历史')+'<p>WARFRAME Wiki contributors · '+(pid?'页面 ID '+pid:'历史引用')+'</p></div>';
- return {body,lead:html(lead),zh:p?.[3]||t.replaceAll('_',' '),en:p?.[3]?t.replaceAll('_',' '):'',k:dst!==null&&p?'重定向':'维基索引'};
+ return {body,lead:html(lead),zh:db.relics[t]?.zh||p?.[3]||t.replaceAll('_',' '),en:db.relics[t]?.en||(p?.[3]?t.replaceAll('_',' '):''),k:dst!==null&&p?'重定向':'维基索引'};
 }
 async function requestLibrary(params){
  const res=await fetch('/library?'+new URLSearchParams(params),{credentials:'omit'});
@@ -189,7 +194,7 @@ async function readSection(box,offset){
    }
    const url=refBase(ref[0])+'?oldid='+ref[1];
    const heads=info.sections.slice(0,24).map(h=>aLink(url+'#'+encodeURIComponent(h.replaceAll(' ','_')),Object.hasOwn(refTopics,h)?refTopics[h]:h));
-   box.innerHTML=(heads.length?'<div class="part"><h3>'+icon('list')+'历史章节</h3><div class="links chapter">'+heads.join('')+'</div></div>':'')+
+   box.innerHTML=chapterButtons(info)+(heads.length?fold('打开英文 Wiki 历史章节','<div class="links chapter">'+heads.join('')+'</div>','link'):'')+
      (info.bytes?'<div class="part"><div class="passages"></div><button class="minor" data-offset="0">查阅本地英文源文'+icon('down')+'</button></div>':'<p class="note">快照正文为空。</p>')+
      (info.links.length?fold('文内关联 · 前 '+info.links.length+' 项','<div class="links">'+info.links.map(i=>refButton(pages[i][0])).join('')+'</div>','book'):'');
  }catch{if(box.isConnected)box.innerHTML='<p class="note">本地正文暂不可用，可使用下方修订链接。</p>'}
@@ -216,15 +221,18 @@ async function fullText(){
 }
 function content(c){
  if(c.guide)return guide(c);
- if(c.auto)return facts(c)+refDetails(c);
+ const topic=db.topics[c.id];
+ if(topic&&!c.cycle)return fieldGuide(c,topic);
+ if(c.auto)return sourceNote(c.game)+facts(c)+refDetails(c,c.links);
  let s='';
  if(c.cycle){
    const cycle=c.cycle;
    s='<div class="timeline"><div class="caption"><b>普通星图 · 奖励轮次</b><span>每 '+cycle.groups+' 组结算一次</span></div><div class="steps">'+cycle.order.map((t,i)=>'<div class="step"><i>'+html(t)+'</i><span>'+(i+1)*cycle.groups+' 组</span><small>'+['可撤离','继续任务','首次 B 轮','首次 C 轮'][i]+'</small></div>').join('')+'</div></div>';
  }
  s+='<div class="part"><h3>'+icon('list')+(c.cycle?'任务说明':'详细资料')+'</h3><div class="lex">'+c.rows.filter((r,i)=>!c.cycle||i>0).map(r=>cell(r.title,r.value)).join('')+'</div></div>';
+ if(c.cycle&&topic)s+='<div class="official"><div>热修 45.0.3</div><p>'+html(topic.note)+'　'+aLink(topic.sources[1],'查看热修')+'</p></div>'+prizes(topic);
  if(c.game)s+=facts(c);
- if(c.facts.length)s+=fold('奖励记录 · '+c.facts.length,'<p class="note">按原表入口与阶段分列。重复表块不合并概率。</p>'+c.facts.map(k=>{
+ if(c.facts.length&&!topic)s+=fold('奖励记录 · '+c.facts.length,'<p class="note">按原表入口与阶段分列。重复表块不合并概率。</p>'+c.facts.map(k=>{
   const r=book.facts[k];
   return '<div class="cell"><span>'+html(r.reward)+'<small>'+html([r.origin,r.stage].filter(Boolean).join(' · '))+'</small></span><b>'+html(r.percent)+'%</b></div>'
  }).join(''),'box');
@@ -244,19 +252,22 @@ function show(animate=false){
    el.innerHTML='<div class="empty"><h2>链接对应的记录不可用</h2><p>请核对版本或重新检索。没有自动替换为其他记录。</p></div>';return
   }
   const reason=mode===0?search(book,$('q').value):{};
-  el.innerHTML='<div class="empty"><span class="smallcap">'+icon('lens')+tabs[mode]+'</span><h2>'+(hits.length?'请选择具体条目':reason.reason?'获取条件不匹配':'没有匹配结果')+'</h2><p>'+html(reason.reason||(hits.length?'找到 '+hits.length+' 条记录，请按名称与版本选择。':'请检查名称或切换到其他资料范围。'))+'</p>'+(reason.see?jump(reason.see):'')+'</div>';
+  const alternative=mode===0&&!hits.length&&!reason.see&&$('q').value.trim()?
+    '<div class="links">'+[1,2,3].map(n=>'<button class="minor" data-scope="'+n+'">查'+tabs[n]+icon('arrow',15)+'</button>').join('')+'</div>':'';
+  el.innerHTML='<div class="empty"><span class="smallcap">'+icon('lens')+tabs[mode]+'</span><h2>'+(hits.length?'请选择具体条目':reason.reason?'获取条件不匹配':'没有匹配结果')+'</h2><p>'+html(reason.reason||(hits.length?'找到 '+hits.length+' 条记录，请按名称与版本选择。':'请检查名称或切换到其他资料范围。'))+'</p>'+(reason.see?jump(reason.see):alternative)+'</div>';
   return;
  }
  let [,zh,en,ico]=row,k=tabs[mode],lead='',body='';
  if(mode===0){
    const c=book.entries[current];k=c.type;en=c.en;lead=html(c.summary);body=content(c);
    if(c.auto)lead=lead.replace(/[0-9][0-9,]* (?:现金|小时|项材料|张配方|级|段)/g,v=>'<span class="together">'+v+'</span>');
-   if(c.cycle)lead=lead.replace('第二组可撤离','<span class="together">第二组可撤离</span>').replace('第八组首次结算 C 轮','<strong>第八组首次结算 C&nbsp;轮</strong>');
+   if(c.cycle)lead=lead.replace('第二组可撤离','<span class="together">第二组可撤离</span>').replace('第八组首次结算 C 轮','<strong>第八组首次结算 <span class="together">C 轮</span></strong>');
    if(c.variant)k+='　/　'+c.variant;
+   const topic=db.topics[c.id];if(topic?.origin)k+='　/　'+(topic.node==='熔城'?'熔城':'佩里塔 · '+topic.node);
  }else if(mode===1){
    const [a,b,id,cat,status,other]=db.terms[index];k=titles[cat]||cat;en=b;lead=html(db.extra[id]||cmp[status]);
    body='<div class="lex">'+cell('DE 简中',a)+cell('英文原名',b)+cell('WFCD 对照',other||'未收录')+cell('核对',cmp[status])+cell('类别',cat)+cell('游戏 ID',id)+'</div>';
-   body+=craft(id);
+   body+=sourceNote(id)+craft(id);
    const related=Object.values(book.entries).find(e=>e.game===id);if(related)body+='<div class="links">'+jump(related.id)+'</div>';
  }else if(mode===2){
    const [name,src,stage,ch,sec,gate,block,pos]=db.drops[index];en=name;k=sections[sec]||'原表记录';
@@ -264,6 +275,10 @@ function show(animate=false){
    const method=labels[name]?.[1];
    body='<div class="reward-row"><strong><small>来源</small>'+html(origins[src]||src)+'</strong><b><small>'+(gate?'池内行概率':'原表行概率')+'</small>'+html(ch)+'%</b></div>';
    body+='<div class="lex">'+(stage?cell('轮次或阶段',stages[stage]||stage):'')+(gate?cell('表头原文',gate):'')+(origins[src]||stages[stage]?cell('英文原文',[src,stage].filter(Boolean).join(' · ')):'')+(['project','market'].includes(method)?cell('名称对照',method==='project'?'项目术语表':'Warframe Market'):'')+cell('快照位置',sec+'　 /　第 '+block+' 块 · 第 '+pos+' 行')+'</div>'+aLink(book.sources['drops.html'].url,'DE 国际服 PC 掉落表');
+   if(sec==='Relics'){
+     const group=Object.values(db.relics).find(r=>r.grades.some(([,ids])=>ids.includes(index)));
+     if(group)body+=relicTable(group,group.grades.findIndex(([,ids])=>ids.includes(index)));
+   }
  }else{
    ({zh,en,k,lead,body}=refView(index));
  }
@@ -278,7 +293,7 @@ function rows(){
  $('heading').textContent=$('q').value?'检索结果':tabs[mode]+'目录';
  list.innerHTML=hits.slice(0,limit).map((index,i)=>{
   const [id,zh,en,ico]=prepared[mode][index];
-  const suffix=variants.get(id)||book.entries[id]?.variant;
+  const suffix=variants.get(id)||book.entries[id]?.variant||(mode===0&&hits.length>1&&$('q').value?book.entries[id]?.type:'');
   return '<button id="r'+i+'" class="listrow" data-i="'+i+'"'+(id===current?' aria-current="true"':'')+'>'+icon(ico)+'<span><b>'+html(zh)+(suffix?'<span class="rank"> · '+html(suffix.replace('最高 ',''))+'</span>':'')+'</b><small>'+html(en)+'</small></span>'+(id===current?icon('next',16):'')+'</button>'
  }).join('')+(hits.length>limit?'<button id="more">更多结果</button>':'');
  list.scrollTop=scrollTop;list.scrollLeft=scrollLeft;
@@ -302,8 +317,13 @@ function filter(id,animate=false){
   });
  }
  hits=fixed||exact.concat(other);
+ if(mode===0&&!fixed&&q)hits.sort((a,b)=>{
+   const score=i=>words[0][i].includes(q)?0:words[0][i].slice(0,2).some(s=>s.startsWith(q))?1:db.topics[prepared[0][i][0]]?2:3;
+   return score(a)-score(b)
+ });
  if(id!==undefined)current=id;
- else current=(!q&&hits.length)||match?.status==='match'||(mode!==0&&(hits.length===1||exact.length===1))?prepared[mode][hits[0]][0]:'';
+ else if(fixed?.length>1&&db.topics[match.ids[0]]?.origin&&match.ids.slice(1).every(k=>book.entries[k].type==='地图'))current=match.ids[0];
+ else current=(!q&&hits.length)||match?.status==='match'||(hits.length===1||(mode!==0&&exact.length===1))?prepared[mode][hits[0]][0]:'';
  const index=lookups[mode].get(current);
  if(index!==undefined&&(!hits.includes(index)||id!==undefined&&hits.indexOf(index)>=40)){
    hits=[index,...hits.filter(i=>i!==index)];
@@ -316,6 +336,8 @@ function pathFor(key,q=''){
  const args=[];
  if(q)args.push('q='+encodeURIComponent(q));
  const rank=document.querySelector('.level-panel [aria-pressed=true]');
+ const stage=document.querySelector('.prizes [data-stage][aria-pressed=true]');
+ if(stage&&key===current)args.push('pool='+stage.dataset.stage);
  if(rank&&key===current)args.push('rank='+rank.dataset.rank);
  return '#'+modes[mode]+'/'+encodeURIComponent(key)+(args.length?'?'+args.join('&'):'');
 }
@@ -351,6 +373,11 @@ function restore(state){
  let id;
  try{id=type&&!modes.includes(type)?'invalid':raw?decodeURIComponent(raw):undefined}catch{id='invalid'}
  navigation();filter(id);
+ const pool=new URLSearchParams(query).get('pool');
+ if(mode===0&&pool&&/^[ABC]$/.test(pool)){
+   const b=document.querySelector('.prizes [data-stage="'+pool+'"]');
+   if(b)swapPool(b)
+ }
  const rank=new URLSearchParams(query).get('rank');
  if(mode===0&&/^(0|[1-9][0-9]?)$/.test(rank)){
    const b=document.querySelector('[data-rank="'+rank+'"]');
@@ -424,8 +451,12 @@ document.addEventListener('click',async e=>{
    try{await navigator.clipboard.writeText(dest);toast(location.protocol==='file:'?'本机链接已复制':'链接已复制')}catch{toast('未能写入剪贴板，链接已显示');const value=document.createElement('input');value.value=dest;value.readOnly=true;value.setAttribute('aria-label','当前词条链接');value.className='manual';$('answer').querySelector('.manual')?.remove();$('answer').querySelector('article').prepend(value);value.select()}
    return;
  }
+ if(b.dataset.grade!==undefined){switchGrade(b);return}
+ if(b.dataset.part!==undefined){await passage(b);return}
+ if(b.dataset.stage){swapPool(b);history.replaceState(record(),'',pathFor(current,q.value));return}
  if(b.id==='more'){limit+=40;rows();$('r'+(limit-40))?.focus({preventScroll:true});return}
  if(b.id==='clear'){change(mode);q.focus();return}
+ if(b.dataset.scope){change(Number(b.dataset.scope),q.value);return}
  if(b.dataset.mode!==undefined){change(+b.dataset.mode);return}
  if(b.dataset.query){change(mode,b.dataset.query);return}
  if(b.dataset.i!==undefined){save();submit(+b.dataset.i);$('answer').focus({preventScroll:true});return}

@@ -1,0 +1,471 @@
+[
+  {
+    "id": "tau-start",
+    "zh": "Tau 入门",
+    "en": "Prologue to Tau",
+    "type": "剧情",
+    "summary": "完成通往 Tau 的全部主线，包括 Lua、Vessel 和 Eris Mortem 三段序章，再从资料库开启《Tau》。",
+    "how": "完成后先查收收件箱里的 Brysko 主蓝图。想制作这套战甲，可去熔城的三个据点分别接赏金。",
+    "note": "要进入佩里塔，先完成《Tau》，再从橄榄石开始。",
+    "alias": [
+      "Tau怎么解锁",
+      "Tau怎么进",
+      "Tau前置",
+      "Tau入门"
+    ],
+    "links": [
+      "tau",
+      "brysko",
+      "fornax",
+      "perita"
+    ],
+    "patch": 0
+  },
+  {
+    "id": "fornax",
+    "zh": "熔城",
+    "en": "Fornax",
+    "type": "地图",
+    "summary": "想刷轮次奖励，从星图选择任务。想收集 Brysko 部件，先到三个据点接对应赏金。",
+    "how": "熔城星图有六类任务。选择下方任务查看玩法、撤离条件和奖励。",
+    "note": "同名的星图任务、据点赏金和跨据点奖励表须分开查看。",
+    "alias": [
+      "熔城任务",
+      "Tau熔城"
+    ],
+    "links": [
+      "bounties",
+      "racket",
+      "mayhem",
+      "fornax-spy",
+      "fornax-survival",
+      "fornax-cascade",
+      "twins",
+      "informer"
+    ],
+    "patch": 0
+  },
+  {
+    "id": "perita",
+    "zh": "佩里塔",
+    "en": "Perita",
+    "type": "地图",
+    "summary": "完成《Tau》后，按下方顺序逐个解锁佩里塔的六个节点。",
+    "how": "从星图选择 Tau，或从当地绿洲的导航进入。完成当前节点后继续下一站。",
+    "note": "钢铁之路也沿用这个节点顺序。",
+    "alias": [
+      "佩里塔顺序",
+      "佩里塔节点",
+      "佩里塔怎么解锁",
+      "Tau佩里塔"
+    ],
+    "links": [
+      "olivine",
+      "sandstorm",
+      "harvest",
+      "engineer",
+      "convoy",
+      "garnet"
+    ],
+    "patch": 0
+  },
+  {
+    "id": "bounties",
+    "zh": "熔城赏金",
+    "en": "Fornax Bounties",
+    "type": "任务",
+    "summary": "每个据点对应一张 Brysko 部件蓝图。先选部件与据点，再按接取面板核对档位。",
+    "how": "完成基础任务和发布人追加的目标后才可撤离。",
+    "note": "等级沿用 DE 掉落表标签，不按固定差值换算客户端等级。普通与钢铁难度在接取界面切换。",
+    "alias": [
+      "Brysko赏金",
+      "Brysko部件",
+      "终绽休息室",
+      "万生巢90-BF",
+      "长者锈园",
+      "Tau赏金"
+    ],
+    "links": [
+      "brysko",
+      "steel-tau",
+      "fornax"
+    ],
+    "patch": 0
+  },
+  {
+    "id": "steel-tau",
+    "zh": "Tau 钢铁之路",
+    "en": "The Steel Path in Tau",
+    "type": "机制",
+    "summary": "在始源星系解锁钢铁之路后，即可在 Tau 切换相应难度。无需先打通始源星系的全部钢铁节点。",
+    "how": "星图右侧切换任务难度。接熔城赏金时，在赏金面板上方单独选择钢铁之路。",
+    "note": "熔城钢铁赏金还会固定给 1 个钢铁精华，以及赋能·转化、近战·灾祸、次要·英勇、霰弹·逆转中的一个。",
+    "alias": [
+      "Tau钢铁",
+      "钢铁赏金",
+      "钢铁熔城"
+    ],
+    "links": [
+      "bounties",
+      "perita"
+    ],
+    "patch": 0
+  },
+  {
+    "id": "informer",
+    "zh": "熔城线报",
+    "en": "The Fornax Informer",
+    "type": "机制",
+    "summary": "先完成《Tau》，再将熔城联盟提升至 3 级，即可开启《熔城线报》。",
+    "how": "在熔城据点查找报摊，选择要调查的案件。",
+    "note": "更新 45 首发有三个案件，案件调查与常规赏金分开。",
+    "alias": [
+      "报摊",
+      "熔城案件",
+      "熔城线报怎么开"
+    ],
+    "links": [
+      "fornax",
+      "bounties"
+    ],
+    "patch": 0
+  },
+  {
+    "id": "tau-fissure",
+    "zh": "Tau 虚空裂缝",
+    "en": "Tau Omnia Fissures",
+    "type": "任务",
+    "summary": "从 Tau 导航右上角查看当前裂缝。普通与钢铁之路均可出现，最多同时开放两处。",
+    "how": "更新 45 首发任务包括熔城生存、虚空覆涌，以及佩里塔收割、护送车队。",
+    "note": "列表描述首发范围。实际开放任务以当前星图为准。",
+    "alias": [
+      "Tau裂缝",
+      "全能裂缝",
+      "Omnia",
+      "Tau虚空裂缝"
+    ],
+    "links": [
+      "fornax-survival",
+      "fornax-cascade",
+      "harvest",
+      "convoy"
+    ],
+    "patch": 0
+  },
+  {
+    "id": "meso-change",
+    "zh": "前纪 V20 与 V21",
+    "en": "Meso V20 / V21",
+    "type": "遗物",
+    "summary": "从 45.0.2 起，前纪 V20 的掉落来源由 V21 接替。已有的 V20 仍可保留。",
+    "how": "查能从哪些任务获得时选前纪 V21。查库存中 V20 能开出什么时仍选 V20。",
+    "note": "45.0.3 起，未持有 V20 时，资料库和遗物界面会隐藏它。两枚遗物的奖励不可互换。",
+    "alias": [
+      "前纪V20",
+      "前纪V21",
+      "Meso V20",
+      "Meso V21",
+      "前纪V20遗物",
+      "前纪V21遗物"
+    ],
+    "links": [
+      "tau-fixes",
+      "tau-fissure"
+    ],
+    "patch": 3
+  },
+  {
+    "id": "tau-fixes",
+    "zh": "Tau 热修 45.0.3",
+    "en": "Hotfix 45.0.3",
+    "type": "更新",
+    "summary": "黑产增加进度计数，作乱调整连续轮次的推进速度。未持有的前纪 V20 不再显示。",
+    "how": "黑产可查看 Districts Assisted。作乱中，小型可破坏物价值下降，后续轮次部分目标的价值也会递减。",
+    "note": "熔城稀有箱出现率由异常的 25% 修正为 2.5%。这是箱子出现率，不能套用到箱内物品。",
+    "alias": [
+      "45.0.3",
+      "Tau热修",
+      "黑产计数",
+      "熔城稀有箱"
+    ],
+    "links": [
+      "racket",
+      "mayhem",
+      "meso-change",
+      "u45"
+    ],
+    "patch": 3
+  },
+  {
+    "id": "racket",
+    "zh": "黑产",
+    "en": "Racket",
+    "node": "熔城",
+    "module": "FornaxRacket",
+    "origin": "Fornax/Racket (Racket)",
+    "summary": "每交付两组同胞结算一次。普通星图累计帮助八组，首次抽取 C 轮。",
+    "how": "击败敌人夺回筹码，再交给沿途等候的同胞。两组后可以撤离，想刷 C 轮就继续。",
+    "note": "45.0.3 新增 Districts Assisted 计数。按交付进度核对，跨据点赏金单列。",
+    "alias": [
+      "黑产万噩枪托",
+      "黑产第几轮",
+      "Racket C"
+    ],
+    "links": [
+      "stock",
+      "bounties",
+      "mayhem"
+    ],
+    "type": "任务",
+    "patch": 3
+  },
+  {
+    "id": "mayhem",
+    "zh": "作乱",
+    "en": "Mayhem",
+    "node": "熔城",
+    "module": "FornaxMayhem",
+    "origin": "Fornax/Mayhem (Mayhem)",
+    "summary": "破坏目标并击败敌人，按破坏价值推进。累计达到 100,000 时可以撤离，也可以继续。",
+    "how": "清理当前区域，达到要求再转场。后续区域的敌人会越来越强。",
+    "note": "45.0.3 下调了小型物件的价值。后续轮次中，敌人与物件的价值会逐渐降低。",
+    "alias": [
+      "熔城作乱",
+      "作乱C轮",
+      "Mayhem C",
+      "作乱怎么撤离"
+    ],
+    "links": [
+      "9903ffcc6e5897d3",
+      "racket",
+      "tau-fixes"
+    ],
+    "type": "任务",
+    "patch": 3
+  },
+  {
+    "id": "twins",
+    "zh": "熔城刺杀",
+    "en": "Jeldrin & Zoff",
+    "node": "熔城",
+    "module": "FornaxAssassination",
+    "origin": "Fornax/Assassination (Assassination)",
+    "summary": "先找到双子的藏身处，再击败 Jeldrin 与 Zoff。万噩的主蓝图与三个部件在这里均有记录。",
+    "how": "沿任务目标推进，先清理阻拦的敌人，再进入双子战。",
+    "note": "此处只列熔城星图刺杀。跨据点路线有独立奖励记录。",
+    "alias": [
+      "双子",
+      "熔城 刺杀",
+      "熔城双子"
+    ],
+    "links": [
+      "vondar",
+      "stock",
+      "bounties"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "fornax-spy",
+    "zh": "熔城间谍",
+    "en": "Fornax Spy",
+    "node": "熔城",
+    "module": "FornaxSpy",
+    "origin": "Fornax/Spy (Spy)",
+    "summary": "在目标区域内寻找线索，破解当地的安保密码。",
+    "how": "留意现场提示，熔城的保险库使用独立的安保系统。",
+    "note": "结算前核对当前任务入口。跨据点间谍的奖励表单独收录。",
+    "alias": [
+      "熔城谍报",
+      "Fornax Spy"
+    ],
+    "links": [
+      "fornax",
+      "bounties"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "fornax-survival",
+    "zh": "熔城生存",
+    "en": "Fornax Survival",
+    "node": "熔城",
+    "module": "FornaxSurvival",
+    "origin": "Fornax/Survival (Survival)",
+    "summary": "保持生命维持装置运转。常规情况下坚守五分钟后可以撤离，交付安保速通装置可提前推进。",
+    "how": "启用维生塔、拾取敌人掉落的维生胶囊。找到速通装置后交给任务中的 Neolyst。",
+    "note": "任务进度会受到交付影响，不能只看墙钟时间。",
+    "alias": [
+      "熔城生存C轮",
+      "速通装置"
+    ],
+    "links": [
+      "fornax",
+      "stock",
+      "sandstorm"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "fornax-cascade",
+    "zh": "熔城虚空覆涌",
+    "en": "Fornax Void Cascade",
+    "node": "熔城",
+    "module": "FornaxVoidCascade",
+    "origin": "Fornax/Void Cascade (Void Cascade)",
+    "summary": "净化四台 Exolizer后开放撤离。留下可以继续挑战。",
+    "how": "保护净化装置，及时清除干扰净化的敌人，控制覆涌进度。",
+    "note": "奖励范围限定在 Tau 熔城。扎里曼同名模式使用自己的奖励表。",
+    "alias": [
+      "熔城覆涌",
+      "熔城虚空覆涌C轮"
+    ],
+    "links": [
+      "fornax",
+      "vondar",
+      "e6f5fd8062b65b2b"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "olivine",
+    "zh": "歼灭",
+    "en": "Exterminate",
+    "node": "橄榄石",
+    "module": "PeritaExterminate",
+    "origin": "Perita/Olivine (Exterminate)",
+    "summary": "完成《Tau》后，先在佩里塔的橄榄石完成歼灭，再去卵石。",
+    "how": "从 Tau 导航选择佩里塔，按目标指示消灭指定数量的敌人。",
+    "note": "佩里塔按顺序开放节点。钢铁之路也沿用此顺序。",
+    "alias": [
+      "Olivine",
+      "佩里塔歼灭",
+      "佩里塔第一关"
+    ],
+    "links": [
+      "perita",
+      "sandstorm"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "sandstorm",
+    "zh": "沙暴生存",
+    "en": "Sandstorm Survival",
+    "node": "卵石",
+    "module": "PeritaSandstormSurvival",
+    "origin": "Perita/Ooid (Survival)",
+    "summary": "依靠防护装置抵御沙暴。每轮结束在结算界面选择留下或撤离。",
+    "how": "从敌人和箱子获取防护补给，或启用防护塔支援全队。提交沙暴掀出的沉积物可以加速推进。",
+    "note": "沙暴会消耗生命并降低护甲。撤离采用防御任务的选择方式，无需寻找撤离点。",
+    "alias": [
+      "Ooid",
+      "佩里塔生存",
+      "沙暴生存C轮"
+    ],
+    "links": [
+      "perita",
+      "harvest",
+      "fornax-survival"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "harvest",
+    "zh": "收割",
+    "en": "Harvest",
+    "node": "珊瑚石",
+    "module": "PeritaHarvest",
+    "origin": "Perita/Coral  (Defense)",
+    "summary": "保护开花植物，取走花粉并送去授粉。成功完成三次授粉即可撤离。",
+    "how": "采集期间阻止敌人进入保护范围，完成后携带花粉前往目标。",
+    "note": "DE 表以 Defense 标记此节点。按授粉进度决定是否撤离。",
+    "alias": [
+      "Coral",
+      "佩里塔防御",
+      "收割C轮",
+      "佩里塔收割"
+    ],
+    "links": [
+      "perita",
+      "engineer",
+      "convoy"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "engineer",
+    "zh": "工程师防御",
+    "en": "Engineer Defense",
+    "node": "硅石",
+    "module": "PeritaEngineerDefense",
+    "origin": "Perita/Silica (Mobile Defense)",
+    "summary": "护送工程师依次前往三处中继装置，保护其完成操作。",
+    "how": "优先处理针对工程师的敌人。各处装置附近的标记区域可额外寻找稀有标本。",
+    "note": "DE 表在硅石节点使用 Mobile Defense 分类。",
+    "alias": [
+      "Silica",
+      "佩里塔移动防御"
+    ],
+    "links": [
+      "perita",
+      "convoy"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "convoy",
+    "zh": "护送车队",
+    "en": "Convoy",
+    "node": "玄武岩",
+    "module": "PeritaConvoy",
+    "origin": "Perita/Basalt (Convoy)",
+    "summary": "护送一辆运输车抵达终点就能撤离。继续任务会开始护送下一辆。",
+    "how": "运输车受损会减速。击败敌人取得能量电池进行维修，燃料耗尽则到沿途寻找燃料电池。",
+    "note": "留意路线上的地雷。维修与加油需要不同的补给。",
+    "alias": [
+      "Basalt",
+      "车队防御",
+      "护送车队C轮",
+      "车队C轮",
+      "佩里塔车队"
+    ],
+    "links": [
+      "perita",
+      "garnet",
+      "harvest"
+    ],
+    "type": "任务",
+    "patch": 0
+  },
+  {
+    "id": "garnet",
+    "zh": "佩里塔刺杀",
+    "en": "Ancient Thumper",
+    "node": "石榴石",
+    "module": "PeritaAssassination",
+    "origin": "Perita/Garnet (Assassination)",
+    "summary": "在石榴石阻止 Kigah 驾驶的远古机械。击败目标可获得提纯拉沙利。",
+    "how": "先完成玄武岩的护送车队，再进入石榴石。",
+    "note": "更新 45 列出普通难度固定 5 份提纯拉沙利，钢铁之路为 10 份。固定奖励与随机结算分开。",
+    "alias": [
+      "Garnet",
+      "Kigah",
+      "提纯拉沙利"
+    ],
+    "links": [
+      "perita",
+      "steel-tau"
+    ],
+    "type": "任务",
+    "patch": 0
+  }
+]

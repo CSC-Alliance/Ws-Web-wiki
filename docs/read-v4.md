@@ -1,0 +1,57 @@
+# 双语查询与 Tau 资料 v4
+
+此版本供社区项目试用。查询可在本地运行，原始英文正文、DE 长说明和机器翻译草稿均未写入发布包。项目主页见 [README](../README.md)，署名与使用范围见 [NOTICE](../NOTICE.md)。
+
+## 第三方如何读取
+
+固定同一个 Git 提交，从仓库根目录加载以下文件。不要把不同提交的清单、索引或旧缓存拼接起来。校验失败时沿用上一次通过验证的完整实例。只有正式审查通过的版本可作生产依赖。
+
+| 文件 | 内容 |
+| --- | --- |
+| [清单](../v4/manifest.json) | v4 结构号、长度、SHA-256、引用的前三版版本、模块提交与掉落日期 |
+| [中文资料与索引](../v4/lookup.json) | entries、index、exclusions、sources、patches、labelSource |
+| [主空间目录](../v3/pages.json) | 固定历史版本的页面 ID、标题、修订、重定向、标签和锚点 |
+
+`version` 标识中文查询包内容。完整缓存键应使用 Git 提交，或同时锁定 version、wikiHash、modules 和 versions。历史目录来自 2026-04-09 的第三方快照，模块与 DE 的日期分别列示。
+
+在仓库根目录运行以下任一示例，无需令牌或服务进程。
+
+```python
+from examples.unified import Query
+
+client = Query('.')
+result = client.resolve('护送车队 C 轮')
+if result['status'] == 'match':
+    item = client.get(result['ids'][0])
+    print(item['summary'], item['path'])
+    print(item['details']['pools']['C'])
+```
+
+```js
+import {createQuery} from './examples/unified.mjs'
+import {readFile} from 'node:fs/promises'
+
+const client = await createQuery('', file => readFile(file))
+const result = client.resolve('溺亡帮蛛行使')
+for (const id of result.ids) console.log(client.get(id))
+```
+
+通过 HTTPS 读取时，Python 使用 `Query(root)`，现代浏览器或 Node 20+ 使用 `await createQuery(root)`。root 为 `https://raw.githubusercontent.com/CSC-Alliance/Ws-Web-wiki/<完整提交号>/`，末尾保留斜线。浏览器需要安全上下文提供 Web Crypto。发布包不读玩家账号、Cookie、存储和交易服务。
+
+## 返回值与同名
+
+- resolve 支持中英文、已维护的别名、游戏 ID 和完整查询 ID。输入先进行 NFKC、转小写、去空白及末尾问号。显式 `id:racket` 获取机制词条，`wiki:Disruption` 或 `wiki:1421156` 限定历史目录。
+- `match` 表示唯一命中。遇到 `choose` 展示全部候选，按 type、variant 和 game 区分。黑产有任务说明和地图资料，膛线有三个同名版本。网页可先展示任务机制，同时保留地图选择。机器人不应擅自认定某个版本。
+- `conflict` 说明已知条件互相冲突，例如 Yareli 主蓝图与道场。显示 reason 和可选的 see。其余无对应项返回 `missing`。不要拼合不同条目的多个字段来断言获取路线。
+- get 只读确定的 ID。普通资料含 zh、en、type、summary 与 path，按类型附加 game、attributes、rows、details、links 等。路径是站内 fragment，站点部署后再拼接正式域名。历史目录只有定位数据，未写中文说明时不得补造摘要。历史 target 为 null 表示非重定向，0 表示主空间内目标未解析，正数指最终页面 ID。
+- 各语言示例采用相同数据。更多历史关联、配方和技能按 v3 合同取用。迁移时先比较两个版本的 ID 集合。旧 ID 不再存在便停止提供旧回答，保留旧提交以便复核。不要按显示名称迁移同名游戏对象。
+
+## 概率与证据
+
+Tau 的 12 个星图任务各自绑定 DE PC 原表完整地点键。详情中的 pools 按 A、B、C 或 single 列出每行的简中标签、英文名、原始百分数字符串。single 表示掉落表中没有轮次标签。相同地点的表块只有在阶段、奖励、概率和出现次数完全一致时才共用一份展示，每个原始块号仍列在 blocks。不同入口不相加。星图、据点赏金和跨据点线路不可替换。
+
+赏金的 parts 列出部件、据点、英文蓝图名和四档最终阶段记录。每条依次为原表等级、百分数、表块和行号。面板等级须按接取界面核对。作乱的破坏价值和护送车队的首辆抵达属于撤离条件，单凭掉落表不能推出首次 C 轮。黑产交付轮次沿用 v1 的指定修订。
+
+v4 以 DE 表为概率依据。2026-12-16 对照 Wiki 模块时，橄榄石与硅石均有 1,500 内融核心和 Coleoptera Lashalus 的概率记录差异，玄武岩 C 轮有 Axi F6 与 Neo F6 名称差异。逐行复核由 `python tools/companion.py` 生成到本机 `.local/tau-comparison.json`。同名货币的数量比较允许计算捆数与单份数量的乘积，页面保留原始数量表示。
+
+敌人模块只提供有依据的区域、派系和已知档案字段。扫描数不明确时省略。项目名称对照来自 [固定词表](../data/tau-labels.json)。引用与改编的模块数据按 [模块源说明](../NOTICE.md) 保留来源和署名。

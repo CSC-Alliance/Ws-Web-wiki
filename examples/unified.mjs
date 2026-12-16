@@ -1,0 +1,53 @@
+// Pass a commit-pinned GitHub raw root URL (trailing slash), or an offline byte reader.
+export async function createQuery(root, read=async path=>{
+  const response=await fetch(new URL(path,root),{credentials:'omit',cache:'no-cache'});
+  if(!response.ok) throw Error('HTTP '+response.status);
+  return new Uint8Array(await response.arrayBuffer());
+}){
+  const decode=bytes=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  const m=decode(await read('v4/manifest.json'));
+  if(m.schema!==4||m.version!=='v4-'+m.sha256.slice(0,16))throw Error('schema');
+  async function checked(name,length,hash){
+    const raw=await read(name);
+    if(raw.length!==length||length>8e6)throw Error('length '+name);
+    const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(h!==hash)throw Error('integrity '+name);
+    return decode(raw);
+  }
+  const [book,pages]=await Promise.all([checked('v4/lookup.json',m.bytes,m.sha256),
+    checked('v3/pages.json',m.wikiBytes,m.wikiHash)]);
+  if(Object.keys(book.entries).length!==m.entries)throw Error('count');
+  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/gu,'').replace(/\?+$/,'');
+  const names=new Map();
+  for(const [key,row] of Object.entries(pages)){
+    for(const name of new Set([row[0].replaceAll('_',' '),row[3]].filter(Boolean))){
+      const q=norm(name);
+      if(!names.has(q))names.set(q,[]);
+      names.get(q).push('wiki:'+key);
+    }
+  }
+  function resolve(query){
+    const q=norm(query);
+    let ids=[];
+    if(q.startsWith('wiki:')){
+      const value=q.slice(5);
+      ids=Object.hasOwn(pages,value)?[q]:names.get(norm(value.replaceAll('_',' ')))||[];
+    }else if(q.startsWith('id:')){
+      if(Object.hasOwn(book.entries,q.slice(3)))ids=[q.slice(3)];
+    }else if(Object.hasOwn(book.exclusions,q)){
+      const [see,reason]=book.exclusions[q];
+      return {status:'conflict',ids,see,reason};
+    }else if(q){
+      ids=Object.hasOwn(book.index,q)?book.index[q]:names.get(q)||[];
+    }
+    return {status:ids.length===1?'match':ids.length?'choose':'missing',ids};
+  }
+  function get(id){
+    if(!id.startsWith('wiki:'))return Object.hasOwn(book.entries,id)?book.entries[id]:null;
+    const k=id.slice(5);
+    if(!Object.hasOwn(pages,k))return null;
+    const [en,revision,target,zh,anchor]=pages[k];
+    return {id,en,revision,target,zh,anchor,type:'维基索引',path:'#wiki/'+encodeURIComponent(en)};
+  }
+  return {resolve,get,manifest:m,sources:book.sources};
+}

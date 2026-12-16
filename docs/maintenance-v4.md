@@ -1,0 +1,51 @@
+# 资料检查、英文正文与翻译审核
+
+## 版本分开维护
+
+先按 [维护说明](maintenance.md) 与 [v3 读取说明](read-v3.md) 重建原有输入。接着执行以下检查。每个命令从仓库根目录运行，缓存仅保存在 .local。当前没有自动发布、写回 Git 或邮件步骤。
+
+| 指令 | 作用 |
+| --- | --- |
+| `python tools/watch.py` | 分别读取第三方历史数据集、GitHub 模块镜像 dev 提交、DE 中英文导出索引及掉落表、PC 热修目录和所跟踪的公告。输出 .local/watch/report.json 与 events.sqlite |
+| `python tools/signals.py check` | 校验已固定的 22 个模块和对应元数据，需要时下载缺失的文件 |
+| `python tools/signals.py candidate` | 以新提交独立保存 .local/modules/提交号/lock.json 和 review.json，比较变更和时间倒退 |
+| `python tools/archive.py candidate` | 在完整数据集版本变动时准备候选历史库 |
+| `python tools/companion.py` | 对比 12 个任务的两套来源，生成本机审查报告，并复算 v4 公开文件 |
+| `python tools/wiki.py preview` 与 `python tools/serve.py 18569` | 启动仅本机可用的资料阅读入口。只有回环服务能查本机英文全文 |
+
+watch 用检查历史与去重候选列表分别保存观测和变化。unavailable 时看单项状态，保留上次可用版本。第三方导出的模块时间见 [固定输入](../data/modules.json) 的 selected。changed 对应 JSON 文件内容变化，可能仅含转换信息变化。探测结果永远不能代替逐页修订确认。PC 公告正文比较先去掉站点导航、标签与空白差异。热修公告追加或变动后重新读原文，再决定数据是否要改。数据集提交没变只表示该数据集没发新版。
+
+正式更新前，在 .local 中核对候选差异，保留原有快照。检查 module 中的 page、wiki_timestamp、原始链接、许可与稳定 ID，尤其注意同名地图、任务和跨据点奖励。旧模块不能自动降级较新的引用。授权维护者审核后才更新来源锁和中文说明，执行 `python tools/companion.py --write` 并检查整个版本。未改变的 v1、v2、v3 保持兼容。继续采用第一版定稿后再开启每天两次检查的约定。
+
+## 本地解析和单页修订
+
+```sh
+python -m pip install --only-binary=:all: --target .local/lingua mwparserfromhell==0.7.2
+python tools/passages.py
+python tools/align.py
+```
+
+passages.sqlite 按页面号、修订和章节序号保存原始段、文字摘取、模板名称、链接、表格数和段落指纹。检查每页所有原始段按顺序拼回后的文本与输入完全相同。JSON 页面单独解析。段落库只呈现静态文字，不执行模板、Lua、脚本或远程资源。简单等宽表格有本地阅读视图，合并单元格、嵌套、模板生成或超出显示范围的表格请对照源文。英文正文中的通用标签只帮助理解语境。
+
+parallel.sqlite 按精确英文整行匹配同一游戏 ID 的 DE 中英说明。英文不一致、候选译文不唯一、数字不同或含动态占位符则跳过。记录保留候选 ID、章节和签名。换库后重建，旧版匹配不能在新章节复用。
+
+本机阅读页把每个 RelicPage 历史标题关联到对应的 DE 开启奖励。数据分属不同日期，不能用开启奖励断言遗物当前可获取。当地资料表共有 841 组名称、3,358 个精炼表和 20,150 条记录。无编号 Requiem Relic 仅按自己的来源展示，不并入任何编号。前纪 D1 同档的两个 Forma ×2 槽位保留独立概率。安魂永恒只展示已列出的 8 行，不对剩余概率进行归一化。本地阅读补充不计入 v4 的公开正文。
+
+收到有来源记录的本地单页修订文件后运行 `python tools/revisions.py 路径.json`。目前支持由维护者整理的 JSON，不自动请求原站。根对象包含 site（wiki.warframe.com）、sourceReview（审核记录编号）和 pages 数组。每项须包含整数 pageid、revid、ns（0），以及 title、timestamp（带时区）、content（完整原文）、sha256（content 的 UTF-8 摘要）。只纳入适用来源范围，文件不入 Git。输入缺页不视作删除。只将候选差异写在 .local/revisions/输入摘要/ 下，旧修订、标题碰撞和空白页隔离。同修订摘要不一致直接报错。重复标题的章节按内容与次数比较。需同时审查变动的上下文和跨页依赖，复用译文仍需语境审核。
+
+## 离线机器草稿
+
+仅维护者使用。本地模型为 [Zoowr 转换版本](https://huggingface.co/Zoowr/opus-mt-en-zh-ct2-int8/tree/ab1bacf09e2b2666025328d0dbf109503df2cf95)，来源为 Helsinki-NLP / OPUS-MT。按 [锁文件](../data/translator.json) 将五个文件放入 .local/mt，运行时逐一核对 SHA-256。禁止加载来源不明的模型和脚本。模型、英文原文和机器生成的草稿不在分发包内。
+
+```sh
+python -m pip install --only-binary=:all: --target .local/lingua ctranslate2==4.6.0 sentencepiece==0.2.1
+python tools/translate.py --device cpu --limit 128
+```
+
+仅需 CPU 即可试跑。Windows 可选在 .local/accelerate 下使用 nvidia-cublas-cu12==12.4.5.8，本机实测 RTX 2060 和 --device cuda。limit 是本次最多新增的独立句数，已处理内容按模型版本、英文句子与术语候选共同生成的键复用。每一批次独立提交。不要同时写入同一审核库。
+
+仅提取合适长度的普通英文句子，跳过复杂模板、链接、表格及部分语言标签。位置表按修订和章节重建。草稿库 .local/drafts.sqlite 的 position 表保留页号、修订、段号、句序、对照词。draft 表保存英文、初译和检查原因。查当前版本须连接这两张表，不能把已淘汰版本的缓存计入现有进度。number、term、condition、language、length 可同时出现，unchecked 也未经人工核验。逐句确认语境、术语、否定、适用条件与数值后，再由作者独立撰写可公开的内容。阅读服务没有机器草稿读取入口。
+
+## 验收
+
+完整输入设 FULL、ARCHIVE、PASSAGES、MODULES 均为 1 后执行 `python -m unittest discover -s tests`。运行 tests 下的 reader、atlas、reference、unified 四组 Node 读取检查。安装 Playwright 后启动回环站点，运行 `node tests/preview.mjs` 及 `node tests/tau-preview.mjs`，需要时使用 WIKI_CHROMIUM 指定 Chromium。截图写入 .local，不在工作流推送。

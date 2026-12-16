@@ -1,0 +1,133 @@
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createQuery} from '../examples/unified.mjs';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const bytes=file=>readFile(new URL('../'+file,import.meta.url));
+const api=await createQuery('',bytes);
+const base='http://127.0.0.1:18569/';
+const root=new URL('../.local/tau-review/',import.meta.url);
+await mkdir(root,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
+let checked=0,pools=0,rows=0;
+const errors=[];
+async function visit(w,h,url){
+ const p=await browser.newPage({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600});
+ p.on('pageerror',e=>errors.push(String(e)));
+ p.setDefaultTimeout(20000);
+ await p.goto(base+url);
+ await p.waitForSelector('#theme svg');
+ return p;
+}
+const snap=async(p,name,fullPage=true)=>{
+ await p.waitForTimeout(360);
+ await p.screenshot({path:fileURLToPath(new URL(name+'.png',root)),fullPage,animations:'disabled'});
+};
+async function search(p,s){
+ await p.fill('#q',s);
+ await p.keyboard.press('Enter');
+ await p.waitForTimeout(110);
+}
+async function fits(p,key){
+ const result=await p.evaluate(()=>[innerWidth,document.body.scrollWidth,
+   [...document.querySelectorAll('#answer h2,.stations button,.prize,.pool-tabs button,.hubs>div,.odds, .lex .cell,.links button')]
+      .filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent.slice(0,30))]);
+ assert(result[0]>=result[1]&&!result[2].length,key+' '+JSON.stringify(result));
+ checked++;
+}
+try{
+ const p=await visit(1440,1020,'');
+ await search(p,'佩里塔顺序');
+ assert.equal(await p.locator('.stations button').count(),6);
+ await snap(p,'perita',false);
+ await p.click('[data-link="convoy"]');
+ await p.locator('button[data-stage="C"]').click();
+ assert.match(p.url(),/pool=C/);
+ await p.reload();
+ await p.waitForSelector('[data-stage="C"][aria-pressed=true]');
+ assert.match(await p.innerText('.prize-list'),/后纪 F6/);
+ await snap(p,'convoy');
+ await p.goBack();
+ await p.waitForSelector('.stations');
+ await p.goForward();
+ await p.waitForSelector('[data-stage="C"][aria-pressed=true]');
+ await search(p,'熔城');await snap(p,'fornax');
+ await search(p,'黑产 C 轮');await snap(p,'racket');
+ await search(p,'溺亡帮蛛行使');await snap(p,'enemy');
+ await search(p,'Brysko');await snap(p,'brysko');
+ await search(p,'Tau 热修');await snap(p,'hotfix');
+ await p.click('[data-mode="3"]');await search(p,'Disruption');
+ if(!await p.locator('#reading').count())await p.click('#r0');
+ await p.click('[data-part="6"]');
+ await p.waitForSelector('.original-table');
+ assert.equal(await p.locator('.original-table tr').count(),5);
+ await p.locator('.chapter-text').scrollIntoViewIfNeeded();
+ await snap(p,'chapter',false);
+ await search(p,'Cipher');
+ if(!await p.locator('#reading').count())await p.click('#r0');
+ await p.click('[data-part="0"]');
+ await p.waitForSelector('.chapter-text .official');
+ assert.match(await p.innerText('.chapter-text .official'),/自动入侵/);
+ await snap(p,'parallel');
+ await search(p,'前纪 D1');
+ await p.waitForSelector('[data-relic="Meso_D1"]');
+ assert.equal(await p.locator('[data-relic] .prize').filter({hasText:'×2'}).count(),2);
+ await p.click('[data-grade="3"]');
+ await snap(p,'meso-d1');
+ await search(p,'Requiem Eterna');
+ await p.waitForSelector('[data-relic="Requiem_Eterna"]');
+ assert.match(await p.innerText('[data-relic]'),/76%/);
+ await p.click('[data-mode="0"]');
+ await search(p,'前纪 V21');
+ assert.equal(await p.locator('[data-relic]').count(),2);
+ await p.locator('[data-relic="Meso_V21"] [data-grade="2"]').click();
+ assert.equal(await p.locator('[data-relic="Meso_V20"] [data-grade="0"]').getAttribute('aria-pressed'),'true');
+ await snap(p,'meso-v21');
+ await p.close();
+ const m=await visit(390,844,'?edition=orbit#entry/bounties');
+ await fits(m,'bounties');
+ assert.equal(await m.locator('.odds tbody td').count(),12);
+ await snap(m,'bounties');
+ await search(m,'护送车队 C 轮');
+ assert.match(await m.innerText('.prize-list'),/后纪 F6/);
+ await snap(m,'convoy-mobile');
+ await search(m,'玄武岩 B 轮');
+ assert.equal(await m.getAttribute('[data-stage=B]','aria-pressed'),'true');
+ assert.match(m.url(),/pool=B/);
+ await m.tap('#theme');
+ await search(m,'作乱');
+ assert.equal(await m.innerText('#answer h2'),'作乱');
+ await m.tap('[data-stage=C]');
+ await snap(m,'mayhem-mobile');
+ await search(m,'佩里塔');await snap(m,'perita-mobile');
+ await m.emulateMedia({reducedMotion:'reduce'});
+ const topics=JSON.parse(await bytes('data/tau.json'));
+ for(const width of [320,390,844,1440]){
+  await m.setViewportSize({width,height:850});
+  for(const t of topics){
+   await m.click('[data-mode="0"]');
+   await m.evaluate(id=>{
+     const a=document.createElement('a');
+     a.href='#entry/'+id;
+     a.click();
+   },t.id);
+   await m.waitForFunction(t=>document.querySelector('#answer h2')?.textContent===t.zh,t);
+   const item=api.get(t.id);
+   assert.equal(await m.innerText('#answer .lead'),item.summary);
+   if(t.origin){
+    for(const [stage,values] of Object.entries(item.details.pools)){
+     if(stage!=='single')await m.locator('[data-stage="'+stage+'"]').click();
+     const data=await m.locator('.prize').evaluateAll(a=>a.map(e=>[e.firstChild.textContent,e.firstChild.title,e.lastChild.textContent]));
+     assert.deepEqual(data,values.map(([zh,en,p])=>[zh,en,p+'%']));
+     pools++;rows+=data.length;
+    }
+   }
+   await fits(m,t.id);
+  }
+ }
+ await m.close();
+ assert.deepEqual(errors,[]);
+ await writeFile(new URL('browser.json',root),JSON.stringify({checked,pools,rows,errors}));
+ console.log({checked,pools,rows,errors});
+}finally{await browser.close()}

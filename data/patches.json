@@ -1,0 +1,21 @@
+{
+  "latest": "45-0-3",
+  "notes": {
+    "45-0-0": {
+      "sha256": "2a944fb5808519ac5a11219d8f8fb45478168e82d883b1f1083fe61bfe390db1",
+      "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    "45-0-1": {
+      "sha256": "d1623d3bd5176113f30a96bade786bfc6f9bdd75682a4cc180bea9443392b61e",
+      "url": "https://www.warframe.com/en/patch-notes/pc/45-0-1"
+    },
+    "45-0-2": {
+      "sha256": "2729d898495babde2e9c2576978edd3e74b273a81aab126e32c9d0e56db1014c",
+      "url": "https://www.warframe.com/en/patch-notes/pc/45-0-2"
+    },
+    "45-0-3": {
+      "sha256": "3b2e1e725133af7a00ef2fc6b521cf54355b23737a5592289c328fcbae4177ac",
+      "url": "https://www.warframe.com/en/patch-notes/pc/45-0-3"
+    }
+  }
+}

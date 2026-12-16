@@ -26,7 +26,7 @@ try{
     await p.waitForTimeout(340);
   };
   assert.equal(await p.getAttribute('#theme','aria-pressed'),'false');
-  assert.equal(await p.innerText('#total'),'4,362');
+  assert.equal(await p.innerText('#total'),'4,421');
   await snap(p,'dark');
   await search('中断 C 轮');
   assert.equal(await p.locator('.tier-C').count(),3);
@@ -35,7 +35,7 @@ try{
   const phone=await fresh(390,844,'?edition=orbit'+detail);
   await snap(phone,'guide-mobile',true);
   await phone.click('[data-wiki="Disruption"]');
-  await phone.waitForSelector('#reading .chapter');
+  await phone.waitForSelector('#reading .chapter-choose');
   assert.match(await phone.innerText('#answer'),/2822995/);
   await snap(phone,'citation-mobile',true);
   await phone.click('button[data-offset="0"]');

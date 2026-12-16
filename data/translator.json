@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "opus-mt-en-zh",
+  "repo": "Zoowr/opus-mt-en-zh-ct2-int8",
+  "engine": "marian",
+  "source": {
+    "repo": "Helsinki-NLP/opus-mt-en-zh",
+    "revision": "408d9bc410a388e1d9aef112a2daba955b945255",
+    "license": "apache-2.0"
+  },
+  "conversion": "CTranslate2 4.8.5, ct2-transformers-converter --quantization int8 --low_cpu_mem_usage",
+  "files": [
+    {
+      "name": "config.json",
+      "size": 233,
+      "sha256": "72901fbd8abd89fb5cf4a388f26fc681f5c4c58a1e1a88b30b879f107270e7ee"
+    },
+    {
+      "name": "model.bin",
+      "size": 79567635,
+      "sha256": "327584c20bb83c7e89d595bcfa30b6ef3771c10816f707e892c4bbb1f808a8fb"
+    },
+    {
+      "name": "shared_vocabulary.json",
+      "size": 1368888,
+      "sha256": "4821251fdc0a6c9e889837b42427a90cb3240f71aef89681a5a6de525182a634"
+    },
+    {
+      "name": "source.spm",
+      "size": 806435,
+      "sha256": "5775ddc9e3ff2fae91554da56468ad35ff56edaba870fea74447bc7234bfdaa8"
+    },
+    {
+      "name": "target.spm",
+      "size": 804600,
+      "sha256": "81dc94efa84e4025ef38d25d5d07429fe41e3eb29d44003f1db6fe98487b0052"
+    }
+  ],
+  "revision": "ab1bacf09e2b2666025328d0dbf109503df2cf95"
+}

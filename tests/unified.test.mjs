@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createQuery} from '../examples/unified.mjs';
+
+const bytes=file=>readFile(new URL('../'+file,import.meta.url));
+const client=await createQuery('',bytes);
+const publicData=JSON.parse(await bytes('v4/lookup.json'));
+for(const [key,entry] of Object.entries(publicData.entries)){
+  assert.deepEqual(client.resolve('id:'+key),{status:'match',ids:[key]});
+  assert.deepEqual(client.get(key),entry);
+  assert.ok(entry.summary && entry.path==='#entry/'+key);
+  for(const target of entry.links||[])assert.ok(client.get(target));
+}
+for(const k of Object.keys(JSON.parse(await bytes('v3/pages.json')))){
+  assert.equal(client.resolve('wiki:'+k).ids[0],'wiki:'+k);
+  assert.ok(client.get('wiki:'+k).revision);
+}
+assert.equal(client.resolve('Yareli 主蓝图 道场').status,'conflict');
+assert.equal(client.resolve('膛线').ids.length,3);
+assert.equal(client.resolve('作乱').status,'choose');
+assert.equal(client.resolve('作乱').ids[0],'mayhem');
+assert.equal(client.resolve('黑产 Ｃ 轮？').ids[0],'racket');
+assert.equal(client.resolve('Brysko机体蓝图').ids[0],'brysko');
+assert.equal(client.resolve('护送车队 C 轮').ids[0],'convoy');
+assert.equal(client.resolve('wiki:Disruption').ids[0],'wiki:1421156');
+assert.equal(client.resolve('溺亡帮蛛行使').ids[0],client.resolve('Drowner Raknolyst').ids[0]);
+assert.equal(client.get('constructor'),null);
+assert.equal(client.resolve('__proto__').status,'missing');
+for(const name of ['v4/lookup.json','v3/pages.json']){
+ await assert.rejects(()=>createQuery('',async file=>{
+   const b=await bytes(file);
+   if(file===name)b[200]^=1;
+   return b;
+ }),/integrity/);
+}
+console.log('v4 checked',client.manifest.version,client.manifest.entries,'entries, historical IDs, ambiguity, invalid payloads');

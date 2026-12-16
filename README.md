@@ -4,6 +4,17 @@ CSC-Alliance 维护的 Warframe 双语知识库试点。为中文玩家、机器
 
 **2026-12-16 · 试点阶段**　[19 个原创中文条目](data/entries.json)覆盖战甲、武器、Mod、遗物、赋能、资源、任务、地图、剧情及公告。可直接查看[术语差异与规模](data/baseline.json)、[来源清单](data/sources.lock.json)、[引用索引](data/wiki-index.json)和[数据结构](data/schema.sql)。英文 Wiki 引用保留具体历史版本。未直接抓取 Wiki 站点，不发送邮件，尚未部署动态接口或正式站点。
 
+## 统一查询 v4 与 Tau
+
+[第三方查询说明](docs/read-v4.md)提供 [Python](examples/unified.py) 和 [JavaScript](examples/unified.mjs) 的统一入口。4,421 个知识条目可按名称、别名或稳定 ID 读取，另可定位 v3 的 28,949 条历史页面记录。Tau 的 12 个任务按入口展示，收录普通星图的奖励列、三个据点的 Brysko 部件对应、39 个地区敌人记录以及 PC 45.0.3 的相关变化。旧版本仍可独立读取。
+
+```sh
+node tests/unified.test.mjs
+python -c "from examples.unified import Query; q=Query('.'); print(q.get(q.resolve('护送车队 C 轮')['ids'][0])['summary'])"
+```
+
+[更新与正文维护](docs/maintenance-v4.md)说明模块镜像、历史数据集、DE 导出和 PC 更新公告的独立检查。本地英文解析、术语候选和机器草稿不向公库下发。模块日期不能代表英文站全部词条的修订日期。
+
 ## 历史索引与中文说明
 
 [第三版读取接口及本机重建方法](docs/read-v3.md)覆盖一份 2026-04-09 的英文 Wiki 历史快照。公开目录提供主命名空间 28,949 个页面定位、14 篇独立中文说明、材料和技能反查、711 张资料卡的数值对照。原始资料限定本机处理。最新游戏版本请同时查看具体词条的修订记录。第一、第二版读取文件均保留。
