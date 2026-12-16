@@ -379,6 +379,44 @@ def extend(book,db,load,lock,labels):
         for target in links:
             bridge(key,target)
             bridge(target,key)
+    arsenal_patch='https://www.warframe.com/en/patch-notes/pc/44-1-3'
+    arsenal_zh='https://forums.warframe.com/topic/1529800-%E3%80%8Anarin-%E7%9A%84%E5%86%B0%E5%88%83%E3%80%8B%EF%BC%9A%E5%86%B0%E5%B0%81%E7%BE%81%E7%BB%8A%EF%BC%9A%E7%83%AD%E4%BF%AE-4413/'
+    register('riven-mods',dict(en='Riven Mods',zh='裂罅 Mod',type='机制',
+        summary='PC 44.1.3 移除了按武器区分的裂罅倾向性。属性可出现的数值范围统一采用相当于旧版 1.2 倾向性的倍率。',
+        reading=dict(sources=[arsenal_patch,arsenal_zh,'https://www.warframe.com/en/patch-notes/pc/44-0-0',
+                              'https://www.warframe.com/en/patch-notes/pc/44-1-0'],steps=[
+            ['武器倾向性','旧攻略里的武器倾向性只适用于对应历史版本。以绝路 Prime 和哈帕克为例，原来的 0.7 和 1.55 都改用统一倍率。比较卡面时仍须分别看词条和数值。'],
+            ['属性锁定','每次可锁定一项属性。加锁和解锁本身免费，带锁循环消耗双倍赤毒，并保留正、负属性各自的数量。关闭循环界面后，需要重新加锁。'],
+            ['裂罅熔接','熔接使用裂罅熔接器，把两个指定属性换成一个熔接属性和一个随机属性。保留熔接属性本身无需支付双倍循环费用；若另外使用属性锁定，该次循环仍需双倍赤毒。'],
+        ])),['裂罅','紫卡倾向性','裂罅倾向性','裂罅倾向性取消','裂罅属性锁定','裂罅熔接','Riven Disposition'])
+    register('ammo-efficiency',dict(en='Ammo Efficiency',zh='弹药效率',type='机制',
+        summary='PC 44.1.3 起，多个来源叠加的弹药效率最高为 75%，增幅器和殁世机甲也适用。明确授予无限弹药的效果按各自条件生效。',
+        reading=dict(sources=[arsenal_patch,arsenal_zh],steps=[
+            ['弹药效率上限','达到 75% 时，DE 以每 4 发消耗 1 发说明其效果。增加更多弹药效率也无法把这个比例降至零。'],
+            ['增幅器与腰射','永恒·流转满级时，虚空弹射后为增幅器提供 75% 弹药效率，持续 8 秒。AX-52 的 75% 弹药效率只适用于腰射。'],
+            ['无限弹药','虚空裂缝中开启遗物后的对应武器增益可以提供无限弹药。赋能·枪炮满级时，用手枪弱点击杀有 60% 几率获得 12 秒无限弹药。头脑风暴和头颅射击满级时，爆头有 40% 几率获得 2 秒无限弹药。'],
+        ])),['弹药效率上限','无限弹药','增幅器弹药效率','裂罅弹药效率','infinite ammo'])
+    arsenal_links={
+        'riven-mods': {
+            '1ea479c379fcbfd8':'Rubico Prime','c600486d27d6b4a5':'Harpak',
+            '0bcf614e11b4c717':'Rifle Riven Mod','2263a29f3593b628':'Shotgun Riven Mod',
+            '7b29cc6bdf5f0971':'Pistol Riven Mod','4b57e83b2f4b3340':'Melee Riven Mod',
+            '1063768031f1cefe':'Kitgun Riven Mod','b0bdb764a1e36ad6':'Zaw Riven Mod',
+            '2e9c91da231562c5':'Companion Weapon Riven Mod','f69169dd3517217c':'Archgun Riven Mod',
+            'ammo-efficiency':'Ammo Efficiency',
+        },
+        'ammo-efficiency': {
+            '7ebc7ac6cc13a935':'AX-52','arcane-5126ae6bc6050391':'Arcane Pistoleer',
+            'arcane-9fc046977fba9774':'Eternal Logistics','adf7834ab1b50306':'Astral Bond',
+            '4d1947a607aaa025':'Brain Storm','e4bdafd168afc903':'Skull Shots',
+        },
+    }
+    for guide,targets in arsenal_links.items():
+        for target,name in targets.items():
+            require(entries[target]['en']==name,name)
+            bridge(guide,target)
+            bridge(target,guide)
+
     acid='2ae77ea734588cda'
     detonation_mods={
         acid:'Acid Shells',
@@ -389,10 +427,9 @@ def extend(book,db,load,lock,labels):
         '8af1ea48f6fa9a59':'Thermagnetic Shells',
         '650ae3a42d5ee535':'Entropy Detonation',
     }
-    detonation_patch='https://www.warframe.com/en/patch-notes/pc/44-1-3'
     register('status-recursion',dict(en='Status Recursion and Death Explosions',zh='异常状态连锁与死亡爆炸',type='机制',
         summary='元素弹药触发死亡爆炸、异常伤害继续触发异常，是两次不同热修处理的联动。酸性弹药当前卡面爆炸半径为 10 米。',
-        reading=dict(sources=[detonation_patch,HOTFIX,CHIPFLIP_PSA],steps=[
+        reading=dict(sources=[arsenal_patch,HOTFIX,CHIPFLIP_PSA],steps=[
             ['PC 44.1.3 · 元素弹药','公告所列七张 Mod 仍受元素弹药伤害和异常加成。由此生成的异常无法再触发同一死亡爆炸。酸性弹药半径从 15 米缩至 10 米。'],
             ['PC 45.0.3 · 异常状态','此版把爆炸异常已有的递归限制推广到所有触发几率效果。异常伤害自行继续触发异常的连锁受到限制。'],
             ['DE 后续预告','DE 表示将回退 45.0.3 的全局递归调整，并另外重做霰弹·逆转。公告提到剧毒鞭笞与近战·侵染受到影响。'],
@@ -401,7 +438,7 @@ def extend(book,db,load,lock,labels):
         require(entries[key]['en']==name and entries[key]['type']=='Mod',name)
         bridge(key,'status-recursion')
         bridge('status-recursion',key)
-    entries[acid]['reading']=dict(sources=[detonation_patch],steps=[
+    entries[acid]['reading']=dict(sources=[arsenal_patch],steps=[
         ['版本差异','PC 44.1.3 调整为 10 米半径。元素弹药仍可提供伤害与异常加成，其异常触发的死亡爆炸不会继续引发同样的爆炸。'],
     ])
     for target in ('tau-fixes','arcane-b71d5ce1c084fc8f','arcane-dc07407eccbb9ce9',

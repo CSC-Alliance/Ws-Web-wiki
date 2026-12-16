@@ -421,6 +421,32 @@ class Field(unittest.TestCase):
         self.assertIn('单个目标由传染连结获得的异常层数总上限为 100 层',contagious['tip']['text'])
         self.assertIn('每跳伤害的 50%',dict(contagious['reading']['steps'])['层数与伤害'])
 
+    def test_riven_and_ammo_efficiency_keep_the_current_patch_scopes(self):
+        q=self.q
+        riven=q.get('riven-mods')
+        efficiency=q.get('ammo-efficiency')
+        for query,key in [('紫卡倾向性','riven-mods'),('Riven Disposition','riven-mods'),
+                          ('无限弹药','ammo-efficiency'),('Ammo Efficiency','ammo-efficiency')]:
+            self.assertEqual(q.resolve(query)['ids'],[key])
+        for card in (riven,efficiency):
+            self.assertIn('https://www.warframe.com/en/patch-notes/pc/44-1-3',card['reading']['sources'])
+            for target in card['links']:
+                self.assertIn(card['id'],q.get(target)['links'])
+        self.assertIn('旧版 1.2',riven['summary'])
+        riven_steps=dict(riven['reading']['steps'])
+        self.assertIn('双倍赤毒',riven_steps['属性锁定'])
+        self.assertIn('关闭循环界面后',riven_steps['属性锁定'])
+        self.assertIn('另外使用属性锁定',riven_steps['裂罅熔接'])
+        efficiency_steps=dict(efficiency['reading']['steps'])
+        self.assertIn('75%',efficiency_steps['弹药效率上限'])
+        self.assertIn('增幅器和殁世机甲',efficiency['summary'])
+        self.assertIn('75% 弹药效率，持续 8 秒',efficiency_steps['增幅器与腰射'])
+        self.assertIn('60% 几率获得 12 秒无限弹药',efficiency_steps['无限弹药'])
+        for name in ('头脑风暴','头颅射击'):
+            key,=q.resolve(name)['ids']
+            self.assertIn(key,efficiency['links'])
+            self.assertEqual(q.get(key)['tip']['text'],'爆头时有 40% 几率获得无限弹药，持续 2 秒。')
+
     def test_status_recursion_preserves_the_two_patch_scopes(self):
         q=self.q
         key,=q.resolve('酸性弹药回退')['ids']

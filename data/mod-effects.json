@@ -90,6 +90,8 @@
   "/Lotus/Upgrades/Mods/Pistol/WeaponStunChanceMod": ["Sure Shot", "准确射手", "Pistol", "手枪", 5, "触发几率提高 90%。", "a7c4b4140b921b7cda790fc30190a4d86ef11aa37a84e815eb33c266dc11dfac"],
   "/Lotus/Upgrades/Mods/PvPMods/Melee/ExplodeOnMeleeDeath": ["Explosive Demise", "爆散消亡", "Melee", "近战", 5, "武形秘仪中，击杀的敌人会在短暂延迟后爆炸，造成 300 点伤害。", "042eba50dc64ead0d6a59af18def37586e9f44dbd135ce4a43e04215867e45f1"],
   "/Lotus/Upgrades/Mods/PvPMods/Pistol/MarelokMultishot": ["Shrapnel Rounds", "破片弹头", "Marelok", "玛瑞火枪", 0, "多重射击提高 200%，伤害降低 66%。", "013e467b79a2129bc1ff9206ac1c185be7b9647e2c950ea48549fdc89105a984"],
+  "/Lotus/Upgrades/Mods/PvPMods/Pistol/ViperUnlimitedAmmo": ["Skull Shots", "头颅射击", "Viper", "蝰蛇", 3, "爆头时有 40% 几率获得无限弹药，持续 2 秒。", "f394b18ea396f36889b38fdecb45512f9a9fc5853cb573b0e77f8042b939d589"],
+  "/Lotus/Upgrades/Mods/PvPMods/Rifle/GrakataUnlimitedAmmo": ["Brain Storm", "头脑风暴", "Grakata", "葛拉卡达", 3, "爆头时有 40% 几率获得无限弹药，持续 2 秒。", "005f731a140ce861a3055c53503f934a275ebc0bc1b7c3ab89dbbd5294320fa1"],
   "/Lotus/Upgrades/Mods/PvPMods/Rifle/TonkorAccuracySmallerMag": ["Precision Munition", "精准弹药", "Tonkor", "征服榴炮", 0, "精准度提高 100%，投射物速度提高 50%。", "2fdd1dad126c29d4724d74c4990f52258948775c7f257f77ecc5f54ca14a8c74"],
   "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponCritChanceModBeginner": ["Point Strike", "致命一击", "Rifle", "步枪", 3, "暴击几率提高 60%。", "e7a7c4973d496a732ad07b6b48e097fb814132bf763a30944b85652c59698129"],
   "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponStatusChanceModBeginner": ["Rifle Aptitude", "步枪才能", "Rifle", "步枪", 3, "触发几率提高 60%。", "ac3f0a134eefa8d5a88a1b35669691a57f4304cf60af4ef3ab52363f53c60b90"],
