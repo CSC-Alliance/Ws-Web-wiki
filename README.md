@@ -6,6 +6,15 @@ CSC-Alliance 维护的 Warframe 双语知识库试点。为中文玩家、机器
 
 ## 读取公库数据
 
+[结构化资料卡 v2](docs/read-v2.md) 提供 4,338 张中英文资料卡、1,856 张配方和可追溯的来源摘要。适合查询技能、制作材料、段位、Mod 等级或地图等级。支持同名选择、按 ID 读取、批量遍历和增量比较。任务机制、组合问法、编辑说明及其证据继续使用 v1。两条读取路径互相独立。
+
+```sh
+python examples/atlas_reader.py v2 "Gauss Prime"
+python examples/atlas_reader.py v2 "膛线"
+node tests/atlas.test.mjs
+```
+
+
 试点提供独立的 [v1 版本清单](v1/manifest.json)和[读取合同](docs/read-v1.md)。19 条编辑词条加上膛线的 2 条同名版本记录，合计 21 个稳定查询 ID。可逐项读取、遍历所有关联和核实字段证据。无须构建 SQLite、登录或访问任何游戏服务。
 
 ```sh
@@ -13,7 +22,7 @@ python examples/reader.py v1 "黑产 C 轮怎么打？"
 node examples/query.mjs v1 "膛线"
 ```
 
-本地预览还包括独立的术语、原表和 Wiki 引用索引。运行 `python tools/wiki.py preview` 后打开 `.local/index.html` 选择暗金书页方案，地址末尾加 `?edition=orbit` 查看青铜星轨方案。需要本机 HTTP 预览时运行 `python tools/serve.py`，仅在 127.0.0.1:18569 提供列入清单的文件。生成的预览包含本地数据，不作公开发布包。
+本地预览还包括独立的术语、原表和 Wiki 引用索引。运行 `python tools/wiki.py preview` 后打开 `.local/index.html`。默认暗金主题，右上角可切换浅色阅读主题。沿用 `?edition=orbit` 可直达浅色。两套主题共用[书脊标志](design/identity.html)。需要本机 HTTP 预览时运行 `python tools/serve.py`，仅在 127.0.0.1:18569 提供列入清单的文件。生成的预览包含本地数据，不作公开发布包。
 
 ## 一个查询
 
@@ -33,6 +42,7 @@ python -c "import json; print(json.load(open('data/entries.json',encoding='utf8'
 ```sh
 python tools/collect.py
 python tools/wiki.py build
+python tools/atlas.py
 python tools/wiki.py preview
 python tools/wiki.py query "黑产 C 轮怎么打？"
 python tools/wiki.py terms "Serration"

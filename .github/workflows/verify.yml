@@ -17,7 +17,9 @@ jobs:
       - name: Validate editorial records without external inputs
         run: python3 -m unittest discover -s tests -v
       - name: Read the exact published data with the JavaScript consumer
-        run: node tests/reader.test.mjs
+        run: |
+          node tests/reader.test.mjs
+          node tests/atlas.test.mjs
       - name: Verify public file boundaries
         run: |
           python3 - <<'PY'

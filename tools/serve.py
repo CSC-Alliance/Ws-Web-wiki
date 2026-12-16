@@ -10,6 +10,11 @@ files={'/':'.local/index.html','/index.html':'.local/index.html',
        '/v1/manifest.json':'v1/manifest.json'}
 
 
+files['/examples/atlas_reader.mjs']='examples/atlas_reader.mjs'
+for name in ['manifest','names',*('part-'+p for p in '0123456789abcdef')]:
+    files['/v2/'+name+'.json']='v2/'+name+'.json'
+
+
 class Review(BaseHTTPRequestHandler):
     def do_GET(self):
         key=urlsplit(self.path).path

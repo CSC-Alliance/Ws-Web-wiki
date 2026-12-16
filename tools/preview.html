@@ -2,12 +2,19 @@
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>星际战甲知识库 · WFSpeed</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,__ICON__">
 <style>__CSS__</style></head>
-<body><script>if(new URLSearchParams(location.search).get('edition')==='orbit')document.body.className='orbit'</script>
+<body><script>
+const themeKey='wswiki.theme.v1';
+let preference;
+try{preference=localStorage.getItem(themeKey)}catch{}
+if((new URLSearchParams(location.search).get('edition')||preference)==='orbit')document.body.className='orbit'
+</script>
 <header><div class="inner">
-<a id="brand" href="#entry/racket" aria-label="知识库首页"><span class="mark">__LOGOA____LOGOB__</span><span>WFSpeed <i>Wiki</i></span></a>
+<a id="brand" href="#entry/racket" aria-label="知识库首页"><span class="mark">__LOGOA__</span><span>WFSpeed <i>Wiki</i></span></a>
 <nav id="nav" aria-label="资料范围"></nav>
-<button id="snapshot" aria-expanded="false" aria-controls="meta"><span class="light"></span>国际服 PC <span id="down"></span></button>
+<div class="controls"><button id="snapshot" aria-expanded="false" aria-controls="meta"><span class="light"></span>国际服 PC <span id="down"></span></button>
+<button id="theme" type="button" aria-label="浅色阅读主题" aria-pressed="false"></button></div>
 <div id="meta" hidden>掉落快照　__SNAPSHOT__<br>词条复核　__REVIEW__<br>社区资料试点 · 非官方</div>
 </div></header>
 <div class="sky"><div class="scene">__ART__</div>

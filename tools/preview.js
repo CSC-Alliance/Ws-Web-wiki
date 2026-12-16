@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id), book=db.book, html=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths={
+ moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
  book:'M12 6Q7 2 2 4v15q5-2 10 1 5-3 10-1V4q-5-2-10 2v14',
  globe:'M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
  box:'m12 2 9 5v10l-9 5-9-5V7zm-9 5 9 5 9-5M12 12v10M8 5l9 5',
@@ -15,15 +16,16 @@ const paths={
  arrow:'M4 12h16m-6-6 6 6-6 6',out:'M6 18 18 6M6 6h12v12',
  list:'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1'};
 const icon=(k,n=19)=>'<svg width="'+n+'" height="'+n+'" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+paths[k]+'"/></svg>';
-const types={'任务':'star','蓝图':'paper','战甲':'frame','剧情':'book','装备':'box','更新':'stack','地图':'map','材料':'box','遗物':'box','Mod':'mod','赋能':'mod','公告':'paper'};
+const types={'同伴':'frame','道具':'box','钥匙':'link','采集器':'stack','制作品':'box','任务':'star','蓝图':'paper','战甲':'frame','剧情':'book','装备':'box','更新':'stack','地图':'map','材料':'box','遗物':'box','Mod':'mod','赋能':'mod','公告':'paper'};
 const tabs=['知识词条','双语术语','掉落表','维基索引'], modes=['entry','term','drop','wiki'],icons=['book','globe','box','stack'];
-const hints=['搜索词条、物品或问题','简中、英文或完整游戏 ID','奖励英文名、任务或轮次','英文 Wiki 标题或章节'];
+const hints=['搜索词条、物品或问题','简中、英文或完整游戏 ID','奖励中英文名、任务或轮次','英文 Wiki 标题或章节'];
 const tries=[['黑产 C 轮','Loki','膛线','Forma','Tau'],['Serration','Loki','神经元'],['Vondar Stock','Forma Blueprint','Racket'],['Racket','Loki','Brysko']];
 const variants=new Map(Object.values(book.entries).filter(a=>a.variant).map(a=>[a.game,a.variant]));
 const snapshotKey=book.sources['drops.html'].revision.slice(0,12);
+const {labels,origins,stages,sections}=db.lex;
 const prepared = [Object.values(book.entries).map(a=>[a.id,a.zh,a.variant||(a.zh===a.en?a.type:a.en),types[a.type],[a.zh,a.en,a.type,...a.alias]]),
  db.terms.map(([zh,en,id,cat,,alt])=>[id,zh,variants.get(id)||en+(db.extra[id]&&cat==='ExportUpgrades'?' · '+(db.extra[id].match(/最高等级为 (\d+ 级)/)?.[1]||''):''),'globe',[zh,en,id,alt||'']]),
- db.drops.map(([name,origin,stage,ch,,gate,block,pos])=>[snapshotKey+'-'+block+'-'+pos,name,[origin,stage,ch+'%'].filter(Boolean).join(' · '),'box',[name,origin,stage]]),
+ db.drops.map(([name,origin,stage,ch,sec,gate,block,pos])=>[snapshotKey+'-'+block+'-'+pos,labels[name]?.[0]||name,[origins[origin]||origin,stages[stage]||stage,ch+'%'].filter(Boolean).join(' · '),'box',[name,origin,stage,labels[name]?.[0]||'',origins[origin]||'',stages[stage]||'',sections[sec]||'']]),
  db.index.map(a=>[a.title,a.title.replaceAll('_',' '),a.sections.join(' · ')||'Wiki','stack',[a.title,a.title.replaceAll('_',' '),...a.sections]])];
 const lookups=prepared.map(rows=>new Map(rows.map((r,i)=>[r[0],i])));
 const norm=s=>normalize(s).replaceAll('×','x');
@@ -44,17 +46,75 @@ function indicator(){
  bar.style.width=b.offsetWidth+'px';bar.style.transform='translateX('+b.offsetLeft+'px)';
 }
 function navigation(){
+ aside.dataset.range=modes[mode];
  Array.from(nav.children).forEach((b,i)=>{if(i===mode)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  indicator();$('q').placeholder=hints[mode];$('quick').innerHTML='<span>试试</span>'+tries[mode].map(x=>'<button data-query="'+x+'">'+x+'</button>').join('');
 }
 const sourceNames={'wiki-racket':'英文 Wiki · 黑产','loki-market':'英文 Wiki · Loki','de-forum':'DE 官方论坛','drops.html':'DE 国际服 PC 掉落表','pc45.html':'DE · 更新 45','pc305.html':'DE · 更新 30.5','tau.html':'DE · Tau 简中公告'};
+const byProduct=new Map(),uses=new Map();
+const addTo=(map,k,v)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(v)};
+for(const recipe of Object.values(db.recipes)){
+ addTo(byProduct,recipe.product,recipe);
+ const amount=new Map();
+ for(const [key,qty] of recipe.materials)amount.set(key,(amount.get(key)||0)+qty);
+ for(const [key,qty] of amount)addTo(uses,key,[recipe.product,qty]);
+}
+function craft(key){
+ const fmt=n=>Number(n).toLocaleString('zh-CN'),material=([k,n])=>'<button data-term="'+html(k)+'"><span>'+html(db.terms[lookups[1].get(k)][0])+'</span><b>× '+fmt(n)+'</b></button>';
+ const recipes=byProduct.get(key),used=uses.get(key);
+ const time=n=>[Math.floor(n/3600)+' 小时',Math.floor(n%3600/60)+' 分钟',n%60+' 秒'].filter(x=>!x.startsWith('0 ')).join(' ')||'0 秒';
+ let out='';
+ if(recipes)out+='<div class="part"><h3>'+icon('box')+'制作配方</h3>'+recipes.map((r,i)=>
+   '<div class="recipe"><p>'+(recipes.length>1?'<span>配方 '+(i+1)+'</span>':'')+
+   '<span><small>产量</small>'+fmt(r.count)+'</span><span><small>现金</small>'+fmt(r.credits)+'</span><span><small>用时</small>'+time(r.seconds)+'</span></p>'+
+   '<div class="materials">'+r.materials.map(material).join('')+'</div></div>').join('')+'</div>';
+ if(used)out+=fold('材料用途 · '+used.length+' 条配方','<p class="note">选择成品查看配方。数量为每次制作所需的当前材料。</p><div class="materials">'+used.map(material).join('')+'</div>','box');
+ return out;
+}
+function facts(c){
+ const p=c.profile,values=[];
+ if(!p)return craft(c.game);
+ if(p.skills)p.skills.forEach((name,i)=>values.push(['技能 0'+(i+1),name]));
+ if(p.levels)values.push(['所属区域',p.region],['敌人等级',[...new Set(p.levels)].join(' – ')]);
+ if(p.visibleRecipeCount!==p.recipeCount)values.push(['全部关联配方',p.recipeCount],['可展开配方',p.visibleRecipeCount]);
+ if('maxRank' in p)values.push(['最高等级',p.maxRank]);
+ if('baseDrain' in p)values.push(['基础容量字段',p.baseDrain]);
+ if('mastery' in p)values.push(['段位要求',p.mastery],['装备分类',({Pistols:'次要武器',LongGuns:'主要武器',Melee:'近战武器',SentinelWeapons:'守护武器',SpaceGuns:'曲翼枪械',SpaceMelee:'曲翼近战武器'})[p.category]||p.category]);
+ const rows=values.map(([a,b])=>'<div><small>'+html(a)+'</small><strong>'+html(b)+'</strong></div>').join('');
+ const files=[c.source,...(byProduct.has(c.game)||p.recipeCount?['ExportRecipes']:[])];
+ return (rows?'<div class="specs">'+rows+'</div>':'')+craft(c.game)+fold('数据依据 · DE 公开导出',
+   '<p class="note">'+html(c.game)+'</p>'+files.map(f=>'<div class="cite">'+['zh','en'].map(lang=>{
+     const file=f+'_'+lang+'.json',ref=db.atlas.sources[file];
+     return aLink(ref.url,file)+' <small>'+html(ref.sha256.slice(0,12))+'</small>'
+   }).join('<br>')+'</div>').join('')+'<p class="note">'+html(db.atlas.version)+'</p>','book');
+}
+const theme=$('theme');
+function themeIcon(){
+ const light=document.body.classList.contains('orbit');
+ theme.setAttribute('aria-pressed',String(light));
+ theme.title=light?'切换至暗金主题':'切换至浅色阅读主题';
+ theme.innerHTML=icon(light?'moon':'sun',18)+'<span>'+(light?'暗金':'浅色')+'</span>';
+}
+themeIcon();
+theme.onclick=()=>{
+ const light=document.body.classList.toggle('orbit');
+ themeIcon();indicator();
+ try{localStorage.setItem(themeKey,light?'orbit':'folio')}catch{}
+ const url=new URL(location.href);
+ if(url.searchParams.has('edition')){
+   url.searchParams.delete('edition');
+   try{history.replaceState(history.state,'',url)}catch{}
+ }
+};
 function content(c){
+ if(c.auto)return facts(c);
  let s='';
  if(c.cycle){
    const cycle=c.cycle;
    s='<div class="timeline"><div class="caption"><b>普通星图 · 奖励轮次</b><span>每 '+cycle.groups+' 组结算一次</span></div><div class="steps">'+cycle.order.map((t,i)=>'<div class="step"><i>'+html(t)+'</i><span>'+(i+1)*cycle.groups+' 组</span><small>'+['可撤离','继续任务','首次 B 轮','首次 C 轮'][i]+'</small></div>').join('')+'</div></div>';
  }
  s+='<div class="part"><h3>'+icon('list')+(c.cycle?'任务说明':'详细资料')+'</h3><div class="lex">'+c.rows.filter((r,i)=>!c.cycle||i>0).map(r=>cell(r.title,r.value)).join('')+'</div></div>';
+ if(c.game)s+=facts(c);
  if(c.facts.length)s+=fold('奖励记录 · '+c.facts.length,'<p class="note">按原表入口与阶段分列。重复表块不合并概率。</p>'+c.facts.map(k=>{
   const r=book.facts[k];
   return '<div class="cell"><span>'+html(r.reward)+'<small>'+html([r.origin,r.stage].filter(Boolean).join(' · '))+'</small></span><b>'+html(r.percent)+'%</b></div>'
@@ -75,23 +135,25 @@ function show(animate=false){
    el.innerHTML='<div class="empty"><h2>链接对应的记录不可用</h2><p>请核对版本或重新检索。没有自动替换为其他记录。</p></div>';return
   }
   const reason=mode===0?search(book,$('q').value):{};
-  const prime=normalize($('q').value)==='lokiprime';
-  el.innerHTML='<div class="empty"><span class="smallcap">'+icon('lens')+tabs[mode]+'</span><h2>'+(hits.length?'请选择具体条目':reason.reason?'获取条件不匹配':'没有匹配结果')+'</h2><p>'+html(reason.reason||(hits.length?'找到 '+hits.length+' 条记录，请按名称与版本选择。':prime?'当前知识词条未收录 Loki Prime。普通 Loki 的获取规则不适用。':'请检查名称或切换到其他资料范围。'))+'</p>'+(reason.see?jump(reason.see):'')+'</div>';
+  el.innerHTML='<div class="empty"><span class="smallcap">'+icon('lens')+tabs[mode]+'</span><h2>'+(hits.length?'请选择具体条目':reason.reason?'获取条件不匹配':'没有匹配结果')+'</h2><p>'+html(reason.reason||(hits.length?'找到 '+hits.length+' 条记录，请按名称与版本选择。':'请检查名称或切换到其他资料范围。'))+'</p>'+(reason.see?jump(reason.see):'')+'</div>';
   return;
  }
  let [,zh,en,ico]=row,k=tabs[mode],lead='',body='';
  if(mode===0){
    const c=book.entries[current];k=c.type;en=c.en;lead=html(c.summary);body=content(c);
+   if(c.auto)lead=lead.replace(/[0-9][0-9,]* (?:现金|小时|项材料|张配方|级|段)/g,v=>'<span class="together">'+v+'</span>');
    if(c.cycle)lead=lead.replace('第二组可撤离','<span class="together">第二组可撤离</span>').replace('第八组首次结算 C 轮','<strong>第八组首次结算 C&nbsp;轮</strong>');
    if(c.variant)k+='　/　'+c.variant;
  }else if(mode===1){
    const [a,b,id,cat,status,other]=db.terms[index];k=titles[cat]||cat;en=b;lead=html(db.extra[id]||cmp[status]);
    body='<div class="lex">'+cell('DE 简中',a)+cell('英文原名',b)+cell('WFCD 对照',other||'未收录')+cell('核对',cmp[status])+cell('类别',cat)+cell('游戏 ID',id)+'</div>';
+   body+=craft(id);
    const related=Object.values(book.entries).find(e=>e.game===id);if(related)body+='<div class="links">'+jump(related.id)+'</div>';
  }else if(mode===2){
-   const [name,src,stage,ch,sec,gate,block,pos]=db.drops[index];en='';k='原表记录';
+   const [name,src,stage,ch,sec,gate,block,pos]=db.drops[index];en=name;k=sections[sec]||'原表记录';
    lead=gate?'本行数值只对应奖励池内记录，不能当作单次击杀获得率。':'按原始任务与条件列示，重复记录不叠加。';
-   body='<div class="lex">'+cell('来源',src)+cell('轮次或阶段',stage||'原表无此字段')+cell('原表行概率',ch+'%')+(gate?cell('表头原文',gate):'')+cell('分区',sec)+cell('表块 / 行',block+' / '+pos)+'</div>'+aLink(book.sources['drops.html'].url,'DE 国际服 PC 掉落表');
+   body='<div class="reward-row"><strong><small>来源</small>'+html(origins[src]||src)+'</strong><b><small>'+(gate?'池内行概率':'原表行概率')+'</small>'+html(ch)+'%</b></div>';
+   body+='<div class="lex">'+(stage?cell('轮次或阶段',stages[stage]||stage):'')+(gate?cell('表头原文',gate):'')+(origins[src]||stages[stage]?cell('英文原文',[src,stage].filter(Boolean).join(' · ')):'')+cell('快照位置',sec+'　 /　第 '+block+' 块 · 第 '+pos+' 行')+'</div>'+aLink(book.sources['drops.html'].url,'DE 国际服 PC 掉落表');
  }else{
    const x=db.index[index];en='';lead='定位历史引用。记录的修订号不代表英文 Wiki 当前版本。';
    body='<div class="lex">'+cell('引用章节',x.sections.join(' · ')||'整页')+cell('历史修订',x.revisions.join(' · ')||'仅页面引用')+'</div>'+aLink(x.url,'在英文 Wiki 查看')+'<div class="links">'+x.revisions.map(r=>aLink(x.url.split('#')[0]+'?oldid='+r,'版本 '+r)).join('')+'</div>';
@@ -107,7 +169,7 @@ function rows(){
  list.innerHTML=hits.slice(0,limit).map((index,i)=>{
   const [id,zh,en,ico]=prepared[mode][index];
   const suffix=variants.get(id)||book.entries[id]?.variant;
-  return '<button id="r'+i+'" class="listrow" data-i="'+i+'"'+(id===current?' aria-current="true"':'')+'>'+icon(ico)+'<span><b>'+html(zh)+(suffix?'<span class="rank"> · '+html(suffix.split('最高 ')[1])+'</span>':'')+'</b><small>'+html(en)+'</small></span>'+(id===current?icon('next',16):'')+'</button>'
+  return '<button id="r'+i+'" class="listrow" data-i="'+i+'"'+(id===current?' aria-current="true"':'')+'>'+icon(ico)+'<span><b>'+html(zh)+(suffix?'<span class="rank"> · '+html(suffix.replace('最高 ',''))+'</span>':'')+'</b><small>'+html(en)+'</small></span>'+(id===current?icon('next',16):'')+'</button>'
  }).join('')+(hits.length>limit?'<button id="more">更多结果</button>':'');
  list.scrollTop=scrollTop;list.scrollLeft=scrollLeft;
 }
@@ -122,7 +184,7 @@ function filter(id,animate=false){
  const raw=$('q').value,q=norm(raw),match=mode===0?search(book,raw):null;
  const fixed=match?.ids.length?match.ids.map(k=>lookups[mode].get(k)):null;
  const exact=[],other=[],parts=raw.trim().split(/\s+/).map(norm);
- if(!fixed&&match?.status!=='conflict'&&!(mode===0&&q==='lokiprime')){
+ if(!fixed&&match?.status!=='conflict'){
   words[mode].forEach((fields,i)=>{
    if(!q||fields.includes(q))exact.push(i);
    else if(fields.some(s=>s.includes(q))||parts.every(p=>fields.some(s=>s.includes(p))))other.push(i);
@@ -132,7 +194,9 @@ function filter(id,animate=false){
  if(id!==undefined)current=id;
  else current=(!q&&hits.length)||match?.status==='match'||(mode!==0&&(hits.length===1||exact.length===1))?prepared[mode][hits[0]][0]:'';
  const index=lookups[mode].get(current);
- if(index!==undefined&&!hits.includes(index))hits.unshift(index);
+ if(index!==undefined&&(!hits.includes(index)||id!==undefined&&hits.indexOf(index)>=40)){
+   hits=[index,...hits.filter(i=>i!==index)];
+ }
  active=-1;limit=Math.max(40,hits.indexOf(index)+1);$('clear').hidden=!raw;
  aside.classList.toggle('choosing',!!q&&(!current||typed)&&hits.length>1);
  rows();$('list').scrollTo(0,0);locate();show(animate)
@@ -234,6 +298,9 @@ document.addEventListener('click',async e=>{
  if(b.dataset.mode!==undefined){change(+b.dataset.mode);return}
  if(b.dataset.query){change(mode,b.dataset.query);return}
  if(b.dataset.i!==undefined){save();submit(+b.dataset.i);$('answer').focus({preventScroll:true});return}
+ if(b.dataset.term){
+   clearTimeout(timer);save();typed=false;mode=1;q.value='';navigation();filter(b.dataset.term,true);push();toArticle();$('answer').focus({preventScroll:true});return
+ }
  if(b.dataset.link){clearTimeout(timer);follow(b.dataset.link);return}
 });
 $('answer').addEventListener('toggle',e=>{

@@ -1,0 +1,96 @@
+// Optional local acceptance using an installed Playwright and the loopback review server.
+import {createRequire} from 'node:module';
+import {mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const target=new URL('../.local/atlas-review/',import.meta.url);
+await mkdir(target,{recursive:true});
+const home='http://127.0.0.1:18569/';
+const errors=[];
+const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
+const fresh=async(w,h,path='')=>{
+  const p=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<680,isMobile:w<680});
+  p.setDefaultTimeout(6000);
+  p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(home+path);
+  await p.waitForSelector('#theme svg');
+  return p;
+};
+const snap=(p,name,fullPage=false)=>p.screenshot({path:fileURLToPath(new URL(name+'.png',target)),animations:'disabled',fullPage});
+try{
+  const p=await fresh(1440,1030);
+  const search=async term=>{
+    await p.fill('#q',term);
+    await p.keyboard.press('Enter');
+    await p.waitForTimeout(340);
+  };
+  assert.equal(await p.getAttribute('#theme','aria-pressed'),'false');
+  assert.equal(await p.innerText('#total'),'4,348');
+  await snap(p,'dark');
+  for(const [q,t] of [['Yareli 主蓝图 道场','获取条件不匹配'],['膛线','请选择具体条目'],
+                       ['Loki Prime','Loki Prime'],['Gauss Prime','Gauss Prime']]){
+    await search(q);
+    assert.equal(await p.innerText('#answer h2'),t);
+    if(q==='膛线')assert.equal(await p.innerText('#total'),'3');
+  }
+  const link=p.url().slice(home.length);
+  await p.evaluate(()=>scrollTo(0,0));
+  await p.focus('#theme');
+  await p.keyboard.press('Enter');
+  await p.waitForTimeout(350);
+  await snap(p,'light');
+  await p.locator('details summary').first().click();
+  await p.locator('#theme').click();
+  assert.equal(await p.locator('details[open]').count(),1);
+  assert.equal(await p.inputValue('#q'),'Gauss Prime');
+  await p.click('#theme');
+  await p.reload();
+  assert.equal(await p.getAttribute('#theme','aria-pressed'),'true');
+  await p.locator('.recipe button').last().click();
+  assert.equal(await p.innerText('#answer h2'),'奥罗金电池');
+  await p.goBack();
+  await p.waitForSelector('.recipe');
+  assert.equal(await p.innerText('#answer h2'),'Gauss Prime');
+  await p.locator('[data-mode="2"]').click();
+  await search('Forma 蓝图 ×2');
+  assert.equal(await p.innerText('#total'),'740');
+  await p.click('#r0');
+  assert.match(await p.innerText('#answer'),/2X Forma Blueprint/);
+  await snap(p,'drop');
+  await p.setViewportSize({width:390,height:844});
+  await p.evaluate(()=>scrollTo(0,0));
+  await p.waitForTimeout(380);
+  assert(await p.isVisible('#r0 small'));
+  assert.notEqual(await p.innerText('#r0'),await p.innerText('#r1'));
+  await snap(p,'mobile-drop',true);
+  const m=await fresh(390,844,link);
+  await snap(m,'mobile-full',true);
+  await m.tap('#theme');
+  await m.waitForTimeout(350);
+  await snap(m,'reader-full',true);
+  await m.emulateMedia({reducedMotion:'reduce'});
+  for(const [width,height] of [...[320,344,345,360,361,370,375,389,390,430,580,581,840,841,1081,1161,1440].map(w=>[w,844]),[530,368],[640,360],[844,390]]){
+    await m.setViewportSize({width,height});
+    await m.waitForTimeout(60);
+    const ok=await m.evaluate(()=>{
+      const box=s=>document.querySelector(s).getBoundingClientRect();
+      return document.body.scrollWidth<=innerWidth&&box('header').height<=104&&
+        box('.controls').left-box('#brand').right>=6&&box('.controls').right<=innerWidth&&
+        [...document.querySelectorAll('.recipe button,.specs,.title')].every(e=>e.scrollWidth<=e.clientWidth+1);
+    });
+    assert(ok,'layout '+width+' x '+height);
+  }
+  const b=await fresh(390,844,'?edition=orbit#entry/loki');
+  assert.equal(await b.getAttribute('#theme','aria-pressed'),'true');
+  await b.click('#theme');
+  assert.equal(b.url(),home+'#entry/loki');
+  await b.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('disabled')}}));
+  await b.reload();
+  await b.click('#theme');
+  assert.equal(await b.getAttribute('#theme','aria-pressed'),'true');
+  assert.deepEqual(errors,[]);
+  console.log('Browser acceptance passed. 20 viewport pairs, both themes, conflict, variants, history and quantities.');
+}finally{
+  await browser.close();
+}
