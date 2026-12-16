@@ -421,6 +421,33 @@ class Field(unittest.TestCase):
         self.assertIn('单个目标由传染连结获得的异常层数总上限为 100 层',contagious['tip']['text'])
         self.assertIn('每跳伤害的 50%',dict(contagious['reading']['steps'])['层数与伤害'])
 
+    def test_hex_bounties_distinguish_board_levels_from_de_pool_labels(self):
+        q=self.q
+        self.assertEqual(q.resolve('霍瓦尼亚赏金')['ids'],['hex-bounties'])
+        self.assertEqual(q.resolve('阿米尔')['ids'],['amir-beckett'])
+        guide=q.get('hex-bounties')
+        rows=guide['reading']['drops']
+        self.assertEqual(len(rows),5)
+        self.assertEqual(len({(r['block'],r['pos']) for r in rows}),5)
+        for row,(reward,raw,board,rate) in zip(rows,[
+            ('Cyte-09 Chassis Blueprint','55 - 60','65–70','12.20'),
+            ('Cyte-09 Neuroptics Blueprint','65 - 70','75–80','11.63'),
+            ('Cyte-09 Systems Blueprint','75 - 80','85–90','13.33'),
+            ('Vesper 77 Blueprint','85 - 90','95–100','3.70'),
+            ('Reconifex Blueprint','95 - 100','105–110','3.92'),
+        ],strict=True):
+            self.assertEqual((row['reward'],row['origin'],row['percent'],row['stageLabel']),
+                             (reward,'Level  '+raw+' WF1999 Bounty',rate,'最终阶段'))
+            self.assertIn(board,row['display'])
+        amir=dict(q.get('amir-beckett')['reading']['steps'])
+        self.assertIn('每张 20,000 声望',amir['Cyte-09'])
+        self.assertIn('4 级可换主蓝图，需 50,000 声望',amir['Cyte-09'])
+        for key,rank,row in [('0136c923d72f828a',3,rows[3]),('ad08aef093aa2fe3',4,rows[4])]:
+            weapon=q.get(key)
+            self.assertEqual(weapon['reading']['drops'],[row])
+            self.assertIn(f'达到 {rank} 级',dict(weapon['reading']['steps'])['声望兑换'])
+            self.assertIn('hex-bounties',weapon['links'])
+
     def test_icebind_separates_completion_reward_and_both_chests(self):
         q=self.q
         for term,key in [('冰珠铃','icebind'),('Icebind','icebind'),

@@ -455,6 +455,8 @@ def extend(book,db,load,lock,labels):
     extend_ascension(db,entries,labels,register,bridge)
     from constellations import extend as extend_constellations
     extend_constellations(db,entries,register,bridge)
+    from hex_bounties import extend as extend_hex_bounties
+    extend_hex_bounties(db,entries,load,register,bridge)
     from stage_defense import extend as extend_stage_defense
     extend_stage_defense(db,entries,load,register,bridge)
     from coda import extend as extend_coda

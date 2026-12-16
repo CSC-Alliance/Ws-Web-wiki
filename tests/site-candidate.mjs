@@ -289,7 +289,8 @@ try{
  assert.match(await page.locator('#list [aria-current="page"]').innerText(),/Sirius & Orion/);
  const siriusSources=sirius.locator('.candidate-panel').filter({hasText:'逐条证据'});
  assert.equal(await siriusSources.locator('a').count(),5);
- assert.equal(await siriusSources.getByRole('link',{name:'火山石天使号主蓝图 · 首发期玩家报告',exact:true}).count(),1);
+ assert.equal(await siriusSources.getByRole('link',{name:'火山石天使号主蓝图 · 首发奖励异常期间的玩家报告',exact:true}).count(),1);
+ assert.match(await sirius.innerText(),/实际入库的当版结算证据/);
  assert.match(await sirius.innerText(),/275 个翠绿天赋或 275 个猩红天赋/);
  assert.equal(await siriusSources.getByRole('link',{name:'渡界之塔双币兑换项实录',exact:true}).count(),1);
  assert.equal(await siriusSources.getByRole('link',{name:'DE 修正队员结算页缺项',exact:true}).count(),1);

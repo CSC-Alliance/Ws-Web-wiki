@@ -642,11 +642,15 @@
     "/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint": {
       "reward": "Cyte-09 Neuroptics Blueprint",
       "rowsSha256": "354d2f8a4e9815fd110c0e6cfe175807e10fb9f664cdb952618cdd2fe2b205fc",
-      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2025 年 1 月 8 日录像的接取面板为 75–80 级，对应 DE 原表的 65–70 级档，概率适用于最终阶段。",
+      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2024 年 12 月首发与 2025 年 1 月的两段公开录像均显示普通面板 75–80 级；英文 Wiki 亦列该档，对应 DE 原表的 65–70 级档，概率适用于最终阶段。",
       "evidence": [
         {
           "label": "普通赏金接取实录",
           "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=65s"
+        },
+        {
+          "label": "2024 年首发普通面板 · 头部神经光元 75–80 级",
+          "url": "https://www.youtube.com/watch?v=KgbwYgFy04o&t=240"
         },
         {
           "label": "英文 Wiki 赏金等级与蓝图",
@@ -661,11 +665,15 @@
     "/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint": {
       "reward": "Cyte-09 Chassis Blueprint",
       "rowsSha256": "36305ea50db4cedcfbb3af5fa113421bd7f6e18e27992447d5fd7f9806c53910",
-      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2025 年 1 月 8 日录像的接取面板为 65–70 级，对应 DE 原表的 55–60 级档，概率适用于最终阶段。",
+      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2024 年 12 月首发与 2025 年 1 月的两段公开录像均显示普通面板 65–70 级；英文 Wiki 亦列该档，对应 DE 原表的 55–60 级档，概率适用于最终阶段。",
       "evidence": [
         {
           "label": "普通赏金接取实录",
           "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=55s"
+        },
+        {
+          "label": "2024 年首发普通面板 · 机体 65–70 级",
+          "url": "https://www.youtube.com/watch?v=KgbwYgFy04o&t=231"
         },
         {
           "label": "英文 Wiki 赏金等级与蓝图",
@@ -680,11 +688,15 @@
     "/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint": {
       "reward": "Cyte-09 Systems Blueprint",
       "rowsSha256": "53c7e01c9668b171de684240aeda59b888f9f6c8bbd6f3bbd5f70ff7158f494f",
-      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2025 年 1 月 8 日录像的接取面板为 85–90 级，对应 DE 原表的 75–80 级档，概率适用于最终阶段。",
+      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2024 年 12 月首发与 2025 年 1 月的两段公开录像均显示普通面板 85–90 级；英文 Wiki 亦列该档，对应 DE 原表的 75–80 级档，概率适用于最终阶段。",
       "evidence": [
         {
           "label": "普通赏金接取实录",
           "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=70s"
+        },
+        {
+          "label": "2024 年首发普通面板 · 系统 85–90 级",
+          "url": "https://www.youtube.com/watch?v=KgbwYgFy04o&t=280"
         },
         {
           "label": "英文 Wiki 赏金等级与蓝图",
@@ -699,7 +711,7 @@
     "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint": {
       "reward": "Sirius & Orion Blueprint",
       "rowsSha256": "f14cf89e0d40a0dc575b28bdcb58f64929ff317b37b5df031f2d73c281474984",
-      "caution": "主蓝图可通过系列任务或在渡界之塔兑换。DE 原表将主蓝图列在赤毒女巫号与火山石天使号的常规结算池，各 14.29%，与额外赋能池分开。英文 Wiki 的掉率引用同一张表。43 版首发期有玩家报告从火山石天使号拿到主蓝图。两处的当前版结算画面仍需补证。",
+      "caution": "主蓝图可通过系列任务或在渡界之塔兑换。DE 原表将主蓝图列在赤毒女巫号与火山石天使号的常规结算池，各 14.29%，与额外赋能池分开。英文 Wiki 的掉率引用同一张表。43 版首发的奖励重复异常期间，有玩家报告从火山石天使号拿到主蓝图。两处仍需要能对应节点及实际入库的当版结算证据。",
       "evidence": [
         {
           "label": "DE 系列任务与兑换说明",
@@ -710,7 +722,7 @@
           "url": "https://wiki.warframe.com/w/Sirius_%26_Orion#Acquisition"
         },
         {
-          "label": "火山石天使号主蓝图 · 首发期玩家报告",
+          "label": "火山石天使号主蓝图 · 首发奖励异常期间的玩家报告",
           "url": "https://forums.warframe.com/topic/1510584-rewards-from-uranus-proxima-rj-missions-repeated/"
         },
         {
