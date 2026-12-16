@@ -227,6 +227,33 @@ def rotation(source, target):
     return NotImplemented
 
 
+def wreckage(source, target):
+    """Bind each parenthesized percentage to its explicit English source name."""
+    _, marker, tail = source.partition(' as wreckage by ')
+    if not marker or tail.count('%') < 2:
+        return NotImplemented
+
+    def pairs(text, separator):
+        result = {}
+        for part in re.split(separator, text):
+            item = re.fullmatch(r'((?:[a-z]+ ){1,3}(?:gox|crewship|weaver|outrider))(?:(?<!gox)s)?'
+                                r'\s*\((\d+(?:\.\d+)?)%\)', part.strip())
+            if not item or item[1] in result:
+                return None
+            result[item[1]] = item[2] + '%'
+        return result
+
+    left = pairs(tail.removesuffix('.'), r', | and ')
+    _, prefix, translated = target.partition('残骸掉落来源为')
+    if not left or not prefix or len(left) != source.count('%'):
+        return Issue('ambiguous')
+    right = pairs(translated.removesuffix('。'), r'、|和|与')
+    if not right or left.keys() != right.keys():
+        return Issue('ambiguous')
+    differences = [(name, value, right[name]) for name, value in left.items() if right[name] != value]
+    return Issue('mismatch', tuple(differences)) if differences else None
+
+
 def compare(en, zh, extra=()):
     """Flag unresolved multi-stat clauses instead of guessing at their alignment."""
     source, target = normalize(en), normalize(zh)
@@ -238,6 +265,9 @@ def compare(en, zh, extra=()):
     schedule = rotation(source, target)
     if schedule is not NotImplemented:
         return schedule
+    drops = wreckage(source, target)
+    if drops is not NotImplemented:
+        return drops
     if len(values) == 1:
         # One amount can still migrate to a different named stat or lose its unit.
         pattern = vocabulary(extra, 'en')[1]

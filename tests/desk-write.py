@@ -126,6 +126,9 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
      '弹丸还会留下一滩半径为 10 米的墨水，持续 8 秒，接触到墨水的敌人会被染上墨迹。'],
     ['Bubonico',2758458,'innate +9s status duration bonus',
      '爆炸自带 +9 秒触发时间加成。','爆炸自带 +9 秒触发几率加成。'],
+    ['Photor',2662039,'Zetki Photor Mk III is dropped as wreckage',
+     'Zetki 光子聚熔炮 MK III 的残骸掉落来源为 Elite Exo Outrider（11.11%）和 Elite Exo Gokstad Crewship（2%）。',
+     'Zetki 光子聚熔炮 MK III 的残骸掉落来源为 Elite Exo Outrider（2%）和 Elite Exo Gokstad Crewship（11.11%）。'],
     ['Survival Weekend Event',1940073,'until below 20% oxygen',
      '活动攻略建议等氧气低于 20% 再用维生补给，因为 Corpus 护甲较少，开局时补给掉得多。',
      '活动攻略建议等护甲低于 20% 再用维生补给，因为 Corpus 氧气较少，开局时补给掉得多。']
@@ -140,6 +143,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
     assert.equal(bad.status(),422);
     assert.equal((await state()).seq,source[2]);
     if(title==='Enkaus')await shot('radius-rejected');
+    if(title==='Photor')await shot('wreckage-rejected');
     const ok=await submit(valid);
     assert.equal(ok.status(),200);
     const result=await state();
