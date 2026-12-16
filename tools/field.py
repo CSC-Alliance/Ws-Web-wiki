@@ -344,6 +344,21 @@ def extend(book,db,load,lock,labels):
         for target in links:
             bridge(key,target)
             bridge(target,key)
+    catalyzing,dragon_key='5492a5db0ed94200','317bc29f463009a6'
+    require(entries[catalyzing]['zh']=='催化护盾' and entries[dragon_key]['zh']=='腐朽龙钥',
+            'shield gate equipment identity')
+    shield_release=book['patches']['notes']['34-0-0']['url']
+    register('shield-gating',dict(en='Shield Gating',zh='护盾保险',type='机制',
+        summary='战甲护盾被打空时，护盾保险会挡住该次命中溢出的伤害，并短暂无敌。常规持续时间取决于破盾前实际剩余的护盾。',
+        reading=dict(sources=[shield_release,'https://www.warframe.com/zh-hans/news/devstream-173-overview',
+                              entries[catalyzing]['tip']['url']],steps=[
+            ['常规护盾','最低 0.33 秒。破盾前有至少 1,150 点护盾时，达到 2.5 秒上限。护盾只回了一部分时，用实际剩余护盾判断。'],
+            ['催化护盾','满级时最大护盾变为原来的 20%。从满护盾被打空时提供 1.33 秒；破盾前未回满时，持续时间在 0.33 至 1.33 秒之间。'],
+            ['腐朽龙钥','装备腐朽龙钥时，护盾保险的持续时间上限是 0.33 秒。'],
+        ])),['护盾门','战甲护盾门','护盾保险时长','催化护盾怎么用','腐朽龙钥 护盾保险','shield gate'])
+    for target in (catalyzing,dragon_key):
+        bridge('shield-gating',target)
+        bridge(target,'shield-gating')
     honoria = data('honoria.json')
     for note in honoria:
         sources = [ZH41, EN41, *tau_damage_sources] if note['id'] == 'honoria' else tau_damage_sources

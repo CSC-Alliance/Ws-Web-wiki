@@ -71,6 +71,14 @@ def key(title):
     return title.strip().replace(' ','_')
 
 
+def include_title(title):
+    prefix,sep,local=title.strip().partition(':')
+    if sep and prefix.casefold() in ('template','module'):
+        local=key(local)
+        return prefix.capitalize()+':'+local[:1].upper()+local[1:]
+    return key(title)
+
+
 def parse(text):
     # Only literal syntax is indexed. No Lua, remote includes or template execution.
     text=re.sub(r'<!--.*?-->|<nowiki\b[^>]*>.*?</nowiki>','',text,flags=re.I|re.S)
@@ -80,11 +88,13 @@ def parse(text):
     for raw,arg in CALL.findall(text):
         t=key(raw)
         if t.casefold()=='transclude' and arg:
-            deps.add(key(arg))
+            deps.add(include_title(arg))
         elif t.casefold().startswith('#invoke:'):
-            deps.add('Module:'+key(t.split(':',1)[1]))
+            deps.add(include_title('Module:'+raw.split(':',1)[1]))
         elif t.startswith(':'):
-            deps.add(t[1:])
+            deps.add(include_title(raw.strip()[1:]))
+        elif t.partition(':')[0].casefold() in ('template','module') and ':' in t:
+            deps.add(include_title(raw))
         elif t and t[0] not in '#/' and ':' not in t:
             deps.add('Template:'+t[0].upper()+t[1:])
     return heads,refs,deps
@@ -109,6 +119,17 @@ def resolve(t,targets,valid):
         fragment=fragment or part
         t=page
     return (t,fragment) if t in valid else (None,'outside')
+
+
+def redirect_edges(meta,names):
+    for pid,ns,_,_,_,_,target,_ in meta:
+        if ns not in (0,10,828) or target is None:
+            continue
+        destination,_=redirect(target,names)
+        if destination not in names:
+            destination=include_title(target.split('|',1)[0].partition('#')[0].lstrip(':'))
+        if destination in names:
+            yield pid,names[destination],'redirect'
 
 
 def compare(db,prior):
@@ -180,9 +201,7 @@ def build_archive(lock,fetch=False):
             for t,v in targets.items():
                 end,anchor=resolve(t,targets,main)
                 results['resolved' if end else anchor]+=1
-                destination,_=redirect(v,names)
-                if destination in names:
-                    db.execute('insert into edges values(?,?,?)',(main[t],names[destination],'redirect'))
+            db.executemany('insert into edges values(?,?,?)',redirect_edges(meta,names))
             stats['redirectStatus']=dict(results)
             cur=q("""select page_id,title,wikitext,namespace_id from records
                     where namespace_id in (0,10,828) and not is_redirect order by page_id""")

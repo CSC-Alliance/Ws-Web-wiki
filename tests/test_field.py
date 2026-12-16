@@ -16,6 +16,22 @@ class Field(unittest.TestCase):
     def setUpClass(cls):
         cls.q=Query(ROOT)
 
+    def test_shield_gate_distinguishes_partial_refill_and_key(self):
+        q=self.q
+        self.assertEqual(q.resolve('护盾门')['ids'], ['shield-gating'])
+        card=q.get('shield-gating')
+        cases=dict(card['reading']['steps'])
+        self.assertIn('实际剩余护盾', cases['常规护盾'])
+        self.assertIn('1,150 点护盾时，达到 2.5 秒上限', cases['常规护盾'])
+        self.assertIn('满护盾被打空时提供 1.33 秒', cases['催化护盾'])
+        self.assertIn('未回满时', cases['催化护盾'])
+        self.assertIn('上限是 0.33 秒', cases['腐朽龙钥'])
+        self.assertEqual(card['reading']['sources'][0], 'https://www.warframe.com/en/patch-notes/pc/34-0-0')
+        for gear in ('催化护盾','腐朽龙钥'):
+            key,=q.resolve(gear)['ids']
+            self.assertIn(key, card['links'])
+            self.assertIn('shield-gating', q.get(key)['links'])
+
     def test_tau_honoria_routes(self):
         q=self.q
         guide=q.get('honoria')

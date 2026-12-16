@@ -66,5 +66,5 @@ console.log(await r.relation(card.facts.abilityIds[0]));
 2. `python tools/archive.py fetch` 只读固定第三方快照，校验 128 个文件摘要、逐页 SHA-1 与字节数，生成 .local/archive/index.sqlite。已有文件时用 `python tools/archive.py build` 离线重建。主命名空间 9,622 个非空非跳转条目进入全文索引。原文作为不可执行数据，Lua、模板和外部引用均不执行。静态关系提取仅涵盖明确写出的链接和调用。
 3. `python tools/directory.py` 校验 v3。只有维护者更新过固定版本、核对过引用和差异后才用 --write 重新生成。运行 `python tools/wiki.py preview` 和 `python tools/serve.py`。在维基索引输入英文短语，点击“搜英文全文”。只在回环服务内开放主条目全文检索与分页源文，静态文件打开时使用外部修订链接。对外部署不应暴露该本地接口。
 4. `python tools/archive.py poll` 仅读数据集版本，将结果写入本机 checks.sqlite。按数据集提交去重，网络失败独立记为 unavailable。无变化仅说明数据集没有新提交，不能代表 Wiki 没有新编辑。DE 更新另用 `python tools/changes.py --check-de`。
-5. `python tools/archive.py candidate` 检测新版本，出现变化时把输入、候选库和报告隔离到新提交目录。比较页面 ID、修订、改名、缺席、旧修订和模板依赖。缺席不能推断页面已删除。读取差异后核对来源、语义和缺项，保留旧版本。多个候选按提交隔离。不得自动覆盖现行快照。
+5. `python tools/archive.py candidate` 检测新版本，出现变化时把输入、候选库和报告隔离到新提交目录。比较页面 ID、修订、改名、缺席、旧修订和模板依赖。显式模板、模块调用及其命名空间内的跳转也参与依赖传播。例如文章通过旧模板名调用新版模板时，新模板改动会把原文章加入重审清单。已有历史库用 `python tools/archive.py build` 重建后获得修正。缺席不能推断页面已删除。读取差异后核对来源、语义和缺项，保留旧版本。多个候选按提交隔离。不得自动覆盖现行快照。
 6. 本轮未开启定时执行、外发邮件或自动发布。完整核验在 FULL=1 和 ARCHIVE=1 环境下运行 `python -m unittest discover -s tests`。仅有公库文件时离线测试跳过依赖本机输入的项目。

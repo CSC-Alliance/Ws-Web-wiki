@@ -60,6 +60,37 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(archive.resolve('A',{'A':'B','B':'A'},{'A','B'}),(None,'cycle'))
         self.assertEqual(archive.resolve('A',{'A':'b#Test|display'},{'A','B'}),('B','Test'))
         self.assertEqual(archive.parse('<!-- [[Unused]] -->{{Transclude|A/B}} [[Test]]')[1:],({'Test'},{'A/B'}))
+        self.assertEqual(archive.parse('{{template:quest Guide}}{{#invoke: stats |run}}{{:Module: boss stats}}')[2],
+                         {'Template:Quest_Guide','Module:Stats','Module:Boss_stats'})
+
+    def test_snapshot_rechecks_callers_of_template_and_module_redirects(self):
+        revisions=[
+            (1,0,'Caller',1,'','a',None,1),
+            (2,10,'Template:Alias',1,'','b','template:main#Overview',1),
+            (3,10,'Template:Main',1,'','c',None,1),
+            (4,828,'Module:Alias',1,'','d','Module:Main',1),
+            (5,828,'Module:Main',1,'','e',None,1),
+            (6,0,'Ordinary link',1,'','f',None,1),
+        ]
+        names={archive.key(row[2]):row[0] for row in revisions}
+        aliases=list(archive.redirect_edges(revisions,names))
+        self.assertEqual(aliases,[(2,3,'redirect'),(4,5,'redirect')])
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'prior.sqlite'
+            a=sqlite3.connect(path)
+            a.executescript("""create table pages(id,ns,title,rev,stamp,digest,target,bytes);
+                create table edges(src,dst,kind); create table snapshot(revision);
+                insert into snapshot values('pinned');
+                insert into edges values(1,2,'include'),(3,4,'include'),(6,5,'link');""")
+            a.executemany('insert into pages values(?,?,?,?,?,?,?,?)',revisions)
+            a.executemany('insert into edges values(?,?,?)',aliases)
+            a.commit()
+            b=sqlite3.connect(':memory:')
+            a.backup(b)
+            a.close()
+            b.execute('update pages set rev=2 where id=5')
+            self.assertEqual(archive.compare(b,path)['dependents'],[1,2,3,4])
+            b.close()
 
     def test_snapshot_delta_and_transitive_dependencies(self):
         with tempfile.TemporaryDirectory() as temp:

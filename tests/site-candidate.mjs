@@ -110,6 +110,23 @@ try{
  await page.goBack();
  await page.getByRole('heading',{name:'玛丽·勒鲁',exact:true}).waitFor();
 
+ await page.locator('#q').fill('护盾门');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'护盾保险',exact:true}).waitFor();
+ const shields=page.locator('#answer');
+ assert.match(await shields.innerText(),/1,150 点护盾时，达到 2.5 秒上限/);
+ assert.match(await shields.innerText(),/满护盾被打空时提供 1.33 秒；破盾前未回满时/);
+ assert.match(await shields.innerText(),/腐朽龙钥时，护盾保险的持续时间上限是 0.33 秒/);
+ await page.screenshot({path:output+'/shield-gating-desktop.png',fullPage:true});
+ await shields.getByRole('link',{name:'催化护盾',exact:true}).click();
+ await page.getByRole('heading',{name:'催化护盾',exact:true}).waitFor();
+ await page.setViewportSize({width:390,height:844});
+ await page.goBack();
+ await page.getByRole('heading',{name:'护盾保险',exact:true}).waitFor();
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.screenshot({path:output+'/shield-gating-mobile.png',fullPage:true});
+ await page.setViewportSize({width:1440,height:900});
+
  await page.locator('#q').fill('Tau 荣誉称号');
  await page.locator('#q').press('Enter');
  await page.getByRole('heading',{name:'荣誉称号',exact:true}).waitFor();
@@ -345,7 +362,7 @@ try{
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
    openSessionOfflineRecovery:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
-   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,
+   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,shieldGating:true,
    foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile(output+'/browser.json',JSON.stringify(result,null,2));
