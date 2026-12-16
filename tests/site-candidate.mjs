@@ -262,13 +262,34 @@ try{
  await page.getByText('制作费及用时',{exact:true}).waitFor({state:'detached'});
  assert.match(await page.locator('#answer').innerText(),/70,000 现金/);
 
+ await page.goto(base);
+ await page.locator('#q').fill('Brysko 系统蓝图');
+ await page.locator('#q').press('Enter');
+ const bryskoPart=page.locator('details[data-piece][open]').filter({hasText:'Brysko Systems Blueprint'});
+ await bryskoPart.waitFor();
+ const bryskoPiece=await bryskoPart.getAttribute('data-piece');
+ const bryskoShare=base+'#entry/brysko?piece='+bryskoPiece;
+ assert.equal(page.url(),bryskoShare);
+ assert.equal(await bryskoPart.getByRole('link',{name:'万生巢系统奖励预览 · 8 项逐项核对',exact:true}).count(),1);
+ await page.reload();
+ await bryskoPart.waitFor();
+ assert.equal(await page.locator('#q').inputValue(),'');
+ assert.equal(page.url(),bryskoShare);
+ await page.goto(base);
+ await page.locator('#q').fill('Brysko');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'Brysko',exact:true}).waitFor();
+ assert.equal(new URL(page.url()).hash,'#entry/brysko');
+ assert.equal(await page.locator('details[data-piece][open]').count(),0);
+
  await page.goto(base+'#entry/3f8de4cd963e3cd7?piece=3f8de4cd963e3cd7');
  const sirius=page.locator('details[data-piece="3f8de4cd963e3cd7"][open]');
  await sirius.waitFor();
  assert.equal(await page.locator('#q').inputValue(),'');
  assert.match(await page.locator('#list [aria-current="page"]').innerText(),/Sirius & Orion/);
  const siriusSources=sirius.locator('.candidate-panel').filter({hasText:'逐条证据'});
- assert.equal(await siriusSources.locator('a').count(),4);
+ assert.equal(await siriusSources.locator('a').count(),5);
+ assert.equal(await siriusSources.getByRole('link',{name:'火山石天使号主蓝图 · 首发期玩家报告',exact:true}).count(),1);
  assert.match(await sirius.innerText(),/275 个翠绿天赋或 275 个猩红天赋/);
  assert.equal(await siriusSources.getByRole('link',{name:'渡界之塔双币兑换项实录',exact:true}).count(),1);
  assert.equal(await siriusSources.getByRole('link',{name:'DE 修正队员结算页缺项',exact:true}).count(),1);

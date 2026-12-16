@@ -109,7 +109,7 @@ function foundryView(entry,foundry,params){
  const owner=entry.family;
  const parts=foundry.frames[owner]??[];
  const plan=foundry.plans[owner];
- const requested=params.get('piece')??(entry.id!==owner?entry.id:foundry.targets[normalize(input.value)]);
+ const requested=params.get('piece')??(entry.id!==owner?entry.id:'overview');
  const piece=requested==='bill'||parts.some(p=>p.entry===requested)?requested:'overview';
  const picker=[['overview','整套'],...parts.map(p=>[p.entry,p.label]),['bill','全部用料']];
  const buttons='<div class="links" aria-label="蓝图与用料">'+
@@ -203,6 +203,13 @@ async function openRoute(route,request,reload=false){
   const foundry=entry.family||key==='frame-atlas'?await read(boot.foundry,reload):null;
   if(request!==serial)return;
   selectResult('entry',row);
+  if(foundry&&entry.family===key&&!params.has('piece')){
+   const requested=foundry.targets[normalize(input.value)];
+   if(requested==='bill'||foundry.frames[key].some(piece=>piece.entry===requested)){
+    params.set('piece',requested);
+    history.replaceState(history.state,'',href('entry',key,Object.fromEntries(params)));
+   }
+  }
   document.title=entry.zh+' · 星际战甲知识库';
   box.innerHTML=article(entry,sources,foundry,params);
  }

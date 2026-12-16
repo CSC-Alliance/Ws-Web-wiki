@@ -72,8 +72,26 @@ def reviewed_reward(review,reward,drops):
     for ref in review['evidence']:
         url=urlsplit(ref['url'])
         require(ref['label'] and url.scheme=='https' and
-                url.netloc in {'www.youtube.com','wiki.warframe.com','www.warframe.com','www.gamesnews.gg'},reward)
+                url.netloc in {'www.youtube.com','wiki.warframe.com','www.warframe.com','www.gamesnews.gg',
+                               'forums.warframe.com','www.whisperofthehouse.com','media.itemlevel.net'},reward)
     return dict(caution=review['caution'],evidence=review['evidence'])
+
+
+def validate_panel_pool(db, review, reward, drops):
+    panel=review['panel']
+    require(any(ref['url']==panel['url'] for ref in review['evidence']),'panel source: '+reward)
+    expected=Counter(panel['rewards'])
+    pools=defaultdict(Counter)
+    for row in drops:
+        if row['archive'] or row['section']!='Tau Fornax Bounty Rewards':
+            continue
+        pool=(row['block'],row['origin'],row['stage'])
+        if pool not in pools:
+            pools[pool]=Counter(name for name, in db.execute(
+                'select reward from rewards where block=? and origin=? and stage=?',
+                (row['block'],row['origin'],row['stage'])))
+    matches=[origin for (_,origin,_),names in pools.items() if names==expected]
+    require(matches==[panel['origin']],'panel reward pool changed: '+reward)
 
 
 def assemble(book,db,recipes,lex):
@@ -140,7 +158,10 @@ def assemble(book,db,recipes,lex):
             drops=rows[item['drop']]
             require(item['drop']==entries[k]['en']+' Blueprint',item['drop'])
             require(bool(drops)==item['random'] and (set(kinds)-{'condition'} or drops),rid)
-            provenance=reviewed_reward(reviews.pop(rid),item['drop'],drops) if rid in reviews else {'caution':''}
+            review=reviews.pop(rid,None)
+            provenance=reviewed_reward(review,item['drop'],drops) if review else {'caution':''}
+            if review and 'panel' in review:
+                validate_panel_pool(db,review,item['drop'],drops)
             ingredients=[dict(game=g,entry=owners.get(g),en=terms[g][0],zh=terms[g][1],quantity=q) for g,q in recipe['materials']]
             parts.append(dict(entry=k,recipe=rid,reward=item['drop'],label=item['label'],
                 parent=owners.get(parent.get(game)),routes=links,drops=drops,materials=ingredients,

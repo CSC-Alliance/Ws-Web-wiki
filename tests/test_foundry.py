@@ -9,7 +9,7 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'examples')]
 from unified import Query
-from foundry import reviewed_reward
+from foundry import reviewed_reward, validate_panel_pool
 from wiki import DB,data
 
 
@@ -117,6 +117,26 @@ class Foundry(unittest.TestCase):
                 self.assertEqual(reviewed_reward(review,reward,list(reversed(drops)))['caution'],piece['caution'])
                 with self.assertRaisesRegex(ValueError,'reviewed drop rows changed'):
                     reviewed_reward(review,reward,[dict(drops[0],percent='99.99'),*drops[1:]])
+
+    def test_panel_match_checks_all_rewards_and_the_correct_origin(self):
+        checked=data('warframes.json')['rewardEvidence']
+        observed=next(row for row in checked.values() if row['reward']=='Brysko Systems Blueprint')
+        panel=observed['panel']
+        drop=dict(archive=False,section='Tau Fornax Bounty Rewards',
+                  stage='Final stage',origin=panel['origin'],block=1)
+        with sqlite3.connect(':memory:') as db:
+            db.execute('create table rewards(block, origin, stage, reward)')
+            db.executemany('insert into rewards values(?,?,?,?)',[
+                (1,drop['origin'],drop['stage'],reward) for reward in panel['rewards']])
+            validate_panel_pool(db,observed,observed['reward'],[drop])
+            wrong=drop | {'block':2,'origin':'Other bounty'}
+            db.executemany('insert into rewards values(?,?,?,?)',[
+                (2,wrong['origin'],wrong['stage'],reward) for reward in panel['rewards']])
+            with self.assertRaisesRegex(ValueError,'panel reward pool changed'):
+                validate_panel_pool(db,observed,observed['reward'],[drop,wrong])
+            db.execute("update rewards set reward='999 Endo' where block=1 and reward='1800 Endo'")
+            with self.assertRaisesRegex(ValueError,'panel reward pool changed'):
+                validate_panel_pool(db,observed,observed['reward'],[drop])
 
     def test_materials(self):
         q=self.q
