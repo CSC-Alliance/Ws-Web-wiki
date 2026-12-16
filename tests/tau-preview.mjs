@@ -10,7 +10,7 @@ const base='http://127.0.0.1:18569/';
 const root=new URL('../.local/tau-review/'+api.manifest.version+'/',import.meta.url);
 await mkdir(root,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
-let checked=0,pools=0,rows=0,modCards=0,modRows=0;
+let checked=0,pools=0,rows=0,modCards=0,modRows=0,weaponCards=0,weaponRows=0;
 const errors=[];
 async function visit(w,h,url){
  const p=await browser.newPage({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600});
@@ -197,9 +197,33 @@ try{
    if(entry.id==='tau-marrow'&&[390,1440].includes(width))await snap(m,'marrow-'+width);
    if(entry.id==='tau-damage'&&[390,1440].includes(width))await snap(m,'tau-damage-'+width);
   }
+  for(const name of ['万噩','阴晴','达博姆']){
+   const {ids:[weapon]}=api.resolve(name);
+   const parent=api.get(weapon);
+   const {main,parts}=parent.reading.blueprints;
+   await m.goto(base+parent.path);
+   await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,name);
+   assert.match(await m.innerText('#answer .specs'),/14/);
+   if(name==='达博姆'){
+    assert.match(await m.innerText('#answer .lex'),/刀刃 ×2、握柄 ×2/);
+    if([390,1440].includes(width))await snap(m,'dabormu-'+width);
+   }
+   await fits(m,weapon);
+   for(const key of [main,...parts.map(p=>p[0])]){
+    const card=api.get(key);
+    await search(m,card.zh);
+    await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,card.zh);
+    const rendered=await m.locator('#answer .origin-row').evaluateAll(nodes=>
+     nodes.map(n=>[n.querySelector('span').title,n.querySelector('b').textContent]));
+    assert.deepEqual(rendered,card.reading.drops.map(r=>[r.origin,r.percent+'%']));
+    await fits(m,key);
+    weaponCards++;weaponRows+=rendered.length;
+    if(key==='stock'&&[390,1440].includes(width))await snap(m,'stock-'+width);
+   }
+  }
  }
  await m.close();
  assert.deepEqual(errors,[]);
- await writeFile(new URL('browser.json',root),JSON.stringify({checked,pools,rows,modCards,modRows,errors}));
- console.log({checked,pools,rows,modCards,modRows,errors});
+ await writeFile(new URL('browser.json',root),JSON.stringify({checked,pools,rows,modCards,modRows,weaponCards,weaponRows,errors}));
+ console.log({checked,pools,rows,modCards,modRows,weaponCards,weaponRows,errors});
 }finally{await browser.close()}

@@ -1,0 +1,33 @@
+[
+  {
+    "weapon": "vondar",
+    "recipe": "SentBryskoShotgunBlueprint",
+    "drop": "Vondar Blueprint",
+    "bundle": "Tau 军械库组合包",
+    "parts": [
+      ["6c8d67479224e9a0", "SentBryskoShotgunBarrelBlueprint", "Vondar Barrel Blueprint", "枪管", 1],
+      ["8b3e2a6b5a51cc9f", "SentBryskoShotgunReceiverBlueprint", "Vondar Receiver Blueprint", "枪机", 1],
+      ["1b916a1805e21d16", "SentBryskoShotgunStockBlueprint", "Vondar Stock Blueprint", "枪托", 1]
+    ]
+  },
+  {
+    "weapon": "9903ffcc6e5897d3",
+    "recipe": "SentEntBryskoFistBlueprint",
+    "drop": "Rain & Shine Blueprint",
+    "bundle": "Tau Brysko 组合包",
+    "parts": [
+      ["808de154c3ddc307", "SentEntBryskoFistLeftGauntletBlueprint", "Rain & Shine Left Gauntlet Blueprint", "左拳套", 1],
+      ["a2fd7329c1a0bdb3", "SentEntBryskoFistRightGauntletBlueprint", "Rain & Shine Right Gauntlet Blueprint", "右拳套", 1]
+    ]
+  },
+  {
+    "weapon": "e6f5fd8062b65b2b",
+    "recipe": "SentEntTonfaBlueprint",
+    "drop": "Dabormu Blueprint",
+    "bundle": "Tau 军械库组合包",
+    "parts": [
+      ["509d9bc2888f51c5", "SentEntTonfaBladeBlueprint", "Dabormu Blade Blueprint", "刀刃", 2],
+      ["8509a00e8190c244", "SentEntTonfaHandleBlueprint", "Dabormu Handle Blueprint", "握柄", 2]
+    ]
+  }
+]

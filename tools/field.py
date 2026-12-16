@@ -112,6 +112,8 @@ def extend(book,db,load,lock,labels):
     entries['tau-marrow']['reading']['steps'].append(['穿甲口径',piercing_caveat])
     bridge(caliber,'tau-marrow')
     bridge('tau-marrow',caliber)
+    from tau_weapons import extend as extend_tau_weapons
+    extend_tau_weapons(db,entries,register,bridge)
     effects=defaultdict(list)
     for gid,(x,y) in upgrades.items():
         if gid in mods and x.get('levelStats'):

@@ -210,6 +210,38 @@ class Field(unittest.TestCase):
         self.assertIn('8 件赋能中给 1 件',vor)
         self.assertNotIn('%',vor)
 
+    def test_fornax_weapon_blueprints(self):
+        from collections import Counter
+        q=self.q
+        count=positions=0
+        for name,needed in [('万噩',(1,1,1)),('阴晴',(1,1)),('达博姆',(2,2))]:
+            weapon,=q.resolve(name)['ids']
+            plan=q.get(weapon)['reading']['blueprints']
+            self.assertEqual(tuple(amount for _,amount in plan['parts']),needed)
+            main,=q.resolve(name+'主蓝图')['ids']
+            self.assertEqual(main,plan['main'])
+            for key in [main,*(i for i,_ in plan['parts'])]:
+                card=q.get(key)
+                self.assertIn(weapon,card['links'])
+                self.assertIn('https://www.warframe.com/droptables',card['reading']['sources'])
+                rows=card['reading']['drops']
+                count+=len(rows)
+                positions+=sum(len(r['positions']) for r in rows)
+                for row in rows:
+                    self.assertEqual((row['section'],row['gate']),('Missions',None))
+                    self.assertEqual(len(row['positions']),1 if row['origin'].startswith('Event:') else 2)
+                    self.assertEqual(row['positions'][0],[row['block'],row['pos']])
+                    self.assertEqual(bool(row['entry']),not row['origin'].startswith('Event:'))
+        self.assertEqual((count,positions),(116,174))
+        stock=q.get('stock')
+        self.assertEqual(q.resolve('万噩枪托蓝图')['ids'],['stock'])
+        self.assertNotEqual(q.resolve('万噩 枪托')['ids'],['stock'])
+        rows=stock['reading']['drops']
+        self.assertEqual(Counter((r['percent'],r['stage']) for r in rows if r['entry']=='racket'),
+                         {('4.67','Rotation C'):1})
+        event,=[r for r in rows if '(Racket)' in r['origin'] and not r['entry']]
+        self.assertEqual((event['percent'],event['stage']),('4.70',''))
+
     def test_tau_damage_combinations(self):
         q=self.q
         guide=q.get('tau-damage')
