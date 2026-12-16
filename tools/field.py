@@ -433,6 +433,10 @@ def extend(book,db,load,lock,labels):
 
     from icebind import extend as extend_icebind
     extend_icebind(db,entries,load,register,bridge)
+    for key,name in [('cbca7dca558b50b5','Riven Splicer'),('0096642b501ba648','Kuva')]:
+        require(entries[key]['en']==name,name)
+        bridge('natahgasa',key)
+        bridge(key,'natahgasa')
 
     acid='2ae77ea734588cda'
     detonation_mods={

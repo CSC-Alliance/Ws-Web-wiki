@@ -915,6 +915,35 @@ class Field(unittest.TestCase):
         self.assertEqual(q.resolve('Nataghasa')['ids'],['natahgasa'])
         self.assertIn('5 级（传奇人物）',q.get('natahgasa')['summary'])
 
+    def test_natahgasa_observed_offers(self):
+        q=self.q
+        card=q.get('natahgasa')
+        guide=card['reading']
+        self.assertEqual(guide['offerVideoPublished'],'2026-12-16')
+        self.assertEqual([(row['zh'],row['limitType'],row['limit'],
+                          [(q.get(key)['zh'],amount) for key,amount in row['costs']])
+                          for row in guide['offers']],[
+            ('裂罅破解器','weekly',1,[('筹码',10000),('液压流体',40)]),
+            ('裂罅熔接器','weekly',1,[('通用羊水',40),('Sentient 活化剂',500)]),
+            ('全能 Forma','weekly',1,[('筹码',29740),('通用羊水',70)]),
+            ('3 天 Mod 掉落几率加成','weekly',1,[('巢溺核心',250),('Sentient 活化剂',400)]),
+            ('Archgun Arcane Adapter','weekly',1,[('巢溺核心',200),('提纯拉沙利',120)]),
+            ('Tau 融造琥珀执刑官源力石','weekly',1,[('终绽图章',174),('巢溺核心',446)]),
+            ('黄玉执刑官源力石','weekly',1,[('Sentient 活化剂',550),('液压流体',40)]),
+            ('荧尘礼包','perCustomer',1,[('Sentient 活化剂',400),('筹码',10000)]),
+            ('赤毒礼包','perCustomer',1,[('筹码',10000),('Sentient 活化剂',450)]),
+        ])
+        self.assertEqual([(row['packs'],row['unitsPerPack'],row['totalUnits'])
+                          for row in guide['offers'][-2:]],[(5,200,1000),(5,20000,100000)])
+        steps=dict(guide['steps'])
+        self.assertIn('共 100,000',steps['赤毒礼包'])
+        self.assertIn('未标明何时重置',steps['限购礼包'])
+        for row in guide['offers']:
+            self.assertIn('mFuSZDESQSI&t=',row['source'])
+            for key,_ in row['costs']:
+                self.assertIn(key,card['links'])
+                self.assertIn('natahgasa',q.get(key)['links'])
+
     def test_fornax_resources_and_standing(self):
         from collections import Counter
         q=self.q

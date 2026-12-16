@@ -159,13 +159,37 @@ def extend(entries,register,bridge):
             bridge(key,other)
             bridge(other,key)
 
+    shop=book['natahgasa']
+    steps=[
+        ['常驻位置','完成《Tau》，在熔城联盟达到 5 级后，从 Tau 星图前往娜塔喀萨处。'],
+        ['货单日期',f"{shop['published']} 发布的国际服实录。价格与库存以你打开的商店面板为准。"],
+        ['每周货品','实录里的下列七项每周各限购 1 份。'],
+    ]
+    offers=[]
+    for group in ('weekly','perCustomer'):
+        if group=='perCustomer':
+            steps.append(['限购礼包','实录标明每位玩家各限购 1 份，商品未标明何时重置。'])
+        for en,zh,second,*details in shop[group]:
+            *bundle,costs=details
+            offer=dict(en=en,zh=zh,limit=1,limitType=group,
+                       source=f"{shop['video']}&t={second}s",costs=costs)
+            description=' + '.join(f'{quantity:,} {entries[key]["zh"]}' for key,quantity in costs)
+            if bundle:
+                packs,per_pack=bundle
+                offer.update(packs=packs,unitsPerPack=per_pack,totalUnits=packs*per_pack)
+                description=f'{packs} 份 × {per_pack:,}，共 {packs*per_pack:,}。兑换需 '+description
+            steps.append([zh,description+'。'])
+            offers.append(offer)
+    steps.append(['旧行动货币','《纪元行动：奔赴 Tau 星系》剩余的月华脯可在仓库卖为现金。现行兑换使用熔城和佩里塔资源。'])
     register('natahgasa',dict(en='Natahgasa',zh='娜塔喀萨',type='商人',
         summary='熔城联盟达到 5 级（传奇人物）后，从 Tau 星图前往娜塔喀萨处。她收取熔城和佩里塔的资源。',
-        reading=dict(sources=OFFICIAL,steps=[
-            ['常驻位置','商人在 Tau 星图中可见。完成《Tau》并提升熔城联盟等级后可前往。'],
-            ['可以兑换什么','公告列有赤毒等常驻物品。当前库存和各项价格以店内面板为准。'],
-            ['旧行动货币','《纪元行动：奔赴 Tau 星系》剩余的月华脯可在仓库卖为现金。现行兑换使用两地资源。'],
-        ])),['Nataghasa','娜塔喀萨商店','Tau 赤毒商人','熔城联盟 5 级商人'])
+        reading=dict(sources=[*OFFICIAL,offers[0]['source']],
+                     steps=steps,offers=offers,offerVideoPublished=shop['published'])),
+        ['Nataghasa','娜塔喀萨商店','Tau 赤毒商人','熔城联盟 5 级商人'])
+    materials=dict.fromkeys(key for offer in offers for key,_ in offer['costs'])
+    for key in materials:
+        bridge('natahgasa',key)
+        bridge(key,'natahgasa')
     chips_game=RESOURCE_BASE+'ResourceChips'
     chips=digest(chips_game.encode())[:16]
     require(entries[chips]['game']==chips_game and entries[chips]['zh']=='筹码',chips)

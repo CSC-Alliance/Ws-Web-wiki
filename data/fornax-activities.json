@@ -1,4 +1,21 @@
 {
+  "natahgasa": {
+    "published": "2026-12-16",
+    "video": "https://www.youtube.com/watch?v=mFuSZDESQSI",
+    "weekly": [
+      ["Veiled Riven Cipher", "裂罅破解器", 54, [["0a057f9edba6574e", 10000], ["5c929eda516cc11b", 40]]],
+      ["Riven Splicer", "裂罅熔接器", 55, [["db1983725492cbe1", 40], ["c9dbd13b95e8149f", 500]]],
+      ["Omni Forma", "全能 Forma", 58, [["0a057f9edba6574e", 29740], ["db1983725492cbe1", 70]]],
+      ["3 Day Mod Drop Chance Booster", "3 天 Mod 掉落几率加成", 59, [["cc9a6d9306078afb", 250], ["c9dbd13b95e8149f", 400]]],
+      ["Archgun Arcane Adapter", "Archgun Arcane Adapter", 61, [["cc9a6d9306078afb", 200], ["b24bb7558e8f056b", 120]]],
+      ["Tauforged Amber Archon Shard", "Tau 融造琥珀执刑官源力石", 63, [["e9e9e0bff7160a98", 174], ["cc9a6d9306078afb", 446]]],
+      ["Topaz Archon Shard", "黄玉执刑官源力石", 64, [["c9dbd13b95e8149f", 550], ["5c929eda516cc11b", 40]]]
+    ],
+    "perCustomer": [
+      ["5 X Vosfor Cache", "荧尘礼包", 65, 5, 200, [["c9dbd13b95e8149f", 400], ["0a057f9edba6574e", 10000]]],
+      ["5 X Kuva X 20000", "赤毒礼包", 67, 5, 20000, [["0a057f9edba6574e", 10000], ["c9dbd13b95e8149f", 450]]]
+    ]
+  },
   "activities": [
     {
       "id": "portau",

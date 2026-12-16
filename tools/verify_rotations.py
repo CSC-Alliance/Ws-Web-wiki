@@ -43,7 +43,7 @@ PINS = {
 }
 PATCHES = {
     '42-0-0': 'd8349249e4c664a51c8ee9d24e02ef001c8a36e560da5fac9b11b0a7e7cc014e',
-    '45-0-0': '2a944fb5808519ac5a11219d8f8fb45478168e82d883b1f1083fe61bfe390db1',
+    '45-0-0': '140868e304060aeaf325731542c77bd8db15fd25939fb362c84f2081c0fa58ae',
 }
 ORE = '/Lotus/Types/Items/MiscItems/Cryotic'
 MATRIX = ['AAAB', 'AABB', 'ABBC', 'BBCC']
