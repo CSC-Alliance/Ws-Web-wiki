@@ -16,6 +16,10 @@ STANDING_SHOPS = {
     'Rude Zuud': ('福尔图娜的 Rude Zuud', '索拉里斯联盟'),
 }
 VENDOR_SLOTS = {'Amp': '增幅器', 'Operator': '指挥官', 'Kitgun': '组合枪', 'Zaw': 'Zaw'}
+HOKRA = {'Zef': 'A', 'Sten': 'B', 'Skoth': 'C', 'Ruuv': 'D', 'Vekk': 'E'}
+HOKRA_AGENT = '/Lotus/Types/Enemies/TauFornax/Sentients/TscEsoptrolyst/TscEsoptrolystAgent'
+HOKRA_ORIGINS = {f'Hokra-{name} (Level 0 - 100)': HOKRA_AGENT + suffix
+                 for name, suffix in HOKRA.items()}
 
 ROUTES = {
     'fornax': (
@@ -30,9 +34,9 @@ ROUTES = {
          'Perita/Ooid (Survival)', 'Perita/Garnet (Assassination)'},
     ),
     'hokra': (
-        '在 Tau 钢铁之路任务中遭遇霍克拉兄弟并击败他们时，有机会获得。敌人的掉落记录不能用来估算每场任务的出场率。',
-        ('steel-tau',),
-        {f'Hokra-{name} (Level 0 - 100)' for name in ('Ruuv', 'Skoth', 'Sten', 'Vekk', 'Zef')},
+        '在熔城或佩里塔的钢铁之路任务中，击败前来追捕的任一霍克拉兄弟。下表概率按实际击败一次计算。',
+        ('steel-tau', 'hokra-brothers'),
+        HOKRA_ORIGINS.keys(),
     ),
 }
 
@@ -93,6 +97,54 @@ def vendor_route(note, vendors, definitions):
     require(shop['Currency'] == 'Standing' and type(offer['3']) is int, name + ' standing offer')
     location, faction = STANDING_SHOPS[merchant]
     return ['声望兑换', f'在{location}处兑换。{faction}等级须达到 {rank} 级，每份 {offer["3"]:,} 声望。']
+
+
+def hokra_guide(db, entries, register, bridge, arcanes, zh_update):
+    enemies = {}
+    for origin, game in HOKRA_ORIGINS.items():
+        key = 'unit-' + digest(game.encode())[:16]
+        card = entries[key]
+        require(card['en'] == origin.removesuffix(' (Level 0 - 100)')
+                and game in card['details']['alias'], origin)
+        card['tip'] = dict(title='Tau 钢铁之路追捕者', url=RELEASE,
+            text='在熔城和佩里塔的钢铁之路追捕玩家。击败后可得 2 个钢铁精华及 1 款赋能。')
+        enemies[origin] = card
+    names = {row['en']: (key, row) for key, row, _, links in arcanes if 'hokra-brothers' in links}
+    require(len(names) == 5, 'Hokra pool membership')
+    by_name = {name: [] for name in names}
+    for origin, enemy in enemies.items():
+        pool = db.execute(
+            "select section,stage,gate,reward,percent,block,pos from rewards "
+            "where origin=? and section='Mod Drops by Source' order by block,pos", (origin,)).fetchall()
+        essence = db.execute(
+            "select section,stage,gate,reward,percent from rewards "
+            "where origin=? and section='Resource Drops by Source'", (enemy['en'],)).fetchall()
+        require(len(essence) == 1 and essence[0] == (
+            'Resource Drops by Source', '', 'Resource Drop Chance: 100.00%', 'Steel Essence', '100.00'), origin)
+        require(len(pool) == len(names) and {r[3] for r in pool} == names.keys()
+                and {r[1:3] for r in pool} == {('', 'Mod Drop Chance: 100.00%')}
+                and {r[4] for r in pool} == {'20.00'} and len({r[5] for r in pool}) == 1, origin)
+        for section, stage, gate, reward, percent, block, pos in pool:
+            by_name[reward].append(dict(section=section, origin=origin, stage=stage, gate=gate,
+                reward=reward, rewardGame=names[reward][1]['game'], percent=percent,
+                display=enemy['zh'], block=block, pos=pos))
+    guide = 'hokra-brothers'
+    sources = [RELEASE, zh_update, DE]
+    register(guide, dict(en='Hokra Brothers', zh='霍克拉兄弟', type='敌人',
+        summary='在熔城和佩里塔的钢铁之路任务中追捕玩家。击败任一兄弟可得 2 个钢铁精华和 1 款赋能。',
+        reading=dict(sources=sources, steps=[
+            ['出现条件','切换至 Tau 钢铁之路后进入任务。霍克拉兄弟在 Tau 担任追捕者，对应始源星系的追随者。'],
+            ['单次击杀奖励','五位兄弟共用同一奖励池。击败任一兄弟必得一款赋能，单次击杀获得指定赋能的概率为 20%。点开下方赋能可查看五条原表记录。'],
+            ['钢铁赏金奖励','完成熔城钢铁赏金会额外给 1 个钢铁精华，并从赏金专属的四款赋能中抽取一款。'],
+        ])), ['霍克拉兄弟掉落','Tau追随者','Tau钢铁之路刷赋能','Hokra drops'])
+    for name, (key, row) in names.items():
+        reading = row['reading']
+        reading['drops'] = by_name[name]
+        reading['sources'] = list(dict.fromkeys([*reading['sources'], zh_update]))
+        bridge(guide,key)
+    for target in ('steel-tau', 'fornax', 'perita', *(e['id'] for e in enemies.values())):
+        bridge(guide,target)
+        bridge(target,guide)
 
 
 def cards(db, load):

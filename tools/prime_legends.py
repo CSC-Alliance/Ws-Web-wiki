@@ -90,11 +90,11 @@ def extend(db, entries, register, bridge):
     recipes = {k:e for k,e,_ in paired('ExportRecipes')}
     terms = {key:(en,zh) for key,en,zh in db.execute('select id,en,zh from terms')}
     register(guide,dict(en='Prime Legends',zh='Prime 传奇',type='指南',
-        summary='Prime 传奇为十套老 Prime 战甲提供长期获取途径。到佩里塔刷遗物，或找卡图拉斯特兑换，然后按遗物纪元开启。',
+        summary='Prime 传奇为十套老 Prime 战甲提供长期获取途径。到佩里塔刷遗物，或找卡图拉斯特兑换，然后在对应纪元的裂缝或全能裂缝开启。',
         reading=dict(sources=[*sources,HOTFIX],steps=[
             ['十套战甲','Ash、Ember、Frost、Loki、Mag、Mesa、Nova、Nyx、Rhino、Volt 的 Prime 版。点开对应战甲可查四张蓝图。'],
             ['遗物怎么获取','公开掉落表内，这 22 枚遗物分别来自佩里塔五个任务节点的结算。另可在世界播种器绿洲向卡图拉斯特用裂刃部落声望兑换。'],
-            ['从遗物取得部件','按古纪、前纪、中纪、后纪选择对应虚空裂缝，收集 10 个反应物开启遗物。每枚遗物的精炼概率在各自词条中单列。'],
+            ['从遗物取得部件','可选对应纪元的虚空裂缝，也可以进入全能裂缝。收集 10 个反应物后按所装备遗物的精炼档结算。'],
             ['其它渠道','瓦奇娅提供可用御品阿耶精华购买的组合包和配件。Nyx Prime 的航道星舰途径和 Volt Prime 的 Baro Ki’Teer 轮换仍单列。'],
             ['同号遗物','古纪 V20 仍是 Prime 传奇遗物，可以在佩里塔刷取。前纪 V20 是另一个遗物，45.0.2 起由前纪 V21 接替掉落。'],
         ])),['Prime传奇遗物','佩里塔遗物','Prime 传奇怎么刷','Prime Legends Relics'])

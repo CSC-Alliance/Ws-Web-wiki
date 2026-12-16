@@ -421,6 +421,40 @@ class Field(unittest.TestCase):
         self.assertIn('单个目标由传染连结获得的异常层数总上限为 100 层',contagious['tip']['text'])
         self.assertIn('每跳伤害的 50%',dict(contagious['reading']['steps'])['层数与伤害'])
 
+    def test_tau_fissures_and_hokra_rewards_have_distinct_conditions(self):
+        q=self.q
+        self.assertEqual(q.resolve('Tau全能裂缝')['ids'], ['tau-fissure'])
+        self.assertEqual(q.resolve('Tau虚空裂缝')['ids'], ['tau-fissure'])
+        fissure=q.get('tau-fissure')
+        rules=dict(fissure['reading']['steps'])
+        self.assertIn('古纪、前纪、中纪、后纪',rules['可选遗物'])
+        self.assertIn('安魂遗物走安魂裂缝',rules['可选遗物'])
+        self.assertIn('10 个反应物',rules['护送车队'])
+        self.assertIn('自己的遗物',rules['钢铁之路奖励'])
+        self.assertIn('1 个钢铁精华',rules['钢铁之路奖励'])
+        for key in ('prime-legends','convoy','harvest','fornax-survival','fornax-cascade'):
+            self.assertIn(key,fissure['links'])
+            self.assertIn('tau-fissure',q.get(key)['links'])
+        guide=q.get(q.resolve('霍克拉兄弟掉落')['ids'][0])
+        self.assertEqual(guide['id'],'hokra-brothers')
+        enemies={q.get(key)['en'] for key in guide['links'] if key.startswith('unit-')}
+        self.assertEqual(len(enemies),5)
+        steps=dict(guide['reading']['steps'])
+        self.assertIn('2 个钢铁精华',guide['summary'])
+        self.assertIn('1 个钢铁精华',steps['钢铁赏金奖励'])
+        self.assertIn('单次击杀',steps['单次击杀奖励'])
+        arcanes=[q.get(key) for key in guide['links'] if key.startswith('arcane-')]
+        self.assertEqual(len(arcanes),5)
+        for arcane in arcanes:
+            with self.subTest(arcane=arcane['en']):
+                rows=arcane['reading']['drops']
+                self.assertEqual(len(rows),5)
+                self.assertEqual({r['origin'].removesuffix(' (Level 0 - 100)') for r in rows},enemies)
+                self.assertEqual({(r['section'],r['gate'],r['percent']) for r in rows},
+                                 {('Mod Drops by Source','Mod Drop Chance: 100.00%','20.00')})
+                self.assertEqual({r['rewardGame'] for r in rows},{arcane['game']})
+                self.assertIn(guide['id'],arcane['links'])
+
     def test_prime_legends_keeps_acquisition_opening_and_same_number_relics_distinct(self):
         q=self.q
         guide=q.get('prime-legends')

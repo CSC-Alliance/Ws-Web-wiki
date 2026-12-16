@@ -375,6 +375,8 @@ def extend(book,db,load,lock,labels):
     arcanes = list(arcane_cards(db, load))
     for key, card, aliases, _ in arcanes:
         register(key,card,aliases)
+    from tau_arcanes import hokra_guide
+    hokra_guide(db,entries,register,bridge,arcanes,tau_zh)
     for key, _, _, links in arcanes:
         for target in links:
             bridge(key,target)
@@ -465,6 +467,16 @@ def extend(book,db,load,lock,labels):
     standing_cards(entries,register,bridge)
     from prime_legends import extend as extend_prime_legends
     extend_prime_legends(db,entries,register,bridge)
+    fissure_rule='https://www.warframe.com/en/patch-notes/pc/35-5-0'
+    entries['tau-fissure']['reading']=dict(sources=[fissure_rule,tau_zh,HOTFIX,
+        'https://www.warframe.com/en/patch-notes/pc/32-0-0'],steps=[
+        ['钢铁之路奖励','在钢铁裂缝中成功开启自己的遗物，每开启一枚会额外获得 1 个钢铁精华。'],
+        ['可选遗物','队友可选择不同纪元的遗物。全能裂缝支持古纪、前纪、中纪、后纪，安魂遗物走安魂裂缝。'],
+        ['护送车队','PC 45.0.3 修复反应物不足时车队全能裂缝可能卡住的问题。开启仍需集齐 10 个反应物。'],
+    ])
+    for target in ('prime-legends','fornax-survival','fornax-cascade','harvest','convoy','steel-tau'):
+        bridge('tau-fissure',target)
+        bridge(target,'tau-fissure')
     catalyzing,dragon_key='5492a5db0ed94200','317bc29f463009a6'
     require(entries[catalyzing]['zh']=='催化护盾' and entries[dragon_key]['zh']=='腐朽龙钥',
             'shield gate equipment identity')
