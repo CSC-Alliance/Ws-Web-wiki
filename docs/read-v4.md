@@ -58,6 +58,12 @@ console.log(q.manifest.version, q.resolve('穿甲口径'))
 
 `全能 Forma` 和 `全能 Forma 蓝图` 有独立条目、游戏 ID 和概率列表。旧称 `光环 Forma` 解析到成品。查蓝图时保留科研白银、仲裁、沉沦之地钢铁终层三个原表入口；日历属于条件奖励，在说明与关联条目中读取。成品的日期限定或历史活动同样只在说明列出。虚空余货的 `2X Forma` 指两件普通 Forma，使用 `quantity: 2`。
 
+## 查询三伏天的历史奖励
+
+`三伏天` 的 `reading.season` 记录所收录档期，`endTime` 为 UTC。`reading.pearls` 分别记录每个警报的首通和重玩基础珍珠数，`reading.replayBonus` 单列警报 4 重玩的击杀和助攻。不能把当期货单外推到未来复刻。
+
+`救赎者 深渊外观` 与 `救赎者 烈焰外观` 对应两个稳定游戏 ID。`reading.exchange` 中的 `item` 和 `currency` 均是可传给 `get` 的 ID，`price` 对应该条记录的 `year`。两件暂载 2026 年的兑换依据；2025 年的价格变化可在词条的证据链接核对。
+
 ## 查询熔城的声望和资源
 
 波陶奖章可按名称或游戏 ID 读取。每张牌兑换的声望在 `reading.standing`，赏金记录的单次结算数量在 `reading.drops[].quantity`。例如原表 55–60 级赏金结果中的 J 牌是一次 4 张，每张向加尔文兑换 1,000 声望。赏金的原表等级不替代接取面板。

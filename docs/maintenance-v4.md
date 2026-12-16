@@ -53,6 +53,12 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 六个科研奖池之外，核对 7 条钢铁终层和 17 条虚空余货常规记录。虚空余货的头环是额外机会，不加入常规池。虚空余货的普通 Forma 成组发放两件。卡娅用 6 芯片换 200 荧尘及六人组 5 级门槛来自固定商人模块。各当周商店库存与奖励轨实际结算未在账号内操作。
 
+## 三伏天与救赎者外观
+
+[DE 2026 简中活动说明](https://www.warframe.com/zh-hans/news/dog-days-2026)与[官方论坛结束公告](https://forums.warframe.com/topic/1518944/)确认活动、日期与四个任务的娜卡珍珠。重玩第 4 个警报的 30 颗基础珍珠，和每次击杀 2 颗、助攻 1 颗的奖励分别记录。单次加成对照 [DE 2024 规则](https://www.warframe.com/en/news/kanikuly-2024)与[英文 Wiki 2026 活动记录](https://wiki.warframe.com/w/Dog_Days)。周末「愤怒的浮具」警报的 175 颗不加入主活动的重复结算。
+
+救赎者深渊与烈焰外观各由一组独立的双语 ExportCustoms 游戏 ID 和描述指纹核对。早期旧价分别为 200 与 450 颗，[DE 2025 公告](https://forums.warframe.com/topic/1465469/?do=findComment&comment=13366682)调为各 225 颗；2026 款目金额采用同一期的英文 Wiki 货单。两款同价不代表同一物品。固定历史正文中，烈焰和深渊两个页面曾复用深海描述，校订台的跨页候选保留复核；公开词条按各自的游戏字段分开。2026 活动已结束，后续以每期活动公告和实际货单为准。
+
 ## 荣誉称号
 
 [称号登记](../data/honoria.json)使用站内稳定 ID。装备步骤对照 [DE PC 41 简中说明](https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0)的「荣誉称号」。七个已点名称号和《Tau》系列任务奖励对照 [DE PC 45 英文公告](https://www.warframe.com/en/patch-notes/pc/45-0-0)的「NEW HONORIA」与 [DE PC 45 简中公告](https://forums.warframe.com/topic/1534725/)的「全新荣誉称号」。维亚坦所属据点以两种公告的商人章节为准，使用「万生巢 90-BF」。

@@ -485,6 +485,8 @@ def extend(book,db,load,lock,labels):
     extend_prime_legends(db,entries,register,bridge)
     from research_rewards import extend as extend_research_rewards
     extend_research_rewards(db,entries,load,register,bridge)
+    from dog_days import extend as extend_dog_days
+    extend_dog_days(entries,register,bridge)
     fissure_rule='https://www.warframe.com/en/patch-notes/pc/35-5-0'
     entries['tau-fissure']['reading']=dict(sources=[fissure_rule,tau_zh,HOTFIX,
         'https://www.warframe.com/en/patch-notes/pc/32-0-0'],steps=[

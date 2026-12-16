@@ -1001,6 +1001,32 @@ class Field(unittest.TestCase):
         self.assertEqual(ordinary['quantity'],2)
         self.assertEqual(ordinary['percent'],'10.00')
 
+    def test_dog_days_distinguishes_redeemer_skins_and_replay_rewards(self):
+        q=self.q
+        event,=q.resolve('三伏天')['ids']
+        pearl,=q.resolve('娜卡珍珠')['ids']
+        deep,=q.resolve('救赎者 深渊外观')['ids']
+        fire,=q.resolve('Redeemer Pyrus Skin')['ids']
+        self.assertEqual(event,'dog-days')
+        self.assertNotEqual(deep,fire)
+        self.assertEqual(q.get(deep)['game'].rsplit('/',1)[-1],'RedeemerRelayWaterSkin')
+        self.assertEqual(q.get(fire)['game'].rsplit('/',1)[-1],'RedeemerRelayFireSkin')
+        reading=q.get(event)['reading']
+        self.assertEqual(reading['season'],{'year':2026,'startDate':'2026-08-04','endTime':'2026-09-08T15:00:00Z'})
+        self.assertEqual([(row['mission'],row['first'],row['repeat']) for row in reading['pearls']],
+                         [(1,25,10),(2,50,20),(3,75,30),(4,100,30)])
+        self.assertEqual(reading['replayBonus'],{'mission':4,'kill':2,'assist':1})
+        for key,theme,old in [(deep,'深海',200),(fire,'火焰',450)]:
+            card=q.get(key)
+            self.assertIn(theme,card['summary'])
+            self.assertIn('已结束',card['summary'])
+            price=card['reading']['exchange']
+            self.assertEqual((price['item'],price['currency'],price['price'],price['year']),(key,pearl,225,2026))
+            self.assertIn(price,reading['offers'])
+            self.assertIn(key,q.get('9fc3eb744a7b3687')['links'])
+            self.assertIn(key,q.get('7dacec830af12868')['links'])
+            self.assertIn(f'从 {old} 调整',dict(card['reading']['steps'])['已核对价格'])
+
     def test_fornax_resources_and_standing(self):
         from collections import Counter
         q=self.q
