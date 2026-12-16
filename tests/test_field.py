@@ -395,6 +395,29 @@ class Field(unittest.TestCase):
             self.assertEqual({(r['quantity'],r['percent'],r['stage']) for r in rows},{(quantity,'3.00','Rotation A')})
             self.assertEqual(len({r['origin'] for r in rows}),3)
 
+    def test_status_recursion_preserves_the_two_patch_scopes(self):
+        q=self.q
+        key,=q.resolve('酸性弹药回退')['ids']
+        self.assertEqual(key,'status-recursion')
+        mechanic=q.get(key)
+        steps=dict(mechanic['reading']['steps'])
+        self.assertIn('从 15 米缩至 10 米',steps['PC 44.1.3 · 元素弹药'])
+        self.assertIn('推广到所有触发几率效果',steps['PC 45.0.3 · 异常状态'])
+        self.assertIn('将回退 45.0.3',steps['DE 后续预告'])
+        mods=[q.get(target) for target in mechanic['links'] if q.get(target)['type']=='Mod']
+        self.assertEqual({card['en'] for card in mods},{
+            'Acid Shells','Amalgam Furax Body Count','Vulcan Blitz','Explosive Demise',
+            'Combustion Beam','Thermagnetic Shells','Entropy Detonation',
+        })
+        for card in mods:
+            self.assertIn(key,card['links'])
+            self.assertIn('满级效果',card['tip']['title'])
+        acid=q.get(q.resolve('酸性弹药')['ids'][0])
+        self.assertIn('10 米半径',acid['tip']['text'])
+        self.assertIn('450 点腐蚀伤害',acid['tip']['text'])
+        self.assertIn('最大生命值的 45%',acid['tip']['text'])
+        self.assertNotIn('15 米',acid['tip']['text'])
+
     def test_tau_known_issues_stay_on_the_affected_entry(self):
         q=self.q
         bulletin=q.get('tau-fixes')

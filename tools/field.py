@@ -321,7 +321,7 @@ def extend(book,db,load,lock,labels):
             [game,name+'怎么获得',name+'怎么刷',name+'哪里刷'])
         for target in links:
             bridge(target,key)
-    from tau_arcanes import HOTFIX, cards as arcane_cards
+    from tau_arcanes import CHIPFLIP_PSA, HOTFIX, cards as arcane_cards
     for game, summary in SKILL_HOTFIX.items():
         key='skill-'+digest(game.encode())[:16]
         require(entries[key]['game']==game, game)
@@ -379,6 +379,36 @@ def extend(book,db,load,lock,labels):
         for target in links:
             bridge(key,target)
             bridge(target,key)
+    acid='2ae77ea734588cda'
+    detonation_mods={
+        acid:'Acid Shells',
+        '8c9ddd38527599e3':'Amalgam Furax Body Count',
+        'ce83f9cbcbd92102':'Vulcan Blitz',
+        'b29e4c69ff5a0c72':'Explosive Demise',
+        '710e018563107982':'Combustion Beam',
+        '8af1ea48f6fa9a59':'Thermagnetic Shells',
+        '650ae3a42d5ee535':'Entropy Detonation',
+    }
+    detonation_patch='https://www.warframe.com/en/patch-notes/pc/44-1-3'
+    register('status-recursion',dict(en='Status Recursion and Death Explosions',zh='异常状态连锁与死亡爆炸',type='机制',
+        summary='元素弹药触发死亡爆炸、异常伤害继续触发异常，是两次不同热修处理的联动。酸性弹药当前卡面爆炸半径为 10 米。',
+        reading=dict(sources=[detonation_patch,HOTFIX,CHIPFLIP_PSA],steps=[
+            ['PC 44.1.3 · 元素弹药','公告所列七张 Mod 仍受元素弹药伤害和异常加成。由此生成的异常无法再触发同一死亡爆炸。酸性弹药半径从 15 米缩至 10 米。'],
+            ['PC 45.0.3 · 异常状态','此版把爆炸异常已有的递归限制推广到所有触发几率效果。异常伤害自行继续触发异常的连锁受到限制。'],
+            ['DE 后续预告','DE 表示将回退 45.0.3 的全局递归调整，并另外重做霰弹·逆转。公告提到剧毒鞭笞与近战·侵染受到影响。'],
+        ])),['异常状态递归','酸性弹药递归','酸性弹药回退','元素弹药连爆','霰弹逆转重做'])
+    for key,name in detonation_mods.items():
+        require(entries[key]['en']==name and entries[key]['type']=='Mod',name)
+        bridge(key,'status-recursion')
+        bridge('status-recursion',key)
+    entries[acid]['reading']=dict(sources=[detonation_patch],steps=[
+        ['版本差异','PC 44.1.3 调整为 10 米半径。元素弹药仍可提供伤害与异常加成，其异常触发的死亡爆炸不会继续引发同样的爆炸。'],
+    ])
+    for target in ('tau-fixes','arcane-b71d5ce1c084fc8f','arcane-dc07407eccbb9ce9',
+                   'skill-402c237f74d241df','skill-a17977c0448cddc9','61244846cd43f5c6'):
+        bridge(target,'status-recursion')
+        bridge('status-recursion',target)
+
     from ascension import extend as extend_ascension
     extend_ascension(db,entries,labels,register,bridge)
     from constellations import extend as extend_constellations

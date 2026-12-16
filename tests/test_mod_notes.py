@@ -79,8 +79,8 @@ class Review(unittest.TestCase):
         direct = data('mod-effects.json')
         self.assertFalse(set(direct) & set(notes))
         self.assertEqual(set(cards), set(notes) | set(direct))
-        self.assertEqual(len(cards), 179)
-        self.assertEqual(len(direct), 128)
+        self.assertEqual(len(cards), 186)
+        self.assertEqual(len(direct), 135)
         self.assertEqual(sum(rule[4] == 0 for rule in direct.values()), 21)
         for game, c in cards.items():
             if game in direct:
