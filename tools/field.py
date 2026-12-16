@@ -34,11 +34,7 @@ SKILL_HOTFIX={
         '45.0.3 暂时恢复多数弹体在磁吸力场中更新前的交互。只能命中敌人一次的弹体会更快衰减。',
 }
 TAU_KNOWN='https://forums.warframe.com/topic/1534579-known-issues-tau/'
-TOXIC_LASH_KNOWN='https://forums.warframe.com/topic/1538549-saryns-toxic-lash-no-longer-works-after-hotfix-4503/'
 TAU_ISSUES={
-    'skill-402c237f74d241df': (
-        '/Lotus/Powersuits/Saryn/Abilities/WeaponPoisonAbility','Toxic Lash',TOXIC_LASH_KNOWN,
-        'DE 已确认剧毒鞭笞在 PC 45.0.3 出现异常。常规技能说明保留，当前表现以修复公告为准。'),
     'skill-1ddee58212a9d3bf': (
         '/Lotus/Powersuits/PaxDuviricus/Abilities/PaxTeleportAbility','Wrathful Advance',TAU_KNOWN,
         '佩里塔任务中，暴怒突进有时会把目标位置误判为受阻，导致施放失败。这是佩里塔场景相关的已知问题。'),
@@ -112,6 +108,14 @@ def extend(book,db,load,lock,labels):
         for target in related:
             bridge(key,target)
             bridge(target,key)
+    for target in ('tau-caustic-mods','tau-sensate-mods','tau-weakpoint-mods','tau-support-mods','tau-fixes'):
+        bridge(target,'tau-hotfix-45-0-4')
+        bridge('tau-hotfix-45-0-4',target)
+    aerofolis='unit-1f80e961d005124c'
+    require(entries[aerofolis]['en']=='Drowner Aerofolis',aerofolis)
+    entries[aerofolis]['tip']=dict(title='PC 45.0.4 出场线索',
+        url=book['patches']['notes']['45-0-4']['url'],
+        text='DE 说明溺亡帮空飞翼偏好万生巢 90-BF 附近。确切出场点和出场率仍看任务。')
     from tau_mods import UPDATE as TAU_UPDATE
     tau_zh='https://forums.warframe.com/topic/1534725/'
     tau_damage_sources=[TAU_UPDATE,tau_zh]
@@ -135,7 +139,7 @@ def extend(book,db,load,lock,labels):
             bridge(key,target)
             bridge(target,key)
     caliber=mods['/Lotus/Upgrades/Mods/Rifle/WeaponEventPunctureDamageMod']
-    piercing_caveat='目前游戏导出写的是穿刺异常上限 +1。PC 45.0.0 将穿骨上限 +1 列为后续改动，至已核对的 45.0.3 未见生效公告。'
+    piercing_caveat='目前游戏导出写的是穿刺异常上限 +1。PC 45.0.0 将穿骨上限 +1 列为后续改动，至已核对的 45.0.4 未见生效公告。'
     entries[caliber]['reading']=dict(sources=tau_damage_sources,steps=[['穿骨层数',piercing_caveat]])
     entries['tau-marrow']['reading']['steps'].append(['穿甲口径',piercing_caveat])
     bridge(caliber,'tau-marrow')
@@ -147,6 +151,8 @@ def extend(book,db,load,lock,labels):
         require(index.setdefault(normalize(alias),[key])==[key],alias)
     from fornax_activities import extend as extend_fornax_activities
     extend_fornax_activities(entries,register,bridge)
+    bridge(aerofolis,'manifold-90-bf')
+    bridge('manifold-90-bf',aerofolis)
     effects=defaultdict(list)
     for gid,(x,y) in upgrades.items():
         if gid in mods and x.get('levelStats'):
@@ -321,13 +327,19 @@ def extend(book,db,load,lock,labels):
             [game,name+'怎么获得',name+'怎么刷',name+'哪里刷'])
         for target in links:
             bridge(target,key)
-    from tau_arcanes import CHIPFLIP_PSA, HOTFIX, cards as arcane_cards
+    from tau_arcanes import CHIPFLIP_PSA, HOTFIX, HOTFIX4, cards as arcane_cards
     for game, summary in SKILL_HOTFIX.items():
         key='skill-'+digest(game.encode())[:16]
         require(entries[key]['game']==game, game)
         entries[key]['tip']=dict(title='PC 热修 45.0.3',text=summary,url=HOTFIX)
         bridge(key,'tau-fixes')
         bridge('tau-fixes',key)
+    toxic='skill-402c237f74d241df'
+    require(entries[toxic]['game']=='/Lotus/Powersuits/Saryn/Abilities/WeaponPoisonAbility',toxic)
+    entries[toxic]['tip']=dict(title='PC 热修 45.0.4',url=HOTFIX4,
+        text='45.0.4 回退全局异常递归改动，修复了剧毒鞭笞受该改动影响的问题。')
+    bridge(toxic,'tau-hotfix-45-0-4')
+    bridge('tau-hotfix-45-0-4',toxic)
     for key,(game,name,url,message) in TAU_ISSUES.items():
         card=entries[key]
         require((card['game'],card['en'])==(game,name),game)
@@ -434,10 +446,10 @@ def extend(book,db,load,lock,labels):
     }
     register('status-recursion',dict(en='Status Recursion and Death Explosions',zh='异常状态连锁与死亡爆炸',type='机制',
         summary='元素弹药触发死亡爆炸、异常伤害继续触发异常，是两次不同热修处理的联动。酸性弹药当前卡面爆炸半径为 10 米。',
-        reading=dict(sources=[arsenal_patch,HOTFIX,CHIPFLIP_PSA],steps=[
+        reading=dict(sources=[arsenal_patch,HOTFIX,CHIPFLIP_PSA,HOTFIX4],steps=[
             ['PC 44.1.3 · 元素弹药','公告所列七张 Mod 仍受元素弹药伤害和异常加成。由此生成的异常无法再触发同一死亡爆炸。酸性弹药半径从 15 米缩至 10 米。'],
             ['PC 45.0.3 · 异常状态','此版把爆炸异常已有的递归限制推广到所有触发几率效果。异常伤害自行继续触发异常的连锁受到限制。'],
-            ['DE 后续预告','DE 表示将回退 45.0.3 的全局递归调整，并另外重做霰弹·逆转。公告提到剧毒鞭笞与近战·侵染受到影响。'],
+            ['PC 45.0.4 · 回退','DE 已回退 45.0.3 的全局递归调整，剧毒鞭笞与近战·侵染受到该改动影响的问题已修复。霰弹·逆转单独重做。'],
         ])),['异常状态递归','酸性弹药递归','酸性弹药回退','元素弹药连爆','霰弹逆转重做'])
     for key,name in detonation_mods.items():
         require(entries[key]['en']==name and entries[key]['type']=='Mod',name)
@@ -446,7 +458,7 @@ def extend(book,db,load,lock,labels):
     entries[acid]['reading']=dict(sources=[arsenal_patch],steps=[
         ['版本差异','PC 44.1.3 调整为 10 米半径。元素弹药仍可提供伤害与异常加成，其异常触发的死亡爆炸不会继续引发同样的爆炸。'],
     ])
-    for target in ('tau-fixes','arcane-b71d5ce1c084fc8f','arcane-dc07407eccbb9ce9',
+    for target in ('tau-fixes','tau-hotfix-45-0-4','arcane-b71d5ce1c084fc8f','arcane-dc07407eccbb9ce9',
                    'skill-402c237f74d241df','skill-a17977c0448cddc9','61244846cd43f5c6'):
         bridge(target,'status-recursion')
         bridge('status-recursion',target)

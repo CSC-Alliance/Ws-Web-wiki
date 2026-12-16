@@ -53,7 +53,10 @@ def facts(db,labels):
         topics[key]=t
         t['sources']=[HOT+'0']
         if t.get('patch'):
-            t['sources']+=([HOT+'2'] if key in {'meso-change','garnet','tau-start'} else [])+[HOT+str(t['patch'])]
+            prior={'meso-change':2,'garnet':2,'tau-start':2,'mayhem':3}.get(key)
+            if prior is not None and prior<t['patch']:
+                t['sources'].append(HOT+str(prior))
+            t['sources'].append(HOT+str(t['patch']))
         if issue:=t.get('knownIssue'):
             require(issue['version'].replace('.','-') in data('patches.json')['notes'] and issue['text'] and
                     re.fullmatch(r'https://forums\.warframe\.com/topic/[0-9]+-[a-z0-9-]+/',issue['source']),key)

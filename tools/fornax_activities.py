@@ -1,6 +1,7 @@
-"""Fornax investigations, Nightwalk rewards and the local Ante effects."""
+"""Fornax travel, activities, investigations and local Ante effects."""
 from atlas import digest,paired
-from tau_arcanes import HELAMEK_PANEL
+from fornax_resources import BASE as RESOURCE_BASE
+from tau_arcanes import HELAMEK_PANEL, HOTFIX4
 from tau_weapons import DE,UPDATE,ZH
 from wiki import data,require
 
@@ -63,10 +64,13 @@ def bounty_hubs(entries,register,bridge):
 
 def extend(entries,register,bridge):
     bounty_hubs(entries,register,bridge)
-    entries['tau-start']['reading']=dict(sources=[FIX2,TAU_QUEST_BOUNTY],steps=[
+    entries['tau-start']['reading']=dict(sources=[FIX2,FIX3,HOTFIX4,TAU_QUEST_BOUNTY],steps=[
+        ['PC 45.0.4 星图切换','在始源星系或 Tau 的导航界面使用星图切换按钮。行动基地快捷导航仍打开上一次访问的星图。'],
         ['剧情要筹码时','在终绽休息室参加波陶牌局，可以继续赚取筹码。PC 45.0.2 已限制剧情里的部分商人，避免提前花掉所需筹码。'],
         ['剧情里的赏金','系列任务内也有赏金。完成《Tau》后，再从常驻据点的接取面板选择难度，并按奖励预览找 Brysko 部件。'],
     ])
+    bridge('tau-start','tau-hotfix-45-0-4')
+    bridge('tau-hotfix-45-0-4','tau-start')
     bridge('tau-start','bounties')
     bridge('bounties','tau-start')
     book=data('fornax-activities.json')
@@ -162,6 +166,23 @@ def extend(entries,register,bridge):
             ['可以兑换什么','公告列有赤毒等常驻物品。当前库存和各项价格以店内面板为准。'],
             ['旧行动货币','《纪元行动：奔赴 Tau 星系》剩余的月华脯可在仓库卖为现金。现行兑换使用两地资源。'],
         ])),['Nataghasa','娜塔喀萨商店','Tau 赤毒商人','熔城联盟 5 级商人'])
+    chips_game=RESOURCE_BASE+'ResourceChips'
+    chips=digest(chips_game.encode())[:16]
+    require(entries[chips]['game']==chips_game and entries[chips]['zh']=='筹码',chips)
+    for activity in book['activities']:
+        key=activity['id']
+        steps=activity['steps']
+        patched=any(label=='PC 45.0.4' for label,_ in steps)
+        sources=[*OFFICIAL,FIX3]
+        targets=['fornax',chips,*activity['links']]
+        if patched:
+            sources.append(HOTFIX4)
+            targets.append('tau-hotfix-45-0-4')
+        register(key,dict(en=activity['en'],zh=activity['zh'],type='机制',summary=activity['summary'],
+            reading=dict(sources=sources,steps=steps)),activity['aliases'])
+        for target in targets:
+            bridge(key,target)
+            bridge(target,key)
     for key,other in [
         ('fornax','nightwalk'),('fornax','fornax-ante'),('informer','nightwalk'),
         ('informer','fornax-ante'),('informer','fornax-standing'),

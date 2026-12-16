@@ -13,6 +13,13 @@ DE='https://www.warframe.com/droptables'
 CAUSTIC='tau-caustic-mods'
 SENSATE='tau-sensate-mods'
 WEAKPOINT='tau-weakpoint-mods'
+SUPPORT='tau-support-mods'
+HOTFIX4='https://www.warframe.com/en/patch-notes/pc/45-0-4'
+HOTFIX4_RATE={
+    CAUSTIC:'DE 公告将腐蚀 Mod 的掉落率从 3% 提至 6%。旧表的 3% 是进池率，新版每张 Mod 的池内权重尚未在掉落表中读到。',
+    SENSATE:'45.0.4 已提高感知系列在据点相关敌人处的掉率。各敌人的新版进池率及池内权重等 DE 掉落表更新。',
+    WEAKPOINT:'45.0.4 已提高弱点系列在据点相关敌人处的掉率。各敌人的新版进池率及池内权重等 DE 掉落表更新。',
+}
 FAMILIES={
     CAUSTIC:dict(zh='佩里塔腐蚀 Mod',en='Tau Caustic Mods',region='perita',
         summary='可在卵石沙暴生存存放拉沙利碎石引出污沼派精英，或在硅石工程师防御寻找污沼派绑架者。三种敌人的 Mod 池均列出这七张卡。',
@@ -34,14 +41,20 @@ FAMILIES={
             ['获取渠道','查看每张卡列出的敌人。原表中的 Alliance Clotholyst 与溺亡帮线轴使分别记录，前者的具体出场未核对。'],
             ['弱点条件','弱点也可以位于头部以外。更新 44 起，DE 逐步把部分原有爆头条件改为弱点条件。使用配装时以每件装备当前的触发说明为准。'],
         ],
-        aliases=['Tau 弱点伤害 Mod','熔城弱点 Mod','弱点系列 Mod','Tau Weakpoint Mods'])
+        aliases=['Tau 弱点伤害 Mod','熔城弱点 Mod','弱点系列 Mod','Tau Weakpoint Mods']),
+    SUPPORT:dict(zh='熔城战甲、光环与灭骸之刃 Mod',en='Fornax Warframe, Aura and Parazon Mods',region='fornax',
+        summary='再生生命力、回避恢复等六张 Mod 可从熔城溺亡帮翠莺、狂战使或打手获取。',
+        steps=[
+            ['从哪获得','这六张卡来自敌人击杀。回避恢复还有赤毒要塞的 Kuva Bailiff 一条来源。'],
+            ['新版来源','PC 45.0.4 公告确认这些敌人。公告公布的感知、弱点与腐蚀 Mod 提升不套用到这组。'],
+        ],aliases=['Tau 光环 Mod','Tau 灭骸之刃 Mod','熔城战甲卡获取','Fornax enemy Mods'])
 }
 
 
 def review(db,entries,upgrades):
     registry=data('tau-mods.json')
     mods=registry['mods']
-    require(Counter(m['family'] for m in mods)==dict.fromkeys(FAMILIES,7),'Tau Mod roster')
+    require(Counter(m['family'] for m in mods)=={CAUSTIC:7,SENSATE:7,WEAKPOINT:7,SUPPORT:6},'Tau Mod roster')
     require(registry['dropDate']==data('baseline.json')['de_date'],'Tau Mod drop snapshot')
     names=[m['en'] for m in mods]
     marks=','.join('?' for _ in names)
@@ -56,7 +69,7 @@ def review(db,entries,upgrades):
         source=origins[origin]
         unit=entries.get(source) if source else None
         require(not source or unit and unit['en']==origin and unit['type']=='敌人',origin)
-        display=unit['zh'] if unit else origin+' · 出场未核对'
+        display=unit['zh'] if unit else 'Kuva Bailiff · 赤毒要塞' if origin=='Kuva Bailiff' else origin+' · 出场未核对'
         drops[en].append(dict(section=section,origin=origin,display=display,stage=stage,gate=gate,
                               percent=percent,block=block,pos=pos,entry=source))
 
@@ -73,7 +86,9 @@ def review(db,entries,upgrades):
         stats=[en['levelStats'][-1]['stats'],zh['levelStats'][-1]['stats']]
         require(digest(encode(stats))==mod['maxStats'],'review changed Tau Mod effects: '+game)
         family=mod['family']
-        sources=[UPDATE,RENAME,HOTFIX,DE] if family==CAUSTIC else [UPDATE,DE]
+        sources=[UPDATE,HOTFIX4,DE]
+        if family==CAUSTIC:
+            sources.extend([RENAME,HOTFIX])
         selected=drops[mod['en']]
         known=list(dict.fromkeys(r['entry'] for r in selected if r['entry']))
         require(known,mod['en'])
@@ -83,19 +98,35 @@ def review(db,entries,upgrades):
             require(family==CAUSTIC,game)
             aliases.append(prior)
             steps.append(['旧英文名',prior+'，PC 45.0.2 更名。'])
-        if any(not r['entry'] for r in selected):
-            steps.append(['出场范围','Alliance Clotholyst 按 DE 原表单列。具体出场待核对。'])
+        if any(r['origin']=='Alliance Clotholyst' for r in selected):
+            steps.append(['出场范围','Alliance Clotholyst 仅保留在旧原表中，45.0.4 公告只列出溺亡帮线轴使。'])
+        if family in HOTFIX4_RATE:
+            confirmed=list(dict.fromkeys(r['display'] for r in selected if r['entry']))
+            steps.extend([['可掉落的敌人','、'.join(confirmed)+'。'],['PC 45.0.4 概率',HOTFIX4_RATE[family]]])
+        if any(r['origin']=='Drowner Aerofolis' for r in selected):
+            steps.append(['出场线索','DE 点名溺亡帮空飞翼偏好万生巢 90-BF 附近。出场率以实际任务为准。'])
+        if mod['en']=='Point Attraction':
+            steps.append(['PC 45.0.4 修复','弱点吸引只对装备这张 Mod 的霰弹枪生效。'])
         effects='；'.join(clean(t).rstrip('。') for t in stats[1])
         card['summary']='满级 '+effects+'。'
-        card['reading']=dict(sources=sources,steps=steps,drops=selected)
+        card['reading']=dict(sources=sources,steps=steps)
+        if family in HOTFIX4_RATE:
+            card['reading']['separateSourceRows']=[
+                dict(r,stageLabel='12 月 10 日原表') for r in selected]
+        else:
+            card['reading']['drops']=selected
         family_links[family].append(key)
         mods_with_sources.append((key,aliases,[family,*known]))
     guides=[]
     for family, info in FAMILIES.items():
-        sources=[UPDATE,RENAME,HOTFIX,DE] if family==CAUSTIC else [UPDATE,DE]
+        sources=[UPDATE,HOTFIX4,DE]
+        if family==CAUSTIC:
+            sources.extend([RENAME,HOTFIX])
         if family==WEAKPOINT:
             sources.append(WEAKPOINT_UPDATE)
         guides.append((family,dict(zh=info['zh'],en=info['en'],type='指南',
             summary=info['summary'],links=[*family_links[family],info['region']],
-            reading=dict(sources=sources,steps=info['steps'])),info['aliases'],info['region']))
+            reading=dict(sources=sources,steps=[*info['steps'],*(
+                [['PC 45.0.4 概率',HOTFIX4_RATE[family]]] if family in HOTFIX4_RATE else [])])),
+            info['aliases'],info['region']))
     return mods_with_sources,guides

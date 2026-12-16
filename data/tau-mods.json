@@ -1,6 +1,6 @@
 {
   "dropDate": "10 December, 2026",
-  "dropSha256": "6d2ce1b79e60f42640953cf14d32c72d39ded2c46f51235caa8f331eb6a85c47",
+  "dropSha256": "8392c210d9794b2e8ce2509ac3036ec43844220a8589470e4bab7bd5f9245532",
   "origins": {
     "Sump Captor": "unit-1a7c4b8f89ff074c",
     "Sump Grenadier": "unit-091f2579ea7e1ad0",
@@ -11,7 +11,11 @@
     "Drowner Aerofolis": "unit-1f80e961d005124c",
     "Drowner Aeroglabe": "unit-c51586caa28f698b",
     "Drowner Aerospira": "unit-bfdd56a678741c2c",
-    "Alliance Clotholyst": null
+    "Alliance Clotholyst": null,
+    "Drowner Alkonost": "unit-cd2ef934a638c4e6",
+    "Drowner Brachiolyst": "unit-7639676a22c8a68a",
+    "Drowner Soldato": "unit-90929f59fe845b05",
+    "Kuva Bailiff": null
   },
   "mods": [
     {
@@ -209,6 +213,60 @@
       "maxRank": 3,
       "maxStats": "39858cdcf40e5c57f1b3e7a65380aaeafcbd5de8bdb5e90162deb6cb374296d3",
       "family": "tau-weakpoint-mods"
+    },
+    {
+      "en": "Regenerating Vitality",
+      "game": "/Lotus/Upgrades/Mods/Warframe/AvatarHealthRegenMaxMod",
+      "zh": "再生生命力",
+      "slot": "WARFRAME",
+      "maxRank": 10,
+      "maxStats": "d2aa382bb2caaacef3fe33c021d593fab584d140cefb41e67f654e9ddcfccd02",
+      "family": "tau-support-mods"
+    },
+    {
+      "en": "Evasive Recovery",
+      "game": "/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod",
+      "zh": "回避恢复",
+      "slot": "WARFRAME",
+      "maxRank": 5,
+      "maxStats": "a0ec329e2c8a92aa6e58f273e70b9aad3f958158c4c17056b49354cbd5702644",
+      "family": "tau-support-mods"
+    },
+    {
+      "en": "Elemental Focus",
+      "game": "/Lotus/Upgrades/Mods/Aura/PlayerStatusChanceAuraMod",
+      "zh": "元素专精",
+      "slot": "AURA",
+      "maxRank": 5,
+      "maxStats": "9b21c55e9604d0c060a17b8927d41181e857aee3f6a92c34ca994bd7fd777043",
+      "family": "tau-support-mods"
+    },
+    {
+      "en": "Sentient Training",
+      "game": "/Lotus/Upgrades/Mods/Aura/PlayerOvershieldMaxAuraMod",
+      "zh": "Sentient 训练",
+      "slot": "AURA",
+      "maxRank": 5,
+      "maxStats": "5a48fc6599007f930127d9db89cdf7a7776a35aef789381e14513170effdbb78",
+      "family": "tau-support-mods"
+    },
+    {
+      "en": "Essence Siphon",
+      "game": "/Lotus/Upgrades/Mods/DataSpike/Assassin/ElementalAmmoOnEximusExecutionMod",
+      "zh": "精华虹吸",
+      "slot": "Parazon",
+      "maxRank": 0,
+      "maxStats": "2284b595edf52f4c7af6550b744788bdc09db5f59f6e8fc82395879c66eae3a3",
+      "family": "tau-support-mods"
+    },
+    {
+      "en": "Detonation Injector",
+      "game": "/Lotus/Upgrades/Mods/DataSpike/Assassin/ExplodeOnExecutionMod",
+      "zh": "爆震喷射器",
+      "slot": "Parazon",
+      "maxRank": 0,
+      "maxStats": "a4f435969fe21f81a71ea106f055d0d27be4e46550557ebbcfd70009cc1d5836",
+      "family": "tau-support-mods"
     }
   ]
 }

@@ -421,6 +421,35 @@ class Field(unittest.TestCase):
         self.assertIn('单个目标由传染连结获得的异常层数总上限为 100 层',contagious['tip']['text'])
         self.assertIn('每跳伤害的 50%',dict(contagious['reading']['steps'])['层数与伤害'])
 
+    def test_fornax_chips_activity_rewards_keep_their_own_conditions(self):
+        q=self.q
+        chips=q.get(q.resolve('熔城筹码')['ids'][0])
+        expected={
+            '波陶怎么玩': ('portau', '对战庄家', '净得 10,000'),
+            '环道驾驶': ('fornax-ringway','击毁敌车','500 筹码'),
+            '三眼小丑筹码': ('three-eyed-jester','筹码头奖','25,000 筹码'),
+        }
+        for query,(key,label,value) in expected.items():
+            with self.subTest(query=query):
+                self.assertEqual(q.resolve(query)['ids'],[key])
+                entry=q.get(key)
+                self.assertIn(chips['id'],entry['links'])
+                self.assertIn(key,chips['links'])
+                reading=entry['reading']
+                self.assertIn(value,dict(reading['steps'])[label])
+                self.assertNotIn('drops',reading)
+        portau=dict(q.get('portau')['reading']['steps'])
+        self.assertIn('共 30,000 筹码，净得 15,000',portau['对战 Tenno'])
+        self.assertIn('平局各自取回下注额',portau['对战 Tenno'])
+        self.assertIn('相等得 7 分',portau['怎么得分'])
+        ringway=dict(q.get('fornax-ringway')['reading']['steps'])
+        self.assertIn('1,000 筹码',ringway['拾取筹码'])
+        self.assertIn('抵达目的地后统一入账',ringway['抵达后入库'])
+        jester=dict(q.get('three-eyed-jester')['reading']['steps'])
+        self.assertIn('独立冷却 5 分钟',jester['怎么找到'])
+        self.assertIn('拾取对全队共享',jester['筹码头奖'])
+        self.assertIn('本次任务',jester['头奖武器'])
+
     def test_tau_fissures_and_hokra_rewards_have_distinct_conditions(self):
         q=self.q
         self.assertEqual(q.resolve('Tau全能裂缝')['ids'], ['tau-fissure'])
@@ -609,7 +638,7 @@ class Field(unittest.TestCase):
         steps=dict(mechanic['reading']['steps'])
         self.assertIn('从 15 米缩至 10 米',steps['PC 44.1.3 · 元素弹药'])
         self.assertIn('推广到所有触发几率效果',steps['PC 45.0.3 · 异常状态'])
-        self.assertIn('将回退 45.0.3',steps['DE 后续预告'])
+        self.assertIn('已回退 45.0.3',steps['PC 45.0.4 · 回退'])
         mods=[q.get(target) for target in mechanic['links'] if q.get(target)['type']=='Mod']
         self.assertEqual({card['en'] for card in mods},{
             'Acid Shells','Amalgam Furax Body Count','Vulcan Blitz','Explosive Demise',
@@ -627,8 +656,11 @@ class Field(unittest.TestCase):
     def test_tau_known_issues_stay_on_the_affected_entry(self):
         q=self.q
         bulletin=q.get('tau-fixes')
+        lash=q.get(q.resolve('剧毒鞭笞')['ids'][0])
+        self.assertEqual(lash['tip']['title'],'PC 热修 45.0.4')
+        self.assertIn('修复',lash['tip']['text'])
+        self.assertIn(lash['id'],q.get('tau-hotfix-45-0-4')['links'])
         for cn,en,condition in [
-            ('剧毒鞭笞','Toxic Lash','出现异常'),
             ('暴怒突进','Wrathful Advance','佩里塔任务'),
             ('Yareli','Yareli','落地动作'),
         ]:
@@ -663,7 +695,7 @@ class Field(unittest.TestCase):
         bounties=q.get('bounties')
         self.assertIn(key,bounties['links'])
         self.assertTrue(all(len(rows)==4 for _,_,_,rows in bounties['details']['parts']))
-        self.assertEqual(bounties['details']['knownIssue']['version'],'45.0.3')
+        self.assertIn('45.0.4 调整了熔城敌人生成',bounties['details']['note'])
 
     def test_fornax_bounty_hubs_and_standing_vendor(self):
         q=self.q
@@ -720,6 +752,11 @@ class Field(unittest.TestCase):
         self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-3',excision['reading']['sources'])
         self.assertIn('https://forums.warframe.com/topic/1538614/',cards['Shotgun Chipflip']['reading']['sources'])
         self.assertNotIn('https://www.warframe.com/droptables',cards['Shotgun Chipflip']['reading']['sources'])
+        chip=dict(cards['Shotgun Chipflip']['reading']['steps'])['PC 45.0.4 满级效果']
+        self.assertIn('3 颗弹丸命中弱点，可获 +150% 暴击几率，持续 5 秒',chip)
+        self.assertIn('3 颗弹丸命中非弱点，可获 +150% 暴击伤害，持续 5 秒',chip)
+        self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-4',
+                      cards['Shotgun Chipflip']['reading']['sources'])
         self.assertEqual(len(self.q.get('garnet')['details']['pools']['single']),8)
         key,=self.q.resolve('Brysko 2 技能')['ids']
         self.assertIn('护甲重复减免',self.q.get(key)['tip']['text'])
@@ -995,8 +1032,16 @@ class Field(unittest.TestCase):
                 self.assertIn(key,q.get(record['family'])['links'])
                 if old:=record.get('previousEn'):
                     self.assertEqual(q.resolve(old),q.resolve(record['en']))
-                for row in card['reading']['drops']:
+                reading=card['reading']
+                raised=record['family']!='tau-support-mods'
+                if raised:
+                    self.assertNotIn('drops',reading)
+                    self.assertIn('PC 45.0.4 概率',dict(reading['steps']))
+                rows=reading['separateSourceRows' if raised else 'drops']
+                for row in rows:
                     count+=1
+                    if raised:
+                        self.assertEqual(row['stageLabel'],'12 月 10 日原表')
                     self.assertEqual(row['section'],'Mod Drops by Source')
                     self.assertEqual(row['gate'],'Mod Drop Chance: 3.00%')
                     if row['entry']:
@@ -1005,15 +1050,21 @@ class Field(unittest.TestCase):
                         self.assertIn(key,enemy['links'])
                     else:
                         unlocated+=1
-                        self.assertEqual(row['origin'],'Alliance Clotholyst')
-        self.assertEqual((len(mods),count,unlocated),(21,58,6))
+                        self.assertIn(row['origin'],('Alliance Clotholyst','Kuva Bailiff'))
+        self.assertEqual((len(mods),count,unlocated),(27,77,7))
+        caustic=q.get(q.resolve('Caustic Induction')['ids'][0])
+        self.assertIn('从 3% 提至 6%',dict(caustic['reading']['steps'])['PC 45.0.4 概率'])
+        scout=q.get(q.resolve('Drowner Aerofolis')['ids'][0])
+        self.assertIn('万生巢 90-BF 附近',scout['tip']['text'])
+        self.assertNotIn('knownIssue',q.get('mayhem')['details'])
         for query,source,weight in [
             ('Caustic Trigger','Sump Captor','14.29'),
             ('感知弹壳','Drowner Clotholyst','4.31'),
             ('集中火力','Drowner Clotholyst','0.54'),
         ]:
             key,=q.resolve(query)['ids']
-            self.assertIn(weight,[r['percent'] for r in q.get(key)['reading']['drops'] if r['origin']==source])
+            self.assertIn(weight,[r['percent'] for r in q.get(key)['reading']['separateSourceRows']
+                                  if r['origin']==source])
 
     def test_vendor_arcanes(self):
         from collections import Counter

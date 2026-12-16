@@ -4,6 +4,7 @@ from wiki import data, require
 
 RELEASE = 'https://www.warframe.com/en/patch-notes/pc/45-0-0'
 HOTFIX = 'https://www.warframe.com/en/patch-notes/pc/45-0-3'
+HOTFIX4 = 'https://www.warframe.com/en/patch-notes/pc/45-0-4'
 CHIPFLIP_PSA = 'https://forums.warframe.com/topic/1538614/'
 DE = 'https://www.warframe.com/droptables'
 HELAMEK_PANEL = 'https://www.youtube.com/watch?v=KymEjZkfEzA&t=56s'
@@ -165,7 +166,8 @@ def cards(db, load):
             sources.append(HOTFIX)
             links += ('tau-fixes',)
         if 'chipflip' in note['notes']:
-            sources.append(CHIPFLIP_PSA)
+            sources.extend([CHIPFLIP_PSA,HOTFIX4])
+            links += ('tau-hotfix-45-0-4',)
         key, row = entry(note, game, revive, sources, steps)
         yield key, row, note['aliases'], links
     for note in data('reviewed-arcanes.json'):
