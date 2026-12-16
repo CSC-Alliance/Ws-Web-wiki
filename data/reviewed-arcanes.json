@@ -445,12 +445,17 @@
       [
         "获取途径",
         "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ],
+      [
+        "钢铁之路沃尔",
+        "水星 Tolstoj 刺杀中击败沃尔后，任务结算保证从官方公布的 8 件赋能中给 1 件。本件在公布名单内。"
       ]
     ],
     "sources": [
       "https://www.warframe.com/droptables",
       "https://www.warframe.com/en/patch-notes/pc/32-2-0",
-      "https://wiki.warframe.com/w/Cascadia_Flare"
+      "https://wiki.warframe.com/w/Cascadia_Flare",
+      "https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0"
     ],
     "aliases": [],
     "links": [],
@@ -537,12 +542,17 @@
       [
         "获取途径",
         "月球 Circulus 的联结生存 C 轮有掉落。也可向扎里曼的哲士杨塔兑换。"
+      ],
+      [
+        "钢铁之路沃尔",
+        "水星 Tolstoj 刺杀中击败沃尔后，任务结算保证从官方公布的 8 件赋能中给 1 件。本件在公布名单内。"
       ]
     ],
     "sources": [
       "https://www.warframe.com/droptables",
       "https://www.warframe.com/en/patch-notes/pc/32-2-0",
-      "https://wiki.warframe.com/w/Arcane_Blessing"
+      "https://wiki.warframe.com/w/Arcane_Blessing",
+      "https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0"
     ],
     "aliases": [],
     "links": [
@@ -565,13 +575,18 @@
       [
         "获取途径",
         "完成《Jade 之影》后进入天王星布鲁图斯（Brutus）的扬升任务。收集 3 个姐妹信标可召唤帕尔沃斯的姐妹。普通与钢铁之路各有独立掉落行。活动结束后可在漂泊者营地用残存微粒向 Ordis 兑换。"
+      ],
+      [
+        "钢铁之路沃尔",
+        "水星 Tolstoj 刺杀中击败沃尔后，任务结算保证从官方公布的 8 件赋能中给 1 件。本件在公布名单内。"
       ]
     ],
     "sources": [
       "https://www.warframe.com/droptables",
       "https://www.warframe.com/en/patch-notes/pc/36-0-0",
       "https://wiki.warframe.com/w/Arcane_Battery",
-      "https://forums.warframe.com/topic/1400331/"
+      "https://forums.warframe.com/topic/1400331/",
+      "https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0"
     ],
     "aliases": [],
     "links": [],
@@ -1312,12 +1327,17 @@
       [
         "获取途径",
         "布鲁图斯扬升中收集 3 个姐妹信标并击败召出的帕尔沃斯姐妹。普通和钢铁之路的姐妹赋能池分别记录。也可用残存微粒向漂泊者营地的 Ordis 兑换。"
+      ],
+      [
+        "钢铁之路沃尔",
+        "水星 Tolstoj 刺杀中击败沃尔后，任务结算保证从官方公布的 8 件赋能中给 1 件。本件在公布名单内。"
       ]
     ],
     "sources": [
       "https://www.warframe.com/droptables",
       "https://www.warframe.com/en/patch-notes/pc/36-0-0",
-      "https://wiki.warframe.com/w/Secondary_Surge"
+      "https://wiki.warframe.com/w/Secondary_Surge",
+      "https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0"
     ],
     "aliases": [],
     "links": [],
@@ -1474,13 +1494,18 @@
       [
         "获取途径",
         "断肢宗主、Mocking Whisper 与 Scathing Whisper 的奖励池分别有该赋能。可在科维兽的声望商店另查兑换选项。"
+      ],
+      [
+        "钢铁之路沃尔",
+        "水星 Tolstoj 刺杀中击败沃尔后，任务结算保证从官方公布的 8 件赋能中给 1 件。本件在公布名单内。"
       ]
     ],
     "sources": [
       "https://www.warframe.com/droptables",
       "https://www.warframe.com/en/patch-notes/pc/35-0-0",
       "https://wiki.warframe.com/w/Bird_3",
-      "https://wiki.warframe.com/w/Melee_Vortex"
+      "https://wiki.warframe.com/w/Melee_Vortex",
+      "https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0"
     ],
     "aliases": [],
     "links": [],
@@ -2668,13 +2693,18 @@
       [
         "持续引导技能",
         "免除的是施放时的初始消耗。持续引导期间仍正常扣除能量。效果不适用于航道星舰技能。"
+      ],
+      [
+        "钢铁之路沃尔",
+        "水星 Tolstoj 刺杀中击败沃尔后，任务结算保证从官方公布的 8 件赋能中给 1 件。本件在公布名单内。"
       ]
     ],
     "sources": [
       "https://www.warframe.com/droptables",
       "https://www.warframe.com/en/patch-notes/pc/32-3-0",
       "https://wiki.warframe.com/w/Otak",
-      "https://wiki.warframe.com/w/Arcane_Steadfast"
+      "https://wiki.warframe.com/w/Arcane_Steadfast",
+      "https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0"
     ],
     "aliases": [
       "技能免耗赋能"
@@ -2684,5 +2714,664 @@
     ],
     "sha256": "f80e464693f9bb2b0739ee90c2f92038a5009fa4566e67f560ac71c8b25f6729",
     "dropsSha256": "2766f0727a99c8a12086c6247a096f69277e42b41fd1f28d46c54ae5beaa1332"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthOnCast",
+    "zh": "赋能·力升",
+    "en": "Arcane Power Ramp",
+    "slot": "战甲",
+    "summary": "满级连续施放不同技能时，下一次施放获得 9% 技能强度加成，最多叠加 4 层。连续施放同一技能会重置。",
+    "steps": [
+      [
+        "满层加成",
+        "满级叠满时是 36% 技能强度加成。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 6 档、第 7 档为 6.00%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ],
+      [
+        "钢铁之路沃尔",
+        "水星 Tolstoj 刺杀中击败沃尔后，任务结算保证从官方公布的 8 件赋能中给 1 件。本件在公布名单内。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Power_Ramp",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis",
+      "https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0"
+    ],
+    "aliases": [
+      "交替施法赋能"
+    ],
+    "links": [],
+    "sha256": "07878fa63bfc750be2fe7a24c96f818bf7ec1d18feef41a35864207130dcc064",
+    "dropsSha256": "21dea5d29636c71928751b38cdfbd0962431c0cbe0a9d67b5dc8ed4fcfbf8b81"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnSliding",
+    "zh": "双枪·滑射",
+    "en": "Akimbo Slip Shot",
+    "slot": "双持手枪",
+    "summary": "满级滑行或飞身瞄准时，双持手枪获得 65% 弹药效率。",
+    "steps": [
+      [
+        "装备限制",
+        "仅用于双持手枪。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 6 档、第 7 档为 6.00%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ],
+      [
+        "显赫双枪",
+        "英文 Wiki 记录诸如 Dex Pixia 的显赫双枪无法装备。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Akimbo_Slip_Shot",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "35e5574a5075d285ec761b4300c45f2c15aec51eb307143942db2e7d8d6d7266",
+    "dropsSha256": "c2cfab995c3ad565a10a3691820c59289dad0e88182d3fbee22989a71974bac4"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongbowDamageOnHeadshot",
+    "zh": "弓箭·利矢",
+    "en": "Longbow Sharpshot",
+    "slot": "弓箭",
+    "summary": "满级命中弱点后，下一次射击获得 300% 伤害加成。",
+    "steps": [
+      [
+        "伤害结算",
+        "英文 Wiki 记录此增益与膛线等基础伤害加成相乘。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 2.78%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 2 档、第 8 档为 33.33%，第 6 档、第 7 档为 6.00%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 20 苦栓。"
+      ],
+      [
+        "装备限制",
+        "用于可装备该赋能的弓，英文 Wiki 记录弩类无法装备。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Longbow_Sharpshot",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "8b41858ba743de8d27e2f08e93d029abaddc9f3d5ed82fd843e9673cd8ac00cb",
+    "dropsSha256": "84d955f14115d8b0263467bf67adfc7634e8b1adcb88b42a0212b16bece2f8f6"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForCombo",
+    "zh": "次要·爆发",
+    "en": "Secondary Outburst",
+    "slot": "次要武器",
+    "summary": "满级切换到次要武器时消耗近战连击，按消耗时的连击倍率提高次要武器暴击几率与暴击伤害，每 1 倍提供各 20%，持续 30 秒。",
+    "steps": [
+      [
+        "倍率举例",
+        "若消耗时近战连击为 12 倍，满级分别获得 240% 暴击几率和暴击伤害加成。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 6 档、第 7 档为 6.00%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Secondary_Outburst",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis"
+    ],
+    "aliases": [
+      "手枪·连击"
+    ],
+    "links": [],
+    "sha256": "19f922ed3a5b44cda79c65df0ab9e217a3f5dfb3ac1061304bb1934865b70af3",
+    "dropsSha256": "daf7192d685e3493092e17cf772be81530180689f2996e749b6c724756732aeb"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OperatorHeavyMeleeDamageOnTransference",
+    "zh": "魔导·侵略",
+    "en": "Magus Aggress",
+    "slot": "指挥官",
+    "summary": "满级在指挥官状态下用近战操作传识回战甲，巨刃类武器的后续 4 次攻击获得 300% 暴击伤害加成，冷却 20 秒。",
+    "steps": [
+      [
+        "武器类别",
+        "游戏说明写的是巨刃。英文 Wiki 还记录了锤类武器可受益。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Magus_Aggress",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "9e5424355b8638b1ee76b5a0695a91d8643d3ebd47f369947b1525768a5e0ad9",
+    "dropsSha256": "da0caadcdd28ac19944f106a7123b7d6afd614a470de2cd7668b50584a684236"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryEnergyRegenOnImpactProc",
+    "zh": "主要·激昂",
+    "en": "Primary Exhilarate",
+    "slot": "主要武器",
+    "summary": "满级由该武器触发冲击异常状态时，每秒恢复 1.2 点能量，持续 10 秒，最多叠加 3 层。",
+    "steps": [
+      [
+        "满层恢复",
+        "满级三层时每秒恢复 3.6 点能量。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Primary_Exhilarate",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis"
+    ],
+    "aliases": [
+      "冲击回能赋能"
+    ],
+    "links": [],
+    "sha256": "96a7c95ecbe4c9d09344d5d4216ca0bcb2d7562c9ce82805a79dd50842055d67",
+    "dropsSha256": "03002ac901197105e2997577024f8302d8d77bbc9857de35146bf625b549c7cd"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryHeadshotCritMultOnHeadshot",
+    "zh": "主要·毒侵",
+    "en": "Primary Blight",
+    "slot": "主要武器",
+    "summary": "满级触发毒素异常状态时，获得 3.6% 暴击伤害和 1.8% 多重射击加成，持续 12 秒，最多叠加 40 层。",
+    "steps": [
+      [
+        "满层加成",
+        "40 层时为 144% 暴击伤害和 72% 多重射击加成。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 6 档、第 7 档为 6.00%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ],
+      [
+        "深矿赏金",
+        "夜帽的三种深矿赏金各有 B、C 轮。普通分别为 4%、8%，钢铁之路分别为 8%、10%。"
+      ],
+      [
+        "铁离石兑换",
+        "福尔图娜的夜帽处可用 10 铁离石兑换一份，需要完成《新纪之战》并解锁夜帽 3 级。"
+      ],
+      [
+        "触发来源",
+        "毒素异常状态需由主要武器产生。英文 Wiki 记录增益到期时清空全部层数。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Primary_Blight",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis",
+      "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+      "https://wiki.warframe.com/w/Nightcap"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "fc43d4190fff5b3254afc5cb6452e2ad902bbb74ba193b500d494c4d65319964",
+    "dropsSha256": "c3f6c78501dc308113296278143ce37ef64100736f0ce34052c58a5eb1de7f1e"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryJamEnemyWeaponsOnMagneticProc",
+    "zh": "主要·滞阻",
+    "en": "Primary Obstruct",
+    "slot": "主要武器",
+    "summary": "满级由武器触发磁力异常状态时，干扰该目标周围 15 米内敌人的武器，冷却 10 秒。",
+    "steps": [
+      [
+        "范围中心",
+        "15 米以触发磁力异常的目标为中心。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ],
+      [
+        "钢铁之路沃尔",
+        "水星 Tolstoj 刺杀中击败沃尔后，任务结算保证从官方公布的 8 件赋能中给 1 件。本件在公布名单内。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Primary_Obstruct",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis",
+      "https://www.warframe.com/zh-hans/patch-notes/pc/39-0-0"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "34e998679c4530bbc8a3945e208e3a20244ce4568093f0a3bfd9c76b4dfce0a9",
+    "dropsSha256": "408e6dbd9192ee08b4fcf976521618a0f6f9922c2dc54be7d1235bf6df68ea06"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryExtraDamagePerFreezeStack",
+    "zh": "次要·冷颤",
+    "en": "Secondary Shiver",
+    "slot": "次要武器",
+    "summary": "满级时，目标每有一层冰冻异常状态，装备该赋能的武器对其伤害加成提高 45%。",
+    "steps": [
+      [
+        "加成对象",
+        "增益只作用于装有该赋能的武器。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 2.78%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 2 档、第 8 档为 33.33%，第 6 档、第 7 档为 6.00%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 20 苦栓。"
+      ],
+      [
+        "伤害范围",
+        "英文 Wiki 记录此增益不应用于范围伤害。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Secondary_Shiver",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "1a24b4437af14b782ddd63a26974eea7853fdbc23bc7ac540037488a1db37f72",
+    "dropsSha256": "95e91d10647adbacfae9d3c0ba5914311d16fc974134057c0a4ac0766d29e592"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryReloadSpeedAndMultishotOnElectricProc",
+    "zh": "联结·电压",
+    "en": "Conjunction Voltage",
+    "slot": "次要武器",
+    "summary": "满级触发电击异常状态时，次要武器获得 1.5% 装填速度和 3% 多重射击，持续 12 秒，最多叠加 40 层。",
+    "steps": [
+      [
+        "满层加成",
+        "40 层时为 60% 装填速度和 120% 多重射击加成。"
+      ],
+      [
+        "深矿赏金",
+        "夜帽的三种深矿赏金各有 B、C 轮。普通分别为 4%、8%，钢铁之路分别为 8%、10%。"
+      ],
+      [
+        "铁离石兑换",
+        "福尔图娜的夜帽处可用 10 铁离石兑换一份，需要完成《新纪之战》并解锁夜帽 3 级。"
+      ],
+      [
+        "联结生存",
+        "月球 Circulus 的联结生存 B 轮为 7.94%。也可向扎里曼的 Yonta 用 15 月球凶魂胞质兑换一份。"
+      ],
+      [
+        "层数到期",
+        "连续 12 秒没有新的有效电击异常后，所有层数一起清空。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Conjunction_Voltage",
+      "https://www.warframe.com/en/patch-notes/pc/40-0-0",
+      "https://wiki.warframe.com/w/Nightcap",
+      "https://www.warframe.com/en/patch-notes/pc/32-2-0"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "ff8317db0d7e81e16d8bb9252ca3cd18b769daef45aead1dab70a41e19cfb3cf",
+    "dropsSha256": "6b36ce4cb9b7c87f2e5998b31c0d305c22ce3f521a5c78c8cb71d2197e9cf18c"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunMultishotAndReloadSpeedOnCloseKill",
+    "zh": "霰弹·仇杀",
+    "en": "Shotgun Vendetta",
+    "slot": "霰弹枪",
+    "summary": "满级使用霰弹枪在距目标 5 米内完成击杀，获得 180% 多重射击和 75% 装填速度加成，持续 15 秒。",
+    "steps": [
+      [
+        "触发条件",
+        "检测的是完成击杀时与被击杀目标的距离。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Shotgun_Vendetta",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "df541804ca5c69a949a0c3aaba51db5803d52c79bed39b860deeadf8e2121d7b",
+    "dropsSha256": "85b6716d7035e11e6e8d33cf8de44c93689a141958051985c27fb4a961653a90"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot",
+    "zh": "赋能·结果",
+    "en": "Arcane Consequence",
+    "slot": "战甲",
+    "summary": "满级造成爆头后获得 60% 跑酷速度加成，持续 18 秒。",
+    "steps": [
+      [
+        "触发条件",
+        "只要爆头命中即可触发。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入普通难度的静态地穴支线。完成后，本件在该入口奖励池为 7.14%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "普通难度的每周进度奖励中，第 1 档、第 3 档为 0.67%，第 9 档为 4.00%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "平原夜灵",
+        "兆力使的原表分别记录：捕获 12.05%、击败 14.95%。"
+      ],
+      [
+        "航道星舰",
+        "以下前哨战的 C 轮有记录：Venus · Vesper Strait 10.34%、Neptune · Mammon's Prospect 10.34%、Pluto · Khufu Envoy 10.00%。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Consequence",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://www.warframe.com/en/patch-notes/pc/27-2-0"
+    ],
+    "aliases": [
+      "爆头跑酷赋能"
+    ],
+    "links": [],
+    "sha256": "96190b46404ffa8434d0ed34e9069ef081a0541cf4e87f2a20dde49cc7cc0855",
+    "dropsSha256": "f9c506dcd1535964d7d2dcdd2552a70108ca483746cd985b1b9ba46752d4ada4"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch",
+    "zh": "赋能·蜘蛛",
+    "en": "Arcane Arachne",
+    "slot": "战甲",
+    "summary": "满级在壁面攀附时，主要武器和次要武器伤害提高 150%，持续 30 秒。",
+    "steps": [
+      [
+        "触发条件",
+        "在墙面停留并进入攀附状态时启动增益。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入普通难度的静态地穴支线。完成后，本件在该入口奖励池为 7.14%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "普通难度的每周进度奖励中，第 1 档、第 3 档为 0.67%，第 9 档为 4.00%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "平原夜灵",
+        "水力使的原表分别记录：捕获 12.74%、击败 13.76%。"
+      ],
+      [
+        "航道星舰",
+        "以下前哨战的 C 轮有记录：Pluto · Khufu Envoy 3.33%、Veil Proxima · Erato 2.82%。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Arachne",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://www.warframe.com/en/patch-notes/pc/27-2-0"
+    ],
+    "aliases": [
+      "壁面攀附增伤"
+    ],
+    "links": [],
+    "sha256": "3bd849e282ea61384a8a603cca2624ac8a6ba6c3c77764b982a2f9b0ea273fe5",
+    "dropsSha256": "0b79f232d3439afce132f01c3fd87e2956f8e4f9a7cbdb388970346c62adac40"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/HealthWhileUsingChanneledAbilities",
+    "zh": "赋能·心相",
+    "en": "Arcane Intention",
+    "slot": "战甲",
+    "summary": "满级每有一个激活中的导引技能，最大生命值增加 250 点。",
+    "steps": [
+      [
+        "加成条件",
+        "按同时激活的导引技能个数计算。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入钢铁之路难度的静态地穴支线。完成后，本件在该入口奖励池为 10.19%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "钢铁之路难度的每周进度奖励中，第 1 档、第 3 档、第 4 档为 4.43%，第 11 档起的重复奖励为 9.09%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "轮换兑换",
+        "机遇内源之力达到 9 级后，言录使的轮换商品可能上架本件。每份需要 10 苦栓。"
+      ],
+      [
+        "生命值上限",
+        "英文 Wiki 记录此效果最多累积 4 层。满级时合计最多增加 1,000 点最大生命值。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Intention",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://wiki.warframe.com/w/Acrithis"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "c1f006a6b8a59b2cd9008aa6dac9232a74354e2f2c1caa1b262d57b33db508fa",
+    "dropsSha256": "8b9bb2bf240d7606bf8952c1ced1cbaddafc66c24eae943b830f959f486c29d0"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload",
+    "zh": "赋能·觉醒",
+    "en": "Arcane Awakening",
+    "slot": "战甲",
+    "summary": "满级装填时有 60% 几率使手枪伤害提高 150%，持续 24 秒。",
+    "steps": [
+      [
+        "增益对象",
+        "手枪获得伤害增益。"
+      ],
+      [
+        "无尽回廊",
+        "普通难度的每周进度奖励中，第 1 档、第 3 档为 0.67%，第 9 档为 4.00%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "平原夜灵",
+        "巨力使的原表分别记录：捕获 14.63%、击败 18.25%。"
+      ],
+      [
+        "航道星舰",
+        "以下前哨战的 C 轮有记录：Neptune · Mammon's Prospect 6.90%、Veil Proxima · Erato 5.63%。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Awakening",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/27-2-0"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-bbb49fb2c176f86a"
+    ],
+    "sha256": "fbd081dc228de8777d8cd01e5e9fc89070451277341f2053b2ea4a3ef8f69140",
+    "dropsSha256": "728ab4f1f66f99dc32f6c453d40d975b31b36c92a7b5e3125bfa40842cbd3ed1"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup",
+    "zh": "赋能·生机",
+    "en": "Arcane Pulse",
+    "slot": "战甲",
+    "summary": "满级拾取生命球时有 60% 几率使 25 米内友军恢复 500 点生命值，冷却 15 秒。",
+    "steps": [
+      [
+        "判定时机",
+        "触发判定发生在拾取生命球时。"
+      ],
+      [
+        "静态地穴",
+        "从双衍王境体验进入普通难度的静态地穴支线。完成后，本件在该入口奖励池为 7.14%。 本局取得 7 个王令后可进入，机遇 3 级赠送的开局王令不计入。"
+      ],
+      [
+        "无尽回廊",
+        "普通难度的每周进度奖励中，第 1 档、第 3 档为 0.67%，第 9 档为 4.00%。这里记录的是该档抽到本件赋能的机会。"
+      ],
+      [
+        "平原夜灵",
+        "巨力使的原表分别记录：捕获 5.29%。"
+      ],
+      [
+        "航道星舰",
+        "以下前哨战的 C 轮有记录：Venus · Vesper Strait 3.45%、Veil Proxima · Erato 2.82%。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Pulse",
+      "https://wiki.warframe.com/w/The_Circuit#Rewards",
+      "https://www.warframe.com/en/patch-notes/pc/33-5-0",
+      "https://www.warframe.com/zh-hans/news/devstream-171-overview",
+      "https://www.warframe.com/en/patch-notes/pc/27-2-0"
+    ],
+    "aliases": [
+      "拾取生命治疗队友"
+    ],
+    "links": [],
+    "sha256": "d75e8d035d3752e0ee6f025f5ab770825aa2df1736857f8d5694ae7ff23642ef",
+    "dropsSha256": "21ab6e6121c713e5d661759516573e84dae6a4cb769000c16ee8bc3c68eeec04"
   }
 ]

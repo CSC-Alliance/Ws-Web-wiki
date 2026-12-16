@@ -41,7 +41,7 @@ try{
     for(const [,body] of card.reading.steps)assert.ok((await answer.innerText()).includes(body),note.en);
     report.queries.push({width,term,path:card.path});
    }
-   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite','Arcane Ice','Arcane Barrier','Melee Duplicate','Arcane Steadfast','Primary Compression','Residual Shock'].includes(note.en)){
+   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite','Arcane Ice','Arcane Barrier','Melee Duplicate','Arcane Steadfast','Primary Compression','Residual Shock','Longbow Sharpshot','Secondary Outburst','Conjunction Voltage'].includes(note.en)){
     await page.evaluate(()=>document.fonts.ready);
     await page.screenshot({path:fileURLToPath(new URL('tau-arcane-'+note.en.toLowerCase().replaceAll(' ','-')+'-'+width+'.png',output)),animations:'disabled',fullPage:true});
    }
@@ -88,6 +88,11 @@ try{
   await page.waitForURL(url=>url.hash.split('?')[0]===residual.path);
   assert.equal(await answer.locator('h2').innerText(),'残差·电击');
   report.links.push({width,query:'残差·电击',destination:theorem});
+  const outburst=await search('手枪·连击');
+  assert.equal(outburst.en,'Secondary Outburst');
+  assert.match(await answer.innerText(),/第 11 档起的重复奖励为 9.09%/);
+  assert.match(await answer.innerText(),/每份需要 10 苦栓/);
+  report.queries.push({width,term:'手枪·连击',path:outburst.path});
   await page.fill('#q','无情赋能');
   await page.press('#q','Enter');
   const options=width<500?page.locator('#list .listrow'):answer.locator('.pick');

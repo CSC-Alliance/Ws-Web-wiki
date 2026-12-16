@@ -14,7 +14,7 @@ CSC-Alliance 维护的 Warframe 双语知识库试点。为中文玩家、机器
 
 ## 统一查询 v4 与 Tau
 
-[第三方查询说明](docs/read-v4.md)提供 [Python](examples/unified.py) 和 [JavaScript](examples/unified.mjs) 的统一入口。4,814 个知识条目可按名称、别名或稳定 ID 读取，另可定位 v3 的 28,949 条历史页面记录。Tau 的 12 个任务按入口展示，收录普通星图的奖励列、三个据点的 Brysko 部件对应、39 个地区敌人记录以及 PC 45.0.3 的相关变化。新增的深溯池回忆与这些星图任务分开查询。119 张战甲资料卡可按技能槽位查看 268 个技能及有依据的强化 Mod。旧版本仍可独立读取。
+[第三方查询说明](docs/read-v4.md)提供 [Python](examples/unified.py) 和 [JavaScript](examples/unified.mjs) 的统一入口。4,830 个知识条目可按名称、别名或稳定 ID 读取，另可定位 v3 的 28,949 条历史页面记录。Tau 的 12 个任务按入口展示，收录普通星图的奖励列、三个据点的 Brysko 部件对应、39 个地区敌人记录以及 PC 45.0.3 的相关变化。新增的深溯池回忆与这些星图任务分开查询。119 张战甲资料卡可按技能槽位查看 268 个技能及有依据的强化 Mod。旧版本仍可独立读取。
 
 ```sh
 node tests/unified.test.mjs

@@ -98,7 +98,7 @@ class Field(unittest.TestCase):
     def test_reviewed_arcane_routes(self):
         from wiki import data
         notes=data('reviewed-arcanes.json')
-        self.assertEqual(len(notes),104)
+        self.assertEqual(len(notes),120)
         self.assertEqual({n['en'] for n in notes if n.get('ranks') == 4},
                          {'Residual Boils','Residual Malodor','Residual Shock','Residual Viremia'})
         for note in notes:
@@ -149,6 +149,28 @@ class Field(unittest.TestCase):
         self.assertIn('两节点均列本件 25%',dict(compression['reading']['steps'])['获取途径'])
         careen=self.q.get(self.q.resolve('近战·疾驰')['ids'][0])
         self.assertIn('同一种随机赋能的三份',dict(careen['reading']['steps'])['获取途径'])
+        sharpshot=self.q.get(self.q.resolve('弓箭·利矢')['ids'][0])
+        self.assertEqual(sharpshot['variant'],'弓箭')
+        sharpshot_steps=dict(sharpshot['reading']['steps'])
+        self.assertIn('钢铁之路',sharpshot_steps['静态地穴'])
+        self.assertIn('2.78%',sharpshot_steps['静态地穴'])
+        self.assertIn('7 个王令',sharpshot_steps['静态地穴'])
+        self.assertIn('开局王令不计入',sharpshot_steps['静态地穴'])
+        self.assertIn('第 2 档、第 8 档为 33.33%',sharpshot_steps['无尽回廊'])
+        self.assertIn('20 苦栓',sharpshot_steps['轮换兑换'])
+        outburst=self.q.get(self.q.resolve('手枪·连击')['ids'][0])
+        self.assertEqual(outburst['en'],'Secondary Outburst')
+        self.assertIn('第 11 档起的重复奖励为 9.09%',dict(outburst['reading']['steps'])['无尽回廊'])
+        voltage=self.q.get(self.q.resolve('联结·电压')['ids'][0])
+        voltage_steps=dict(voltage['reading']['steps'])
+        self.assertIn('B 轮为 7.94%',voltage_steps['联结生存'])
+        self.assertIn('普通分别为 4%、8%',voltage_steps['深矿赏金'])
+        self.assertIn('钢铁之路分别为 8%、10%',voltage_steps['深矿赏金'])
+        obstruct=self.q.get(self.q.resolve('主要·滞阻')['ids'][0])
+        vor=dict(obstruct['reading']['steps'])['钢铁之路沃尔']
+        self.assertIn('水星 Tolstoj 刺杀',vor)
+        self.assertIn('8 件赋能中给 1 件',vor)
+        self.assertNotIn('%',vor)
 
     def test_closed(self):
         s="The Gunsen's blueprint can be researched from the Tenno Lab in the dojo."
