@@ -1,6 +1,7 @@
 """Fornax investigations, Nightwalk rewards and the local Ante effects."""
 from atlas import digest,paired
-from tau_weapons import UPDATE,ZH
+from tau_arcanes import HELAMEK_PANEL
+from tau_weapons import DE,UPDATE,ZH
 from wiki import data,require
 
 
@@ -15,7 +16,52 @@ CASE_TIMING='先找案发据点的报纸。当记事本提示夜游时，到对�
 CASE_PERSON='PC 45.0.3 起，线索只登记给拾取的玩家。组队夜游时可同行找位置，需各自拾取线索。'
 
 
+RUSTGARDEN_PANEL='https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/05-warframe-brysko-mantanimax-chassis-reward.jpg'
+BOUNTY_HUBS=(
+    ('lastbloom-lounge','Lastbloom Lounge','终绽休息室','拉琳德（Larynde）',
+     'Brysko Neuroptics Blueprint',('fornax-cascade','mayhem','fornax-survival','twins')),
+    ('manifold-90-bf','Manifold 90-BF','万生巢 90-BF','伊基利斯特（Ikkilyst）',
+     'Brysko Systems Blueprint',('fornax-spy','racket','mayhem','fornax-survival')),
+    ('elder-rustgarden','Elder Rustgarden','长者锈园','Mantanimax',
+     'Brysko Chassis Blueprint',('fornax-spy','racket','twins','fornax-cascade')),
+)
+
+
+def bounty_hubs(entries,register,bridge):
+    parts={location:(label,en) for label,location,en,_ in entries['bounties']['details']['parts']}
+    for key,en,zh,giver,blueprint,modes in BOUNTY_HUBS:
+        part,reward=parts[zh]
+        require(blueprint==reward,zh+' bounty blueprint')
+        mode_names='、'.join(entries[mode]['zh'] for mode in modes)
+        sources=[*OFFICIAL,DE]
+        if key=='elder-rustgarden':
+            sources.extend([FIX3,RUSTGARDEN_PANEL])
+        register(key,dict(en=en,zh=zh,type='地点',
+            summary=f'到{zh}找{giver}接取赏金，可取得 Brysko {part}蓝图。先看接取面板的难度、档位和奖励预览。',
+            reading=dict(sources=sources,steps=[
+                ['怎么接取',f'完成《Tau》后，从星图前往{zh}，与{giver}互动。在赏金面板切换普通或钢铁之路。'],
+                ['可接模式',mode_names+'。当期可接任务以面板为准。'],
+                ['怎么结算','完成任务目标和追加赏金目标后才可撤离。部件奖励按接取的据点核对，任务结束时可以抵达另一个据点。'],
+                ['看档位和掉率','从下方进入熔城赏金，展开本据点的蓝图。表中沿用 DE 原表等级，接取时以奖励预览核对。'],
+            ])),[zh+'赏金',en+' Bounties',giver.split('（')[0]])
+        for target in ('fornax','bounties','brysko',*modes):
+            bridge(key,target)
+            bridge(target,key)
+
+    register('helamek',dict(en='Helamek',zh='Helamek',type='商人',
+        summary='在熔城的长者锈园找 Helamek，可用熔城联盟声望兑换四种熔城赋能。',
+        reading=dict(sources=[*OFFICIAL,HELAMEK_PANEL],steps=[
+            ['商人位置','完成《Tau》后前往长者锈园，在据点里找 Helamek。'],
+            ['可兑换赋能','赋能·转化、近战·灾祸、次要·英勇、霰弹·逆转。购买时可在货单查看所需声望和集团等级。'],
+            ['另一个获取途径','每次完成任一熔城钢铁之路赏金，固定额外获得 1 个钢铁精华和上述四种赋能中的一种。'],
+        ])),['Helamek商店','长者锈园赋能','熔城赋能商人','熔城赋能兑换'])
+    for target in ('elder-rustgarden','fornax-standing','steel-tau'):
+        bridge('helamek',target)
+        bridge(target,'helamek')
+
+
 def extend(entries,register,bridge):
+    bounty_hubs(entries,register,bridge)
     book=data('fornax-activities.json')
     resources={game:(en,zh) for game,en,zh in paired('ExportResources') if '/TauFornax/' in game}
     lock=data('sources.lock.json')

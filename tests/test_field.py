@@ -395,6 +395,40 @@ class Field(unittest.TestCase):
             self.assertEqual({(r['quantity'],r['percent'],r['stage']) for r in rows},{(quantity,'3.00','Rotation A')})
             self.assertEqual(len({r['origin'] for r in rows}),3)
 
+    def test_fornax_bounty_hubs_and_standing_vendor(self):
+        q=self.q
+        modes={
+            'lastbloom-lounge': {'fornax-cascade','mayhem','fornax-survival','twins'},
+            'manifold-90-bf': {'fornax-spy','racket','mayhem','fornax-survival'},
+            'elder-rustgarden': {'fornax-spy','racket','twins','fornax-cascade'},
+        }
+        hubs=[
+            ('终绽休息室','lastbloom-lounge','头部神经光元'),
+            ('万生巢90-BF','manifold-90-bf','系统'),
+            ('长者锈园','elder-rustgarden','机体'),
+        ]
+        possible=set().union(*modes.values())
+        for query,key,part in hubs:
+            with self.subTest(hub=key):
+                self.assertEqual(q.resolve(query)['ids'],[key])
+                card=q.get(key)
+                self.assertIn(f'Brysko {part}蓝图',card['summary'])
+                self.assertEqual(set(card['links'])&possible,modes[key])
+                self.assertIn(key,q.get('bounties')['links'])
+                for mode in modes[key]:
+                    self.assertIn(key,q.get(mode)['links'])
+        vendor=q.get('helamek')
+        self.assertEqual(q.resolve('长者锈园赋能')['ids'],[vendor['id']])
+        arcanes=[q.get(target) for target in vendor['links'] if target.startswith('arcane-')]
+        self.assertEqual({card['zh'] for card in arcanes},
+                         {'赋能·转化','近战·灾祸','次要·英勇','霰弹·逆转'})
+        for card in arcanes:
+            steps=dict(card['reading']['steps'])
+            self.assertIn('钢铁之路赏金',steps['获取途径'])
+            self.assertIn('Helamek',steps['声望兑换'])
+            self.assertTrue(any('KymEjZkfEzA&t=56s' in url for url in card['reading']['sources']))
+            self.assertIn('helamek',card['links'])
+
     def test_tau_arcane_sources_and_hotfixes(self):
         from wiki import data
         notes=data('tau-arcanes.json')

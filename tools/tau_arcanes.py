@@ -6,6 +6,7 @@ RELEASE = 'https://www.warframe.com/en/patch-notes/pc/45-0-0'
 HOTFIX = 'https://www.warframe.com/en/patch-notes/pc/45-0-3'
 CHIPFLIP_PSA = 'https://forums.warframe.com/topic/1538614/'
 DE = 'https://www.warframe.com/droptables'
+HELAMEK_PANEL = 'https://www.youtube.com/watch?v=KymEjZkfEzA&t=56s'
 VENDORS = 'https://wiki.warframe.com/w/Module:Vendors/data'
 PLAGUE_STAR = 'https://www.warframe.com/zh-hans/news/2026-zh-hans-9'
 STANDING_SHOPS = {
@@ -18,8 +19,8 @@ VENDOR_SLOTS = {'Amp': '增幅器', 'Operator': '指挥官', 'Kitgun': '组合�
 
 ROUTES = {
     'fornax': (
-        '熔城钢铁之路赏金会额外给出四种新赋能中的一个。也可到长者锈园用熔城联盟声望兑换。',
-        ('bounties', 'steel-tau'),
+        '每次完成熔城钢铁之路赏金，固定额外获得 1 个钢铁精华，以及赋能·转化、近战·灾祸、次要·英勇、霰弹·逆转中的一种。',
+        ('bounties', 'steel-tau', 'helamek'),
         set(),
     ),
     'perita': (
@@ -105,6 +106,9 @@ def cards(db, load):
             require(observed == origins, game + ' acquisition review')
         steps = [*note['steps'], ['获取途径', route]]
         sources = [RELEASE] + ([DE] if origins else [])
+        if note['region']=='fornax':
+            steps.append(['声望兑换','在熔城的长者锈园找 Helamek，用熔城联盟声望兑换。'])
+            sources.append(HELAMEK_PANEL)
         if note['notes']:
             sources.append(HOTFIX)
             links += ('tau-fixes',)

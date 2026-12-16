@@ -91,6 +91,12 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 [Tau Mod 清单](../data/tau-mods.json)按 21 个游戏 ID 锁定名称、装备槽、满级双语效果和 58 条敌人掉落行。重命名以 [PC 45.0.2 公告](https://www.warframe.com/en/patch-notes/pc/45-0-2) 为准。九个已知敌人按既有条目 ID 绑定，Alliance Clotholyst 按原表名称留存，待独立确认出场位置。核对时分别检查进池率、池内权重和适用任务。只出现平均出场或个人实测时，不改 DE 行。
 
+## 熔城赏金据点和赋能商人
+
+[PC 45 公告](https://www.warframe.com/en/patch-notes/pc/45-0-0)列出三处接取地点及每处四种可接模式。三张据点卡分别用已固定 DE 原表所对应的 Brysko 部件核对。可接模式是据点能力范围，当前生效的任务和难度档位以接取面板为准。跨据点任务以接取点区别部件。[长者锈园接取画面](https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/05-warframe-brysko-mantanimax-chassis-reward.jpg)与 [45.0.3 公告](https://www.warframe.com/en/patch-notes/pc/45-0-3)共同支持发布人 Mantanimax 的用名。
+
+[Helamek 货单录像 00:56](https://www.youtube.com/watch?v=KymEjZkfEzA&t=56s)可核对兑换人及四种赋能。录像为已拥有状态，价格和等级未显示。[社区攻略](https://progametalk.com/warframe/elder-rustgarden-npc-guide/)列每份 5,000 声望，保留为后续核价线索。PC 世界状态中的熔城联盟无赏金档位字段。后续热修重新核对名字、货单和赏金档位，钢铁赏金的固定附奖与声望兑换分开记录。
+
 ## Tau 赋能与热修效果
 
 在 [Tau 赋能配置](../data/tau-arcanes.json) 逐项记录这次正式公布的 13 件赋能。游戏 ID 与同一份 DE 英文、简中导出绑定，六档效果保留双语指纹。构建时只为逐项核对过的公开赋能生成卡片。导出的可见性标志不能证明已发布，另查 [PC 45](https://www.warframe.com/en/patch-notes/pc/45-0-0) 的列表和获取机制。
