@@ -9,7 +9,8 @@ from collections import Counter
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'examples')]
 from unified import Query
-from wiki import DB
+from foundry import reviewed_reward
+from wiki import DB,data
 
 
 class Foundry(unittest.TestCase):
@@ -72,6 +73,37 @@ class Foundry(unittest.TestCase):
         for frame in q.frames():
             for p in q.blueprints(frame)['parts']:
                 self.assertEqual(q.blueprint(p['reward'])['foundry']['path'],p['path'])
+
+    def test_reward_evidence(self):
+        notes=data('warframes.json')['rewardEvidence']
+        self.assertEqual(len(notes),7)
+        expected={
+            'Cyte-09 Neuroptics Blueprint':('75–80','11.63',1),
+            'Cyte-09 Chassis Blueprint':('65–70','12.20',1),
+            'Cyte-09 Systems Blueprint':('85–90','13.33',1),
+            'Brysko Neuroptics Blueprint':('终绽休息室','13.16',4),
+            'Brysko Chassis Blueprint':('长者锈园','13.16',4),
+            'Brysko Systems Blueprint':('万生巢 90-BF','13.16',4),
+            'Sirius & Orion Blueprint':('渡界之塔','14.29',2),
+        }
+        self.assertEqual({ref['reward'] for ref in notes.values()},set(expected))
+        for reward,(cue,percent,count) in expected.items():
+            with self.subTest(reward=reward):
+                result=self.q.blueprint(reward)['foundry']
+                piece=next(p for p in result['parts'] if p['entry']==result['selected'])
+                self.assertIn(cue,piece['caution'])
+                self.assertEqual(piece['evidence'],notes[piece['recipe']]['evidence'])
+                drops=piece['drops']
+                self.assertEqual((drops[0]['percent'],len(drops)),(percent,count))
+                if reward=='Sirius & Orion Blueprint':
+                    self.assertEqual({d['section'] for d in drops},{'Missions'})
+                    self.assertTrue(all('Extra' not in d['origin'] for d in drops))
+                else:
+                    self.assertEqual({d['stage'] for d in drops},{'Final stage'})
+                review=notes[piece['recipe']]
+                self.assertEqual(reviewed_reward(review,reward,list(reversed(drops)))['caution'],piece['caution'])
+                with self.assertRaisesRegex(ValueError,'reviewed drop rows changed'):
+                    reviewed_reward(review,reward,[dict(drops[0],percent='99.99'),*drops[1:]])
 
     def test_materials(self):
         q=self.q

@@ -141,7 +141,7 @@ const hit = q.blueprint('Brysko 机体蓝图');
 if (hit.foundry) {
   const {parts, selected, path} = hit.foundry;
   const piece = parts.find(p => p.entry === selected);
-  console.log(path, piece?.caution, piece?.routes, piece?.drops);
+  console.log(path, piece?.caution, piece?.evidence, piece?.routes, piece?.drops);
 }
 ```
 
@@ -153,6 +153,7 @@ if hit['foundry']:
 ```
 
 - resolve、lookup 和历史词条 ID 保持兼容。blueprint 保留相同的 status、ids 和冲突建议。非普通战甲或未唯一匹配时 foundry 为空，不能把 Prime 关联到普通战甲。blueprints 直接接收条目 ID。核对版本后再使用新增方法。
+- `parts[].evidence` 是与该蓝图注记相连的可选出处列表，每项包含 `label` 和 `url`。录像中的接取等级和难度保存在注记里。掉落条目与概率仍读取 `parts[].drops`。
 - plan.credits 为每张配方各制作一次的费用总和，不包括购买、研究或加速。材料按游戏 ID 汇总，排除同一套内的中间产物，其他战甲成品保留为外部用料。ingredients 对应的材料保存在各 part.materials，entry 可以为空，仍有游戏 ID 与数量。Equinox 的 parent 关系保留两层子配方。
 - 所有 parts 均给出 recipe、reward、entry、parent、path、label、seconds、credits、materials、routes、drops 和 caution。routes 的 condition 表示额外条件，不能单独作为获取方式。circuit 只表示普通无尽回廊的目标档位，不保证当周开放。replacement 为补领。来源链接见 source。
 - drops 保留原表 section、origin、stage、gate、block、pos、percent，display 用于展示。percent 为百分数字符串。gate 非空时须单独展示表头条件与池内概率。archive 标记历史、活动或旧入口，其余行也不能据此推断实时开放状态。遇到 caution 应同时展示说明。不能合并行概率或将掉落率解释为时间效率。

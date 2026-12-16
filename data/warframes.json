@@ -519,6 +519,125 @@
       "source": "https://www.warframe.com/en/news/update-12-zephyr-rises-0-es"
     }
   },
+  "rewardEvidence": {
+    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint": {
+      "reward": "Brysko Neuroptics Blueprint",
+      "rowsSha256": "d5b7175b70ec061ff8a37314b6e2310e4dd811b3660030b5b769df14dfc9d60c",
+      "caution": "从终绽休息室接取赏金，认准奖励预览里的这张蓝图。2026 年 12 月 9 日录像显示该据点一张钢铁之路任务为 190–195 级。社区攻略列出的普通接取四档为 70–75、80–85、90–95、100–105 级。下表保留 DE 原表档位和最终阶段概率。",
+      "evidence": [
+        {
+          "label": "钢铁之路接取实录",
+          "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=146s"
+        },
+        {
+          "label": "DE 据点说明",
+          "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+        },
+        {
+          "label": "社区普通档位",
+          "url": "https://www.gamesnews.gg/guides/warframe-brysko-how-to-get-abilities-blueprints-standing"
+        }
+      ]
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisBlueprint": {
+      "reward": "Brysko Chassis Blueprint",
+      "rowsSha256": "118440e8114ec51f8c3e2e42d59f2c6d08d5bef43ed8f80ada156b40ec55852d",
+      "caution": "从长者锈园接取赏金，认准奖励预览里的这张蓝图。2026 年 12 月 9 日录像显示该据点一张钢铁之路任务为 180–185 级。社区攻略列出的普通接取四档为 70–75、80–85、90–95、100–105 级。下表保留 DE 原表档位和最终阶段概率。",
+      "evidence": [
+        {
+          "label": "钢铁之路接取实录",
+          "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=259s"
+        },
+        {
+          "label": "DE 据点说明",
+          "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+        },
+        {
+          "label": "社区普通档位",
+          "url": "https://www.gamesnews.gg/guides/warframe-brysko-how-to-get-abilities-blueprints-standing"
+        }
+      ]
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint": {
+      "reward": "Brysko Systems Blueprint",
+      "rowsSha256": "80e94dbffd4a37faeec08778a23ae355246740875677b5cfb93b53831c46843a",
+      "caution": "从万生巢 90-BF接取赏金，认准奖励预览里的这张蓝图。2026 年 12 月 9 日录像显示该据点一张钢铁之路任务为 190–195 级。社区攻略列出的普通接取四档为 70–75、80–85、90–95、100–105 级。下表保留 DE 原表档位和最终阶段概率。",
+      "evidence": [
+        {
+          "label": "钢铁之路接取实录",
+          "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=222s"
+        },
+        {
+          "label": "DE 据点说明",
+          "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+        },
+        {
+          "label": "社区普通档位",
+          "url": "https://www.gamesnews.gg/guides/warframe-brysko-how-to-get-abilities-blueprints-standing"
+        }
+      ]
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/Cyte09HelmetBlueprint": {
+      "reward": "Cyte-09 Neuroptics Blueprint",
+      "rowsSha256": "354d2f8a4e9815fd110c0e6cfe175807e10fb9f664cdb952618cdd2fe2b205fc",
+      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2025 年 1 月 8 日录像的接取面板为 75–80 级，对应 DE 原表的 65–70 级档，概率适用于最终阶段。",
+      "evidence": [
+        {
+          "label": "普通赏金接取实录",
+          "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=65s"
+        },
+        {
+          "label": "DE 六人组赏金说明",
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0"
+        }
+      ]
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/Cyte09ChassisBlueprint": {
+      "reward": "Cyte-09 Chassis Blueprint",
+      "rowsSha256": "36305ea50db4cedcfbb3af5fa113421bd7f6e18e27992447d5fd7f9806c53910",
+      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2025 年 1 月 8 日录像的接取面板为 65–70 级，对应 DE 原表的 55–60 级档，概率适用于最终阶段。",
+      "evidence": [
+        {
+          "label": "普通赏金接取实录",
+          "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=55s"
+        },
+        {
+          "label": "DE 六人组赏金说明",
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0"
+        }
+      ]
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/Cyte09SystemsBlueprint": {
+      "reward": "Cyte-09 Systems Blueprint",
+      "rowsSha256": "53c7e01c9668b171de684240aeda59b888f9f6c8bbd6f3bbd5f70ff7158f494f",
+      "caution": "在六人组普通赏金的奖励预览里找这张蓝图。2025 年 1 月 8 日录像的接取面板为 85–90 级，对应 DE 原表的 75–80 级档，概率适用于最终阶段。",
+      "evidence": [
+        {
+          "label": "普通赏金接取实录",
+          "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=70s"
+        },
+        {
+          "label": "DE 六人组赏金说明",
+          "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0"
+        }
+      ]
+    },
+    "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint": {
+      "reward": "Sirius & Orion Blueprint",
+      "rowsSha256": "f14cf89e0d40a0dc575b28bdcb58f64929ff317b37b5df031f2d73c281474984",
+      "caution": "主蓝图可通过系列任务或在渡界之塔兑换。DE 原表也将主蓝图列在两处前哨战的常规结算池，各 14.29%。英文 Wiki 的掉率引用同一张表。实际在两处分别抽到主蓝图的结算画面仍需补证。",
+      "evidence": [
+        {
+          "label": "DE 系列任务与兑换说明",
+          "url": "https://www.warframe.com/en/patch-notes/pc/43-0-0"
+        },
+        {
+          "label": "英文 Wiki 前哨战奖池",
+          "url": "https://wiki.warframe.com/w/Uranus_Proxima"
+        }
+      ]
+    }
+  },
   "frames": [
     {
       "game": "/Lotus/Powersuits/Ninja/Ninja",

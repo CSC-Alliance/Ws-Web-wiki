@@ -2,7 +2,9 @@
 from collections import Counter,defaultdict
 from urllib.parse import urlsplit
 import re
+from collect import digest
 from editor import normalize
+from release import encode
 from wiki import data,require
 
 FILTERS={'all':'全部','dojo':'道场整套','dojo-parts':'道场部件','research':'道场研究','market':'商城主蓝图','quest':'系列任务',
@@ -41,7 +43,6 @@ KINDS={'market':'商城','quest':'系列任务','dojo':'道场','junction':'接�
 ARCHIVE={'Vay Hek Frequency Triangulator','Orokin Derelict Assassinate','Operation: Orphix Venom'}
 MODES={'Assassination':'刺杀','Survival':'生存','Spy':'间谍','Skirmish':'前哨战','Caches':'储藏箱',
        'Disruption':'中断','Defense':'防御','Interception':'拦截','Sabotage':'破坏','Defection':'叛逃'}
-HUB={'Brysko Neuroptics Blueprint':'终绽休息室','Brysko Chassis Blueprint':'长者锈园','Brysko Systems Blueprint':'万生巢 90-BF'}
 
 
 def drop_label(origin,lex):
@@ -63,14 +64,16 @@ def drop_label(origin,lex):
     return label.removesuffix(' Extra')+(' · 额外奖励' if label.endswith(' Extra') else '')
 
 
-def caution(name,item):
-    if name=='Sirius & Orion' and item['label']=='主蓝图':
-        return '下列前哨战主蓝图只在 DE 原表列出。实际结算范围仍需核对，优先采用系列任务或兑换。'
-    if name=='Brysko' and item['random']:
-        return HUB[item['drop']]+'接取赏金。显示 DE 原表档位，接取面板的等级可能不同，请对照当期奖励。'
-    if name=='Cyte-09' and item['random']:
-        return '显示 DE 原表档位。接取面板等级可能不同，请核对六人组赏金的最终阶段奖励。'
-    return ''
+def reviewed_reward(review,reward,drops):
+    identity=sorted(((d['section'],d['origin'],d['stage'],d['gate'],d['percent']) for d in drops),key=encode)
+    require(review['reward']==reward and drops and review['rowsSha256']==digest(encode(identity)),
+            'reviewed drop rows changed: '+reward)
+    require(review['caution'] and review['evidence'],'missing acquisition evidence: '+reward)
+    for ref in review['evidence']:
+        url=urlsplit(ref['url'])
+        require(ref['label'] and url.scheme=='https' and
+                url.netloc in {'www.youtube.com','wiki.warframe.com','www.warframe.com','www.gamesnews.gg'},reward)
+    return dict(caution=review['caution'],evidence=review['evidence'])
 
 
 def assemble(book,db,recipes,lex):
@@ -80,6 +83,7 @@ def assemble(book,db,recipes,lex):
     terms={k:(en,zh) for k,en,zh in db.execute('select id,en,zh from terms')}
     source=data('warframes.json')
     rules=source['rules']
+    reviews=source['rewardEvidence'].copy()
     for key,r in rules.items():
         u=urlsplit(r['source'])
         require(r['kind'] in KINDS and r['value'] and u.scheme=='https' and u.netloc in
@@ -136,10 +140,11 @@ def assemble(book,db,recipes,lex):
             drops=rows[item['drop']]
             require(item['drop']==entries[k]['en']+' Blueprint',item['drop'])
             require(bool(drops)==item['random'] and (set(kinds)-{'condition'} or drops),rid)
+            provenance=reviewed_reward(reviews.pop(rid),item['drop'],drops) if rid in reviews else {'caution':''}
             ingredients=[dict(game=g,entry=owners.get(g),en=terms[g][0],zh=terms[g][1],quantity=q) for g,q in recipe['materials']]
             parts.append(dict(entry=k,recipe=rid,reward=item['drop'],label=item['label'],
-                parent=owners.get(parent.get(game)),routes=links,drops=drops,caution=caution(f['name'],item),
-                materials=ingredients,credits=recipe['credits'],seconds=recipe['seconds']))
+                parent=owners.get(parent.get(game)),routes=links,drops=drops,materials=ingredients,
+                credits=recipe['credits'],seconds=recipe['seconds'],**provenance))
             entries[k]['family']=owner
             if owner=='brysko':
                 legacy[owner].add(k)
@@ -156,6 +161,7 @@ def assemble(book,db,recipes,lex):
         frames[owner]=parts
         plans[owner]=plan(parts,rules)
     require(len(products)==len(targets)==273 and len(frames)==67 and len(rows)==273,'review roster')
+    require(not reviews,'unused acquisition evidence: '+', '.join(reviews))
     require(set(rules)=={t for parts in frames.values() for p in parts for t in p['routes']},'unused rules')
     require(sum(map(len,rows.values()))==425 and sum(bool(r) for r in rows.values())==168,'review DE rows')
     require(sum(count.values())-count['condition']==331,'review fixed paths')

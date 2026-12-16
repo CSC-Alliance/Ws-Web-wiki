@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const api=await createQuery('',file=>readFile(new URL('../'+file,import.meta.url)));
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
-const output=new URL('../.local/foundry-review/',import.meta.url);
+const output=new URL('../.local/foundry-review/'+api.manifest.version+'/',import.meta.url);
 await mkdir(output,{recursive:true});
 const home='http://127.0.0.1:18569/',errors=[],tested=[];
 try{
@@ -17,7 +17,7 @@ try{
   p.setDefaultTimeout(8000);
   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
   async function fits(){
-   const bad=await p.evaluate(()=>[...document.querySelectorAll('.frame-panel button,.frame-panel .origin-row,.atlas-nav button,.atlas-list button,.frame-panel .path-row')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent));
+   const bad=await p.evaluate(()=>[...document.querySelectorAll('.frame-panel button,.frame-panel .origin-row,.atlas-nav button,.atlas-list button,.frame-panel .path-row,.reward-evidence,.reward-evidence a')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.textContent));
    assert.deepEqual(bad,[]);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
@@ -58,7 +58,18 @@ try{
   await p.waitForSelector('.caution:has-text("终绽休息室")');
   await search('Brysko 机体蓝图');
   await p.waitForSelector('.caution:has-text("长者锈园")');
+  assert.match(await p.locator('.caution').innerText(),/180–185/);
+  assert.match(await p.locator('.reward-evidence a').first().getAttribute('href'),/VpsZTL1yJs8&t=259s/);
   await shot('brysko');
+  await search('Cyte-09 Chassis Blueprint');
+  await p.waitForSelector('.caution:has-text("65–70")');
+  assert.match(await p.locator('.caution').innerText(),/65–70.*55–60/);
+  assert.match(await p.locator('.reward-evidence a').first().getAttribute('href'),/MeaQr0peJ0I&t=55s/);
+  await shot('cyte');
+  await search('Sirius & Orion Blueprint');
+  await p.waitForSelector('.caution:has-text("渡界之塔")');
+  assert.equal(await p.locator('.origin-row b:has-text("14.29%")').count(),2);
+  await shot('sirius');
   await search('Harrow Chassis Blueprint');
   await p.waitForSelector('.origin-row:has-text("3.00%")');
   await shot('harrow');
@@ -83,6 +94,8 @@ try{
        assert.equal(checks.length,item.drops.length);
        const expected=[...item.drops.filter(x=>!x.archive),...item.drops.filter(x=>x.archive)];
        checks.forEach((s,i)=>assert.ok(s.endsWith(expected[i].percent+'%')));
+       assert.deepEqual(await p.locator('.reward-evidence a').evaluateAll(nodes=>nodes.map(a=>a.href)),
+                        (item.evidence??[]).map(ref=>ref.url));
        await fits();
        tested.push([width,item.reward,checks.length]);
      }

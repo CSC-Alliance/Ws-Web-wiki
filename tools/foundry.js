@@ -89,6 +89,7 @@ function pieceBody(owner,key){
  const primary=routes.filter(r=>!['replacement','circuit'].includes(r.kind)),alt=routes.filter(r=>['replacement','circuit'].includes(r.kind));
  return '<h4><strong>'+html(book.entries[owner].zh+' '+p.label+(p.parent?'蓝图':''))+'</strong><span lang="en">'+html(p.reward)+'</span></h4>'+primary.map(line).join('')+
     (p.caution?'<p class="caution">'+html(p.caution)+'</p>':'')+
+    (p.evidence?.length?'<div class="cite source-line reward-evidence">'+p.evidence.map(r=>aLink(r.url,r.label)).join('')+'</div>':'')+
     (live.length?'<div class="origin-header"><span>掉落来源 · '+live.length+' 条</span><span>原表概率</span></div>'+rewardRows(live):'')+
     alt.map(line).join('')+
     (past.length?fold('历史及活动记录 · '+past.length,'<p class="note">仅供查阅，不据此判断当前开放状态。</p>'+rewardRows(past)):'')+
