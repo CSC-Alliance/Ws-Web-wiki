@@ -210,6 +210,43 @@ class Field(unittest.TestCase):
         self.assertIn('8 件赋能中给 1 件',vor)
         self.assertNotIn('%',vor)
 
+    def test_fornax_resources_and_standing(self):
+        from collections import Counter
+        q=self.q
+        names=('筹码','巢溺核心','嵌合蒸馏液','Sentient 活化剂','通用羊水','终绽图章','液压流体')
+        tiers=[('小丑牌',500,0),(' J 牌',1000,3),(' Q 牌',1500,3),(' K 牌',2000,3),(' A 牌',3000,3)]
+        count=0
+        for suffix,standing,length in tiers:
+            key,=q.resolve('熔城联盟'+suffix)['ids']
+            c=q.get(key)
+            self.assertEqual(q.resolve(c['game'])['ids'],[key])
+            self.assertEqual(c['reading']['standing'],standing)
+            self.assertIn(key,q.get('fornax-standing')['links'])
+            self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-2',c['reading']['sources'])
+            self.assertEqual(len(c['reading']['drops']),length)
+            for r in c['reading']['drops']:
+                self.assertEqual((r['section'],r['quantity'],r['stage']),('Tau Fornax Bounty Rewards',4,'Final stage'))
+            count+=length
+        for name in names:
+            key,=q.resolve(name)['ids']
+            c=q.get(key)
+            count+=len(c['reading']['drops'])
+            self.assertIn('fornax',c['links'])
+        self.assertEqual(count,84)
+        key,=q.resolve('一百万筹码')['ids']
+        self.assertEqual(q.get(key)['zh'],'筹码')
+        chip=q.get(key)['reading']
+        result=Counter(r['section'] for r in chip['drops'])
+        self.assertEqual(result,{'Missions':30,'Tau Fornax Bounty Rewards':24})
+        self.assertFalse(any(r['quantity']==270000 for r in chip['drops']))
+        self.assertEqual(len(chip['separateSourceRows']),6)
+        self.assertTrue(all((r['quantity'],r['percent'])==(270000,'100.00') for r in chip['separateSourceRows']))
+        row,=[r for r in chip['drops'] if r['entry']=='racket' and r['stage']=='Rotation C']
+        self.assertEqual((row['quantity'],row['percent'],len(row['positions'])),(4000,'10.00',2))
+        s=q.get(q.resolve('巢溺核心')['ids'][0])['reading']
+        self.assertIn('熔城的秃鹫',dict(s['steps'])['敌人掉落'])
+        self.assertEqual(s['drops'],[])
+
     def test_fornax_weapon_blueprints(self):
         from collections import Counter
         q=self.q

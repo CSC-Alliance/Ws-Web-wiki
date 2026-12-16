@@ -114,6 +114,9 @@ def extend(book,db,load,lock,labels):
     bridge('tau-marrow',caliber)
     from tau_weapons import extend as extend_tau_weapons
     extend_tau_weapons(db,entries,register,bridge)
+    from fornax_resources import extend as extend_fornax_resources
+    for alias,key in extend_fornax_resources(db,entries,register,bridge):
+        require(index.setdefault(normalize(alias),[key])==[key],alias)
     effects=defaultdict(list)
     for gid,(x,y) in upgrades.items():
         if gid in mods and x.get('levelStats'):

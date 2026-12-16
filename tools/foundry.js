@@ -68,7 +68,7 @@ function materialsList(items){
 function rewardRows(rows){
  return rows.map(d=>{
   const pct=d.gate?.match(/([\d.]+)%/)?.[1];
-  const stage=stages[d.stage]||d.stage;
+  const stage=[stages[d.stage]||d.stage,d.quantity>1?'× '+amountCN(d.quantity):''].filter(Boolean).join(' · ');
   return '<div class="origin-row"><span title="'+html(d.origin)+'">'+html(d.display)+(stage?'<small>'+html(stage)+'</small>':'')+'</span>'+
     '<b>'+(d.gate?'<small>进入奖励池 '+html(pct?pct+'%':d.gate)+'</small>池内 ':'')+html(d.percent)+'%</b></div>'
  }).join('')

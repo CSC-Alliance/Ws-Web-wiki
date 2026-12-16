@@ -10,7 +10,7 @@ const base='http://127.0.0.1:18569/';
 const root=new URL('../.local/tau-review/'+api.manifest.version+'/',import.meta.url);
 await mkdir(root,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
-let checked=0,pools=0,rows=0,modCards=0,modRows=0,weaponCards=0,weaponRows=0;
+let checked=0,pools=0,rows=0,modCards=0,modRows=0,weaponCards=0,weaponRows=0,resourceViews=0,resourceRows=0;
 const errors=[];
 async function visit(w,h,url){
  const p=await browser.newPage({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600});
@@ -221,9 +221,31 @@ try{
     if(key==='stock'&&[390,1440].includes(width))await snap(m,'stock-'+width);
    }
   }
+  for(const name of ['熔城联盟声望','筹码','巢溺核心','嵌合蒸馏液','Sentient 活化剂','通用羊水',
+      '终绽图章','液压流体','熔城联盟小丑牌','熔城联盟 J 牌','熔城联盟 Q 牌','熔城联盟 K 牌','熔城联盟 A 牌']){
+   await search(m,name);
+   await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,name);
+   const {ids:[id]}=api.resolve(name);
+   const raw=api.get(id).reading.drops||[];
+   assert.equal(await m.locator('#answer .origin-row').count(),raw.length);
+   resourceRows+=raw.length;
+   resourceViews++;
+   await fits(m,id);
+   if(name==='筹码'){
+    assert.equal(await m.locator('.origin-header:has-text("熔城赏金")').count(),1);
+    assert.match(await m.innerText('.origin-row:has-text("黑产"):has-text("C 轮")'),/× 4,000.*10\.00%/s);
+    assert.equal(await m.locator('.origin-row:has-text("270,000")').count(),0);
+    if([390,1440].includes(width))await snap(m,'fornax-chips-'+width);
+   }
+   if(name==='熔城联盟 J 牌'){
+    assert.equal(await m.locator('.origin-row:has-text("× 4"):has-text("15.79%")').count(),3);
+    if([390,1440].includes(width))await snap(m,'fornax-jack-'+width);
+   }
+  }
  }
  await m.close();
  assert.deepEqual(errors,[]);
- await writeFile(new URL('browser.json',root),JSON.stringify({checked,pools,rows,modCards,modRows,weaponCards,weaponRows,errors}));
- console.log({checked,pools,rows,modCards,modRows,weaponCards,weaponRows,errors});
+ const result={checked,pools,rows,modCards,modRows,weaponCards,weaponRows,resourceViews,resourceRows,errors};
+ await writeFile(new URL('browser.json',root),JSON.stringify(result));
+ console.log(result);
 }finally{await browser.close()}

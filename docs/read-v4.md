@@ -46,6 +46,12 @@ const q = await createQuery(location.origin + '/')
 console.log(q.manifest.version, q.resolve('穿甲口径'))
 ```
 
+## 查询熔城的声望和资源
+
+波陶奖章可按名称或游戏 ID 读取。每张牌兑换的声望在 `reading.standing`，赏金记录的单次结算数量在 `reading.drops[].quantity`。例如原表 55–60 级赏金结果中的 J 牌是一次 4 张，每张向加尔文兑换 1,000 声望。赏金的原表等级不替代接取面板。
+
+筹码会按星图、跨据点和赏金列出概率。未确定适用条件的 270,000 筹码单行表块可在 `reading.separateSourceRows` 回查，普通结算统计只读 `reading.drops`。所有行的 `positions` 对应锁定 DE 掉落快照。
+
 ## 查询熔城武器蓝图
 
 装备条目如「达博姆」可读 `reading.blueprints`。其中 `main` 是主蓝图条目 ID，`parts` 数组按 `[部件蓝图条目 ID, 制造所需的成品部件数量]` 排列。部件的制造用量与单次奖励的数量分别读取。例如达博姆需刀刃与握柄各两件。
