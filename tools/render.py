@@ -148,7 +148,8 @@ def render(db):
         if token=='__SDK__':
             s=s[s.index('export function normalize'):].replace('export function','function')
         if token=='__APP__':
-            s=(ROOT/'tools/foundry.js').read_text('utf8')+'\n'+(ROOT/'tools/reading.js').read_text('utf8')+'\n'+s
+            s='\n'.join((ROOT/'tools'/name).read_text('utf8')
+                        for name in ('foundry-text.js','foundry.js','reading.js'))+'\n'+s
         if token=='__CSS__':
             s+='\n'+(ROOT/'tools/reading.css').read_text('utf8')+'\n'+(ROOT/'tools/foundry.css').read_text('utf8')
         tpl=tpl.replace(token,s)

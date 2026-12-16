@@ -3,7 +3,7 @@ const box=$('answer'), input=$('q'), list=$('list');
 const escapeText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const loaded=new Map();
 const utf8=new TextDecoder('utf-8',{fatal:true});
-let model, words, historyPages, byId, historyById, historyScope=false, choices=[], serial=0, inComposition=false, timer;
+let model, words, historyPages, byId, historyById, historyScope=false, choices=[], shown=40, serial=0, inComposition=false, timer;
 let retry;
 
 async function read(spec,reload=false){
@@ -28,8 +28,13 @@ function status(title,body='',again){
  box.innerHTML='<div class="empty"><h2>'+escapeText(title)+'</h2><p>'+escapeText(body)+'</p>'+
   (again?'<button data-retry>重试</button>':'')+'</div>';
 }
-function href(kind,key){return '#'+kind+'/'+encodeURIComponent(key)}
-function link(kind,key,label){return '<a href="'+href(kind,key)+'">'+escapeText(label)+'</a>'}
+function href(kind,key,params){
+ const options=new URLSearchParams(params).toString();
+ return '#'+kind+'/'+encodeURIComponent(key)+(options?'?'+options:'');
+}
+function link(kind,key,label,params,current=false){
+ return '<a href="'+escapeText(href(kind,key,params))+'"'+(current?' aria-current="page"':'')+'>'+escapeText(label)+'</a>';
+}
 function heading(title,body){return body?'<section class="candidate-panel"><h3>'+escapeText(title)+'</h3>'+body+'</section>':''}
 function cell(name,value){
  return '<div class="cell"><b>'+escapeText(name)+'</b><span>'+escapeText(value)+'</span></div>';
@@ -54,9 +59,9 @@ function sourceTitle(url){
 function table(rows){
  return rows.map(([name,percent])=>'<div class="table-row"><span>'+escapeText(name)+'</span><b>'+escapeText(percent)+'%</b></div>').join('');
 }
-function pools(map){
+function pools(map,selected){
  return Object.entries(map??{}).map(([stage,rows])=>
-  '<details'+(stage==='single'?' open':'')+'><summary>'+escapeText(stage==='single'?'结算奖励':stage+' 池')+'</summary>'+
+  '<details data-pool="'+escapeText(stage)+'"'+(stage===selected||stage==='single'?' open':'')+'><summary>'+escapeText(stage==='single'?'结算奖励':stage+' 池')+'</summary>'+
   table(rows.map(([zh,,rate])=>[zh,rate]))+'</details>').join('');
 }
 function drops(rows){
@@ -76,35 +81,75 @@ function sourceBlock(entry,sourceIndex){
  return heading('来源',body.length?'<ul class="fact-list">'+body.map(line=>'<li>'+line+'</li>').join('')+'</ul>':'');
 }
 
-function foundryView(entry,foundry){
+function foundryView(entry,foundry,params){
  if(!foundry)return '';
  if(entry.id==='frame-atlas'){
-  return heading('战甲与主蓝图','<div class="links">'+Object.keys(foundry.frames)
-   .filter(id=>byId.has(id)).sort((a,b)=>byId.get(a)[2].localeCompare(byId.get(b)[2],'en'))
-   .map(id=>link('entry',id,byId.get(id)[1])).join('')+'</div>');
+  const requested=params.get('filter');
+  const filter=Object.hasOwn(foundry.filters,requested)?requested:'all';
+  const filtered=Object.keys(foundry.frames)
+   .filter(id=>byId.has(id)&&(filter==='all'||foundry.plans[id].filters.includes(filter)))
+   .sort((a,b)=>byId.get(a)[2].localeCompare(byId.get(b)[2],'en'));
+  const links=foundry.order.map(k=>link('entry',entry.id,foundry.filters[k],{filter:k},k===filter));
+  return heading('战甲与主蓝图','<div class="links" aria-label="获取方式">'+links.join('')+
+   '</div><p class="note">'+filtered.length+' 套 · 按英文名排列</p><div class="links">'+
+   filtered.map(id=>link('entry',id,byId.get(id)[1])).join('')+'</div>');
  }
- return heading('蓝图与材料',(foundry.frames[entry.family]??[]).map(part=>{
+ const owner=entry.family;
+ const parts=foundry.frames[owner]??[];
+ const plan=foundry.plans[owner];
+ const requested=params.get('piece')??(entry.id!==owner?entry.id:foundry.targets[normalize(input.value)]);
+ const piece=requested==='bill'||parts.some(p=>p.entry===requested)?requested:'overview';
+ const picker=[['overview','整套'],...parts.map(p=>[p.entry,p.label]),['bill','全部用料']];
+ const buttons='<div class="links" aria-label="蓝图与用料">'+
+  picker.map(([id,label])=>link('entry',owner,label,{piece:id},piece===id)).join('')+'</div>';
+ if(piece==='bill'){
+  return heading('蓝图与材料',buttons+cell('整套制作费用',plan.credits.toLocaleString('zh-CN')+' 现金')+
+   '<p class="note">含主蓝图和各部件的制作费，未计入蓝图购买及加速。</p>'+
+   textList(plan.materials.map(m=>m.zh+' ×'+m.quantity)));
+ }
+ return heading('蓝图与材料',buttons+parts.map(part=>{
   const name=part.parent?part.label+'蓝图':part.label;
   const rules=part.routes.map(k=>foundry.rules[k]);
-  const conditions=rules.map(r=>[foundry.kinds[r.kind],r.value,r.detail].filter(v=>typeof v==='string'||typeof v==='number').join(' · '));
-  return '<details'+(part.entry===entry.id?' open':'')+'><summary>'+escapeText(name)+'</summary>'+
-   (part.caution?'<p>'+escapeText(part.caution)+'</p>':'')+textList(conditions)+drops(part.drops)+
-   textList(part.materials.map(m=>m.zh+' ×'+m.quantity))+
-   '<div class="links">'+[...new Set(rules.map(r=>r.source).filter(Boolean))].map(s=>external(s,sourceTitle(s))).join('')+'</div></details>';
+  const original=part.drops.filter(row=>!row.archive);
+  const past=part.drops.filter(row=>row.archive);
+  const conditions=rules.map(r=>cell(foundry.kinds[r.kind],foundryRuleText(r))+
+   '<div class="links">'+external(r.source,sourceTitle(r.source))+'</div>');
+  return '<details data-piece="'+escapeText(part.entry)+'"'+(piece===part.entry?' open':'')+'><summary>'+escapeText(name)+'</summary>'+
+   '<p lang="en">'+escapeText(part.reward)+'</p>'+
+   (part.caution?'<p class="caution">'+escapeText(part.caution)+'</p>':'')+conditions.join('')+
+   (part.evidence?.length?heading('逐条证据','<div class="links">'+part.evidence.map(e=>external(e.url,e.label)).join('')+'</div>'):'')+
+   (original.length?heading('掉落原表',drops(original)): '')+
+   (past.length?'<details data-archive><summary>历史及活动记录</summary><p class="note">开放状态以游戏内入口为准。</p>'+drops(past)+'</details>':'')+
+   cell('制作费及用时',part.credits.toLocaleString('zh-CN')+' 现金 · '+(part.seconds/3600)+' 小时')+
+   textList(part.materials.map(m=>m.zh+' ×'+m.quantity))+'</details>';
  }).join(''));
 }
-function article(entry,sourceIndex,foundry){
+function bounties(rows){
+ return rows.map(([part,hub,en,tiers])=>'<details><summary>'+escapeText(part+' · '+hub)+'</summary>'+
+  '<p lang="en">'+escapeText(en)+'</p><p class="note">最终阶段 · 原表等级。接取等级请以游戏内面板为准。</p>'+
+  table(tiers.map(([level,rate,block,pos])=>[level+' 级 · DE '+block+' 块 '+pos+' 行',rate]))+'</details>').join('');
+}
+function recalls(entry,paths,params){
+ if(!paths.length)return '';
+ const expected=params.get('recall');
+ const active=paths.find(path=>path.key===expected)??paths[0];
+ const stage=params.get('pool');
+ const tabs=paths.map(path=>link('entry',entry.id,path.zh,{recall:path.key,pool:stage??'B'},path===active));
+ return '<div class="links" aria-label="选择回忆">'+tabs.join('')+'</div>'+
+  '<p class="note">DE 原表入口 '+escapeText(active.origin)+'</p>'+pools(active.pools,stage??'B');
+}
+function article(entry,sourceIndex,foundry,params){
  const d=entry.details??{}, r=entry.reading??{};
  const rows=(r.steps??[]).concat([...(entry.rows??[]).map(x=>[x.title,x.value]),...(d.how?[['玩法',d.how]]:[]),...(d.note?[['说明',d.note]]:[])]);
  const facts=rows.map(([key,value])=>cell(key,value)).join('');
  const related=(entry.links??[]).filter(key=>byId.has(key)).map(key=>link('entry',key,byId.get(key)[1])).join('');
- const recall=(r.paths??[]).map(path=>'<h3>'+escapeText(path.zh)+'</h3>'+pools(path.pools)).join('');
  const issues=d.knownIssue?heading('已知问题',cell(d.knownIssue.version,d.knownIssue.text)):'';
  return '<article><div class="mast"><span class="smallcap">'+escapeText(entry.type)+'</span><button type="button" id="copy">复制链接</button></div>'+
-  '<div class="title"><h2>'+escapeText(entry.zh)+'</h2><em lang="en">'+escapeText(entry.en)+'</em></div>'+
+  '<div class="title"><h2>'+escapeText(entry.zh)+'</h2>'+(entry.en!==entry.zh?'<em lang="en">'+escapeText(entry.en)+'</em>':'')+'</div>'+
   '<p class="lead">'+escapeText(entry.summary)+'</p>'+issues+(facts?'<div class="lex facts">'+facts+'</div>':'')+
   (entry.tip?heading(entry.tip.title,'<p>'+escapeText(entry.tip.text)+'</p>'):'')+
-  foundryView(entry,foundry)+heading('任务结算',pools(d.pools)+recall)+heading('获取记录',drops(r.drops??[]))+
+  foundryView(entry,foundry,params)+heading('任务结算',pools(d.pools,params.get('pool'))+recalls(entry,r.paths??[],params))+
+  heading('据点赏金',bounties(d.parts??[]))+heading('获取记录',drops(r.drops??[]))+
   (r.separateSourceRows?.length?heading('原表附注','<p>适用条件仍待查证。以下记录独立列示。</p>'+drops(r.separateSourceRows)):'')+
   sourceBlock(entry,sourceIndex)+heading('继续阅读',related?'<div class="links">'+related+'</div>':'')+'</article>';
 }
@@ -117,20 +162,26 @@ async function historyIndex(reload=false){
  }
 }
 async function openRoute(route,request,reload=false){
- const [type,raw]=route.split('/');
+ const [path,options]=route.split('?',[2]);
+ const params=new URLSearchParams(options);
+ const [type,raw]=path.split('/');
  let key;
  try{key=decodeURIComponent(raw??'')}catch{status('无法打开这个链接','请核对链接，或按名称重新查找。');return}
  if(type==='wiki'){
   await historyIndex(reload);
   if(request!==serial)return;
-  const row=historyPages[key]??Object.values(historyPages).find(row=>row[0].replaceAll('_',' ')===key);
+  const id=Object.hasOwn(historyPages,key)?key:historyById.find(row=>row[2].replaceAll('_',' ')===key)?.[0];
+  const row=historyPages[id];
   if(!row){status('历史索引中未找到该标题','此索引基于固定历史快照。');return}
-  const [title,revision,target,zh]=row;
-  const page='https://wiki.warframe.com/w/'+encodeURIComponent(title)+'?oldid='+encodeURIComponent(revision);
+  const [title,revision,target,zh,anchor]=row;
+  selectResult('wiki',[id,zh||title.replaceAll('_',' '),title]);
+  const fragment=params.get('section')??anchor;
+  const page='https://wiki.warframe.com/w/'+encodeURIComponent(title).replaceAll('%2F','/')+'?oldid='+encodeURIComponent(revision);
   const redirect=target&&historyPages[target];
   box.innerHTML='<article><h2>'+escapeText(zh||title.replaceAll('_',' '))+'</h2><p class="lead">2026-04-09 英文历史索引</p>'+
-   heading('英文原页',external(page,'修订 '+revision)+' · WARFRAME Wiki contributors')+
-   (redirect?heading('当时重定向目标',link('wiki',target,redirect[3]||redirect[0].replaceAll('_',' '))):'')+'</article>';
+   heading('英文原页',external(page+(fragment?'#'+encodeURIComponent(fragment):''),'修订 '+revision)+' · WARFRAME Wiki contributors')+
+   (redirect?heading('当时重定向目标',link('wiki',target,redirect[3]||redirect[0].replaceAll('_',' '),anchor?{section:anchor}:undefined)):
+     target===0?heading('重定向说明','<p>固定历史索引中没有解析到目标。</p>'):'')+'</article>';
  }else if(type==='entry'){
   const row=byId.get(key);
   if(!row){status('未找到此词条','请核对来源版本或重新检索。');return}
@@ -139,17 +190,34 @@ async function openRoute(route,request,reload=false){
   if(!entry||entry.id!==key)throw new Error('entry');
   const foundry=entry.family||key==='frame-atlas'?await read(boot.foundry,reload):null;
   if(request!==serial)return;
+  selectResult('entry',row);
   document.title=entry.zh+' · 星际战甲知识库';
-  box.innerHTML=article(entry,sources,foundry);
+  box.innerHTML=article(entry,sources,foundry,params);
  }
  box.setAttribute('aria-busy','false');
 }
 
 function showChoices(items,kind){
  choices=items.map(([id,zh,en])=>[kind,id,zh,en]);
+ shown=40;
  $('total').textContent=items.length.toLocaleString('en-US');
- list.innerHTML=choices.slice(0,40).map(([mode,id,zh,en])=>
-  '<a class="listrow" href="'+href(mode,id)+'"><span><b>'+escapeText(zh)+'</b><small>'+escapeText(en)+'</small></span></a>').join('');
+ paintChoices();
+}
+function selectResult(mode,row){
+ const [id]=row;
+ if(!choices.some(choice=>choice[0]===mode&&choice[1]===id)){
+  input.value='';
+  showChoices([row],mode);
+ }
+ for(const result of list.querySelectorAll('a')){
+  if(result.hash===href(mode,id))result.setAttribute('aria-current','page');
+  else result.removeAttribute('aria-current');
+ }
+}
+function paintChoices(){
+ list.innerHTML=choices.slice(0,shown).map(([mode,id,zh,en])=>
+  '<a class="listrow" href="'+escapeText(href(mode,id))+'"><span><b>'+escapeText(zh)+'</b><small>'+escapeText(en)+'</small></span></a>').join('')+
+  (choices.length>shown?'<button type="button" id="more">更多结果</button>':'');
 }
 async function results(query,request,reload=false,openSingle=true){
  const n=normalize(query);
@@ -168,6 +236,13 @@ async function results(query,request,reload=false,openSingle=true){
   return;
  }
  let aliases=model.aliases;
+ if(n.startsWith('id:')){
+  const entry=byId.get(n.slice(3));
+  showChoices(entry?[entry]:[],'entry');
+  if(entry&&openSingle)location.hash=href('entry',entry[0]);
+  else status(entry?'请选择词条':'未找到此词条','按词条 ID 查找。');
+  return;
+ }
  if(n.startsWith('/lotus/'))aliases=await read(boot.game,reload);
  if(request!==serial)return;
  const ids=search({index:aliases,exclusions:model.exclusions},query);
@@ -213,7 +288,8 @@ async function activate(reload=false){
 }
 function submit(){
  clearTimeout(timer);
- const query=input.value.trim();
+ let query=input.value.trim();
+ if(/^wiki:/i.test(query)){historyScope=true;query=query.slice(5)}
  const next=query?href(historyScope?'history':'search',query):historyScope?'#history/':'#';
  if(next!==location.hash&&(location.hash||next!=='#'))history.pushState(null,'',next);
  activate();
@@ -222,10 +298,13 @@ function onInput(){
  if(!model||inComposition)return;
  clearTimeout(timer);
  const request=++serial;
- timer=setTimeout(async()=>{
+ const preview=async()=>{
   try{await results(input.value,request,false,false)}
   catch{if(request===serial)status('暂时无法载入索引','请重试检索。',submit)}
- },25);
+ };
+ const key=normalize(input.value);
+ if(!historyScope&&(Object.hasOwn(model.aliases,key)||Object.hasOwn(model.exclusions,key)))preview();
+ else timer=setTimeout(preview,25);
 }
 input.addEventListener('input',onInput);
 input.addEventListener('compositionstart',()=>{inComposition=true;clearTimeout(timer);serial++});
@@ -235,6 +314,13 @@ input.addEventListener('keydown',event=>{
 });
 $('form').addEventListener('submit',event=>{event.preventDefault();if(!inComposition)submit()});
 $('scope').addEventListener('click',()=>{historyScope=!historyScope;submit()});
+list.addEventListener('click',event=>{
+ if(!event.target.closest('#more'))return;
+ const old=shown;
+ shown+=40;
+ paintChoices();
+ list.querySelectorAll('a')[old]?.focus({preventScroll:true});
+});
 $('answer').addEventListener('click',async event=>{
  if(event.target.closest('[data-retry]'))retry?.();
  if(event.target.closest('#copy')){

@@ -49,13 +49,101 @@ try{
  await page.goForward();
  await page.getByRole('heading',{name:'黑产',exact:true}).waitFor();
 
+ await page.goto(base+'#entry/racket?pool=C');
+ const racket=page.locator('details[data-pool="C"]');
+ await racket.waitFor();
+ assert.equal(await racket.evaluate(x=>x.open),true);
+ assert.match(await racket.innerText(),/3500 内融核心/);
+ assert.equal(await page.locator('details[data-pool="A"]').evaluate(x=>x.open),false);
+
+ await page.goto(base+'#entry/bounties');
+ await page.getByText('头部神经光元 · 终绽休息室',{exact:true}).waitFor();
+ await page.getByText('头部神经光元 · 终绽休息室',{exact:true}).click();
+ const casino=page.locator('details[open]').filter({hasText:'Brysko Neuroptics Blueprint'});
+ assert.match(await casino.innerText(),/原表等级/);
+ assert.equal(await casino.locator('.table-row').count(),4);
+ assert.ok((await casino.innerText()).includes('13.16%'));
+ await page.screenshot({path:'.local/desk-review/site-candidate-bounties.png',fullPage:true});
+
+ await page.goto(base+'#entry/perita-rebellion?recall=Dactolyst&pool=B');
+ await page.getByRole('heading',{name:'佩里塔叛乱',exact:true}).waitFor();
+ assert.match(await page.locator('details[data-pool="B"][open]').innerText(),/人格超核\s+100\.00%/);
+ assert.equal(await page.locator('details[data-pool="B"]').count(),1);
+ await page.getByRole('link',{name:'先锋',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('details[data-pool="B"][open]')?.textContent.includes('蛔虫 Prime'));
+ assert.doesNotMatch(await page.locator('#answer').innerText(),/人格超核/);
+
+ await page.goto(base+'#entry/frame-atlas?filter=dojo');
+ await page.locator('#answer a[aria-current]').filter({hasText:'道场整套'}).waitFor();
+ assert.equal(await page.locator('#answer a[href="#entry/loki"]').count(),0);
+ await page.goto(base+'#entry/loki?piece=loki');
+ const market=page.locator('details[data-piece="loki"][open]');
+ await market.waitFor();
+ assert.match(await market.innerText(),/\d[\d,]* 现金/);
+ await page.getByRole('link',{name:'全部用料',exact:true}).click();
+ await page.getByText('制作费及用时',{exact:true}).waitFor({state:'detached'});
+ assert.match(await page.locator('#answer').innerText(),/70,000 现金/);
+
+ await page.goto(base+'#entry/3f8de4cd963e3cd7?piece=3f8de4cd963e3cd7');
+ const sirius=page.locator('details[data-piece="3f8de4cd963e3cd7"][open]');
+ await sirius.waitFor();
+ assert.equal(await page.locator('#q').inputValue(),'');
+ assert.match(await page.locator('#list [aria-current="page"]').innerText(),/Sirius & Orion/);
+ assert.equal(await sirius.locator('.candidate-panel').filter({hasText:'逐条证据'}).locator('a').count(),2);
+ await page.screenshot({path:'.local/desk-review/site-candidate-sirius.png',fullPage:true});
+ await page.goto(base+'#entry/0bff92f9347b6671');
+ const nekros=page.locator('details[data-piece="0bff92f9347b6671"][open]');
+ await nekros.waitFor();
+ assert.equal(await nekros.locator('details[data-archive]').count(),1);
+ assert.equal(await nekros.locator('details[data-archive]').evaluate(x=>x.open),false);
+
+ await page.locator('#q').fill('Yareli 主蓝图 道场');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'获取条件不匹配'}).waitFor();
+ assert.match(await page.locator('#answer').innerText(),/主蓝图来自《驭浪者》/);
+ await page.locator('#q').fill('id:nightwalk');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'熔城夜游',exact:true}).waitFor();
+
  await page.getByRole('button',{name:'维基索引'}).click();
  await page.locator('#q').fill('Dark Split-Sword');
  await page.locator('#q').press('Enter');
  await page.waitForFunction(()=>location.hash.startsWith('#wiki/')||!!document.querySelector('#list a[href^="#wiki/"]'));
  assert.ok(headers.includes(pathFor(boot.history[0])));
+ await page.goto(base+'#wiki/1013823');
+ await page.locator('#answer a[href="#wiki/7462?section=Bullet+Jump"]').waitFor();
+ await page.locator('#answer a[href="#wiki/7462?section=Bullet+Jump"]').click();
+ await page.waitForFunction(()=>!!document.querySelector('#answer a[href$="#Bullet%20Jump"]'));
  assert.deepEqual(errors,[]);
  await page.close();
+
+ const foundry=await (await fetch(new URL(boot.foundry[0],base))).json();
+ const audit=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ let pieces=0, archivePieces=0, evidenceLinks=0, visibleRows=0;
+ await audit.goto(base);
+ await audit.locator('#list a').first().waitFor();
+ for(const [owner,parts] of Object.entries(foundry.frames)){
+  for(const part of parts){
+   const route='#entry/'+encodeURIComponent(owner)+'?piece='+encodeURIComponent(part.entry);
+   await audit.evaluate(hash=>{location.hash=hash},route);
+   const detail=audit.locator('details[data-piece="'+part.entry+'"][open]');
+   await detail.waitFor();
+   const archive=part.drops.filter(row=>row.archive).length;
+   assert.equal(await detail.locator('details[data-archive] .table-row').count(),archive,part.entry);
+   assert.equal(await detail.locator('details[data-archive][open]').count(),0,part.entry);
+   assert.equal(await detail.locator('.table-row:visible').count(),part.drops.length-archive,part.entry);
+   if(archive)archivePieces++;
+   if(part.evidence?.length){
+    const links=detail.locator('.candidate-panel').filter({hasText:'逐条证据'}).locator('a');
+    assert.equal(await links.count(),part.evidence.length,part.entry);
+    evidenceLinks+=part.evidence.length;
+   }
+   visibleRows+=part.drops.length-archive;
+   pieces++;
+  }
+ }
+ assert.equal(pieces,273);
+ await audit.close();
 
  const rows=[];
  for(const profile of [
@@ -69,6 +157,17 @@ try{
    p.on('response',res=>{bytes+=Number(res.headers()['content-length']??0)});
    await p.addInitScript(()=>{
     window.sample={lcp:null,shift:0};
+    document.addEventListener('input',e=>{
+     if(e.target.id!=='q')return;
+     window.beginSearch=performance.now();
+     window.domSearch=null;
+    },true);
+    addEventListener('DOMContentLoaded',()=>{
+     new MutationObserver(()=>{
+      if(window.beginSearch===undefined||window.domSearch!==null)return;
+      window.domSearch=performance.now()-window.beginSearch;
+     }).observe(document.getElementById('list'),{childList:true});
+    });
     new PerformanceObserver(list=>{
      for(const e of list.getEntries())window.sample.lcp=e.startTime;
     }).observe({type:'largest-contentful-paint',buffered:true});
@@ -88,24 +187,29 @@ try{
    const ready=await p.evaluate(()=>performance.now());
    await p.waitForTimeout(300);
    const initial={...await p.evaluate(()=>window.sample),ready,bytes};
-   const search=[];
+   const search=[],domSearch=[];
    for(const [name,expected] of [['熔城线报','熔城线报'],['初代缸体','初代缸体'],['穿骨传染','万生巢 90-BF 前注'],['夜游','熔城夜游']]){
     await p.evaluate(()=>performance.mark('input-start'));
     await p.locator('#q').fill(name);
     await p.waitForFunction(v=>document.querySelector('#list')?.textContent.includes(v),expected);
     search.push(await p.evaluate(()=>performance.now()-performance.getEntriesByName('input-start').at(-1).startTime));
+    const renderTime=await p.evaluate(()=>window.domSearch);
+    assert.equal(typeof renderTime,'number');
+    domSearch.push(renderTime);
    }
    await p.locator('#q').press('Enter');
    await p.getByRole('heading',{name:'熔城夜游',exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    if(i===0)await p.screenshot({path:'.local/desk-review/site-candidate-'+profile.name+'.png',fullPage:true});
-   rows.push({profile:profile.name,round:i+1,...initial,search});
+   rows.push({profile:profile.name,round:i+1,...initial,search,domSearch});
    await ctx.close();
   }
  }
  const result={version:boot.version,browser:browser.version(),base,
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
-   browserBackAndForward:true,historyFetchedOnRequest:true},rows};
+   browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
+   recallEntryAndPool:true,foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
+   historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile('.local/desk-review/site-candidate-browser.json',JSON.stringify(result,null,2));
  console.log(JSON.stringify(result));
 }finally{await browser.close()}

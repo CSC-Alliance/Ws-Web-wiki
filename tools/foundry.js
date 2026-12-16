@@ -45,11 +45,7 @@ function framePanel(c){
 }
 const amountCN=n=>n.toLocaleString('zh-CN');
 function ruleLabel(r,short){
- const v=html(r.value),k=r.kind;
- const body=({market:v+' 现金',quest:'《'+v+'》',circuit:'当周可选时 · 第 '+v+' 阶',
-   dojo:v+(short?'':v==='Dagath 的空阁'?' · 在祭台复制':' · 研究完成后复制'),
-   replacement:'完成任务后 · '+v,mission:'欧罗巴 · '+v+' · 需对应定位器'})[k]||v;
- return (k==='market'?amountCN(r.value)+' 现金':body)+(r.rank?' · 集团 '+r.rank+' 级':'')
+ return html(foundryRuleText(r,short))
 }
 function shortDrop(p){
  const d=p.drops.find(x=>!x.archive);

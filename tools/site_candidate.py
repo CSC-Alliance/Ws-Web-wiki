@@ -56,7 +56,8 @@ def build():
         '__ART__': (ROOT/'tools/landscape.svg').read_text('utf8'),
         '__BOOT__': encode(boot).decode().replace('<', r'\u003c'),
         '__SDK__': reader[reader.index('export function normalize'):].replace('export function','function'),
-        '__APP__': (ROOT/'tools/site_candidate.js').read_text('utf8'),
+        '__APP__': '\n'.join((ROOT/'tools'/name).read_text('utf8')
+                            for name in ('foundry-text.js','site_candidate.js')),
     }
     for name,value in fields.items():
         template=template.replace(name,value)
