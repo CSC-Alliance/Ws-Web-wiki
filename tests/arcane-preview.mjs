@@ -7,7 +7,7 @@ import {createQuery} from '../examples/unified.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const root=new URL('../',import.meta.url);
 const read=async name=>JSON.parse(await readFile(new URL('data/'+name+'.json',root)));
-const notes=[...await read('tau-arcanes'),...await read('reviewed-arcanes')];
+const notes=[...await read('tau-arcanes'),...await read('reviewed-arcanes'),...await read('vendor-arcanes')];
 const q=await createQuery('',name=>readFile(new URL(name,root)));
 const output=new URL('.local/desk-review/arcane-'+q.manifest.version+'/',root);
 await mkdir(output,{recursive:true});
@@ -41,7 +41,7 @@ try{
     for(const [,body] of card.reading.steps)assert.ok((await answer.innerText()).includes(body),note.en);
     report.queries.push({width,term,path:card.path});
    }
-   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite','Arcane Ice','Arcane Barrier','Melee Duplicate','Arcane Steadfast','Primary Compression','Residual Shock','Longbow Sharpshot','Secondary Outburst','Conjunction Voltage'].includes(note.en)){
+   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite','Arcane Ice','Arcane Barrier','Melee Duplicate','Arcane Steadfast','Primary Compression','Residual Shock','Longbow Sharpshot','Secondary Outburst','Conjunction Voltage','Magus Repair','Virtuos Trojan','Exodia Contagion'].includes(note.en)){
     await page.evaluate(()=>document.fonts.ready);
     await page.screenshot({path:fileURLToPath(new URL('tau-arcane-'+note.en.toLowerCase().replaceAll(' ','-')+'-'+width+'.png',output)),animations:'disabled',fullPage:true});
    }
@@ -93,6 +93,15 @@ try{
   assert.match(await answer.innerText(),/第 11 档起的重复奖励为 9.09%/);
   assert.match(await answer.innerText(),/每份需要 10 苦栓/);
   report.queries.push({width,term:'手枪·连击',path:outburst.path});
+  const repair=await search('指挥官治疗战甲');
+  assert.equal(repair.en,'Magus Repair');
+  assert.match(await answer.innerText(),/索拉里斯之声等级须达到 5 级.*10,000 声望/);
+  report.queries.push({width,term:'指挥官治疗战甲',path:repair.path});
+  const past=await search('空中近战投射物');
+  assert.equal(past.en,'Exodia Contagion');
+  assert.match(await answer.innerText(),/行动补给 2 级.*5,000 行动补给声望与 1,500 现金/);
+  assert.match(await answer.innerText(),/2026 年 9 月 23 日结束/);
+  report.queries.push({width,term:'空中近战投射物',path:past.path});
   await page.fill('#q','无情赋能');
   await page.press('#q','Enter');
   const options=width<500?page.locator('#list .listrow'):answer.locator('.pick');

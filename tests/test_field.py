@@ -172,6 +172,50 @@ class Field(unittest.TestCase):
         self.assertIn('8 件赋能中给 1 件',vor)
         self.assertNotIn('%',vor)
 
+    def test_vendor_arcanes(self):
+        from collections import Counter
+        from wiki import data
+        notes=data('vendor-arcanes.json')
+        self.assertEqual(Counter(n['offer']['vendor'] for n in notes), {
+            'Hok':6, 'Rude Zuud':4, 'The Quills':13, 'Vox Solaris':15, 'Operational Supply':2
+        })
+        for note in notes:
+            with self.subTest(arcane=note['en']):
+                key,=self.q.resolve(note['en'])['ids']
+                card=self.q.get(key)
+                self.assertEqual(self.q.resolve(note['zh'])['ids'],[key])
+                self.assertEqual((card['game'],card['variant']),(note['game'],note['slot']))
+                steps=dict(card['reading']['steps'])
+                kind='历史活动' if note['offer']['vendor']=='Operational Supply' else '声望兑换'
+                self.assertIn(kind,steps)
+                self.assertNotIn('https://www.warframe.com/droptables',card['reading']['sources'])
+                if kind=='历史活动':
+                    self.assertIn('2026 年 9 月 23 日结束',steps[kind])
+        self.assertIn('2 级，每份 5,000 声望',
+                      dict(self.q.get(self.q.resolve('正直·节奏')['ids'][0])['reading']['steps'])['声望兑换'])
+        self.assertIn('4 级，每份 10,000 声望',
+                      dict(self.q.get(self.q.resolve('魔导·封锁')['ids'][0])['reading']['steps'])['声望兑换'])
+
+    def test_vendor_arcane_rejects_changed_price_or_id(self):
+        from atlas import digest,encode
+        from tau_arcanes import vendor_route
+        name='Virtuos Tempo'
+        game='/Lotus/test/Tempo'
+        offer={'1':name,'2':'Arcane','3':5000,'4':1,'Prereq':2}
+        rank='Agent'
+        note=dict(en=name,game=game,ranks=4,slot='增幅器',
+                  offer=dict(vendor='The Quills',sha256=digest(encode(['Standing',rank,offer]))))
+        vendors={'The Quills':dict(Currency='Standing',Ranks={'2':rank},Offerings=[offer])}
+        definitions={name:dict(InternalName=game,MaxRank=3,Type='Amp')}
+        self.assertIn('5,000 声望',vendor_route(note,vendors,definitions)[1])
+        offer['3']=2500
+        with self.assertRaisesRegex(ValueError,'vendor price and rank'):
+            vendor_route(note,vendors,definitions)
+        offer['3']=5000
+        definitions[name]['InternalName']='/Lotus/test/OtherArcane'
+        with self.assertRaisesRegex(ValueError,'vendor identity'):
+            vendor_route(note,vendors,definitions)
+
     def test_closed(self):
         s="The Gunsen's blueprint can be researched from the Tenno Lab in the dojo."
         self.assertIn('军扇',closed(s,[['Gunsen','军扇']])[1])

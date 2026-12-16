@@ -6,6 +6,15 @@ RELEASE = 'https://www.warframe.com/en/patch-notes/pc/45-0-0'
 HOTFIX = 'https://www.warframe.com/en/patch-notes/pc/45-0-3'
 CHIPFLIP_PSA = 'https://forums.warframe.com/topic/1538614/'
 DE = 'https://www.warframe.com/droptables'
+VENDORS = 'https://wiki.warframe.com/w/Module:Vendors/data'
+PLAGUE_STAR = 'https://www.warframe.com/zh-hans/news/2026-zh-hans-9'
+STANDING_SHOPS = {
+    'The Quills': ('希图斯的夜羽商人 Onkko', '夜羽'),
+    'Vox Solaris': ('福尔图娜的 Little Duck', '索拉里斯之声'),
+    'Hok': ('希图斯的 Hok', 'Ostron'),
+    'Rude Zuud': ('福尔图娜的 Rude Zuud', '索拉里斯联盟'),
+}
+VENDOR_SLOTS = {'Amp': '增幅器', 'Operator': '指挥官', 'Kitgun': '组合枪', 'Zaw': 'Zaw'}
 
 ROUTES = {
     'fornax': (
@@ -54,7 +63,38 @@ def entry(note, game, revive, sources, steps):
         reading=dict(sources=sources, steps=steps))
 
 
-def cards(db):
+def vendor_route(note, vendors, definitions):
+    name = note['en']
+    binding = note['offer']
+    merchant = binding['vendor']
+    item = definitions[name]
+    require(item['InternalName'] == note['game'] and item['MaxRank'] + 1 == note['ranks']
+            and VENDOR_SLOTS[item['Type']] == note['slot'], name + ' vendor identity')
+    shop = vendors[merchant]
+    offers = [row for row in shop['Offerings']
+              if isinstance(row, dict) and row.get('1') == name and row.get('2') == 'Arcane']
+    require(len(offers) == 1, name + ' unique vendor offer')
+    offer = offers[0]
+    rank = offer['Prereq']
+    require(offer['4'] == 1 and str(rank) in shop['Ranks']
+            and not offer.get('Timer') and
+            digest(encode([shop['Currency'], shop['Ranks'][str(rank)], offer])) == binding['sha256'],
+            name + ' vendor price and rank')
+    if merchant == 'Operational Supply':
+        require(set(shop['Currency']) == {'Standing', 'Credits'}
+                and set(offer['3']) == {'Standing', 'Credits'} and PLAGUE_STAR in note['sources'],
+                name + ' event offer')
+        standing, credits = offer['3']['Standing'], offer['3']['Credits']
+        return ['历史活动',
+                f'2026 年《行动代号：瘟疫之星》期间可向希图斯的娜卡兑换。'
+                f'行动补给 {rank} 级后，每份 {standing:,} 行动补给声望与 {credits:,} 现金。'
+                '该期活动已于 2026 年 9 月 23 日结束。']
+    require(shop['Currency'] == 'Standing' and type(offer['3']) is int, name + ' standing offer')
+    location, faction = STANDING_SHOPS[merchant]
+    return ['声望兑换', f'在{location}处兑换。{faction}等级须达到 {rank} 级，每份 {offer["3"]:,} 声望。']
+
+
+def cards(db, load):
     exported = {game: (en, zh) for game, en, zh in paired('ExportRelicArcane')}
     for note in data('tau-arcanes.json'):
         game, revive = validated(note, exported)
@@ -79,4 +119,13 @@ def cards(db):
             'where reward=? order by section,block,pos', (note['en'],)).fetchall()
         require(rows and digest(encode(rows)) == note['dropsSha256'], game + ' acquisition review')
         key, row = entry(note, game, revive, note['sources'], list(note['steps']))
+        yield key, row, note['aliases'], note['links']
+    vendors = load('Vendors-data')['Vendors']
+    definitions = load('Arcane-data')['Arcanes']
+    for note in data('vendor-arcanes.json'):
+        game, revive = validated(note, exported)
+        require(not db.execute('select 1 from rewards where reward=? limit 1', (note['en'],)).fetchone(),
+                game + ' new drop route needs review')
+        route = vendor_route(note, vendors, definitions)
+        key, row = entry(note, game, revive, [*note['sources'], VENDORS], [route, *note['steps']])
         yield key, row, note['aliases'], note['links']

@@ -1,0 +1,1173 @@
+[
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ChannelKillEnergyRate",
+    "en": "Exodia Brave",
+    "zh": "神威·勇武",
+    "slot": "Zaw",
+    "ranks": 4,
+    "summary": "满级用 Zaw 重击击杀敌人后，每秒恢复 5 点能量，持续 4 秒，最多叠加 3 层。",
+    "steps": [
+      [
+        "满层恢复",
+        "叠满时每秒恢复 15 点能量。英文 Wiki 记录最后一击必须来自重击的直接伤害。"
+      ],
+      [
+        "安装条件",
+        "此赋能用于镀金后的组合近战武器 Zaw。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Exodia_Brave",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Hok"
+    ],
+    "aliases": [
+      "重击回能赋能"
+    ],
+    "links": [],
+    "sha256": "cc7ee8c3ff730330cea18c0d96915d3c8128c3e687f459bde1047cecf71ee6a6",
+    "offer": {
+      "vendor": "Hok",
+      "sha256": "e877d23c526ac85acd1a6c9d555a16a98ff9a59f5684b996f3d282890a990d7b"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritChannelingDamage",
+    "en": "Exodia Valor",
+    "zh": "神威·勇猛",
+    "slot": "Zaw",
+    "ranks": 4,
+    "summary": "满级用 Zaw 攻击浮空敌人时，额外连击计数几率提高 200%。",
+    "steps": [
+      [
+        "判定对象",
+        "目标需要处于浮空状态。"
+      ],
+      [
+        "安装条件",
+        "此赋能用于镀金后的组合近战武器 Zaw。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Exodia_Valor",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Hok"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "6fd804237877b6f52dadff4c884a99ff549a4bb94ed13ff3597bc9624328f2a1",
+    "offer": {
+      "vendor": "Hok",
+      "sha256": "77916e414b805f5c58c243d4aaae3b7b1808968ac50a239eb416926c660c5765"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/EyeInTheSky",
+    "en": "Pax Soar",
+    "zh": "和平·高飞",
+    "slot": "组合枪",
+    "ranks": 4,
+    "summary": "满级时，在空中使用组合枪的精准度提高 50%，后坐力降低 50%。飞身瞄准及壁面攀附的持续时间延长 5 秒。",
+    "steps": [
+      [
+        "安装条件",
+        "此赋能装在镀金后的组合枪上。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Pax_Soar",
+      "https://www.warframe.com/en/patch-notes/pc/24-0-0",
+      "https://wiki.warframe.com/w/Rude_Zuud"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "3b6ca55b4c25be26d298e7eecb8800663c51c2812df0103cfc38070d58549f4c",
+    "offer": {
+      "vendor": "Rude Zuud",
+      "sha256": "7b6dea4058c262e82a3473ae601c59a3e35a4ce73440b6e85cd77e17ed1535c8"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/FinisherLifesteal",
+    "en": "Exodia Might",
+    "zh": "神威·力量",
+    "slot": "Zaw",
+    "ranks": 4,
+    "summary": "满级用 Zaw 处决击杀时有 50% 几率获得 30% 生命窃取，持续 8 秒。",
+    "steps": [
+      [
+        "触发条件",
+        "需要完成处决击杀。"
+      ],
+      [
+        "安装条件",
+        "此赋能用于镀金后的组合近战武器 Zaw。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Exodia_Might",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Hok"
+    ],
+    "aliases": [
+      "Zaw处决回血"
+    ],
+    "links": [],
+    "sha256": "734f44bfb01e13681422717e90b52ee5f2d9d5319cf5812a2461586a7e6f938b",
+    "offer": {
+      "vendor": "Hok",
+      "sha256": "b7c0068f87e76706e8b0098fe00d145c630f1eaf59fb820705be099b44c50d23"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GroundSlamPull",
+    "en": "Exodia Hunt",
+    "zh": "神威·狩猎",
+    "slot": "Zaw",
+    "ranks": 4,
+    "summary": "满级使用 Zaw 震地攻击时有 50% 几率将 12 米内敌人拉到近战范围。",
+    "steps": [
+      [
+        "安装条件",
+        "此赋能用于镀金后的组合近战武器 Zaw。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Exodia_Hunt",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Hok"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "430361e0c3d63d74c808354bad06c031dc0ee9f477c39d503ed1e1c252ca446a",
+    "offer": {
+      "vendor": "Hok",
+      "sha256": "bf34345e19b344758b3d4893d212231fb89af930ff837371187e6dc3a2ad93fb"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeArcaneProjectileOnJump",
+    "en": "Exodia Contagion",
+    "zh": "神威·触染",
+    "slot": "Zaw",
+    "ranks": 4,
+    "summary": "旋身飞跃或二段跳后，飞身瞄准时使用 Zaw 发动空中近战，掷出命中时引爆的投射物。",
+    "steps": [
+      [
+        "距离加成",
+        "投射物在命中前飞行至少 30 米时可获得额外伤害。"
+      ],
+      [
+        "安装条件",
+        "此赋能用于镀金后的组合近战武器 Zaw。"
+      ],
+      [
+        "其他往期活动",
+        "历史资料也记录过纳贝流士之夜的兑换。后续活动的货品以当期公告和商店为准。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Exodia_Contagion",
+      "https://www.warframe.com/zh-hans/news/2026-zh-hans-9",
+      "https://forums.warframe.com/topic/1522892-operation-plague-star-returns-2026-concluded/",
+      "https://wiki.warframe.com/w/Operational_Supply",
+      "https://wiki.warframe.com/w/Nights_of_Naberus"
+    ],
+    "aliases": [
+      "空中近战投射物"
+    ],
+    "links": [
+      "arcane-3d8ebce90a940a55"
+    ],
+    "sha256": "ca2f2382a5d78d35284f0b8b472785beb9c8a7c4663c35dbc2c2bdc2ac7b99c8",
+    "offer": {
+      "vendor": "Operational Supply",
+      "sha256": "5b35d40eb88a7151cb0f9005095edaefef60ad578512938ee19776183e907d14"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeArcaneShockwaveOnJump",
+    "en": "Exodia Epidemic",
+    "zh": "神威·流行病",
+    "slot": "Zaw",
+    "ranks": 4,
+    "summary": "旋身飞跃或二段跳后，使用 Zaw 震地攻击会向前放出冲击波，使敌人短暂悬空。",
+    "steps": [
+      [
+        "控场时间",
+        "英文 Wiki 记录满级可使敌人悬空最多 4 秒。"
+      ],
+      [
+        "安装条件",
+        "此赋能用于镀金后的组合近战武器 Zaw。"
+      ],
+      [
+        "其他往期活动",
+        "历史资料也记录过纳贝流士之夜的兑换。后续活动的货品以当期公告和商店为准。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Exodia_Epidemic",
+      "https://www.warframe.com/zh-hans/news/2026-zh-hans-9",
+      "https://forums.warframe.com/topic/1522892-operation-plague-star-returns-2026-concluded/",
+      "https://wiki.warframe.com/w/Operational_Supply",
+      "https://wiki.warframe.com/w/Nights_of_Naberus"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "8bd698ecdc69579a78caaf782c1ec2ad9c53a8122a8179d3050615ff4b152991",
+    "offer": {
+      "vendor": "Operational Supply",
+      "sha256": "e3e677ce6db7a045609ba560a1c462ce01daf05bfebdd8551ec8f95f3f884fd2"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SeekerProjOnHeadshotKill",
+    "en": "Pax Seeker",
+    "zh": "和平·追寻者",
+    "slot": "组合枪",
+    "ranks": 4,
+    "summary": "满级用组合枪爆头击杀时，从目标处放出 4 发追踪附近敌人头部的投射物。",
+    "steps": [
+      [
+        "触发条件",
+        "需要组合枪的爆头伤害完成击杀。持续伤害击杀不触发。"
+      ],
+      [
+        "安装条件",
+        "此赋能装在镀金后的组合枪上。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Pax_Seeker",
+      "https://www.warframe.com/en/patch-notes/pc/24-0-0",
+      "https://wiki.warframe.com/w/Rude_Zuud"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "58090aeab055d71f8309919e4e1dca702318b32f49836cb16d5f77521dad9658",
+    "offer": {
+      "vendor": "Rude Zuud",
+      "sha256": "4bb850815693c77c13c9848750fb966a439353db3bf6d68815eb4f09cb881dc6"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusChannelingDamage",
+    "en": "Exodia Triumph",
+    "zh": "神威·凯旋",
+    "slot": "Zaw",
+    "ranks": 4,
+    "summary": "满级使 Zaw 获得额外连击计数的几率提高 50%。",
+    "steps": [
+      [
+        "安装条件",
+        "此赋能用于镀金后的组合近战武器 Zaw。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Exodia_Triumph",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Hok"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "2dfa5b9e904a52282a1b46a94f7ab660c741a2285b3914e3592b5d6f2048fa78",
+    "offer": {
+      "vendor": "Hok",
+      "sha256": "b04ed8742deb6217becb54c5e9049ca007de2e88e6b7d54b630ec5dd0a17ced4"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusTriggerRadialDamage",
+    "en": "Exodia Force",
+    "zh": "神威·气力",
+    "slot": "Zaw",
+    "ranks": 4,
+    "summary": "满级用 Zaw 触发异常状态时有 50% 几率对 6 米内的敌人造成相当于武器伤害 200% 的伤害。",
+    "steps": [
+      [
+        "安装条件",
+        "此赋能用于镀金后的组合近战武器 Zaw。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Exodia_Force",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Hok"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "4549afe3686d0c6ea365941c038ae39742d69749a44b084637d95ea257d1d850",
+    "offer": {
+      "vendor": "Hok",
+      "sha256": "ad77cd121c83b788fc178efa0196ee4122b2585359b6dfc92111acfa2a0dd04b"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/AttackSpeedOnKill",
+    "en": "Virtuos Tempo",
+    "zh": "正直·节奏",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级用增幅器击杀敌人时有 60% 几率提高 60% 射速，持续 8 秒。",
+    "steps": [],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Tempo",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "b5ff12780a651d6494a0dc370c8735624bf7f507e84f655e9f80895363319f51",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "6918a36ace7e42400a47a2c68cfa375b5e5f810dbf272cc819a31dc52a64d616"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/CriticalChanceOnHeadshot",
+    "en": "Virtuos Shadow",
+    "zh": "正直·暗影",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级爆头命中时有 40% 几率使增幅器暴击几率提高 60%，持续 12 秒。",
+    "steps": [
+      [
+        "属性区别",
+        "提高暴击几率。正直·鬼魅的同类触发提高异常状态触发几率。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Shadow",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [
+      "增幅器爆头暴击"
+    ],
+    "links": [
+      "arcane-78735770850ffc6f"
+    ],
+    "sha256": "ed9a39f31b56fb51d0e4026442334f941ae7813cbef674442e907f971df72e4c",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "fe5a6bfab99ce633c15952841e73a2983e011a51d3e2c570f11f7fcabec6256b"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/IncreasedCriticalDamageOnCriticalStrike",
+    "en": "Virtuos Strike",
+    "zh": "正直·打击",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级用增幅器造成暴击时有 20% 几率提高 80% 暴击伤害，持续 4 秒。",
+    "steps": [],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Strike",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "1e60c77adcd6b682f14f7310a83ff8fb5a7dfe1ed5c4d6924fc82d14103071d2",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "40e902518b437e42bc050864cfc3ee6da561a22ea9391815d6fa57471cbaddad"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/IncreasedDamageOnStatusProc",
+    "en": "Virtuos Fury",
+    "zh": "正直·狂怒",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级用增幅器触发异常状态时有 20% 几率提高 30% 伤害，持续 4 秒。",
+    "steps": [],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Fury",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "bf7e9ab01e5021dd40aad6905927fe46441d8236b5c80900a4e761d0e544a64e",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "7ac76c2c9f86600b1dc6665413e270508274f8696ef83d8ee06264adc4cf7bfa"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/OperatorAmmoRegenOnKill",
+    "en": "Virtuos Null",
+    "zh": "正直·空无",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级用增幅器击杀时，其能量恢复速率提高 20%，持续 4 秒。",
+    "steps": [
+      [
+        "能量对象",
+        "恢复的是增幅器能量。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Null",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "721f1360e257d556ef7275615e158501dc6437fa170ba295cdab920ff85766fd",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "4428422b38cc7b1b1f41edc474ebc3947561f8e0f5089aa091640ec371dd75f5"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/StatusChanceOnHeadshot",
+    "en": "Virtuos Ghost",
+    "zh": "正直·鬼魅",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级爆头命中时有 40% 几率使增幅器异常状态触发几率提高 60%，持续 12 秒。",
+    "steps": [
+      [
+        "属性区别",
+        "提高异常状态触发几率。正直·暗影的同类触发提高暴击几率。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Ghost",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [
+      "增幅器爆头触发"
+    ],
+    "links": [],
+    "sha256": "1e0e741470990a3f98766b9f8b68767ec951abee1a7335f8cfc8f0023d27ee29",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "acd18e03a90eb40917b93425618dd588e40363643482e2639352b0c0ddb57a83"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToElectricDamage",
+    "en": "Virtuos Surge",
+    "zh": "正直·突波",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级将增幅器伤害中的 98% 虚空伤害转换为电击伤害。",
+    "steps": [
+      [
+        "转换范围",
+        "满级仍保留 2% 虚空伤害。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Surge",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [
+      "增幅器转电"
+    ],
+    "links": [
+      "arcane-4cda16e8a4d759be",
+      "arcane-2a802a68f639bd68",
+      "arcane-07ab808d709e51f3"
+    ],
+    "sha256": "241da36d42895b43743cfc395f4f72b172720506b453b4d28a9b33652a365057",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "9bc84fac5aaa1fb88e92756caeae4cccb89c2bea343202efec1e6eba2582c83c"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToHeatDamage",
+    "en": "Virtuos Forge",
+    "zh": "正直·熔炉",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级将增幅器伤害中的 98% 虚空伤害转换为火焰伤害。",
+    "steps": [
+      [
+        "转换范围",
+        "满级仍保留 2% 虚空伤害。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Forge",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [
+      "增幅器转火"
+    ],
+    "links": [],
+    "sha256": "9cba955f0475415e512cf0f57b4f5ecdbb4ff2c5393a6228ea20bd025abd3a86",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "5dc65ebc48289098edd75caf983ec52a562e5d1fe56e896ff5c24ccaffcbfd52"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToPunctureDamage",
+    "en": "Virtuos Spike",
+    "zh": "正直·尖刺",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级将增幅器伤害中的 98% 虚空伤害转换为穿刺伤害。",
+    "steps": [
+      [
+        "转换范围",
+        "满级仍保留 2% 虚空伤害。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Spike",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [
+      "增幅器转穿刺"
+    ],
+    "links": [],
+    "sha256": "d3077ec41062f23111fcd13923cb6c803a8aec10b996e220e8c4e387036b1f92",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "6d13d0b334c159849e7531a5b651efe8ac016f366bcc8871e5eae9ce942fd474"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToViralDamage",
+    "en": "Virtuos Trojan",
+    "zh": "正直·特洛伊",
+    "slot": "增幅器",
+    "ranks": 4,
+    "summary": "满级将增幅器伤害中的 98% 虚空伤害转换为病毒伤害。",
+    "steps": [
+      [
+        "转换范围",
+        "满级仍保留 2% 虚空伤害。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Virtuos_Trojan",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [
+      "增幅器转病毒"
+    ],
+    "links": [],
+    "sha256": "2bb492041692b5748f4d75814cfc106510f29303de5d3aa1d9847bcf8c3f6e89",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "f9b460cddb353b10e5e9434587bb302200412a43427338c1d2c301b088d8f6ed"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ArmourOnOperatorMode",
+    "en": "Magus Husk",
+    "zh": "魔导·外壳",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级从战甲传识出来后，自身获得 300 点护甲。",
+    "steps": [
+      [
+        "作用对象",
+        "护甲加成作用于指挥官。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Husk",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [
+      "指挥官加护甲"
+    ],
+    "links": [],
+    "sha256": "dcb35cf6b7089df402035c701204f50e8a09673cb98d83d469482b2b816b8b20",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "34f8a7e92772fe9adacf6cc9de98ae3ab8e5207811a7c36e86af695db0604081"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/DamageReductionOnVoidMode",
+    "en": "Magus Firewall",
+    "zh": "魔导·防火墙",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级在虚空模式下每秒生成一颗虚空粒子，最多 6 颗。每颗在 60 秒内提供 12.5% 伤害减免，受到伤害会消耗一颗。",
+    "steps": [
+      [
+        "满层减伤",
+        "6 颗粒子合计提供 75% 伤害减免。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Firewall",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "7a5eb2204217cb615db209699acfbada2a2bd85c7e51814425caba1e7645df46",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "19d861dda20eaa089901ac18d483387d8e7776538fb1c517823cc831b4844fb6"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceIn",
+    "en": "Magus Elevate",
+    "zh": "魔导·振奋",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级传识回战甲有 95% 几率为战甲恢复 300 点生命值。",
+    "steps": [
+      [
+        "治疗对象",
+        "恢复当前传识进入的战甲的生命值。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Elevate",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [
+      "传识回甲回血"
+    ],
+    "links": [
+      "arcane-265f9bd2f17c2e08",
+      "arcane-bf78f13e66a59e63",
+      "arcane-3a7cc4cae03b6ff5"
+    ],
+    "sha256": "288190cd8c760334a95c28bf4082792ecc1d75fd372d2408a9b1acd52e0929d5",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "7ba8ffab20fd8970213122175facb49b49bf4de215cf5b3ed8fbdf82fef6e106"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceOut",
+    "en": "Magus Nourish",
+    "zh": "魔导·滋养",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级保持指挥官形态时，自己的战甲每秒恢复 35 点生命值。",
+    "steps": [
+      [
+        "治疗对象",
+        "治疗留在场上的战甲。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Nourish",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "72857084f1eac4cadb15bb0d51011e205ae25498eadce553340e8574cad026ac",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "16b9ac8eb5c46af1b0191d795ca49194949c7d7d96b3f114012d7f424dd1e9bf"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidDash",
+    "en": "Magus Replenish",
+    "zh": "魔导·充盈",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级进行虚空弹射时，恢复指挥官 30% 生命值。",
+    "steps": [
+      [
+        "治疗对象",
+        "恢复生命的是执行弹射的指挥官。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Replenish",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [
+      "指挥官弹射回血"
+    ],
+    "links": [],
+    "sha256": "7c6c71e62743e65b698f2cb691b06ac56e30039eeb3eb8c9ed8c9248f56e426d",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "c5226de269a119d7d0516a7a6030be023bed995a9e21f6e2f2b146e3e1df5131"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidMode",
+    "en": "Magus Repair",
+    "zh": "魔导·修复",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级在虚空模式下，每秒为 30 米内的战甲恢复 25% 生命值。",
+    "steps": [
+      [
+        "治疗对象",
+        "恢复范围内的战甲生命。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Repair",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [
+      "指挥官治疗战甲"
+    ],
+    "links": [],
+    "sha256": "c95ce7b0d7a0c04f8f5ec9cdd74709c747e82d880651e47dc52371af4f782039",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "88c849fbd1f4714e97207dd4ac0feebcc912dc666839c440767baf1f108a17f0"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthOnOperatorMode",
+    "en": "Magus Vigor",
+    "zh": "魔导·活力",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级从战甲传识出来后，自身最大生命值增加 600 点。",
+    "steps": [
+      [
+        "作用对象",
+        "生命值加成作用于指挥官。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Vigor",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "a2a455298c7997bfcefcf351189881480b90b3e4c695255d685bd72a661f3395",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "10f1138b43f6264ce983e8df4f9addc0f49e06420d1fe1151dbd8b3a1a652800"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatDamageOnDash",
+    "en": "Magus Melt",
+    "zh": "魔导·热熔",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级虚空弹射后，指挥官形态下火焰伤害增加 30%，持续 15 秒，最多叠加 7 层。",
+    "steps": [
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Melt",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "bdac97b7a5ab7ff1675eee85999a8180c94df87555ddb2a0b7c823df776e9776",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "178c4705b4b0204f0ed878223278f389e01520200e32c0080163e951b67f9df5"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatResistOnBlast",
+    "en": "Magus Accelerant",
+    "zh": "魔导·触媒",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级虚空弹射命中敌人后，使敌人的火焰伤害抗性降低 65%。",
+    "steps": [
+      [
+        "应用属性",
+        "降低的是火焰抗性。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Accelerant",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-4cda16e8a4d759be",
+      "arcane-08e1ff363b93ecf6"
+    ],
+    "sha256": "4a1438c6db56021d8952c99ea456b29c39a057e8e1b4e7d6e62c5d37a6876e71",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "4c6f9aaa0a2b60dc0547b8d4a7b2394113eca3b8fcbb888d325722cbfcd42668"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HoverboardSpeedOnTransferenceIn",
+    "en": "Magus Drive",
+    "zh": "魔导·驱动",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级传识回战甲后，K 式悬浮板速度提高 150%，持续 30 秒。",
+    "steps": [
+      [
+        "触发条件",
+        "在回到战甲时启动时限。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Drive",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "fc9479487bd9160c59dcde27b242063d4973f7cb5a6415318a1f2f21c28b85c5",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "9db8dfbe16ee00b3aecc0b9902500665d7ad5de7d604ec935710f7752baf0def"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ImmunityFallDamageOnVoidDash",
+    "en": "Magus Cloud",
+    "zh": "魔导·游云",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级进入虚空模式后，虚空弹射半径增加 300%，持续 6 秒。",
+    "steps": [
+      [
+        "范围对象",
+        "扩大的是弹射碰撞范围。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Cloud",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "b0d3c0f3fc159ae85cdb3cff3ee82b2bbe0dd55202c28fc38576b520d3a669e5",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "a919cd4863bef3d23eaae6ac2380af6064cde473d446d5f91231427883c8b311"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/NoPenaltyOnDeath",
+    "en": "Magus Glitch",
+    "zh": "魔导·干扰",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级可免疫传识干扰。游戏面板给出的抵消几率为 102%。",
+    "steps": [
+      [
+        "判定对象",
+        "抵消传识干扰减益。受到致命伤害时，指挥官仍会被送回战甲。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Glitch",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [
+      "免疫传识干扰"
+    ],
+    "links": [],
+    "sha256": "4ee2430ffd1ff25fdb371392961bf8e9de77b3b00bbe64108a53c66a838e70bd",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "694099b1c173cb55db4887d9886b967631235440dd07818468f0086738942d06"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ProcResistOnBlast",
+    "en": "Magus Destruct",
+    "zh": "魔导·穿破",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级虚空弹射命中敌人后，使敌人的穿刺伤害抗性降低 65%。",
+    "steps": [
+      [
+        "应用属性",
+        "降低的是穿刺抗性。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Destruct",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "f608eb54aff6877a48fabd856323bfc746e0c112ae07a98a307401d07673121d",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "25710ecfc949bcac3d8f088bd9169082e5bd895f2d45fb3e0b50d4f25d81e16e"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/PullOnTransferenceIn",
+    "en": "Magus Anomaly",
+    "zh": "魔导·近点",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级传识回战甲时，把 30 米内的敌人拉向战甲。",
+    "steps": [
+      [
+        "范围中心",
+        "以回到的战甲为中心。英文 Wiki 记录命中的敌人向战甲靠近 5 米，传识干扰造成的强制回归不触发。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Anomaly",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [
+      "传识聚怪"
+    ],
+    "links": [],
+    "sha256": "8403b294d01e3a4568d2a01587f37cdfe296974eb2dcdde8c2d9c0dc1725cfb3",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "aab09fb9ced5d0249a92a3fc78650a20eb4789f3eef4ca54e8cca9297d977c71"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ReverseOnDash",
+    "en": "Magus Revert",
+    "zh": "魔导·复位",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级虚空弹射后，可在 3 秒内再使用一次，无消耗返回出发点并恢复 60 点生命值。冷却为 3 秒。",
+    "steps": [
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Revert",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "e83be9c3e8fc6d9e9c02fd3b48194d18de3bd3109a2680d46706f8b18934b3bc",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "6c72f09b01100b9f8edf96f5b798ff866313c40daacb596510490c127d35b6f9"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/RobotStunOnBlast",
+    "en": "Magus Overload",
+    "zh": "魔导·超载",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级虚空弹射使命中的机械敌人眩晕 3 秒，随后令它放电。25 米内的受击目标受到电击伤害，数值以放电敌人最大生命值的 80% 计算。",
+    "steps": [
+      [
+        "伤害来源",
+        "按发生放电的机械单位最大生命值计算。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Overload",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "6e56f981307671e67d7708a986a69a849975022554798eff11145f32f229479c",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "6ef031d63798dd52a3daf244917d52f5e0f20788b327d2f9999238fc944cb279"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/SpeedOnVoidDash",
+    "en": "Magus Cadence",
+    "zh": "魔导·韵律",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级进行虚空弹射后，指挥官冲刺速度增加 90%，持续 12 秒。",
+    "steps": [],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Cadence",
+      "https://www.warframe.com/en/patch-notes/pc/24-6-0",
+      "https://wiki.warframe.com/w/Onkko"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "0be7c1f8d313c3c4c9483ef567759a7f428dbddce345aff51726fa590f374ec2",
+    "offer": {
+      "vendor": "The Quills",
+      "sha256": "e72ef44530789394b6fa010160e0af44f648c25c0ed700699a70ff606bc4c825"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/TetherMineOnDash",
+    "en": "Magus Lockdown",
+    "zh": "魔导·封锁",
+    "slot": "指挥官",
+    "ranks": 6,
+    "summary": "满级虚空弹射可放置一枚束缚雷，最多束缚 15 米内的 10 个敌人，持续 4 秒。",
+    "steps": [
+      [
+        "同时放置",
+        "最多可同时存在两枚。放下第三枚会移除最早的那枚。"
+      ],
+      [
+        "商人交互",
+        "以指挥官或漂泊者身份与 Little Duck 交谈。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Magus_Lockdown",
+      "https://www.warframe.com/en/patch-notes/pc/24-2-0",
+      "https://wiki.warframe.com/w/Little_Duck"
+    ],
+    "aliases": [
+      "虚空弹射束缚雷"
+    ],
+    "links": [],
+    "sha256": "e229087246ea05f5f165276572cd7f4e9345605bcf7ed92696424645e1a92aa9",
+    "offer": {
+      "vendor": "Vox Solaris",
+      "sha256": "3df454b4303711ca2287199a9c348a534d3b96a4cf3ce4041db897d821cf5722"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/BulletToBattery",
+    "en": "Pax Charge",
+    "zh": "和平·电充",
+    "slot": "组合枪",
+    "ranks": 4,
+    "summary": "把组合枪弹匣变为可自行充能的电池。满级使开始充能前的延迟减少 50%。",
+    "steps": [
+      [
+        "生效范围",
+        "缩短停止射击到开始回充之间的等待时间。"
+      ],
+      [
+        "安装条件",
+        "此赋能装在镀金后的组合枪上。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Pax_Charge",
+      "https://www.warframe.com/en/patch-notes/pc/24-0-0",
+      "https://wiki.warframe.com/w/Rude_Zuud"
+    ],
+    "aliases": [
+      "组合枪充能电池"
+    ],
+    "links": [
+      "arcane-6569822dabc05a60",
+      "arcane-c48e8010c91b8831",
+      "arcane-8f7c0754801d628a"
+    ],
+    "sha256": "2e682a369dfe2030ff3b0cd9dfa69de5895fd740ff6f64794edb25b203bb0dff",
+    "offer": {
+      "vendor": "Rude Zuud",
+      "sha256": "77a8d280e11b4710ef071f5a334b4e9274bd3f575242ca8ddfc92cb4cfca7ab2"
+    }
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyEfficiencyOnHeadshot",
+    "en": "Pax Bolt",
+    "zh": "和平·电闪",
+    "slot": "组合枪",
+    "ranks": 4,
+    "summary": "满级用组合枪爆头击杀后，使 4 秒内施放的下一个技能获得 30% 技能强度和 30% 技能效率加成。",
+    "steps": [
+      [
+        "触发条件",
+        "爆头击杀建立时限，加成给时限内第一个施放的技能。"
+      ],
+      [
+        "安装条件",
+        "此赋能装在镀金后的组合枪上。"
+      ]
+    ],
+    "sources": [
+      "https://wiki.warframe.com/w/Pax_Bolt",
+      "https://www.warframe.com/en/patch-notes/pc/24-0-0",
+      "https://wiki.warframe.com/w/Rude_Zuud"
+    ],
+    "aliases": [
+      "爆头加技能强度"
+    ],
+    "links": [],
+    "sha256": "5672441e4b5d2ea47e715ff4428a1585dbe55b554212496ec9ec2e7a533f5089",
+    "offer": {
+      "vendor": "Rude Zuud",
+      "sha256": "f0638a91fdcec8e2e1b14aad999e7acd3f3837e804fc299216a5fb8f376a2c86"
+    }
+  }
+]
