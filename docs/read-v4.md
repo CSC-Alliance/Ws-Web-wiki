@@ -142,6 +142,7 @@ const reward = q.recall('Dactolyst', 'B');
 
 - skill 接受战甲条目 ID 和 1 到 4 的整数。未知战甲返回空，非法槽位报错。战甲的 skillSlots 以槽位字符串为键，共用同一 DE 技能 ID 时共用技能条目。skill.owners 包含该技能对应的全部已收录战甲。matched 表示与 Wiki 技能模块的一致性。augments 是已绑定的 Mod 条目 ID，空数组不能推断没有强化。byEffect 是其中经 DE 英文技能强化说明、适用战甲及名称唯一交叉确认的子集。其余关联按模块标识核对。来源见 skillSource 和 [署名与复用](../NOTICE.md)。
 - recall 接受 Hunhullus、Dactolyst 或 Vanguard 和大写 A、B 或 C，非法参数报错。每行依次为显示名、英文名、百分数字符串、DE 原表块和行位置。origin、sources 和 path 分别给出原表入口、出处与选中状态链接。每次遭遇战结算 B，每满三次另结算 A，任务完成时结算 C。三场回忆各自保留全部行，不跨入口合并。结算条件查[英文 Wiki](https://wiki.warframe.com/w/The_Perita_Rebellion#Rewards)，入口及名称查[DE 简中](https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0)，数值以 [DE 掉落表](https://www.warframe.com/droptables)固定快照为准。
+- 抒情桥、人格超核、蛔虫 Prime 可直接用双语名或完整游戏 ID 查询，`reading.drops` 只列该材料对应的普通回忆 B 池。有罪之人单独用节点 `SolNode257` 查询，首通和重复通关在 `reading.steps` 中分开。其 B 池原表记录在 `reading.separateSourceRows` 中，触发条件需再查实战，不能假定沿用普通回忆的每次遭遇战结算。入口及通关信息参见 [DE PC 更新 42](https://www.warframe.com/en/patch-notes/pc/42-0-0)与[英文 Wiki](https://wiki.warframe.com/w/The_Guilty#Rewards)。
 - 机器人可以先展示 summary，再附上 path。应用自行提供站点基址。原始正文与 DE 长文仍仅在本机阅读。
 
 本机静态候选可以打开 `#entry/racket?pool=C` 和 `#entry/perita-rebellion?recall=Dactolyst&pool=B`。第二条只展示选定回忆的奖励表，切换回忆会保留所选奖励池。候选赏金卡按据点、部件、原表等级和最终阶段列示，面板等级仍由玩家在接取时确认。

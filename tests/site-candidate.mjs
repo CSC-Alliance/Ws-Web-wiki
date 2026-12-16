@@ -77,7 +77,20 @@ try{
  assert.equal(await page.locator('details[data-pool="B"]').count(),1);
  await page.getByRole('link',{name:'先锋',exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('details[data-pool="B"][open]')?.textContent.includes('蛔虫 Prime'));
- assert.doesNotMatch(await page.locator('#answer').innerText(),/人格超核/);
+ assert.doesNotMatch(await page.locator('details[data-pool="B"][open]').innerText(),/人格超核/);
+ await page.getByRole('link',{name:'抒情桥',exact:true}).click();
+ await page.getByRole('heading',{name:'抒情桥',exact:true}).waitFor();
+ const lyroic=page.locator('#answer');
+ assert.match(await lyroic.innerText(),/回忆：英魂统使\s*· Rotation B\s+100\.00%/);
+ assert.match(await lyroic.innerText(),/《旧日和平》.*75 份/);
+ assert.doesNotMatch(await lyroic.innerText(),/回忆：指节使|回忆：先锋/);
+ await page.screenshot({path:output+'/recall-resource.png',fullPage:true});
+ await page.getByRole('link',{name:'有罪之人',exact:true}).click();
+ await page.getByRole('heading',{name:'有罪之人',exact:true}).waitFor();
+ assert.match(await page.locator('#answer').innerText(),/重复通关\s+.{0,20}10 份抒情桥/);
+ assert.match(await page.locator('#answer').innerText(),/首次通关\s+.{0,25}Ayatan/);
+ assert.equal(await page.locator('#answer details[data-pool]').count(),0);
+ assert.match(await page.locator('#answer').innerText(),/原表附注.*\n[\s\S]*有罪之人 · 抒情桥 · Rotation B/);
 
  await page.goto(base+'#entry/frame-atlas?filter=dojo');
  await page.locator('#answer a[aria-current]').filter({hasText:'道场整套'}).waitFor();
@@ -128,6 +141,13 @@ try{
  let pieces=0, archivePieces=0, evidenceLinks=0, visibleRows=0;
  await audit.goto(base);
  await audit.locator('#list a').first().waitFor();
+ await audit.locator('#q').fill('Ren Hypercore');
+ await audit.locator('#q').press('Enter');
+ await audit.getByRole('heading',{name:'人格超核',exact:true}).waitFor();
+ assert.match(await audit.locator('#answer').innerText(),/回忆：指节使\s*· Rotation B\s+100\.00%/);
+ assert.equal(await audit.getByRole('link',{name:'有罪之人',exact:true}).count(),0);
+ assert.equal(await audit.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await audit.screenshot({path:output+'/recall-resource-mobile.png',fullPage:true});
  for(const [owner,parts] of Object.entries(foundry.frames)){
   for(const part of parts){
    const route='#entry/'+encodeURIComponent(owner)+'?piece='+encodeURIComponent(part.entry);
@@ -214,7 +234,7 @@ try{
  const result={version:boot.version,build,evidence:output,browser:browser.version(),base,
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
-   recallEntryAndPool:true,foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
+   recallEntryAndPool:true,recallMaterialAndGuilty:true,foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile(output+'/browser.json',JSON.stringify(result,null,2));
  console.log(JSON.stringify(result));

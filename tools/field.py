@@ -10,9 +10,11 @@ DE='https://www.warframe.com/droptables'
 CAPACITY='https://www.warframe.com/en/news/rukovodstvo-po-modam'
 BASE='https://wiki.warframe.com/w/Module:'
 RECALL=[
-    ('Hunhullus','英魂统使','Lyroic Bridge','抒情桥'),
-    ('Dactolyst','指节使','Ren Hypercore','人格超核'),
-    ('Vanguard','先锋','Ascaris Prime','蛔虫 Prime')]
+    ('Hunhullus','英魂统使','Lyroic Bridge','抒情桥','Hunhullus'),
+    ('Dactolyst','指节使','Ren Hypercore','人格超核','Dactolyst'),
+    ('Vanguard','先锋','Ascaris Prime','蛔虫 Prime','Primes')]
+GUILTY='8dc25a1fa585cef9'
+GUILTY_WIKI='https://wiki.warframe.com/w/The_Guilty#Rewards'
 SKILL_HOTFIX={
     '/Lotus/Powersuits/Brysko/Abilities/BryskoHoundAbility':
         '围剿分摊的伤害不再被敌人的护甲重复减免。此项在 45.0.3 改为类似群体诅咒的结算方式。',
@@ -197,7 +199,7 @@ def extend(book,db,load,lock,labels):
         ['头目战例外','佩里塔叛乱的最终决战可自动充能一次。若入场时已满，施放后不会再获得这次自动充能。']])),
         ['工匠使文物','Tektolyst Artifact','Tauron 充能','Tauron 打击怎么充能','专精球','Tauron 打击怎么解锁'])
     paths=[]
-    for boss,cn,material,name in RECALL:
+    for boss,cn,material,name,_ in RECALL:
         origin='Dark Refractory, Deimos/Recall: '+boss+' (The Perita Rebellion)'
         pools=defaultdict(list)
         for stage,reward,pct,block,pos in db.execute("""select stage,reward,percent,block,pos from rewards
@@ -214,6 +216,44 @@ def extend(book,db,load,lock,labels):
         ['奖励示例','若完成 6 次遭遇战并通关，共结算 6 次 B 池、2 次 A 池、1 次 C 池。这里只计算任务奖励池。']])),
         ['佩里塔叛乱 C 轮','佩里塔叛乱怎么打','深溯池 佩里塔','佩里塔叛乱奖励','The Perita Rebellion C','佩里塔叛乱 B 轮','佩里塔叛乱 A 轮'])
     bridge('perita','perita-rebellion')
+    resources={key:(en['name'],zh['name']) for key,en,zh in paired('ExportResources')}
+    guilty=entries[GUILTY]
+    require((guilty['game'],guilty['en'],guilty['zh'])==('SolNode257','The Guilty','有罪之人'),GUILTY)
+    guilty_origin='Dark Refractory, Deimos/The Guilty (The Perita Rebellion)'
+    (guilty_reward,percent,block,pos),=db.execute("""select reward,percent,block,pos from rewards
+        where origin=? and section='Missions' and stage='Rotation B'""",(guilty_origin,))
+    require((guilty_reward,percent)==('Lyroic Bridge','100.00'),guilty_origin)
+    guilty['summary']='有罪之人是佩里塔叛乱的首领连战。解锁后从深溯池进入佩里塔叛乱，勾选「有罪之人」。'
+    guilty['reading']=dict(sources=[book['patches']['notes']['42-0-0']['url'],GUILTY_WIKI,DE],steps=[
+        ['重复通关','英文 Wiki 记录通关获得 10 份抒情桥与 1 个随机工匠使文物赋能。'],
+        ['首次通关','英文 Wiki 将导师 Ayatan 登陆艇饰物及称号列为首通奖励。'],
+        ['奖励表口径','DE 原表列有该入口的 A、B、C 池。英文攻略按首领连战通关描述奖励，不能据原表推断普通回忆的遭遇战结算也适用。'],
+    ],separateSourceRows=[dict(section='Missions',origin=guilty_origin,display='有罪之人 · 抒情桥',
+        stage='Rotation B',gate=None,percent=percent,block=block,pos=pos,reward=guilty_reward)])
+    bridge(GUILTY,'perita-rebellion')
+    bridge('perita-rebellion',GUILTY)
+    for (boss,cn,material,name,suffix),path in zip(RECALL,paths,strict=True):
+        game='/Lotus/Types/Gameplay/Tau/Resources/TwelveBossResource'+suffix+'Item'
+        require(resources.get(game)==(material,name),game)
+        key=digest(game.encode())[:16]
+        _,_,percent,block,pos=path['pools']['B'][0]
+        steps=[['普通回忆','进入「回忆：'+cn+'」。每完成一次遭遇战获得 1 份，击败该入口的最终首领另得 10 份。'],
+               ['系列任务','完成《旧日和平》后，收件箱奖励含 75 份。'],
+               ['钢铁之路','普通回忆里的受控 Prime 战甲也有机会掉落 2 份。该掉落可出现在其他回忆入口，最终先锋战不计入这条。'],
+               ['购买与用途','工匠使文物获取组合包含三种回忆材料各 150 份，限购一次。向玛丽购买任一学派的工匠使文物需三种各 150 份。材料也用于升级 Tauron 专精节点。']]
+        links=['perita-rebellion','tauron-strike']
+        sources=[ZH41,MECHANICS,DE]
+        if boss=='Hunhullus':
+            steps.insert(2,['有罪之人','还可通过该首领连战的通关奖励获得 10 份。'])
+            links.append(GUILTY)
+            sources.append(GUILTY_WIKI)
+        register(key,dict(zh=name,en=material,game=game,source='ExportResources',type='材料',
+            summary='在佩里塔叛乱选择「回忆：'+cn+'」。完成遭遇战和击败最终首领均可获得。',links=links,
+            reading=dict(sources=sources,steps=steps,drops=[dict(section='Missions',origin=path['origin'],
+                display='回忆：'+cn,stage='Rotation B',gate=None,percent=percent,block=block,pos=pos)])),
+            [game,name+'怎么获得',name+'怎么刷',name+'哪里刷'])
+        for target in links:
+            bridge(target,key)
     from tau_arcanes import HOTFIX, cards as arcane_cards
     for game, summary in SKILL_HOTFIX.items():
         key='skill-'+digest(game.encode())[:16]

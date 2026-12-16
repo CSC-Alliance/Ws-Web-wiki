@@ -70,6 +70,37 @@ class Field(unittest.TestCase):
         self.assertEqual(set(self.q.resolve('虚空覆涌')['ids']),
                          {'f11b4c0914a6cc3d','mission-zariman-cascade'})
 
+    def test_recall_materials_have_distinct_reward_sources(self):
+        q=self.q
+        cases=(('抒情桥','Lyroic Bridge','Hunhullus','Hunhullus'),
+               ('人格超核','Ren Hypercore','Dactolyst','Dactolyst'),
+               ('蛔虫 Prime','Ascaris Prime','Vanguard','Primes'))
+        guilty,=q.resolve('有罪之人')['ids']
+        for zh,en,boss,suffix in cases:
+            with self.subTest(zh=zh):
+                key,=q.resolve(zh+'怎么刷')['ids']
+                card=q.get(key)
+                self.assertEqual(q.resolve(en)['ids'],[key])
+                self.assertEqual(q.resolve(card['game'])['ids'],[key])
+                self.assertTrue(card['game'].endswith('TwelveBossResource'+suffix+'Item'))
+                reading=card['reading']
+                row,=reading['drops']
+                pool=q.recall(boss,'B')
+                self.assertEqual((row['origin'],row['stage'],row['percent'],row['block'],row['pos']),
+                    (pool['origin'],'Rotation B',*pool['rows'][0][2:]))
+                self.assertIn('75 份',dict(reading['steps'])['系列任务'])
+                self.assertEqual(guilty in card['links'],boss=='Hunhullus')
+                self.assertIn(key,q.get('perita-rebellion')['links'])
+        card=q.get(guilty)
+        self.assertEqual(card['game'],'SolNode257')
+        notes=dict(card['reading']['steps'])
+        self.assertIn('10 份抒情桥',notes['重复通关'])
+        self.assertNotIn('Ayatan',notes['重复通关'])
+        self.assertIn('Ayatan',notes['首次通关'])
+        row,=card['reading']['separateSourceRows']
+        self.assertIn('/The Guilty ',row['origin'])
+        self.assertEqual((row['reward'],row['stage'],row['percent']),('Lyroic Bridge','Rotation B','100.00'))
+
     def test_tau_arcane_sources_and_hotfixes(self):
         from wiki import data
         notes=data('tau-arcanes.json')
