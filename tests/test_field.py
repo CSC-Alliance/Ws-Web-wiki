@@ -16,6 +16,34 @@ class Field(unittest.TestCase):
     def setUpClass(cls):
         cls.q=Query(ROOT)
 
+    def test_uranus_proxima_outposts_keep_talents_and_pools_separate(self):
+        q=self.q
+        self.assertEqual(q.resolve('天王星比邻星域')['ids'], ['pontis-tower'])
+        for en,zh,key,resource,weapon,excluded,ally in (
+            ('The Kuva Wytch','赤毒女巫号','kuva-wytch','翠绿天赋','Pride','Wrath','忍力'),
+            ("Scoria's Angel",'火山石天使号','scorias-angel','猩红天赋','Wrath','Pride','维纳'),
+        ):
+            with self.subTest(zh=zh):
+                self.assertEqual(q.resolve(zh)['ids'], [key])
+                card=q.get(key)
+                self.assertIn('协助'+ally,card['summary'])
+                self.assertIn(resource,card['summary'])
+                normal=[r for r in card['reading']['drops'] if not r['origin'].endswith(' Extra')]
+                extra=[r for r in card['reading']['drops'] if r['origin'].endswith(' Extra')]
+                self.assertEqual((len(normal),len(extra)), (6,4))
+                self.assertEqual({r['percent'] for r in normal}, {'14.29'})
+                self.assertEqual({r['percent'] for r in extra}, {'25.00'})
+                self.assertTrue(all(excluded not in r['reward'] for r in normal))
+                tentative,=card['reading']['separateSourceRows']
+                self.assertEqual(tentative['reward'],'Sirius & Orion Blueprint')
+                self.assertEqual(tentative['origin'],'Uranus/'+en+' (Skirmish)')
+                arm=q.get(q.resolve(weapon)['ids'][0])
+                self.assertTrue(all(r['origin']==tentative['origin'] for r in arm['reading']['drops']))
+                token=q.get(q.resolve(resource)['ids'][0])
+                self.assertIn(zh,token['summary'])
+                self.assertIn(key,token['links'])
+        self.assertEqual(len(q.get('arcane-1c2b7dd8f74da0c5')['reading']['drops']),2)
+
     def test_ascension_keeps_completion_encounter_and_event_apart(self):
         q=self.q
         self.assertEqual(q.resolve('Brutus')['ids'], ['ascension'])
@@ -86,8 +114,13 @@ class Field(unittest.TestCase):
                 self.assertEqual(q.resolve(zh)['ids'], [card_id])
                 self.assertIn('honoria', card['links'])
                 self.assertTrue(all(term in card['summary'] for term in terms))
-                self.assertEqual(card['reading']['sources'], ['https://www.warframe.com/en/patch-notes/pc/45-0-0',
-                                                            'https://forums.warframe.com/topic/1534725/'])
+                self.assertEqual(card['reading']['sources'][:2], ['https://www.warframe.com/en/patch-notes/pc/45-0-0',
+                                                                'https://forums.warframe.com/topic/1534725/'])
+                if card_id in ('honoria-laryndes-front-row','honoria-last-frame-of-fornax'):
+                    self.assertIn('5 级（传奇人物），需 50,000 声望',dict(card['reading']['steps'])['兑换条件'])
+                    self.assertEqual(card['reading']['sources'][2:],['https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s'])
+                else:
+                    self.assertEqual(len(card['reading']['sources']),2)
                 self.assertNotIn('drops', card['reading'])
         self.assertEqual(q.resolve("Perita's Entomologist")['ids'], ['honoria-perita-entomologist'])
         self.assertNotIn('honoria-perita-entomologist', q.get('fornax-standing')['links'])

@@ -56,6 +56,7 @@ function sourceTitle(url){
  }
  if(site.hostname==='forums.warframe.com')return 'DE 论坛公告';
  if(site.hostname==='www.warframe.com'&&site.pathname==='/droptables')return 'DE 官方掉落表';
+ if(site.hostname==='www.youtube.com'&&site.pathname==='/watch')return '公开游戏实录';
  if(site.hostname==='wiki.warframe.com'){
   const title={'/w/Marie':'玛丽的轮换商店','/w/Tektolyst_Artifact':'工匠使文物',
    '/w/The_Perita_Rebellion':'佩里塔叛乱','/w/The_Guilty':'有罪之人'}[site.pathname];

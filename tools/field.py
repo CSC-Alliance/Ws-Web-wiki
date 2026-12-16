@@ -346,6 +346,8 @@ def extend(book,db,load,lock,labels):
             bridge(target,key)
     from ascension import extend as extend_ascension
     extend_ascension(db,entries,labels,register,bridge)
+    from constellations import extend as extend_constellations
+    extend_constellations(db,entries,register,bridge)
     catalyzing,dragon_key='5492a5db0ed94200','317bc29f463009a6'
     require(entries[catalyzing]['zh']=='催化护盾' and entries[dragon_key]['zh']=='腐朽龙钥',
             'shield gate equipment identity')
@@ -365,7 +367,7 @@ def extend(book,db,load,lock,labels):
     for note in honoria:
         sources = [ZH41, EN41, *tau_damage_sources] if note['id'] == 'honoria' else tau_damage_sources
         register(note['id'], dict(zh=note['zh'], en=note['en'], type=note['type'], summary=note['summary'],
-                                  reading=dict(sources=sources, steps=note['steps'])), note['aliases'])
+                                  reading=dict(sources=[*sources,*note.get('evidence',[])], steps=note['steps'])), note['aliases'])
     for note in honoria:
         for target in note['links']:
             bridge(note['id'], target)

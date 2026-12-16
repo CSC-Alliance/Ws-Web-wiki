@@ -1,0 +1,100 @@
+"""Distinguish Uranus Proxima Outpost pools and the two Talents."""
+from atlas import digest, paired
+from wiki import require
+
+RELEASE = 'https://www.warframe.com/en/patch-notes/pc/43-0-0'
+ZH = 'https://forums.warframe.com/topic/1509594-%E6%9B%B4%E6%96%B0-43%EF%BC%9A%E3%80%8Ajade-%E4%B9%8B%E5%BD%B1%EF%BC%9A%E4%BC%97%E6%98%9F%E3%80%8B/'
+HOTFIX = 'https://www.warframe.com/en/patch-notes/pc/43-0-4'
+DE = 'https://www.warframe.com/droptables'
+FRAME = '3f8de4cd963e3cd7'
+MAIN = 'Sirius & Orion Blueprint'
+PARTS = {
+    'Sirius & Orion Chassis Blueprint': 'Sirius & Orion 机体蓝图',
+    'Sirius & Orion Neuroptics Blueprint': 'Sirius & Orion 头部神经光元蓝图',
+    'Sirius & Orion Systems Blueprint': 'Sirius & Orion 系统蓝图',
+}
+ARCANES = {
+    'Primary Compression': 'arcane-1c2b7dd8f74da0c5',
+    'Arcane Sculptor': 'arcane-a7ceb7c431e9114e',
+    'Secondary Cryogenic': 'arcane-60e0258eb6acbea5',
+    'Melee Assimilation': 'arcane-6276fe2f37838632',
+}
+MISSIONS = [
+    ('kuva-wytch', 'The Kuva Wytch', '赤毒女巫号', '忍力', '维纳',
+     'Emerald Talent', '翠绿天赋', 'AshFavor', 'Pride', 'ced9534fddab10a6'),
+    ('scorias-angel', "Scoria's Angel", '火山石天使号', '维纳', '忍力',
+     'Crimson Talent', '猩红天赋', 'GarudaFavor', 'Wrath', '67b9811eafb1c663'),
+]
+
+
+def pool(db, origin):
+    return db.execute("""select reward,percent,block,pos from rewards
+        where section='Missions' and origin=? and stage='' and gate is null order by block,pos""",
+        (origin,)).fetchall()
+
+
+def drop(origin,row,label):
+    reward,percent,block,pos = row
+    return dict(section='Missions',origin=origin,display=label,reward=reward,
+                stage='',gate=None,percent=percent,block=block,pos=pos)
+
+
+def extend(db,entries,register,bridge):
+    sources = [RELEASE,ZH,DE]
+    exports = {key:(en,zh) for key,en,zh in paired('ExportResources')}
+    require(entries[FRAME]['game']=='/Lotus/Powersuits/SiriusOrion/SiriusSuit', FRAME)
+    register('pontis-tower',dict(en='Pontis Tower',zh='渡界之塔',type='地图',
+        summary='完成《Jade 之影：众星》后解锁的天王星枢纽。可从这里启动两项前哨战、兑换战利品，或切换 Sirius & Orion 的主要战甲。',
+        reading=dict(sources=[RELEASE,ZH],steps=[
+            ['舰坞出发','到两位指挥官各自的舰坞，从登船控制台进入航道星舰。若想用自己的航道星舰，须在进塔前选择单人匹配。'],
+            ['兑换战甲蓝图','找到秘密商人后，每张 Sirius & Orion 蓝图可支付翠绿天赋或猩红天赋，任选一种。商店将两种支付方式分别列出。'],
+            ['更换主要战甲','可以在塔内指定的房间切换主要战甲。更改免费，离开渡界之塔后生效。'],
+        ])), ['天王星 渡界之塔','天王星比邻星域','天王星 航道星舰 前哨战','天王星前哨战'])
+    for key,en,zh,ally,boss,talent,talent_zh,suffix,weapon,weapon_id in MISSIONS:
+        origin = 'Uranus/'+en+' (Skirmish)'
+        extra = origin+' Extra'
+        normal_rows,extra_rows = pool(db,origin),pool(db,extra)
+        item = entries[weapon_id]
+        require(item['en']==weapon and 'reading' not in item, weapon_id)
+        labels = PARTS | {weapon+tail+' Blueprint':item['zh']+name
+            for tail,name in (('','主蓝图'),(' Blade','刀刃蓝图'),(' Handle','握柄蓝图'))}
+        require(len(normal_rows)==7 and {(r[0],r[1]) for r in normal_rows}==
+                {(reward,'14.29') for reward in (MAIN,*labels)}, origin)
+        require(len(extra_rows)==4 and {(r[0],r[1]) for r in extra_rows}==
+                {(name,'25.00') for name in ARCANES}, extra)
+        main, = [drop(origin,r,'常规蓝图池 · Sirius & Orion 主蓝图') for r in normal_rows if r[0]==MAIN]
+        drops = [drop(origin,r,'常规蓝图池 · '+labels[r[0]]) for r in normal_rows if r[0]!=MAIN]
+        for r in extra_rows:
+            arcane = entries[ARCANES[r[0]]]
+            require(arcane['en']==r[0] and DE in arcane['reading']['sources'], r[0])
+            drops.append(drop(extra,r,'额外赋能池 · '+arcane['zh']))
+            arcane['reading'].setdefault('drops',[]).append(drop(extra,r,zh+' · 额外赋能池'))
+        register(key,dict(en=en,zh=zh,type='任务',
+            summary=f'完成《Jade 之影：众星》后，从天王星比邻星域进入。协助{ally}击败{boss}，完成任务可获得{talent_zh}和各自奖池的奖励。',
+            reading=dict(sources=[*sources,HOTFIX],drops=drops,separateSourceRows=[main],steps=[
+                ['进入任务','在航道星舰星图选择该节点，或从渡界之塔对应舰坞登船。可选择普通或钢铁之路。'],
+                ['任务过程','先驾驶航道星舰进攻，登上敌方主力战舰后击败目标。'],
+                ['三笔奖励',f'完成任务固定获得{talent_zh}，常规池结算战甲或武器蓝图，额外池结算一种赋能。'],
+                ['主蓝图','可靠途径为完成系列任务或到渡界之塔兑换。DE 原表在该节点常规池列出主蓝图，更新说明只明列部件蓝图，实际结算范围仍须核实。'],
+            ])), [zh+' 前哨战',en+' Skirmish'])
+        item['reading']=dict(sources=sources,drops=[r for r in drops if r['reward'].startswith(weapon+' ')],
+            steps=[['材料兑换',f'可在渡界之塔向秘密商人使用{talent_zh}兑换这件武器的主蓝图和部件蓝图。']])
+
+        game = '/Lotus/Types/JadeShadowsPart2Mission/Gameplay/Resources/'+suffix
+        bilingual = exports[game]
+        require(tuple(r['name'] for r in bilingual)==(talent,talent_zh)
+                and not any(r.get('codexSecret') for r in bilingual), game)
+        resource_id = digest(game.encode())[:16]
+        register(resource_id,dict(en=talent,zh=talent_zh,game=game,source='ExportResources',type='材料',
+            summary=f'在天王星比邻星域完成{zh}前哨战获得。可到渡界之塔找秘密商人兑换。',
+            reading=dict(sources=[RELEASE,ZH],steps=[
+                ['任务结算','DE 更新说明给出的固定数量为普通难度 12–16 个、钢铁之路 18–22 个。前往主力战舰途中射中目标也可奖励天赋。'],
+                ['兑换用途',f'可换取 Sirius & Orion 全部蓝图，或兑换{item["zh"]}的蓝图。'],
+            ])), [game,talent_zh+'怎么刷',talent_zh+'在哪兑换'])
+        for target in ('pontis-tower',FRAME,weapon_id,resource_id,*ARCANES.values()):
+            bridge(key,target)
+            bridge(target,key)
+        bridge(resource_id,'pontis-tower')
+        bridge('pontis-tower',resource_id)
+    bridge(FRAME,'pontis-tower')
+    bridge('pontis-tower',FRAME)

@@ -22,8 +22,9 @@
     "summary": "到熔城的终绽休息室找塔卡塔玛，用熔城联盟声望兑换。",
     "aliases": ["Larynde's Front Row", "拉琳德的前排贵宾怎么获得"],
     "steps": [
-      ["商人位置", "塔卡塔玛在终绽休息室。她还提供「熔城的最后一个战甲」称号。"]
+      ["兑换条件", "熔城联盟达到 5 级（传奇人物），需 50,000 声望。塔卡塔玛还出售「熔城的最后一个战甲」。"]
     ],
+    "evidence": ["https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s"],
     "links": ["honoria", "fornax-standing", "honoria-last-frame-of-fornax"]
   },
   {
@@ -34,8 +35,9 @@
     "summary": "到熔城的终绽休息室找塔卡塔玛，用熔城联盟声望兑换。",
     "aliases": ["The Last 'Frame of Fornax", "The Last Frame of Fornax", "熔城的最后一个战甲怎么获得"],
     "steps": [
-      ["商人位置", "塔卡塔玛在终绽休息室。她还提供「拉琳德的前排贵宾」称号。"]
+      ["兑换条件", "熔城联盟达到 5 级（传奇人物），需 50,000 声望。塔卡塔玛还出售「拉琳德的前排贵宾」。"]
     ],
+    "evidence": ["https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s"],
     "links": ["honoria", "fornax-standing"]
   },
   {

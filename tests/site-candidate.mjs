@@ -110,6 +110,26 @@ try{
  await page.goBack();
  await page.getByRole('heading',{name:'玛丽·勒鲁',exact:true}).waitFor();
 
+ await page.locator('#q').fill('火山石天使号');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'火山石天使号',exact:true}).waitFor();
+ const outpost=page.locator('#answer');
+ const ordinaryRows=outpost.getByRole('heading',{name:'获取记录',exact:true}).locator('..').locator('.table-row');
+ assert.equal(await ordinaryRows.count(),10);
+ const outpostRows=(await ordinaryRows.allInnerTexts()).join('\n');
+ assert.match(outpostRows,/愤怒主蓝图\s*14.29%/);
+ assert.match(outpostRows,/额外赋能池 · 主要·压缩\s*25.00%/);
+ assert.doesNotMatch(outpostRows,/Sirius & Orion 主蓝图|骄傲/);
+ assert.match(await outpost.innerText(),/原表附注[\s\S]*常规蓝图池 · Sirius & Orion 主蓝图\s+14.29%/);
+ await page.screenshot({path:output+'/outpost-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await outpost.getByRole('link',{name:'猩红天赋',exact:true}).click();
+ await page.getByRole('heading',{name:'猩红天赋',exact:true}).waitFor();
+ assert.match(await outpost.innerText(),/完成火山石天使号前哨战获得/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.screenshot({path:output+'/outpost-talent-mobile.png',fullPage:true});
+ await page.setViewportSize({width:1440,height:900});
+
  await page.locator('#q').fill('布鲁图斯');
  await page.locator('#q').press('Enter');
  await page.getByRole('heading',{name:'扬升',exact:true}).waitFor();
@@ -389,6 +409,7 @@ try{
    openSessionOfflineRecovery:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
    recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,shieldGating:true,ascension:true,
+   outpostPools:true,
    foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile(output+'/browser.json',JSON.stringify(result,null,2));

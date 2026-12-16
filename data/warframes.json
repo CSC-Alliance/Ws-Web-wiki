@@ -62,6 +62,11 @@
       "value": "终绽休息室 · 塔卡塔玛",
       "source": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
     },
+    "standing-brysko-components": {
+      "kind": "standing",
+      "value": "终绽休息室 · 塔卡塔玛 · 熔城联盟 2 级 · 每件 20,000 声望",
+      "source": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
     "market-13": {
       "kind": "market",
       "value": 50000,
@@ -523,11 +528,11 @@
     "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint": {
       "reward": "Brysko Neuroptics Blueprint",
       "rowsSha256": "d5b7175b70ec061ff8a37314b6e2310e4dd811b3660030b5b769df14dfc9d60c",
-      "caution": "从终绽休息室接取赏金，认准奖励预览里的头部神经光元蓝图。2026 年 12 月录像可见 170–175、190–195 与 200–205 级的接取样本。普通接取的 70–75、80–85、90–95、100–105 级来自社区攻略，四档仍需同版面板印证。下表保留 DE 原表档位和最终阶段概率。",
+      "caution": "从终绽休息室接取赏金，确认奖励预览含对应部件。公开录像已见钢铁之路 170–175、180–185、190–195、200–205 四档含这张蓝图。社区攻略给出的普通接取四档为 70–75、80–85、90–95、100–105 级，仍需同版普通面板印证。概率与等级按 DE 原表对应的最终阶段展示。",
       "evidence": [
         {
-          "label": "钢铁之路接取实录",
-          "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=146s"
+          "label": "钢铁之路 180–185 级奖励预览",
+          "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=135s"
         },
         {
           "label": "170–175 级奖励预览实录",
@@ -542,6 +547,10 @@
           "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
         },
         {
+          "label": "塔卡塔玛兑换面板 · 每件 20,000 声望",
+          "url": "https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s"
+        },
+        {
           "label": "社区普通档位",
           "url": "https://www.gamesnews.gg/guides/warframe-brysko-how-to-get-abilities-blueprints-standing"
         }
@@ -550,15 +559,19 @@
     "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisBlueprint": {
       "reward": "Brysko Chassis Blueprint",
       "rowsSha256": "118440e8114ec51f8c3e2e42d59f2c6d08d5bef43ed8f80ada156b40ec55852d",
-      "caution": "从长者锈园接取赏金，认准奖励预览里的这张蓝图。2026 年 12 月 9 日录像显示该据点一张钢铁之路任务为 180–185 级。社区攻略列出的普通接取四档为 70–75、80–85、90–95、100–105 级。下表保留 DE 原表档位和最终阶段概率。",
+      "caution": "从长者锈园接取赏金，确认奖励预览含对应部件。公开录像已见钢铁之路 180–185 和 200–205 级含这张蓝图。社区攻略给出的普通接取四档为 70–75、80–85、90–95、100–105 级，仍需同版普通面板印证。概率与等级按 DE 原表对应的最终阶段展示。",
       "evidence": [
         {
-          "label": "钢铁之路接取实录",
-          "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=259s"
+          "label": "钢铁之路 200–205 级机体奖励预览",
+          "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=261s"
         },
         {
           "label": "DE 据点说明",
           "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+        },
+        {
+          "label": "塔卡塔玛兑换面板 · 每件 20,000 声望",
+          "url": "https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s"
         },
         {
           "label": "社区普通档位",
@@ -569,15 +582,19 @@
     "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint": {
       "reward": "Brysko Systems Blueprint",
       "rowsSha256": "80e94dbffd4a37faeec08778a23ae355246740875677b5cfb93b53831c46843a",
-      "caution": "从万生巢 90-BF 接取赏金，认准奖励预览里的这张蓝图。2026 年 12 月 9 日录像显示该据点一张钢铁之路任务为 190–195 级。社区攻略列出的普通接取四档为 70–75、80–85、90–95、100–105 级。下表保留 DE 原表档位和最终阶段概率。",
+      "caution": "从万生巢 90-BF 接取赏金，确认奖励预览含对应部件。公开录像已见钢铁之路 190–195 和 200–205 级含这张蓝图。录像中有从万生巢 90-BF 前往长者锈园的跨据点黑产，仍按接取据点识别系统奖励。社区攻略给出的普通接取四档为 70–75、80–85、90–95、100–105 级，仍需同版普通面板印证。概率与等级按 DE 原表对应的最终阶段展示。",
       "evidence": [
         {
-          "label": "钢铁之路接取实录",
+          "label": "钢铁之路 200–205 级 · 万生巢接取跨据点赏金",
           "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=222s"
         },
         {
           "label": "DE 据点说明",
           "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+        },
+        {
+          "label": "塔卡塔玛兑换面板 · 每件 20,000 声望",
+          "url": "https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s"
         },
         {
           "label": "社区普通档位",
@@ -858,7 +875,7 @@
           "label": "头部神经光元",
           "random": true,
           "rules": [
-            "standing-12"
+            "standing-brysko-components"
           ]
         },
         {
@@ -867,7 +884,7 @@
           "label": "机体",
           "random": true,
           "rules": [
-            "standing-12"
+            "standing-brysko-components"
           ]
         },
         {
@@ -876,7 +893,7 @@
           "label": "系统",
           "random": true,
           "rules": [
-            "standing-12"
+            "standing-brysko-components"
           ]
         }
       ]

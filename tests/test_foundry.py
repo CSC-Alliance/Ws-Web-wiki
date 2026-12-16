@@ -103,8 +103,14 @@ class Foundry(unittest.TestCase):
                     self.assertEqual({d['stage'] for d in drops},{'Final stage'})
                 if reward.startswith('Cyte-09'):
                     self.assertTrue(any(ref['url'].endswith('/Cyte-09#Acquisition') for ref in piece['evidence']))
+                if reward.startswith('Brysko'):
+                    route,=piece['routes']
+                    self.assertEqual(route['kind'],'standing')
+                    self.assertIn('熔城联盟 2 级 · 每件 20,000 声望',route['value'])
+                    self.assertTrue(any('7AwFtkoJ6iM&t=133s' in ref['url'] for ref in piece['evidence']))
                 if reward=='Brysko Neuroptics Blueprint':
                     self.assertIn('普通接取',piece['caution'])
+                    self.assertIn('180–185',piece['caution'])
                     self.assertEqual({ref['label'] for ref in piece['evidence'] if 'VTFg8j4ZENs' in ref['url']},
                                      {'170–175 级奖励预览实录','200–205 级奖励预览实录'})
                 review=notes[piece['recipe']]

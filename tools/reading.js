@@ -156,7 +156,7 @@ function skillDetails(c){
  (mods?'<div class="part"><h3>'+icon('mod')+'技能强化</h3>'+mods+'</div><div class="cite">DE 游戏导出 · '+aLink('https://github.com/420gaming420/wf-wiki-module-data/tree/'+db.modules,'WARFRAME Wiki contributors · 模块快照')+'　'+aLink('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')+'</div>':'')+refDetails(c)
 }
 function readingCard(c){
- const {sources,steps,paths,drops}=c.reading;
+ const {sources,steps,paths,drops,separateSourceRows}=c.reading;
  const pool=norm($('q').value).match(/([abc])轮?$/i)?.[1].toUpperCase()||'B';
  const tabs=paths?'<div class="part recall"><h3>'+icon('map')+'选择回忆</h3><div class="pool-tabs" role="group" aria-label="回忆">'+paths.map((x,i)=>
  '<button aria-pressed="'+(i===0)+'" data-recall="'+x.key+'">'+html(x.zh)+'<small>'+html(x.pools.B[0][0])+'</small></button>').join('')+
@@ -179,7 +179,9 @@ function readingCard(c){
  ].filter(([,rows])=>rows.length).map(([label,rows])=>
   '<section class="part"><div class="origin-header"><span>'+label+'</span><span>原表概率</span></div>'+rewardRows(rows)+'</section>'
  ).join(''):'';
- return tabs+(steps.length?'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div>':'')+verified+
+ const caveats=separateSourceRows?.length?'<section class="part"><div class="origin-header"><span>原表附注</span><span>原表概率</span></div>'+
+  '<p class="note">适用条件仍待查证。以下记录独立列示。</p>'+rewardRows(separateSourceRows)+'</section>':'';
+ return tabs+(steps.length?'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div>':'')+verified+caveats+
     '<div class="cite links">'+references+'</div>'+refDetails(c,c.links)
 }
 function recallValue(k){
