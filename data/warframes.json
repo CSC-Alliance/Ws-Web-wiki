@@ -523,11 +523,19 @@
     "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint": {
       "reward": "Brysko Neuroptics Blueprint",
       "rowsSha256": "d5b7175b70ec061ff8a37314b6e2310e4dd811b3660030b5b769df14dfc9d60c",
-      "caution": "从终绽休息室接取赏金，认准奖励预览里的这张蓝图。2026 年 12 月 9 日录像显示该据点一张钢铁之路任务为 190–195 级。社区攻略列出的普通接取四档为 70–75、80–85、90–95、100–105 级。下表保留 DE 原表档位和最终阶段概率。",
+      "caution": "从终绽休息室接取赏金，认准奖励预览里的头部神经光元蓝图。2026 年 12 月录像可见 170–175、190–195 与 200–205 级的接取样本。普通接取的 70–75、80–85、90–95、100–105 级来自社区攻略，四档仍需同版面板印证。下表保留 DE 原表档位和最终阶段概率。",
       "evidence": [
         {
           "label": "钢铁之路接取实录",
           "url": "https://www.youtube.com/watch?v=VpsZTL1yJs8&t=146s"
+        },
+        {
+          "label": "170–175 级奖励预览实录",
+          "url": "https://www.youtube.com/watch?v=VTFg8j4ZENs&t=990s"
+        },
+        {
+          "label": "200–205 级奖励预览实录",
+          "url": "https://www.youtube.com/watch?v=VTFg8j4ZENs&t=988s"
         },
         {
           "label": "DE 据点说明",
@@ -561,7 +569,7 @@
     "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint": {
       "reward": "Brysko Systems Blueprint",
       "rowsSha256": "80e94dbffd4a37faeec08778a23ae355246740875677b5cfb93b53831c46843a",
-      "caution": "从万生巢 90-BF接取赏金，认准奖励预览里的这张蓝图。2026 年 12 月 9 日录像显示该据点一张钢铁之路任务为 190–195 级。社区攻略列出的普通接取四档为 70–75、80–85、90–95、100–105 级。下表保留 DE 原表档位和最终阶段概率。",
+      "caution": "从万生巢 90-BF 接取赏金，认准奖励预览里的这张蓝图。2026 年 12 月 9 日录像显示该据点一张钢铁之路任务为 190–195 级。社区攻略列出的普通接取四档为 70–75、80–85、90–95、100–105 级。下表保留 DE 原表档位和最终阶段概率。",
       "evidence": [
         {
           "label": "钢铁之路接取实录",
@@ -587,6 +595,10 @@
           "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=65s"
         },
         {
+          "label": "英文 Wiki 赏金等级与蓝图",
+          "url": "https://wiki.warframe.com/w/Cyte-09#Acquisition"
+        },
+        {
           "label": "DE 六人组赏金说明",
           "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0"
         }
@@ -600,6 +612,10 @@
         {
           "label": "普通赏金接取实录",
           "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=55s"
+        },
+        {
+          "label": "英文 Wiki 赏金等级与蓝图",
+          "url": "https://wiki.warframe.com/w/Cyte-09#Acquisition"
         },
         {
           "label": "DE 六人组赏金说明",
@@ -617,6 +633,10 @@
           "url": "https://www.youtube.com/watch?v=MeaQr0peJ0I&t=70s"
         },
         {
+          "label": "英文 Wiki 赏金等级与蓝图",
+          "url": "https://wiki.warframe.com/w/Cyte-09#Acquisition"
+        },
+        {
           "label": "DE 六人组赏金说明",
           "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0"
         }
@@ -625,7 +645,7 @@
     "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint": {
       "reward": "Sirius & Orion Blueprint",
       "rowsSha256": "f14cf89e0d40a0dc575b28bdcb58f64929ff317b37b5df031f2d73c281474984",
-      "caution": "主蓝图可通过系列任务或在渡界之塔兑换。DE 原表也将主蓝图列在两处前哨战的常规结算池，各 14.29%。英文 Wiki 的掉率引用同一张表。实际在两处分别抽到主蓝图的结算画面仍需补证。",
+      "caution": "主蓝图可通过系列任务或在渡界之塔兑换。DE 原表将主蓝图列在赤毒女巫号与火山石天使号的常规结算池，各 14.29%，与额外赋能池分开。英文 Wiki 的掉率引用同一张表。两处分别抽到主蓝图的结算画面仍需补证。",
       "evidence": [
         {
           "label": "DE 系列任务与兑换说明",
@@ -633,7 +653,11 @@
         },
         {
           "label": "英文 Wiki 前哨战奖池",
-          "url": "https://wiki.warframe.com/w/Uranus_Proxima"
+          "url": "https://wiki.warframe.com/w/Sirius_%26_Orion#Acquisition"
+        },
+        {
+          "label": "DE 修正队员结算页缺项",
+          "url": "https://www.warframe.com/en/patch-notes/pc/43-0-4"
         }
       ]
     }

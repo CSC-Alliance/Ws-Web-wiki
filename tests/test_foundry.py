@@ -98,8 +98,15 @@ class Foundry(unittest.TestCase):
                 if reward=='Sirius & Orion Blueprint':
                     self.assertEqual({d['section'] for d in drops},{'Missions'})
                     self.assertTrue(all('Extra' not in d['origin'] for d in drops))
+                    self.assertTrue(any(ref['url'].endswith('/43-0-4') for ref in piece['evidence']))
                 else:
                     self.assertEqual({d['stage'] for d in drops},{'Final stage'})
+                if reward.startswith('Cyte-09'):
+                    self.assertTrue(any(ref['url'].endswith('/Cyte-09#Acquisition') for ref in piece['evidence']))
+                if reward=='Brysko Neuroptics Blueprint':
+                    self.assertIn('普通接取',piece['caution'])
+                    self.assertEqual({ref['label'] for ref in piece['evidence'] if 'VTFg8j4ZENs' in ref['url']},
+                                     {'170–175 级奖励预览实录','200–205 级奖励预览实录'})
                 review=notes[piece['recipe']]
                 self.assertEqual(reviewed_reward(review,reward,list(reversed(drops)))['caution'],piece['caution'])
                 with self.assertRaisesRegex(ValueError,'reviewed drop rows changed'):

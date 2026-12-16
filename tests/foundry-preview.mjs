@@ -56,6 +56,9 @@ try{
   await shot('loki');
   await search('Brysko 头部蓝图');
   await p.waitForSelector('.caution:has-text("终绽休息室")');
+  assert.match(await p.locator('.caution').innerText(),/170–175.*200–205.*普通接取/);
+  assert.equal(await p.locator('.reward-evidence a[href*="VTFg8j4ZENs"]').count(),2);
+  await shot('brysko-neuroptics');
   await search('Brysko 机体蓝图');
   await p.waitForSelector('.caution:has-text("长者锈园")');
   assert.match(await p.locator('.caution').innerText(),/180–185/);

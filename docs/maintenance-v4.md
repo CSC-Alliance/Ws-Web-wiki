@@ -129,4 +129,6 @@ python tools/translate.py --device cpu --limit 128
 
 `data/warframes.json` 的 `rewardEvidence` 按配方 ID 记录这 7 张蓝图与 17 条 DE 原表行。校验覆盖来源分类、任务、阶段、进池条件和概率。原表行仅换位置时仍可构建，任务、概率等内容变化时重新审阅注记和录像后再更新指纹。Cyte-09 目前有 2025 年普通面板实录，Brysko 有三个据点各一条钢铁之路面板实录，普通接取四档为社区攻略线索。Sirius & Orion 的两行属于前哨战常规池，英文 Wiki 引用同一数据，逐节点实际抽到主蓝图的结算画面仍需补证。
 
+2026 年 12 月 17 日复读官方 PC 掉落表，七张蓝图的 17 条原始记录与锁定版相同。按蓝图分别查看 [Cyte-09 英文 Wiki](https://wiki.warframe.com/w/Cyte-09#Acquisition) 与 2025 年面板，区分当前资料中的普通接取等级和 DE 表头。熔城终绽休息室的另一个[公开录像](https://www.youtube.com/watch?v=VTFg8j4ZENs&t=988s)可在 16:20、16:28、16:30 分别核对 190–195、200–205、170–175 级的头部蓝图奖励预览，不能用来确定三个据点的普通四档。核对 Sirius & Orion 时优先使用 PC 43.0.4 及以后的录像，该热修修正了队员结算界面可能漏显示已入账奖励的问题。只接受能对应入口、任务结算页面和蓝图名称的正向记录。[DE 43.0.4](https://www.warframe.com/en/patch-notes/pc/43-0-4)
+
 在回环服务 18569 运行 `node tests/foundry-preview.mjs`，逐件检验桌面与窄屏，覆盖筛选、部件切换、历史回退和链接复制。另运行 tests/test_foundry.py 与 tests/unified.test.mjs 中的完整关系检查。

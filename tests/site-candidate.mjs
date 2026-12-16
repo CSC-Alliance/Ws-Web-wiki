@@ -126,7 +126,9 @@ try{
  await sirius.waitFor();
  assert.equal(await page.locator('#q').inputValue(),'');
  assert.match(await page.locator('#list [aria-current="page"]').innerText(),/Sirius & Orion/);
- assert.equal(await sirius.locator('.candidate-panel').filter({hasText:'逐条证据'}).locator('a').count(),2);
+ const siriusSources=sirius.locator('.candidate-panel').filter({hasText:'逐条证据'});
+ assert.equal(await siriusSources.locator('a').count(),3);
+ assert.equal(await siriusSources.getByRole('link',{name:'DE 修正队员结算页缺项',exact:true}).count(),1);
  await page.screenshot({path:output+'/sirius.png',fullPage:true});
  await page.goto(base+'#entry/0bff92f9347b6671');
  const nekros=page.locator('details[data-piece="0bff92f9347b6671"][open]');
