@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdir,writeFile} from 'node:fs/promises';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=process.env.WIKI_CANDIDATE_URL;
@@ -10,6 +11,11 @@ const response=await fetch(base);
 assert.equal(response.status,200);
 const shell=await response.text();
 const boot=JSON.parse(shell.split('const boot=')[1].split(';\n')[0]);
+const build=createHash('sha256').update(shell).digest('hex').slice(0,16);
+const evidenceRoot='.local/desk-review/site-candidate-evidence/'+build;
+await mkdir(evidenceRoot,{recursive:true});
+const output=evidenceRoot+'/'+new Date().toISOString().replace(/[:.]/g,'-');
+await mkdir(output);
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
 const headers=[];
 const errors=[];
@@ -63,7 +69,7 @@ try{
  assert.match(await casino.innerText(),/原表等级/);
  assert.equal(await casino.locator('.table-row').count(),4);
  assert.ok((await casino.innerText()).includes('13.16%'));
- await page.screenshot({path:'.local/desk-review/site-candidate-bounties.png',fullPage:true});
+ await page.screenshot({path:output+'/bounties.png',fullPage:true});
 
  await page.goto(base+'#entry/perita-rebellion?recall=Dactolyst&pool=B');
  await page.getByRole('heading',{name:'佩里塔叛乱',exact:true}).waitFor();
@@ -90,7 +96,7 @@ try{
  assert.equal(await page.locator('#q').inputValue(),'');
  assert.match(await page.locator('#list [aria-current="page"]').innerText(),/Sirius & Orion/);
  assert.equal(await sirius.locator('.candidate-panel').filter({hasText:'逐条证据'}).locator('a').count(),2);
- await page.screenshot({path:'.local/desk-review/site-candidate-sirius.png',fullPage:true});
+ await page.screenshot({path:output+'/sirius.png',fullPage:true});
  await page.goto(base+'#entry/0bff92f9347b6671');
  const nekros=page.locator('details[data-piece="0bff92f9347b6671"][open]');
  await nekros.waitFor();
@@ -200,16 +206,16 @@ try{
    await p.locator('#q').press('Enter');
    await p.getByRole('heading',{name:'熔城夜游',exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-   if(i===0)await p.screenshot({path:'.local/desk-review/site-candidate-'+profile.name+'.png',fullPage:true});
+   if(i===0)await p.screenshot({path:output+'/'+profile.name+'.png',fullPage:true});
    rows.push({profile:profile.name,round:i+1,...initial,search,domSearch});
    await ctx.close();
   }
  }
- const result={version:boot.version,browser:browser.version(),base,
+ const result={version:boot.version,build,evidence:output,browser:browser.version(),base,
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
    recallEntryAndPool:true,foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
- await writeFile('.local/desk-review/site-candidate-browser.json',JSON.stringify(result,null,2));
+ await writeFile(output+'/browser.json',JSON.stringify(result,null,2));
  console.log(JSON.stringify(result));
 }finally{await browser.close()}
