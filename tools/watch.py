@@ -28,7 +28,7 @@ def patches():
         payload=page.split('<div class="content">',1)
         require(len(payload)==2 and 'detail-navigation' in payload[1],v)
         text=' '.join(unescape(re.sub('<[^>]*>',' ',payload[1].split('detail-navigation')[0])).split())
-        require((len(text)>100 and v.replace('-','.') in page) or (len(text)>10000 and v in ('34-0-0','35-5-0','37-0-0','42-0-0','45-0-0')),v)
+        require((len(text)>100 and v.replace('-','.') in page) or (len(text)>10000 and v in ('34-0-0','35-5-0','37-0-0','38-5-0','42-0-0','45-0-0')),v)
         out[v]=dict(url=url,sha256=hashlib.sha256(text.encode()).hexdigest())
     return dict(latest=last,notes=out)
 

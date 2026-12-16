@@ -146,6 +146,30 @@ try{
  await page.getByRole('heading',{name:'赤毒女巫号',exact:true}).waitFor();
  await page.setViewportSize({width:1440,height:900});
 
+ await page.locator('#q').fill('至日广场 C 轮');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'舞台防御',exact:true}).waitFor();
+ const stage=page.locator('#answer');
+ assert.match(await stage.innerText(),/第 12 波完成后首次结算 C 轮/);
+ const stageRewards=stage.locator('.table-row');
+ assert.equal(await stageRewards.count(),24);
+ assert.equal(await stageRewards.filter({hasText:/Temple 主蓝图.*Rotation C.*4\.23%/}).count(),1);
+ assert.equal(await stageRewards.filter({hasText:/4\.58%|12\.50%/}).count(),0);
+ await page.screenshot({path:output+'/stage-defense-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await stage.getByRole('link',{name:'弗莱尔',exact:true}).click();
+ await page.getByRole('heading',{name:'弗莱尔',exact:true}).waitFor();
+ assert.match(await stage.innerText(),/195 个律动心弦.*各 65 个/);
+ assert.match(await stage.innerText(),/120 个律动心弦.*各 60 个/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.screenshot({path:output+'/flare-memorabilia-mobile.png',fullPage:true});
+ await page.goBack();
+ await page.getByRole('heading',{name:'舞台防御',exact:true}).waitFor();
+ await stage.getByRole('link',{name:'炽蛇军尖啸者',exact:true}).click();
+ await page.getByRole('heading',{name:'炽蛇军尖啸者',exact:true}).waitFor();
+ assert.equal(await stage.locator('.table-row').filter({hasText:/100\.00%.*12\.50%/}).count(),8);
+ await page.setViewportSize({width:1440,height:900});
+
  await page.locator('#q').fill('布鲁图斯');
  await page.locator('#q').press('Enter');
  await page.getByRole('heading',{name:'扬升',exact:true}).waitFor();
@@ -447,7 +471,7 @@ try{
    openSessionOfflineRecovery:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
    recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,cleavingGlaiveTribute:true,shieldGating:true,ascension:true,
-   outpostPools:true,pontisShopAndSecret:true,
+   outpostPools:true,pontisShopAndSecret:true,stageDefenseEvidence:true,
    foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile(output+'/browser.json',JSON.stringify(result,null,2));

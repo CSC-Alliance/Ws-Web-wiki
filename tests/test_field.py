@@ -73,6 +73,42 @@ class Field(unittest.TestCase):
             self.assertNotIn(identity,q.get(other)['links'])
             self.assertIn(key,card['links'])
 
+    def test_stage_defense_rewards_screamer_drops_and_flare_prices(self):
+        q=self.q
+        self.assertEqual(q.resolve('至日广场 C 轮')['ids'], ['stage-defense'])
+        self.assertEqual(q.resolve('Solstice Square')['ids'], ['be5ddb4235dd06e3'])
+        stage=q.get('stage-defense')
+        self.assertIn('第 12 波完成后首次结算 C 轮',stage['summary'])
+        rows=stage['reading']['drops']
+        self.assertEqual(len(rows),24)
+        for rotation,rate in zip('ABC',('0.97','1.98','4.23'),strict=True):
+            group=[r for r in rows if r['stage']=='Rotation '+rotation]
+            self.assertEqual(len({r['reward'] for r in group}),8)
+            self.assertEqual({(r['percent'],r['origin'],r['gate']) for r in group},
+                             {(rate,'Höllvania/Solstice Square (Defense)',None)})
+            self.assertIn('Riot-848 Blueprint',{r['reward'] for r in group})
+        screamer=q.get('scaldra-screamer')
+        self.assertEqual(len(screamer['reading']['drops']),8)
+        for row in screamer['reading']['drops']:
+            self.assertEqual((row['section'],row['gate'],row['percent']),
+                             ('Mod Drops by Source','Mod Drop Chance: 100.00%','12.50'))
+            key,=q.resolve(row['reward'])['ids']
+            arcane=q.get(key)
+            self.assertIn('scaldra-screamer',arcane['links'])
+            linked,=[drop for drop in arcane['reading']['drops'] if drop['origin']=='Scaldra Screamer']
+            self.assertEqual((linked['gate'],linked['percent']),(row['gate'],row['percent']))
+        currency=q.get(q.resolve('律动心弦')['ids'][0])
+        self.assertEqual(currency['game'],'/Lotus/Types/Gameplay/1999Wf/Resources/1999ResourceDefense')
+        self.assertIn('flare-memorabilia',currency['links'])
+        weapon=q.get(q.resolve('Riot-848')['ids'][0])
+        self.assertEqual(len(weapon['reading']['drops']),12)
+        foundry=q.book['foundry']
+        temple,=q.resolve('Temple 主蓝图')['ids']
+        for part,cost in zip(foundry['frames'][temple],(195,65,65,65),strict=True):
+            rule,=[foundry['rules'][r] for r in part['routes']]
+            self.assertIn(f'{cost} 个律动心弦（六人组 4 级）',rule['value'])
+            self.assertEqual([r['percent'] for r in part['drops']],['0.97','1.98','4.23'])
+
     def test_ascension_keeps_completion_encounter_and_event_apart(self):
         q=self.q
         self.assertEqual(q.resolve('Brutus')['ids'], ['ascension'])

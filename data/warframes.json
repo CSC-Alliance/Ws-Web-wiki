@@ -450,8 +450,13 @@
     },
     "exchange-86": {
       "kind": "exchange",
-      "value": "霍瓦尼亚中央商场 · 弗莱尔 · 律动心弦（六人组 4 级）",
-      "source": "https://www.warframe.com/en/patch-notes/pc/38-5-0"
+      "value": "霍瓦尼亚中央商场 弗莱尔 · 65 个律动心弦（六人组 4 级）",
+      "source": "https://wiki.warframe.com/w/Flare"
+    },
+    "exchange-temple-main": {
+      "kind": "exchange",
+      "value": "霍瓦尼亚中央商场 弗莱尔 · 195 个律动心弦（六人组 4 级）",
+      "source": "https://wiki.warframe.com/w/Flare"
     },
     "quest-87": {
       "kind": "quest",
@@ -3074,7 +3079,7 @@
           "label": "主蓝图",
           "random": true,
           "rules": [
-            "exchange-86"
+            "exchange-temple-main"
           ]
         },
         {

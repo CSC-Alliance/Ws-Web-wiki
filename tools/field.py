@@ -348,6 +348,8 @@ def extend(book,db,load,lock,labels):
     extend_ascension(db,entries,labels,register,bridge)
     from constellations import extend as extend_constellations
     extend_constellations(db,entries,register,bridge)
+    from stage_defense import extend as extend_stage_defense
+    extend_stage_defense(db,entries,load,register,bridge)
     from perita_resources import standing_cards
     standing_cards(entries,register,bridge)
     catalyzing,dragon_key='5492a5db0ed94200','317bc29f463009a6'
