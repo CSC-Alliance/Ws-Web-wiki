@@ -1,0 +1,97 @@
+[
+  {
+    "id": "honoria",
+    "en": "Honoria",
+    "zh": "荣誉称号",
+    "type": "指南",
+    "summary": "在暂停菜单依次打开「个人档案」和「荣誉称号」，即可预览、更换或移除称号。Tau 版本新增了系列任务奖励、商人兑换和其他解锁途径。",
+    "aliases": ["Tau 荣誉称号", "称号怎么装备", "称号怎么更换", "称号怎么获得", "Tau Honoria"],
+    "steps": [
+      ["显示位置", "称号会与昵称一起显示在个人资料、暂停菜单、好友或氏族成员列表、加载画面等位置。"],
+      ["系列任务", "完成《Tau》系列任务可获得一个称号。"],
+      ["熔城与佩里塔", "熔城的塔卡塔玛、维亚坦，以及佩里塔的卡图拉斯特分别提供称号。打开下方对应词条，可查看地点和兑换所用的声望。"],
+      ["公告范围", "DE 的更新说明仅公布了部分新增称号。具体兑换要求可以在对应商人面板查看。"]
+    ],
+    "links": ["tau-start", "u45", "fornax-standing", "perita-specimens"]
+  },
+  {
+    "id": "honoria-laryndes-front-row",
+    "en": "Larynde’s Front Row",
+    "zh": "拉琳德的前排贵宾",
+    "type": "荣誉称号",
+    "summary": "到熔城的终绽休息室找塔卡塔玛，用熔城联盟声望兑换。",
+    "aliases": ["Larynde's Front Row", "拉琳德的前排贵宾怎么获得"],
+    "steps": [
+      ["商人位置", "塔卡塔玛在终绽休息室。她还提供「熔城的最后一个战甲」称号。"]
+    ],
+    "links": ["honoria", "fornax-standing", "honoria-last-frame-of-fornax"]
+  },
+  {
+    "id": "honoria-last-frame-of-fornax",
+    "en": "The Last ‘Frame of Fornax",
+    "zh": "熔城的最后一个战甲",
+    "type": "荣誉称号",
+    "summary": "到熔城的终绽休息室找塔卡塔玛，用熔城联盟声望兑换。",
+    "aliases": ["The Last 'Frame of Fornax", "The Last Frame of Fornax", "熔城的最后一个战甲怎么获得"],
+    "steps": [
+      ["商人位置", "塔卡塔玛在终绽休息室。她还提供「拉琳德的前排贵宾」称号。"]
+    ],
+    "links": ["honoria", "fornax-standing"]
+  },
+  {
+    "id": "honoria-clocked-in",
+    "en": "Clocked In",
+    "zh": "打卡了",
+    "type": "荣誉称号",
+    "summary": "到熔城的万生巢 90-BF 找维亚坦，用熔城联盟声望兑换。",
+    "aliases": ["打卡了称号", "打卡了怎么获得"],
+    "steps": [
+      ["在哪兑换", "进入万生巢 90-BF 后和维亚坦交谈。这里的赏金由伊基利斯特发布。"]
+    ],
+    "links": ["honoria", "fornax-standing", "ante-manifold"]
+  },
+  {
+    "id": "honoria-perita-entomologist",
+    "en": "Perita’s Entomologist",
+    "zh": "佩里塔昆虫学家",
+    "type": "荣誉称号",
+    "summary": "到佩里塔的世界播种器绿洲找卡图拉斯特，用裂刃部落声望兑换。",
+    "aliases": ["Perita's Entomologist", "佩里塔昆虫学家怎么获得"],
+    "steps": [
+      ["声望来源", "可在佩里塔任务中收集珍稀标本，回世界播种器绿洲交给卡图拉斯特来增加裂刃部落声望。"]
+    ],
+    "links": ["honoria", "perita-specimens"]
+  },
+  {
+    "id": "honoria-seven-crimes",
+    "en": "The Seven Crimes Of",
+    "zh": "七宗罪",
+    "type": "荣誉称号",
+    "summary": "制作或购买成品 Kullervo Prime 可获得这个荣誉称号。",
+    "aliases": ["七宗罪称号", "Kullervo Prime 称号"],
+    "steps": [
+      ["相关战甲", "从关联词条进入 Kullervo Prime，可查看其战甲资料。"]
+    ],
+    "links": ["honoria", "4a469ce491f6b020"]
+  },
+  {
+    "id": "honoria-make-your-own-fate",
+    "en": "Make Your Own Fate",
+    "zh": "掌握自己的命运",
+    "type": "荣誉称号",
+    "summary": "前往福尔图娜，在小鸭子的异域商品中购买这个荣誉称号。此途径见 PC 更新 45。",
+    "aliases": ["掌握自己的命运称号", "掌握自己的命运怎么获得"],
+    "steps": [],
+    "links": ["honoria"]
+  },
+  {
+    "id": "honoria-clarion-of-hope",
+    "en": "Clarion of Hope",
+    "zh": "希望的号角",
+    "type": "荣誉称号",
+    "summary": "前往解剖圣所的大教堂，在罗瑟的荣誉称号商店购买。",
+    "aliases": ["希望的号角称号", "希望的号角怎么获得"],
+    "steps": [],
+    "links": ["honoria"]
+  }
+]

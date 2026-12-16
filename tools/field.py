@@ -344,4 +344,13 @@ def extend(book,db,load,lock,labels):
         for target in links:
             bridge(key,target)
             bridge(target,key)
+    honoria = data('honoria.json')
+    for note in honoria:
+        sources = [ZH41, EN41, *tau_damage_sources] if note['id'] == 'honoria' else tau_damage_sources
+        register(note['id'], dict(zh=note['zh'], en=note['en'], type=note['type'], summary=note['summary'],
+                                  reading=dict(sources=sources, steps=note['steps'])), note['aliases'])
+    for note in honoria:
+        for target in note['links']:
+            bridge(note['id'], target)
+            bridge(target, note['id'])
     return issues

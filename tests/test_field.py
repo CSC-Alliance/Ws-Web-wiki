@@ -16,6 +16,34 @@ class Field(unittest.TestCase):
     def setUpClass(cls):
         cls.q=Query(ROOT)
 
+    def test_tau_honoria_routes(self):
+        q=self.q
+        guide=q.get('honoria')
+        self.assertEqual(q.resolve('Tau 荣誉称号')['ids'], [guide['id']])
+        self.assertIn('个人档案', guide['summary'])
+        routes={
+            'honoria-laryndes-front-row': ('拉琳德的前排贵宾', '塔卡塔玛', '终绽休息室', '熔城联盟声望'),
+            'honoria-last-frame-of-fornax': ('熔城的最后一个战甲', '塔卡塔玛', '终绽休息室', '熔城联盟声望'),
+            'honoria-clocked-in': ('打卡了', '维亚坦', '万生巢 90-BF', '熔城联盟声望'),
+            'honoria-perita-entomologist': ('佩里塔昆虫学家', '卡图拉斯特', '世界播种器绿洲', '裂刃部落声望'),
+            'honoria-seven-crimes': ('七宗罪', '制作或购买', 'Kullervo Prime'),
+            'honoria-make-your-own-fate': ('掌握自己的命运', '福尔图娜', '小鸭子的异域商品'),
+            'honoria-clarion-of-hope': ('希望的号角', '罗瑟', '解剖圣所的大教堂'),
+        }
+        self.assertEqual({item for item in guide['links'] if item.startswith('honoria-')}, set(routes))
+        for card_id,(zh,*terms) in routes.items():
+            with self.subTest(card_id=card_id):
+                card=q.get(card_id)
+                self.assertEqual((card['zh'],card['type']), (zh,'荣誉称号'))
+                self.assertEqual(q.resolve(zh)['ids'], [card_id])
+                self.assertIn('honoria', card['links'])
+                self.assertTrue(all(term in card['summary'] for term in terms))
+                self.assertEqual(card['reading']['sources'], ['https://www.warframe.com/en/patch-notes/pc/45-0-0',
+                                                            'https://forums.warframe.com/topic/1534725/'])
+                self.assertNotIn('drops', card['reading'])
+        self.assertEqual(q.resolve("Perita's Entomologist")['ids'], ['honoria-perita-entomologist'])
+        self.assertNotIn('honoria-perita-entomologist', q.get('fornax-standing')['links'])
+
     def test_slots(self):
         q=self.q
         frames=[v for v in q.book['entries'].values() if 'skillSlots' in v]

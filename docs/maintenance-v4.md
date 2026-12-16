@@ -17,6 +17,12 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 正式更新前，在 .local 中核对候选差异，保留原有快照。检查 module 中的 page、wiki_timestamp、原始链接、许可与稳定 ID，尤其注意同名地图、任务和跨据点奖励。旧模块不能自动降级较新的引用。授权维护者审核后才更新来源锁和中文说明，执行 `python tools/companion.py --write` 并检查整个版本。未改变的 v1、v2、v3 保持兼容。继续采用第一版定稿后再开启每天两次检查的约定。
 
+## 荣誉称号
+
+[称号登记](../data/honoria.json)使用站内稳定 ID。装备步骤对照 [DE PC 41 简中说明](https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0)的「荣誉称号」。七个已点名称号和《Tau》系列任务奖励对照 [DE PC 45 英文公告](https://www.warframe.com/en/patch-notes/pc/45-0-0)的「NEW HONORIA」与 [DE PC 45 简中公告](https://forums.warframe.com/topic/1534725/)的「全新荣誉称号」。维亚坦所属据点以两种公告的商人章节为准，使用「万生巢 90-BF」。
+
+已有四个称号可查具体声望商人，一个可查解锁条件，两个可查购买位置。候选 `Honorias-data` 补充了「佩里塔昆虫学家」可能的等级和费用，以及另一称号可能的声望等级来源。公开字段目前取自 DE 公告。要加入精确费用、集团等级或其他未公开列明的解锁条件，先核对对应版本的游戏面板、官方说明或可定位到原始出处的证据。若后续公告提到价格、兑换限制或新途径，按同一个站内 ID 补充并复验关联页和消费者。
+
 ## 任务轮次和术语
 
 准备好历史库、章节库和同版中英导出后，运行 `python tools/verify_rotations.py`。本机的 `.local/desk-review/rotation-evidence.json` 记录 8 篇资料的 13 个章节定位和指纹。逐项核对由人完成，程序检查来源是否漂移、v3 与 v4 是否一致，并独立解析中断的四行四列。不要把指纹复算当作新版本机制认证。

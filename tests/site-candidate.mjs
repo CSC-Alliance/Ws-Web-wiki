@@ -110,6 +110,24 @@ try{
  await page.goBack();
  await page.getByRole('heading',{name:'玛丽·勒鲁',exact:true}).waitFor();
 
+ await page.locator('#q').fill('Tau 荣誉称号');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'荣誉称号',exact:true}).waitFor();
+ assert.match(await page.locator('#answer').innerText(),/暂停菜单.*个人档案/);
+ await page.getByRole('link',{name:'佩里塔昆虫学家',exact:true}).click();
+ await page.getByRole('heading',{name:'佩里塔昆虫学家',exact:true}).waitFor();
+ assert.match(await page.locator('#answer').innerText(),/世界播种器绿洲.*卡图拉斯特.*裂刃部落声望/);
+ await page.screenshot({path:output+'/honoria-desktop.png',fullPage:true});
+ await page.goBack();
+ await page.getByRole('heading',{name:'荣誉称号',exact:true}).waitFor();
+ await page.setViewportSize({width:390,height:844});
+ await page.getByRole('link',{name:'打卡了',exact:true}).click();
+ await page.getByRole('heading',{name:'打卡了',exact:true}).waitFor();
+ assert.match(await page.locator('#answer').innerText(),/万生巢 90-BF.*维亚坦.*熔城联盟声望/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.screenshot({path:output+'/honoria-mobile.png',fullPage:true});
+ await page.setViewportSize({width:1440,height:900});
+
  await page.goto(base+'#entry/frame-atlas?filter=dojo');
  await page.locator('#answer a[aria-current]').filter({hasText:'道场整套'}).waitFor();
  assert.equal(await page.locator('#answer a[href="#entry/loki"]').count(),0);
@@ -327,7 +345,8 @@ try{
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
    openSessionOfflineRecovery:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
-   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
+   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,
+   foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile(output+'/browser.json',JSON.stringify(result,null,2));
  console.log(JSON.stringify(result));
