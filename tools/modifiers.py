@@ -18,7 +18,8 @@ ATTRIBUTES = (
     ("critical chance", "暴击几率", "暴击率", "暴击概率"),
     ("critical damage", "暴击伤害", "暴伤"),
     ("status chance", "触发几率", "触发率", "触发概率"),
-    ("status duration", "触发持续时间", "异常状态持续时间"),
+    ("status duration", "触发时间", "触发持续时间", "异常状态持续时间"),
+    ("combo duration", "连击持续时间"),
     ("base damage", "基础伤害"),
     ("damage reduction", "伤害减免", "减伤"),
     ("damage resistance", "伤害抗性"),
@@ -38,6 +39,7 @@ ATTRIBUTES = (
     ("movement speed", "移动速度"),
     ("health", "生命值", "生命"),
     ("armor", "护甲"),
+    ("oxygen", "氧气", "氧气量"),
     ("shields", "护盾", "护盾值"),
     ("max shields", "最大护盾", "最大护盾值"),
     ("base shields", "基础护盾", "基础护盾值"),
@@ -59,9 +61,9 @@ BREAK = re.compile(r'(?<!\d)[,.]|[,.](?!\d)|[;。！!、\n]|\b(?:and|while|but|w
 LOWER = re.compile(r'\b(?:decreas\w*|reduc\w*|lose|loses|lost|lower\w*)\b|降低|下降|减少|损失|削减')
 UPPER = re.compile(r'\b(?:increas\w*|gain\w*|raise\w*|boost\w*)\b|提高|增加|提升|获得|加成|上升')
 UNITS = (
-    ('秒', re.compile(r'\s*(?:seconds?\b|s\b|秒)', re.ASCII)),
-    ('米', re.compile(r'\s*(?:meters?\b|m\b|米)', re.ASCII)),
-    ('分钟', re.compile(r'\s*(?:minutes?\b|min\b|分钟)', re.ASCII)),
+    ('秒', re.compile(r'\s*(?:[-‐‑]?seconds?\b|s\b|秒)', re.ASCII)),
+    ('米', re.compile(r'\s*(?:[-‐‑]?meters?\b|m\b|米)', re.ASCII)),
+    ('分钟', re.compile(r'\s*(?:[-‐‑]?minutes?\b|min\b|分钟)', re.ASCII)),
     ('倍', re.compile(r'\s*(?:x\b|×|倍)', re.ASCII)),
 )
 
@@ -104,6 +106,8 @@ class Binding:
 
 
 def unit_for(text, value):
+    if value.start() and value[0][0].isdigit() and re.fullmatch('[a-z]', text[value.start()-1]):
+        return ''
     return next((unit for unit, rule in UNITS if rule.match(text, value.end())), '')
 
 
@@ -235,15 +239,37 @@ def compare(en, zh, extra=()):
     if schedule is not NotImplemented:
         return schedule
     if len(values) == 1:
-        # A single percentage can still migrate to a different named stat.
+        # One amount can still migrate to a different named stat or lose its unit.
+        pattern = vocabulary(extra, 'en')[1]
+        labels = pattern.findall(source)
+        numbered = next(part for part in BREAK.split(source) if VALUE.search(part))
         if '%' not in source:
+            number = VALUE.search(source)
+            unit = unit_for(source, number)
+            if not unit:
+                return None
+            # Outside stat clauses, '90s' can be a decade and '10x' an item count.
+            if not pattern.search(numbered) and not re.match(
+                    r'\s*[-‐‑]?(?:seconds?|minutes?|meters?)\b', source[number.end():]):
+                return None
+            if unit_for(target, VALUE.search(target)) != unit:
+                return Issue('numbers')
+            # A shared multiplier or mission timer need not describe a single stat.
+            if len(labels) != 1 or not pattern.search(numbered):
+                return None
+        if not labels:
             return None
-        labels = vocabulary(extra, 'en')[1].findall(source)
-        if len(labels) != 1:
-            return None
-        # A single effect may have a comma before its limit in translation.
-        source = BREAK.sub(' ', source)
-        target = BREAK.sub(' ', target)
+        if len(labels) == 1:
+            # A single effect may have a comma before its limit in translation.
+            source = BREAK.sub(' ', source)
+            target = BREAK.sub(' ', target)
+        else:
+            # With only one number, another clause may mention an unrelated stat.
+            # Do not treat its name as the owner of the earlier percentage.
+            source = numbered
+            if len(pattern.findall(source)) != 1:
+                return Issue('ambiguous')
+            target = next(part for part in BREAK.split(target) if VALUE.search(part))
     elif source.count('%') < 2 and len(re.findall(r'(?<!\d)[+-]\d', source)) < 2:
         # Prices, dates, ranks and item IDs often use several numbers without stats.
         terms = vocabulary(extra, 'en')[1].findall(source)

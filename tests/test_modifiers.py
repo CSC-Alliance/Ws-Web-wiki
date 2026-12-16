@@ -74,6 +74,30 @@ class ModifierTests(unittest.TestCase):
         self.assertEqual(compare('First 10%, second 20%', '先 20%，后 10%').code, 'ambiguous')
         self.assertIsNone(compare('Update 45.0.3 on December 15, 2026', '2026 年十二月 15 日更新 45.0.3'))
 
+    def test_export_labels_and_hyphenated_units(self):
+        for en, zh in [('Music from the 1990s', '1990 年代的音乐'), ('10x Forma', '10 个 Forma'),
+                       ('100s of status effects', '数以 100 计的异常状态'), ('MP3s', 'MP3 文件')]:
+            self.assertIsNone(compare(en, zh))
+        for en, good, bad in (
+            ('Status Duration +90%, Status Chance +40%', '触发时间 +90%，触发几率 +40%',
+             '触发时间 +40%，触发几率 +90%'),
+            ('+5% attack speed, but -1s combo duration', '攻击速度 +5%，连击持续时间 -1 秒',
+             '攻击速度 +5%，技能持续时间 -1 秒'),
+            ('A pool with an 8-meter radius, lasting for 10 seconds', '形成半径 8 米的水洼，持续 10 秒',
+             '形成半径 10 米的水洼，持续 8 秒'),
+            ('A 2-minute cooldown, 10-meter radius', '冷却 2 分钟，半径 10 米', '冷却 2 秒，半径 10 米'),
+            ('A 10-second cooldown', '冷却 10 秒', '冷却 10 分钟'),
+            ('+10s Combo Duration', '连击持续时间 +10 秒', '连击持续时间 +10'),
+            ('An excavator needs 100 seconds to finish the task.', '挖掘机需要 100 秒。', '挖掘机需要 100 分钟。'),
+            ('Grants a 2x multiplier to Ability Strength and Ability Range.',
+             '技能强度和技能范围变为 2 倍。', '技能强度和技能范围提高 2 秒。'),
+            ('Use only below 20% oxygen, as they have less armor.',
+             '由于它们的护甲较少，氧气低于 20% 时才使用。', '氧气不足时使用，它们的护甲低于 20%。'),
+        ):
+            with self.subTest(source=en):
+                self.assertIsNone(compare(en, good))
+                self.assertTrue(compare(en, bad))
+
     def test_per_rank_maximum(self):
         en = 'Increases base damage by 15% per rank, at a maximum of 165% at rank 10.'
         self.assertIsNone(compare(en, '基础伤害每级提高 15%，最高加成为 165%，在 10 级时达到。'))

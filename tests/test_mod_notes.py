@@ -79,7 +79,8 @@ class Review(unittest.TestCase):
         direct = data('mod-effects.json')
         self.assertFalse(set(direct) & set(notes))
         self.assertEqual(set(cards), set(notes) | set(direct))
-        self.assertEqual(len(cards), 110)
+        self.assertEqual(len(cards), 179)
+        self.assertEqual(len(direct), 128)
         self.assertEqual(sum(rule[4] == 0 for rule in direct.values()), 21)
         for game, c in cards.items():
             if game in direct:
@@ -113,6 +114,22 @@ class Review(unittest.TestCase):
             self.assertIn('上限增加 1 层', effects[name])
         for name in ('Shred', 'Serration', 'Primed Heavy Trauma'):
             self.assertNotIn(name, effects)
+
+    def test_timing_and_chance_require_their_own_ids(self):
+        q = Query(ROOT)
+        expected = {
+            'bd1730352d5a3fe9': '连击持续时间延长 10 秒，触发几率提高 40%。',
+            '10dd75f822a4b992': '暴击伤害提高 60%，触发几率提高 80%。',
+            '93616c78ab0583e2': '连击持续时间延长 6 秒。',
+            '960e6733e94736f0': '连击持续时间延长 12 秒。',
+            '081a9d55a25d294f': '触发时间延长 90%。',
+            '40decf5e7ae3f9ce': '触发几率提高 4%。',
+            '26c341f8f3cd6d6c': '触发几率提高 90%。',
+        }
+        for key, text in expected.items():
+            self.assertEqual(q.get(key)['tip']['text'], text)
+        self.assertEqual(q.resolve('准确射手')['status'], 'choose')
+        self.assertEqual(q.resolve('Drifting Contact')['ids'], ['bd1730352d5a3fe9'])
 
     @unittest.skipUnless(all(os.getenv(k)=='1' for k in ('MODULES','FULL','PASSAGES','ARCHIVE')), 'local evidence')
     def test_locked_data(self):

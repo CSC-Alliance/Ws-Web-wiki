@@ -48,7 +48,7 @@ console.log(q.manifest.version, q.resolve('穿甲口径'))
 
 ## 读取 Mod 的满级效果
 
-用 `resolve` 选定版本后，读取 `get(id)` 返回的可选 `tip`。当前 110 张 Mod 卡沿用已有的 `title`、`text` 和 `url` 字段。机器人可将标题和正文一起发送并保留引用链接。标题标明适用对象。可升级的 Mod 显示满级等级，只有一档的 21 张标为固定效果。59 条新说明的 url 指向 DE 英文导出 JSON，可按 game 对应 uniqueName 查找。简中依据见同版 sources 下的 ExportUpgrades_zh.json。机器人只需要显示简明效果，不必对每次查询重新下载导出。缺少该字段的同名版本不能借用别张卡的效果。多档数值仅供本机阅读，客户端不可根据满级数值作线性推算。
+用 `resolve` 选定版本后，读取 `get(id)` 返回的可选 `tip`。当前 179 张 Mod 卡沿用已有的 `title`、`text` 和 `url` 字段。机器人可将标题和正文一起发送并保留引用链接。标题标明适用对象。可升级的 Mod 显示满级等级，只有一档的 21 张标为固定效果。其中 128 条说明的 url 指向 DE 英文导出 JSON，可按 game 对应 uniqueName 查找。简中依据见同版 sources 下的 ExportUpgrades_zh.json。机器人只需要显示简明效果，不必对每次查询重新下载导出。缺少该字段的同名版本不能借用别张卡的效果。多档数值仅供本机阅读，客户端不可根据满级数值作线性推算。
 
 ```python
 from examples.unified import Query

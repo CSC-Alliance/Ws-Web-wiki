@@ -57,7 +57,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  const fs=require('node:fs/promises');
  const folder='.local/desk-review';
  await fs.mkdir(folder,{recursive:true});
- const checks=[];
+ const checks=[],units=[];
  for(const width of [1440,390,320,844]){
   const view=await browser.newPage({viewport:{width,height:width===1440?1000:width===844?390:844},
     isMobile:width<900,hasTouch:width<900,reducedMotion:width===320?'reduce':'no-preference'});
@@ -118,9 +118,40 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
   await shot('saved');
   checks.push({width,stamp,rev:2759896,rejected:rejected.status(),saved:good.status(),
     before:before.seq,afterRejection:after.seq,afterReload:saved.seq});
+  if(width===1440||width===390){
+   await view.click('[data-t=""]');
+   for(const [title,rev,query,valid,invalid] of [
+    ['Enkaus',2759059,'leave a puddle with a 8-meter radius',
+     '弹丸还会留下一滩半径为 8 米的墨水，持续 10 秒，接触到墨水的敌人会被染上墨迹。',
+     '弹丸还会留下一滩半径为 10 米的墨水，持续 8 秒，接触到墨水的敌人会被染上墨迹。'],
+    ['Bubonico',2758458,'innate +9s status duration bonus',
+     '爆炸自带 +9 秒触发时间加成。','爆炸自带 +9 秒触发几率加成。'],
+    ['Survival Weekend Event',1940073,'until below 20% oxygen',
+     '活动攻略建议等氧气低于 20% 再用维生补给，因为 Corpus 护甲较少，开局时补给掉得多。',
+     '活动攻略建议等护甲低于 20% 再用维生补给，因为 Corpus 氧气较少，开局时补给掉得多。']
+   ]){
+    await view.fill('#q',query);
+    await view.press('#q','Enter');
+    await view.waitForFunction(([t,q])=>current?.title===t&&current.en.includes(q),[title,query]);
+    const source=await view.evaluate(()=>[current.stamp,current.contexts[0].rev,current.seq]);
+    assert.equal(source[1],rev);
+    const state=async()=>await (await view.request.get(url+'queue?stamp='+source[0])).json();
+    const bad=await submit(invalid);
+    assert.equal(bad.status(),422);
+    assert.equal((await state()).seq,source[2]);
+    if(title==='Enkaus')await shot('radius-rejected');
+    const ok=await submit(valid);
+    assert.equal(ok.status(),200);
+    const result=await state();
+    assert.equal(result.edit,valid);
+    assert.ok(result.seq>source[2]);
+    units.push({width,title,rev,before:source[2],after:result.seq,rejected:bad.status(),saved:ok.status()});
+   }
+  }
   await view.close();
  }
  await fs.writeFile(folder+'/binding-browser.json',JSON.stringify(checks,null,2));
+ await fs.writeFile(folder+'/binding-units.json',JSON.stringify(units,null,2));
  console.log(checks);
  console.log('Isolated write/read, 24 rows, reopen, numeric guard, stale and origin rejection passed.');
  }finally{await browser.close()}

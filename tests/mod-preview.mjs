@@ -62,7 +62,8 @@ try{
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),query);
    assert.ok(await tip.evaluate(e=>e.scrollWidth<=e.clientWidth+1),query);
    counts.checked++;
-   if(['Piercing Caliber','Argon Plating','Anabolic Pollination','Astral Slash','Intruder','Shrapnel Rounds'].includes(row.en)){
+   if(['Piercing Caliber','Argon Plating','Anabolic Pollination','Astral Slash','Intruder','Shrapnel Rounds',
+       'Drifting Contact','Hammer Shot','Sure Shot','Catalyzing Shields','Growing Power'].includes(row.en)){
     await p.evaluate(()=>document.fonts.ready);
     await p.screenshot({path:fileURLToPath(new URL('mod-'+row.id+'-'+width+'.png',dir)),fullPage:true,animations:'disabled'});
    }
