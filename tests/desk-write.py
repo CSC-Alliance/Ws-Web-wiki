@@ -139,13 +139,19 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
     const source=await view.evaluate(()=>[current.stamp,current.contexts[0].rev,current.seq]);
     assert.equal(source[1],rev);
     const state=async()=>await (await view.request.get(url+'queue?stamp='+source[0])).json();
+    if(title==='Photor')assert.match(await view.textContent('#message'),/本机已保存/);
     const bad=await submit(invalid);
     assert.equal(bad.status(),422);
     assert.equal((await state()).seq,source[2]);
+    assert.equal(await view.textContent('#message'),'');
     if(title==='Enkaus')await shot('radius-rejected');
     if(title==='Photor')await shot('wreckage-rejected');
     const ok=await submit(valid);
     assert.equal(ok.status(),200);
+    if(title==='Bubonico'){
+     assert.match(await view.textContent('#message'),/本机已保存/);
+     await view.evaluate(()=>clearTimeout(timer));
+    }
     const result=await state();
     assert.equal(result.edit,valid);
     assert.ok(result.seq>source[2]);

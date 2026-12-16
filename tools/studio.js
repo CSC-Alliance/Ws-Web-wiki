@@ -122,6 +122,7 @@ async function save(status,rows,reason){
  if(busy||!rows.length)return;
  if(status!=='open'&&!reason?.trim())return say('请填写依据或原因');
  if(status==='approved'&&!$('confirm').checked)return say('请先核对译文并勾选确认');
+ say('');
  busy=true;buttons();
  const controls=Array.from(document.querySelectorAll('main input,main textarea,main select,main button')).filter(el=>!el.disabled);
  controls.forEach(el=>el.disabled=true);
