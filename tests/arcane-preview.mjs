@@ -41,7 +41,7 @@ try{
     for(const [,body] of card.reading.steps)assert.ok((await answer.innerText()).includes(body),note.en);
     report.queries.push({width,term,path:card.path});
    }
-   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite','Arcane Ice','Arcane Barrier','Melee Duplicate'].includes(note.en)){
+   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite','Arcane Ice','Arcane Barrier','Melee Duplicate','Arcane Steadfast','Primary Compression','Residual Shock'].includes(note.en)){
     await page.evaluate(()=>document.fonts.ready);
     await page.screenshot({path:fileURLToPath(new URL('tau-arcane-'+note.en.toLowerCase().replaceAll(' ','-')+'-'+width+'.png',output)),animations:'disabled',fullPage:true});
    }
@@ -76,6 +76,18 @@ try{
   await page.goBack();
   await page.waitForFunction(()=>document.querySelector('#answer h2')?.textContent==='赋能·壁垒');
   report.links.push({width,query:'回满护盾赋能',destination:toAegis});
+  const stead=await search('技能免耗赋能');
+  assert.match(stead.game,/\/NoCostCastChanceOnCast$/);
+  assert.match(await answer.innerText(),/C 轮.*5\.28%/);
+  report.queries.push({width,term:'技能免耗赋能',path:stead.path});
+  const residual=await search('残差·电击');
+  const theorem=q.resolve('定理·触染').ids[0];
+  await answer.locator('[data-link="'+theorem+'"]').click();
+  assert.equal(await answer.locator('h2').innerText(),'定理·触染');
+  await page.goBack();
+  await page.waitForURL(url=>url.hash.split('?')[0]===residual.path);
+  assert.equal(await answer.locator('h2').innerText(),'残差·电击');
+  report.links.push({width,query:'残差·电击',destination:theorem});
   await page.fill('#q','无情赋能');
   await page.press('#q','Enter');
   const options=width<500?page.locator('#list .listrow'):answer.locator('.pick');

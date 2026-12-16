@@ -32,7 +32,8 @@ def validated(note, exported):
     en, zh = exported[game]
     require((en['name'], zh['name']) == (note['en'], note['zh']), game)
     ranks = [row['levelStats'] for row in (en, zh)]
-    require(len(ranks[0]) == len(ranks[1]) == 6 and
+    rank_count = note.get('ranks', 6)
+    require(rank_count in (4, 6) and len(ranks[0]) == len(ranks[1]) == rank_count and
             digest(encode(ranks)) == note['sha256'], game + ' effect review')
     revive_en = any('+1 Arcane Revive' in stat for stat in ranks[0][-1]['stats'])
     revive_zh = any('赋能复活次数 +1' in stat for stat in ranks[1][-1]['stats'])

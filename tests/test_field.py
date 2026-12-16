@@ -98,7 +98,9 @@ class Field(unittest.TestCase):
     def test_reviewed_arcane_routes(self):
         from wiki import data
         notes=data('reviewed-arcanes.json')
-        self.assertEqual(len(notes),73)
+        self.assertEqual(len(notes),104)
+        self.assertEqual({n['en'] for n in notes if n.get('ranks') == 4},
+                         {'Residual Boils','Residual Malodor','Residual Shock','Residual Viremia'})
         for note in notes:
             with self.subTest(arcane=note['en']):
                 key,=self.q.resolve(note['en'])['ids']
@@ -133,6 +135,20 @@ class Field(unittest.TestCase):
         self.assertIn('10 层辐射',irradiate['summary'])
         self.assertIn('7 米',irradiate['summary'])
         self.assertIn('180%',irradiate['summary'])
+        for term in ('赋能·坚定','Arcane Steadfast','技能免耗赋能'):
+            key,=self.q.resolve(term)['ids']
+            steadfast=self.q.get(key)
+            self.assertTrue(steadfast['game'].endswith('/NoCostCastChanceOnCast'))
+            self.assertIn('5.28%',dict(steadfast['reading']['steps'])['获取途径'])
+        shock=self.q.get(self.q.resolve('残差·电击')['ids'][0])
+        self.assertIn('200 电击伤害',shock['summary'])
+        self.assertNotIn('满级附带效果',dict(shock['reading']['steps']))
+        self.assertEqual({self.q.get(k)['en'] for k in shock['links'] if k.startswith('arcane-')},
+                         {'Theorem Infection','Theorem Contagion','Theorem Demulcent'})
+        compression=self.q.get(self.q.resolve('主要·压缩')['ids'][0])
+        self.assertIn('两节点均列本件 25%',dict(compression['reading']['steps'])['获取途径'])
+        careen=self.q.get(self.q.resolve('近战·疾驰')['ids'][0])
+        self.assertIn('同一种随机赋能的三份',dict(careen['reading']['steps'])['获取途径'])
 
     def test_closed(self):
         s="The Gunsen's blueprint can be researched from the Tenno Lab in the dojo."

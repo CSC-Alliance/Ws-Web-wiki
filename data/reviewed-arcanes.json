@@ -587,11 +587,12 @@
     "steps": [
       [
         "获取途径",
-        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
       ]
     ],
     "sources": [
       "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
       "https://wiki.warframe.com/w/The_Descendia",
       "https://wiki.warframe.com/w/Arcane_Concentration"
     ],
@@ -1548,7 +1549,7 @@
       ],
       [
         "获取途径",
-        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
       ]
     ],
     "sources": [
@@ -1574,7 +1575,7 @@
       ],
       [
         "获取途径",
-        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
       ]
     ],
     "sources": [
@@ -1597,7 +1598,7 @@
     "steps": [
       [
         "获取途径",
-        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
       ]
     ],
     "sources": [
@@ -1620,7 +1621,7 @@
     "steps": [
       [
         "获取途径",
-        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
       ]
     ],
     "sources": [
@@ -1643,7 +1644,7 @@
     "steps": [
       [
         "获取途径",
-        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
       ]
     ],
     "sources": [
@@ -1666,7 +1667,7 @@
     "steps": [
       [
         "获取途径",
-        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
       ]
     ],
     "sources": [
@@ -1725,5 +1726,963 @@
     "links": [],
     "sha256": "154adbf35d061907353cb353c43944652ca0ddb2e1ad03c3a0062ab5a39282b5",
     "dropsSha256": "fdce71fcea893d40dbc3c7fc568d1297adeb69f6816cc5e3210be7cec5aea2a8"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadialViralAttackOnOverguardGain",
+    "zh": "赋能·暴虐",
+    "en": "Arcane Truculence",
+    "slot": "战甲",
+    "summary": "满级每达到一次 3,000 点超宏防护阈值，释放一道半径 30 米的波动，对视线内目标施加 10 层病毒异常状态。",
+    "steps": [
+      [
+        "其他入口",
+        "DE 1999 公告另列对抗任务、科腐者保险箱和 1999 日历赋能选项。活动防病毒赏金的补给箱在原表独立列出，活动开放时才适用。"
+      ],
+      [
+        "获取途径",
+        "霍瓦尼亚的 Scaldra 歼灭与科腐者歼灭各有可选补给箱奖励。敌人掉落另列 Scaldra Screamer、H-09 Efervon Tank 与 H-09 Apex。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "https://wiki.warframe.com/w/Arcane_Truculence"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "94241a284e37ba95d34c8eb3a280944c1ef62191ebae667da52964edf975205c",
+    "dropsSha256": "3fb925432b69c9f4cb71db93e29d5578fdbe4615491285ffc2a3d2ab9c5343f2"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthForMaxHealth",
+    "zh": "赋能·黩武",
+    "en": "Arcane Bellicose",
+    "slot": "战甲",
+    "summary": "满级依据最大生命值获得技能强度。面板标注每 250 点提供 6%，上限 72%。",
+    "steps": [
+      [
+        "取值依据",
+        "英文 Wiki 记录实际增益按最大生命值比例计算后四舍五入。满级时约在 2,980 点最大生命值达到 72%。"
+      ],
+      [
+        "其他入口",
+        "DE 1999 公告另列对抗任务、科腐者保险箱和 1999 日历赋能选项。活动防病毒赏金的补给箱在原表独立列出，活动开放时才适用。"
+      ],
+      [
+        "获取途径",
+        "霍瓦尼亚的 Scaldra 歼灭与科腐者歼灭各有可选补给箱奖励。敌人掉落另列 Scaldra Screamer、H-09 Efervon Tank 与 H-09 Apex。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "https://wiki.warframe.com/w/Arcane_Bellicose"
+    ],
+    "aliases": [
+      "生命值加技能强度"
+    ],
+    "links": [],
+    "sha256": "4c80317b37800360e48b70a64f6246d9e5a94ffed575939e54dd089c12adaafc",
+    "dropsSha256": "d40f3e81c8baf4accb7719e840fef89b180cc9426d5cf565aa3f77fb91582cc5"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthOnSummonAttack",
+    "zh": "赋能·奇袭",
+    "en": "Arcane Camisado",
+    "slot": "战甲",
+    "summary": "召唤物攻击时，满级为下一次施放的技能增加 6% 技能强度，最多增加 60%。召唤物另外获得 20% 移动速度。",
+    "steps": [
+      [
+        "导出对照",
+        "简中导出的召唤物移动速度说明保留英文原句，数值与 DE 发布说明一致。"
+      ],
+      [
+        "其他入口",
+        "DE 1999 公告另列对抗任务、科腐者保险箱和 1999 日历赋能选项。活动防病毒赏金的补给箱在原表独立列出，活动开放时才适用。"
+      ],
+      [
+        "获取途径",
+        "霍瓦尼亚的 Scaldra 歼灭与科腐者歼灭各有可选补给箱奖励。敌人掉落另列 Scaldra Screamer、H-09 Efervon Tank 与 H-09 Apex。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "https://wiki.warframe.com/w/Arcane_Camisado"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "fb06fc6cc56a6434b7e7dae6441658acb9a485676c7c9b1ad6b9156b4898e698",
+    "dropsSha256": "b3d138b2265ad0b75aca72183f4cef9477264e1a70c8b3469eb9c5d260376a4d"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CritDamageForPunctureStatus",
+    "zh": "近战·无畏",
+    "en": "Melee Doughty",
+    "slot": "近战",
+    "summary": "满级时，近战武器施加穿刺异常状态的几率每提高 10 个百分点，获得 1.0 倍暴击伤害加成。",
+    "steps": [
+      [
+        "作用对象",
+        "只计穿刺异常状态的触发几率。"
+      ],
+      [
+        "其他入口",
+        "DE 1999 公告另列对抗任务、科腐者保险箱和 1999 日历赋能选项。活动防病毒赏金的补给箱在原表独立列出，活动开放时才适用。"
+      ],
+      [
+        "获取途径",
+        "霍瓦尼亚的 Scaldra 歼灭与科腐者歼灭各有可选补给箱奖励。敌人掉落另列 Scaldra Screamer、H-09 Efervon Tank 与 H-09 Apex。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "https://wiki.warframe.com/w/Melee_Doughty",
+      "https://www.warframe.com/en/patch-notes/pc/38-5-3"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "1bf93fd68f856f6d4ef3d4b615a7fbfea492f11949feab1adadeae45ca587766",
+    "dropsSha256": "a3c1dd4df6f8db620b05329d3fd51ad8a4667ddd2f45aefdca787f0df018690d"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritOnHit",
+    "zh": "次要·失活",
+    "en": "Secondary Enervate",
+    "slot": "次要武器",
+    "summary": "满级每次命中增加 10% 暴击几率，发生 6 次强力暴击命中后重置。",
+    "steps": [
+      [
+        "计数条件",
+        "强力暴击指二阶及以上暴击，默认以橙色或更高阶颜色显示。"
+      ],
+      [
+        "其他入口",
+        "DE 1999 公告另列对抗任务、科腐者保险箱和 1999 日历赋能选项。活动防病毒赏金的补给箱在原表独立列出，活动开放时才适用。"
+      ],
+      [
+        "获取途径",
+        "霍瓦尼亚的 Scaldra 歼灭与科腐者歼灭各有可选补给箱奖励。敌人掉落另列 Scaldra Screamer、H-09 Efervon Tank 与 H-09 Apex。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "https://wiki.warframe.com/w/Secondary_Enervate"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "820b133c315a55685d59bb28a48b22946615fcfe0c19d09c5c42960ab23a0a4b",
+    "dropsSha256": "d4d1410769bafbdd6e63610b02904265424a0521457c46065957b1ed217cd3ad"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/StatusAndAmmoEfficiencyOnWeakpointHit",
+    "zh": "主要·准星",
+    "en": "Primary Crux",
+    "slot": "主要武器",
+    "summary": "满级命中弱点可获得 30% 触发几率和 6% 弹药效率，持续 10 秒，最多叠加 10 层。",
+    "steps": [
+      [
+        "触发条件",
+        "判定是命中弱点，目标无需因此被击杀。"
+      ],
+      [
+        "其他入口",
+        "DE 1999 公告另列对抗任务、科腐者保险箱和 1999 日历赋能选项。活动防病毒赏金的补给箱在原表独立列出，活动开放时才适用。"
+      ],
+      [
+        "获取途径",
+        "霍瓦尼亚的 Scaldra 歼灭与科腐者歼灭各有可选补给箱奖励。敌人掉落另列 Scaldra Screamer、H-09 Efervon Tank 与 H-09 Apex。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "https://wiki.warframe.com/w/Primary_Crux"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "bb91751139b97b052daffef34a76752d74b7530ad249c11d4e744af4f5d4790a",
+    "dropsSha256": "92b4da780488adf89ecbcd717af4e0e3bc0182388161d1baa2f3571f34fe5a4e"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityStatusProcsGiveAbilityStrengthAndEfficiency",
+    "zh": "赋能·激励",
+    "en": "Arcane Impetus",
+    "slot": "战甲",
+    "summary": "满级用技能施加一种不同的异常状态可获得 6% 技能强度和 3% 技能效率，持续 20 秒。",
+    "steps": [
+      [
+        "叠层条件",
+        "按异常状态种类累积增益。"
+      ],
+      [
+        "其他入口",
+        "DE 1999 公告另列对抗任务、科腐者保险箱和 1999 日历赋能选项。活动防病毒赏金的补给箱在原表独立列出，活动开放时才适用。"
+      ],
+      [
+        "获取途径",
+        "霍瓦尼亚的 Scaldra 歼灭与科腐者歼灭各有可选补给箱奖励。敌人掉落另列 Scaldra Screamer、H-09 Efervon Tank 与 H-09 Apex。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "https://wiki.warframe.com/w/Arcane_Impetus"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "5b2cd5f27cdd735eabc80950d27ee010983a56624516f25c8326948586f32a54",
+    "dropsSha256": "9160914ce2116ce0b5f85e33f191ebf58d9c8583bb9481225afe4b68d302aa0f"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityStrengthAndCritDamageWhenInvisible",
+    "zh": "赋能·影袭",
+    "en": "Arcane Crepuscular",
+    "slot": "战甲",
+    "summary": "满级隐形时获得 30% 技能强度，最终暴击倍率另加 3.0。",
+    "steps": [
+      [
+        "暴击倍率",
+        "例如原本的一阶暴击倍率为 3.75 倍，获得这项增益后为 6.75 倍。"
+      ],
+      [
+        "其他入口",
+        "DE 1999 公告另列对抗任务、科腐者保险箱和 1999 日历赋能选项。活动防病毒赏金的补给箱在原表独立列出，活动开放时才适用。"
+      ],
+      [
+        "获取途径",
+        "霍瓦尼亚的 Scaldra 歼灭与科腐者歼灭各有可选补给箱奖励。敌人掉落另列 Scaldra Screamer、H-09 Efervon Tank 与 H-09 Apex。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+      "https://wiki.warframe.com/w/Arcane_Crepuscular"
+    ],
+    "aliases": [
+      "隐形暴击赋能"
+    ],
+    "links": [],
+    "sha256": "bfa1b671db65933ade28124863536b0efb0f353481715b45995e7556c8c61a11",
+    "dropsSha256": "a32363bbf569f33835483e8f321d6f96ed39d63b33eef675148fc80959908533"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact",
+    "zh": "定理·感染",
+    "en": "Theorem Infection",
+    "slot": "战甲",
+    "summary": "满级站在残差赋能产生的区域内时，90 米内的同伴和召唤友军每秒获得 24% 伤害加成，最多叠加 15 层。离开后加成保留 20 秒。",
+    "steps": [
+      [
+        "与残差配合",
+        "需要进入由残差赋能生成的区域。元素由生成该区域的残差赋能决定。"
+      ],
+      [
+        "获取途径",
+        "魔胎之境 30–40、40–50、50–60 三档隔离库的 C 轮最终阶段有记录。附加隔离库赏金的 C 轮也可获得，按实际阶段结算。"
+      ],
+      [
+        "轮次变化",
+        "隔离库和附加隔离库赏金的奖励表随魔胎之境的完整 Fass／Vome 周期从 A 到 B 到 C 循环，约每 150 分钟换一轮。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://forums.warframe.com/topic/1236257-update-295-deimos-arcana/",
+      "https://wiki.warframe.com/w/Theorem_Infection",
+      "https://wiki.warframe.com/w/Isolation_Vault"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-fc013616af0232ca",
+      "arcane-7f9b19b80c6e0353",
+      "arcane-77162925861fce25",
+      "arcane-90b79be06b8f0509"
+    ],
+    "sha256": "fd280914c2c465eba803232c2270c9e9eb0d1addb76f4a4bdf1083d452e8cdcc",
+    "dropsSha256": "5f214c9f7f79ca72f43c50cbc18e3e228555281d8545af67aecc759463b877eb"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact",
+    "zh": "定理·触染",
+    "en": "Theorem Contagion",
+    "slot": "战甲",
+    "summary": "满级站在残差区域内，每 2 秒生成一个环绕球体。球体打击 15 米内最近的敌人，造成 150 伤害，并使该敌人在 6 秒内承受该元素伤害提高 200%。",
+    "steps": [
+      [
+        "离开区域",
+        "已生成的球体最多保留 30 秒。"
+      ],
+      [
+        "与残差配合",
+        "需要进入由残差赋能生成的区域。元素由生成该区域的残差赋能决定。"
+      ],
+      [
+        "获取途径",
+        "魔胎之境三个等级的隔离库在 A、B、C 轮最终阶段均有记录。附加隔离库赏金的 A、B、C 轮则列为五阶段任务第 4 阶段与最终阶段奖励。"
+      ],
+      [
+        "轮次变化",
+        "隔离库和附加隔离库赏金的奖励表随魔胎之境的完整 Fass／Vome 周期从 A 到 B 到 C 循环，约每 150 分钟换一轮。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://forums.warframe.com/topic/1236257-update-295-deimos-arcana/",
+      "https://wiki.warframe.com/w/Theorem_Contagion",
+      "https://wiki.warframe.com/w/Isolation_Vault"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-fc013616af0232ca",
+      "arcane-7f9b19b80c6e0353",
+      "arcane-77162925861fce25",
+      "arcane-90b79be06b8f0509"
+    ],
+    "sha256": "de74319d358d45e1b11b1aa903e8426bc107e62e506027e947976e8ccb2c59fe",
+    "dropsSha256": "6a885ba896c10449423bbfd20becd4d9748f1442b8d5e1f88c9401148c7cda4f"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/WeaponDamageOnResidualContact",
+    "zh": "定理·缓和",
+    "en": "Theorem Demulcent",
+    "slot": "战甲",
+    "summary": "满级站在残差区域内每秒获得 12% 武器伤害，最多叠加 15 层。离开区域后加成保留 20 秒。",
+    "steps": [
+      [
+        "与残差配合",
+        "需要进入由残差赋能生成的区域。元素由生成该区域的残差赋能决定。"
+      ],
+      [
+        "获取途径",
+        "魔胎之境 30–40、40–50、50–60 三档隔离库的 C 轮最终阶段有记录。附加隔离库赏金的 C 轮也可获得，按实际阶段结算。"
+      ],
+      [
+        "轮次变化",
+        "隔离库和附加隔离库赏金的奖励表随魔胎之境的完整 Fass／Vome 周期从 A 到 B 到 C 循环，约每 150 分钟换一轮。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://forums.warframe.com/topic/1236257-update-295-deimos-arcana/",
+      "https://wiki.warframe.com/w/Theorem_Demulcent",
+      "https://wiki.warframe.com/w/Isolation_Vault"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-fc013616af0232ca",
+      "arcane-7f9b19b80c6e0353",
+      "arcane-77162925861fce25",
+      "arcane-90b79be06b8f0509"
+    ],
+    "sha256": "e92dc738672ac89b2d63115fed9bdb56d4ad06509a1bb1dacb0ef44c6294e17a",
+    "dropsSha256": "390de13d5bdd4dd944f03e8c154b3489e91603984274f87aa3e7ae9c7e7fecb2"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/BurningCystOnKill",
+    "zh": "残差·燃沸",
+    "en": "Residual Boils",
+    "slot": "组合枪",
+    "summary": "满级用组合枪击杀时有 20% 几率生成可存在 12 秒的巢囊。敌人靠近时巢囊爆炸，在 10 米内造成 80 火焰伤害。",
+    "steps": [
+      [
+        "与定理配合",
+        "站在这片区域内可让装备的定理赋能使用火焰元素。"
+      ],
+      [
+        "获取途径",
+        "魔胎之境 30–40、40–50、50–60 三档隔离库的 A 轮最终阶段有记录。附加隔离库赏金的 A 轮也可获得，按实际阶段结算。"
+      ],
+      [
+        "轮次变化",
+        "隔离库和附加隔离库赏金的奖励表随魔胎之境的完整 Fass／Vome 周期从 A 到 B 到 C 循环，约每 150 分钟换一轮。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://forums.warframe.com/topic/1236257-update-295-deimos-arcana/",
+      "https://wiki.warframe.com/w/Residual_Boils",
+      "https://wiki.warframe.com/w/Isolation_Vault"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-78a12968eb50f0c5",
+      "arcane-743c5fe883f20ccc",
+      "arcane-dd778aa2b01529c8"
+    ],
+    "sha256": "e4747bbbac4d675f3132f5f9cf898b818c366e4bd884beb6749d61dc1f0ca08c",
+    "dropsSha256": "e6f9a600f8a7d0a425ca073ecec628e61781305e0b05d29ec764a948288fa265",
+    "ranks": 4
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/IceMistOnKill",
+    "zh": "残差·恶嗅",
+    "en": "Residual Malodor",
+    "slot": "组合枪",
+    "summary": "满级用组合枪击杀时有 20% 几率生成持续 12 秒的寒雾，每秒造成 40 冰冻伤害。",
+    "steps": [
+      [
+        "与定理配合",
+        "站在这片区域内可让装备的定理赋能使用冰冻元素。"
+      ],
+      [
+        "获取途径",
+        "魔胎之境 30–40、40–50、50–60 三档隔离库的 B 轮最终阶段有记录。附加隔离库赏金的 B 轮也可获得，按实际阶段结算。"
+      ],
+      [
+        "轮次变化",
+        "隔离库和附加隔离库赏金的奖励表随魔胎之境的完整 Fass／Vome 周期从 A 到 B 到 C 循环，约每 150 分钟换一轮。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://forums.warframe.com/topic/1236257-update-295-deimos-arcana/",
+      "https://wiki.warframe.com/w/Residual_Malodor",
+      "https://wiki.warframe.com/w/Isolation_Vault"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-78a12968eb50f0c5",
+      "arcane-743c5fe883f20ccc",
+      "arcane-dd778aa2b01529c8"
+    ],
+    "sha256": "3a9f2dac0c023490eac4ddab0b65ad34f54af5abc8cec5d36fc732c11623aebb",
+    "dropsSha256": "cbc94a71cc6bbca2715b26bce745e384d66ad6c70a18c390457ea8dbfe0b3d24",
+    "ranks": 4
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LightningStrikeOnKill",
+    "zh": "残差·电击",
+    "en": "Residual Shock",
+    "slot": "组合枪",
+    "summary": "满级用组合枪击杀时有 20% 几率生成持续 12 秒的电脉冲柱，攻击 10 米内的敌人并造成 200 电击伤害。",
+    "steps": [
+      [
+        "与定理配合",
+        "站在这片区域内可让装备的定理赋能使用电击元素。"
+      ],
+      [
+        "获取途径",
+        "魔胎之境 30–40、40–50、50–60 三档隔离库的 A 轮最终阶段有记录。附加隔离库赏金的 A 轮也可获得，按实际阶段结算。"
+      ],
+      [
+        "轮次变化",
+        "隔离库和附加隔离库赏金的奖励表随魔胎之境的完整 Fass／Vome 周期从 A 到 B 到 C 循环，约每 150 分钟换一轮。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://forums.warframe.com/topic/1236257-update-295-deimos-arcana/",
+      "https://wiki.warframe.com/w/Residual_Shock",
+      "https://wiki.warframe.com/w/Isolation_Vault"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-78a12968eb50f0c5",
+      "arcane-743c5fe883f20ccc",
+      "arcane-dd778aa2b01529c8"
+    ],
+    "sha256": "812c1c718c3316ef8dbcd1341bf5d09f520ee19e2fce7bb49698efec066da1af",
+    "dropsSha256": "dd1c7ea1b4bffe63dd8e84e36826be7c3e3e1f151e6a1a2627b636d6556940b2",
+    "ranks": 4
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ToxicBloodOnKill",
+    "zh": "残差·毒血",
+    "en": "Residual Viremia",
+    "slot": "组合枪",
+    "summary": "满级用组合枪击杀时有 20% 几率生成持续 12 秒的血池，每秒造成 40 毒素伤害。",
+    "steps": [
+      [
+        "与定理配合",
+        "站在这片区域内可让装备的定理赋能使用毒素元素。"
+      ],
+      [
+        "获取途径",
+        "魔胎之境 30–40、40–50、50–60 三档隔离库的 B 轮最终阶段有记录。附加隔离库赏金的 B 轮也可获得，按实际阶段结算。"
+      ],
+      [
+        "轮次变化",
+        "隔离库和附加隔离库赏金的奖励表随魔胎之境的完整 Fass／Vome 周期从 A 到 B 到 C 循环，约每 150 分钟换一轮。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://forums.warframe.com/topic/1236257-update-295-deimos-arcana/",
+      "https://wiki.warframe.com/w/Residual_Viremia",
+      "https://wiki.warframe.com/w/Isolation_Vault"
+    ],
+    "aliases": [],
+    "links": [
+      "arcane-78a12968eb50f0c5",
+      "arcane-743c5fe883f20ccc",
+      "arcane-dd778aa2b01529c8"
+    ],
+    "sha256": "959af00bd7f88115d9f3b1ca08e5df037d7d074f5424af868ac5980817bb3aef",
+    "dropsSha256": "87f7b63e958ab5db8dfe43e05fa6900272dca4a0a700e87d575eb62faf90fec3",
+    "ranks": 4
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyAttackDamageAndShieldOnShieldBreak",
+    "zh": "近战·同化",
+    "en": "Melee Assimilation",
+    "slot": "近战",
+    "summary": "满级护盾被打破时，重击获得 150% 近战伤害加成，重击击杀可回复 30% 最大护盾值。效果持续 20 秒。",
+    "steps": [
+      [
+        "触发条件",
+        "先由护盾被打破启动增益，再由重击完成击杀触发回盾。"
+      ],
+      [
+        "材料兑换",
+        "也可到天王星渡界之塔的秘密商人处，用猩红天赋或翠绿天赋兑换。"
+      ],
+      [
+        "获取途径",
+        "完成《Jade 之影：众星》后，在天王星比邻星域选择火山石天使号或赤毒女巫号前哨战。每场结束从四件赋能中结算一件，DE 原表的 Extra 池两节点均列本件 25%。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/43-0-0",
+      "https://forums.warframe.com/topic/1509594/",
+      "https://wiki.warframe.com/w/Melee_Assimilation"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "30a9f50d212582dfce7c2b929bb9e8b5d94379312f810483971c165f11b91a46",
+    "dropsSha256": "35aea264a80278a8261b1f497f068e484c0136a9b490a233c9becd92a4eb4de9"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryColdOnPuncture",
+    "zh": "次要·低温",
+    "en": "Secondary Cryogenic",
+    "slot": "次要武器",
+    "summary": "满级触发穿刺异常状态时，对 15 米内的目标施加 3 层冰冻异常状态。",
+    "steps": [
+      [
+        "触发条件",
+        "由穿刺异常状态触发。"
+      ],
+      [
+        "材料兑换",
+        "也可到天王星渡界之塔的秘密商人处，用猩红天赋或翠绿天赋兑换。"
+      ],
+      [
+        "获取途径",
+        "完成《Jade 之影：众星》后，在天王星比邻星域选择火山石天使号或赤毒女巫号前哨战。每场结束从四件赋能中结算一件，DE 原表的 Extra 池两节点均列本件 25%。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/43-0-0",
+      "https://forums.warframe.com/topic/1509594/",
+      "https://wiki.warframe.com/w/Secondary_Cryogenic"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "e281ff7780496292114cb3d4b70589a450ded9a402e3720ae7105badfb3b8b6d",
+    "dropsSha256": "7dc229cc13dca073338fc83eabc526046ffbc0c14c0289aafe56be67ca03f24c"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityEfficiencyOnAbilityObjectCreation",
+    "zh": "赋能·雕塑",
+    "en": "Arcane Sculptor",
+    "slot": "战甲",
+    "summary": "满级通过技能创造物体时，使施放技能时的效率为 175%，持续 12 秒。",
+    "steps": [
+      [
+        "材料兑换",
+        "也可到天王星渡界之塔的秘密商人处，用猩红天赋或翠绿天赋兑换。"
+      ],
+      [
+        "获取途径",
+        "完成《Jade 之影：众星》后，在天王星比邻星域选择火山石天使号或赤毒女巫号前哨战。每场结束从四件赋能中结算一件，DE 原表的 Extra 池两节点均列本件 25%。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/43-0-0",
+      "https://forums.warframe.com/topic/1509594/",
+      "https://wiki.warframe.com/w/Arcane_Sculptor"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "6c991b82ac01aa2c0cbcd5fb11725a2edb5b3ee8afaf583504af98d77949c47b",
+    "dropsSha256": "ef640e2d2ee5d256d6073c57920de647ac9153a97824deeceb055c8270037005"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvergeRadialAttackOnAim",
+    "zh": "主要·压缩",
+    "en": "Primary Compression",
+    "slot": "主要武器",
+    "summary": "满级瞄准时，爆炸半径缩为 0.2 倍。爆炸半径每实际缩小 1 米，增加 100% 伤害与 5.5% 弹药效率。",
+    "steps": [
+      [
+        "条件",
+        "加成按爆炸半径实际减少的米数计算。"
+      ],
+      [
+        "材料兑换",
+        "也可到天王星渡界之塔的秘密商人处，用猩红天赋或翠绿天赋兑换。"
+      ],
+      [
+        "获取途径",
+        "完成《Jade 之影：众星》后，在天王星比邻星域选择火山石天使号或赤毒女巫号前哨战。每场结束从四件赋能中结算一件，DE 原表的 Extra 池两节点均列本件 25%。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/43-0-0",
+      "https://forums.warframe.com/topic/1509594/",
+      "https://wiki.warframe.com/w/Primary_Compression"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "604c2e555cbbceda3cf135a9c9de5da4ddc3e1be13bc8376e7d53b3cdc20d23d",
+    "dropsSha256": "b804612a7be4735af3e1c604bbd3fef269d2b443e86ee2a2e43e351bab6d17d7"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/AmpOnVoidSlingAmpAmmoEfficiency",
+    "zh": "永恒·流转",
+    "en": "Eternal Logistics",
+    "slot": "增幅器",
+    "summary": "满级使用虚空弹射后，增幅器获得 75% 弹药效率，持续 8 秒。",
+    "steps": [
+      [
+        "装备对象",
+        "消耗减免作用于增幅器。"
+      ],
+      [
+        "声望兑换",
+        "在扎里曼可向卡瓦莱罗用声望兑换。"
+      ],
+      [
+        "获取途径",
+        "扎里曼的虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将均有记录。敌人掉落触发率与进入奖励池后的行概率分别计算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Eternal_Logistics"
+    ],
+    "aliases": [
+      "增幅器省弹"
+    ],
+    "links": [],
+    "sha256": "edf6a2a945668b639c11e3e5c40b615ac0615cc4011e9f286f69f069fa8443ee",
+    "dropsSha256": "55163f400ee9bf76b65520974da4994357c50eca5f45df81a18c368c726133d7"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnDeathInvulnerability",
+    "zh": "始现·救世",
+    "en": "Emergence Savior",
+    "slot": "指挥官",
+    "summary": "满级受到致命伤害时，获得 5 秒无敌并恢复 60% 生命值。冷却为 90 秒。",
+    "steps": [
+      [
+        "声望兑换",
+        "在扎里曼可向卡瓦莱罗用声望兑换。"
+      ],
+      [
+        "获取途径",
+        "扎里曼的虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将均有记录。敌人掉落触发率与进入奖励池后的行概率分别计算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Emergence_Savior"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "c8b0c753209d7e12b202c1fd61059ac259ab0fc6b2b8bf45d0daba109b41de43",
+    "dropsSha256": "44f36299bba9dee3e50d54a99e11482844ca763815231d8ae7da7e6b4ae71d89"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnEnergyDepletedRegenEnergy",
+    "zh": "始现·新生",
+    "en": "Emergence Renewed",
+    "slot": "指挥官",
+    "summary": "满级指挥官能量降至低位时，能量恢复速率提高 300%，持续 5 秒。冷却为 30 秒。",
+    "steps": [
+      [
+        "触发判定",
+        "游戏说明写的是能量耗尽，英文 Wiki 记录实际约在指挥官剩余 10% 能量时触发。"
+      ],
+      [
+        "声望兑换",
+        "在扎里曼可向卡瓦莱罗用声望兑换。"
+      ],
+      [
+        "获取途径",
+        "扎里曼的虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将均有记录。敌人掉落触发率与进入奖励池后的行概率分别计算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Emergence_Renewed"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "ff3224c49bc9bbcdf6911507540796ab12b4e78531e8ac75eff59be74fd31f1f",
+    "dropsSha256": "3d2972cebf58927056f5ecd93dacc0154c8dbe5c551f9188a651291075ef84c6"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/PrimaryOnAbilityReloadSpeed",
+    "zh": "分形·重置",
+    "en": "Fractalized Reset",
+    "slot": "主要武器",
+    "summary": "满级施放技能后，装填速度提高 240%，持续 5 秒。",
+    "steps": [
+      [
+        "声望兑换",
+        "在扎里曼可向卡瓦莱罗用声望兑换。"
+      ],
+      [
+        "获取途径",
+        "扎里曼的虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将均有记录。敌人掉落触发率与进入奖励池后的行概率分别计算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Fractalized_Reset"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "deb88bba979e7b7e89c2f3efb10776310073687702a67275fb384930de13cb89",
+    "dropsSha256": "dbe822ebbe269aa2b08e7048cda0e29bc53f8bc1346b7743cb1d3ca142a556a4"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnOvershieldCritChance",
+    "zh": "瀑流·溢能",
+    "en": "Cascadia Overcharge",
+    "slot": "次要武器",
+    "summary": "满级过载护盾生效时，次要武器获得 300% 暴击几率加成。",
+    "steps": [
+      [
+        "声望兑换",
+        "在扎里曼可向卡瓦莱罗用声望兑换。"
+      ],
+      [
+        "获取途径",
+        "扎里曼的虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将均有记录。敌人掉落触发率与进入奖励池后的行概率分别计算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Cascadia_Overcharge"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "ae3d4fdb4190816582eef960919b6824349de974210a2aaa2bdd0bdedfa589c6",
+    "dropsSha256": "59bc126656b9c6f597d235e81d1f70c2bf1938d1256a2e1af24b421a9a4159e1"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnRollCritChanceOnHeadshot",
+    "zh": "瀑流·精准",
+    "en": "Cascadia Accuracy",
+    "slot": "次要武器",
+    "summary": "满级翻滚后，命中弱点时获得 300% 暴击几率加成，持续 4 秒。",
+    "steps": [
+      [
+        "声望兑换",
+        "在扎里曼可向卡瓦莱罗用声望兑换。"
+      ],
+      [
+        "获取途径",
+        "扎里曼的虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将均有记录。敌人掉落触发率与进入奖励池后的行概率分别计算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Cascadia_Accuracy"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "cb7ece6ab6890f4cb2d667395c3fa02390534d9cf414c90a52fa5f02bd5938ea",
+    "dropsSha256": "04acaca6a7de33f5d1001b197b14a1cea1c336b1e9f185182da00a8f3ae974fd"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/SecondaryOnStatusProcBonusDamage",
+    "zh": "瀑流·强化",
+    "en": "Cascadia Empowered",
+    "slot": "次要武器",
+    "summary": "满级触发异常状态时，额外造成 750 点与该异常状态类型相同的伤害。",
+    "steps": [
+      [
+        "声望兑换",
+        "在扎里曼可向卡瓦莱罗用声望兑换。"
+      ],
+      [
+        "获取途径",
+        "扎里曼的虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将均有记录。敌人掉落触发率与进入奖励池后的行概率分别计算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Cascadia_Empowered"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "b0900f304b099139594e28325a89dde6002f5baff3b6de903ca0299664e09a93",
+    "dropsSha256": "aa408b34bc889111fd9c4d9f1b10589e6fb62019d83b73397ac03716fee1a24d"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SplitStatusProcsOnStackedStatusHit",
+    "zh": "主要·衰变",
+    "en": "Primary Debilitate",
+    "slot": "主要武器",
+    "summary": "敌人已有 10 层某种复合异常状态时，满级再次施加同种异常会触发构成它的一种基础异常状态。",
+    "steps": [
+      [
+        "触发条件",
+        "满级触发率为 100%。必须再次施加已经叠满的同种复合异常。"
+      ],
+      [
+        "获取途径",
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Primary_Debilitate"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "926762b7504dd0d69973e83eb030b067df320ccbe3fdb56d8ef514d6ac33d5ad",
+    "dropsSha256": "b3c07db8f23826abc3af644b26e1fabc5df7a9dbef1ec4e3579f1ff3c01664db"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/FreezeEnemiesOnRoll",
+    "zh": "近战·疾驰",
+    "en": "Melee Careen",
+    "slot": "近战",
+    "summary": "满级对完全冰冻的敌人造成 2.5 倍近战伤害。翻滚时冰冻 5.5 米内的敌人，此翻滚效果冷却 2 秒。",
+    "steps": [
+      [
+        "适用目标",
+        "伤害倍率针对已经冰冻的敌人。"
+      ],
+      [
+        "获取途径",
+        "沉沦之地钢铁之路第 6 与第 13 狱层的附加赋能在 DE 表共用一组记录。官方说明第 20 狱层也有奖励，结算时给同一种随机赋能的三份。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Melee_Careen"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "16570521551fdd3be86957d56cac0e59ae440eb0a2c8b9f4ecac84440426cb0b",
+    "dropsSha256": "7d95784ea30fe7bd4a5ca1f357a93142a80d6a98cb4cd38ed1a3f9f413cf44af"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityRadiationProcsCreateUniversalOrbsOnKill",
+    "zh": "赋能·辐照",
+    "en": "Arcane Universal Fallout",
+    "slot": "战甲",
+    "summary": "满级用技能给敌人施加的每一层辐射异常，都为该敌人死亡时掉落通用补给球提供 6% 概率。",
+    "steps": [
+      [
+        "触发条件",
+        "概率字段针对技能施加的辐射异常层数，补给球在敌人死亡时判定掉落。"
+      ],
+      [
+        "获取途径",
+        "时光科研的银、金、传奇奖励池均有记录。按本次实际达到的奖励级别查询对应池。"
+      ],
+      [
+        "判定上限",
+        "满级累计最高 60%。辐射异常到期后，已经为该敌人累计的掉落机会仍会保留。"
+      ],
+      [
+        "材料兑换",
+        "也可用 Pix 芯片向卡娅兑换。英文 Wiki 记录每周一份。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+      "https://wiki.warframe.com/w/Arcane_Universal_Fallout"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "a5806bb19a5e5bd609082346b1ff6004172dcc4e5f87703d2f3869e90d5ccaed",
+    "dropsSha256": "f0adbb99bf9a2b7816bca899d9355dfacda66f7359067f14b281a6c68a208be0"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LongGunDamageOnReload",
+    "zh": "赋能·崛起",
+    "en": "Arcane Rise",
+    "slot": "战甲",
+    "summary": "满级装填时有 60% 几率使主要武器伤害提高 150%，持续 24 秒。",
+    "steps": [
+      [
+        "增益对象",
+        "伤害增益作用于主要武器。"
+      ],
+      [
+        "获取途径",
+        "月球 Circulus 的联结生存 B 轮有掉落，DE 原表列为 7.94%。也可用月球凶魂胞质向 Yonta 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+      "https://wiki.warframe.com/w/Arcane_Rise"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "e4148b77de7f9d6442e16afa9c9c8c29bd2476890ac11dc1b60750cac72e3db8",
+    "dropsSha256": "3475a72b1e17212d1c735fa0bfdd2d83e3f601e7a919d56388bd94303c1b055d"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceOnCast",
+    "zh": "赋能·坚定",
+    "en": "Arcane Steadfast",
+    "slot": "战甲",
+    "summary": "满级施放技能时有 20% 几率让接下来三次技能施放不消耗能量。",
+    "steps": [
+      [
+        "触发与次数",
+        "先施放技能触发，再消耗后续三次免耗次数。"
+      ],
+      [
+        "获取途径",
+        "火星 Tyana Pass 镜像防御 C 轮有掉落，DE 原表列为 5.28%。也可用该节点的水晶碎片向 Otak 兑换。"
+      ],
+      [
+        "持续引导技能",
+        "免除的是施放时的初始消耗。持续引导期间仍正常扣除能量。效果不适用于航道星舰技能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+      "https://wiki.warframe.com/w/Otak",
+      "https://wiki.warframe.com/w/Arcane_Steadfast"
+    ],
+    "aliases": [
+      "技能免耗赋能"
+    ],
+    "links": [
+      "mission-mirror-defense"
+    ],
+    "sha256": "f80e464693f9bb2b0739ee90c2f92038a5009fa4566e67f560ac71c8b25f6729",
+    "dropsSha256": "2766f0727a99c8a12086c6247a096f69277e42b41fd1f28d46c54ae5beaa1332"
   }
 ]

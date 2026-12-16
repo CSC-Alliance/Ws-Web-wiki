@@ -86,7 +86,7 @@ v4 以 DE 表为概率依据。2026-12-16 对照 Wiki 模块时，橄榄石与�
 
 通过现有的 resolve 和 get 可读到五个任务说明。例如「异化区 C 轮」定位 mission-alchemy，「仲裁挖掘」定位 mission-arbitrations，「Harrow 系统 叛逃」定位 mission-defection，「墓垒 镜像防御」定位 mission-mirror-defense，「涂沃主厅 C 轮」定位 mission-zariman-cascade。简明答复读取 summary，分步说明和出处读取 reading.steps 与 reading.sources。「虚空覆涌」可返回多个候选。只要查询指定了扎里曼节点，就能定位其单独的词条。
 
-公开的 13 件 Tau 赋能使用稳定的 arcane 条目 ID，game 是 DE 游戏 ID，variant 为适用装备。以 `resolve('赋能·切除')` 或 `resolve('Arcane Excision')` 查 ID，再用 get 取得 summary、reading 和 links。「赋能·剔除」也是同一 ID 的历史译名。霰弹·逆转的条目将生效版本和后续公告分行，读取时保留这一条件。熔城四件赋能的获得说明引自官方公告，无独立 DE 原表概率。
+公开的 13 件 Tau 赋能使用稳定的 arcane 条目 ID，game 是 DE 游戏 ID，variant 为适用装备。以 `resolve('赋能·切除')` 或 `resolve('Arcane Excision')` 查 ID，再用 get 取得 summary、reading 和 links。「赋能·剔除」也是同一 ID 的历史译名。霰弹·逆转的条目将生效版本和后续公告分行，读取时保留这一条件。熔城四件赋能的获得说明引自官方公告，无独立 DE 原表概率。另有 104 件经核对的赋能资料和赋能·充沛的原有词条。组合枪残差至 3 级，其余本批赋能至 5 级。可以检索「技能免耗赋能」定位赋能·坚定，再由残差或定理词条查看另一组可配合的赋能。
 
 常用赋能也用相同方法读取。查询「无情赋能」「死首赋能」或「熟练赋能」会列出主要与次要两种，按 variant 提示用户选择，别自动取第一条。获取说明和池条件在 reading.steps。赋能·电池的普通和钢铁之路记录分别说明池触发率与池内概率，计算前保留两项及难度标签。
 

@@ -195,8 +195,10 @@ def extend(book,db,load,lock,labels):
         for target in note['links']:
             bridge(key,target)
             bridge(target,key)
-    for key, card, aliases, links in arcane_cards(db):
+    arcanes = list(arcane_cards(db))
+    for key, card, aliases, _ in arcanes:
         register(key,card,aliases)
+    for key, _, _, links in arcanes:
         for target in links:
             bridge(key,target)
             bridge(target,key)
