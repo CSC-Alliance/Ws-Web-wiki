@@ -344,6 +344,8 @@ def extend(book,db,load,lock,labels):
         for target in links:
             bridge(key,target)
             bridge(target,key)
+    from ascension import extend as extend_ascension
+    extend_ascension(db,entries,labels,register,bridge)
     catalyzing,dragon_key='5492a5db0ed94200','317bc29f463009a6'
     require(entries[catalyzing]['zh']=='催化护盾' and entries[dragon_key]['zh']=='腐朽龙钥',
             'shield gate equipment identity')

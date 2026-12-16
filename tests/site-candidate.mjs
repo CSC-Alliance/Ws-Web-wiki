@@ -110,6 +110,32 @@ try{
  await page.goBack();
  await page.getByRole('heading',{name:'玛丽·勒鲁',exact:true}).waitFor();
 
+ await page.locator('#q').fill('布鲁图斯');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'扬升',exact:true}).waitFor();
+ const ascension=page.locator('#answer');
+ assert.match(await ascension.innerText(),/3 个姐妹信标/);
+ const completion=ascension.locator('.table-row');
+ assert.equal(await completion.count(),15);
+ const rewardText=(await completion.allInnerTexts()).join('\n');
+ assert.match(rewardText,/Jade 机体蓝图\s*4.63%/);
+ assert.doesNotMatch(rewardText,/次要·筑垒|Jade 主蓝图/);
+ await page.screenshot({path:output+'/ascension-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await ascension.getByRole('link',{name:'次要·筑垒',exact:true}).click();
+ await page.getByRole('heading',{name:'次要·筑垒',exact:true}).waitFor();
+ assert.match(await ascension.innerText(),/普通.*33\.00%.*池内概率\s+20\.00%/);
+ assert.match(await ascension.innerText(),/钢铁之路.*100\.00%.*池内概率\s+20\.00%/);
+ assert.doesNotMatch(await ascension.innerText(),/Mod Drop Chance/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.screenshot({path:output+'/ascension-arcane-mobile.png',fullPage:true});
+ await page.goBack();
+ await page.getByRole('heading',{name:'扬升',exact:true}).waitFor();
+ await ascension.getByRole('link',{name:'不稳定微粒',exact:true}).click();
+ await page.getByRole('heading',{name:'不稳定微粒',exact:true}).waitFor();
+ assert.match(await ascension.innerText(),/兽之腹.*活动货币/);
+ await page.setViewportSize({width:1440,height:900});
+
  await page.locator('#q').fill('护盾门');
  await page.locator('#q').press('Enter');
  await page.getByRole('heading',{name:'护盾保险',exact:true}).waitFor();
@@ -362,7 +388,7 @@ try{
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
    openSessionOfflineRecovery:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
-   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,shieldGating:true,
+   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,shieldGating:true,ascension:true,
    foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile(output+'/browser.json',JSON.stringify(result,null,2));

@@ -16,6 +16,38 @@ class Field(unittest.TestCase):
     def setUpClass(cls):
         cls.q=Query(ROOT)
 
+    def test_ascension_keeps_completion_encounter_and_event_apart(self):
+        q=self.q
+        self.assertEqual(q.resolve('Brutus')['ids'], ['ascension'])
+        self.assertEqual(q.resolve('天王星 布鲁图斯')['ids'], ['ascension'])
+        guide=q.get('ascension')
+        pool=guide['reading']['drops']
+        self.assertEqual(len(pool),15)
+        self.assertEqual(len({r['reward'] for r in pool}),15)
+        self.assertNotIn('Jade Blueprint', {r['reward'] for r in pool})
+        self.assertEqual(sum(r['percent']=='4.63' for r in pool),6)
+        self.assertTrue(all(r['section']=='Missions' and r['gate'] is None for r in pool))
+        mote,operation='3a8ef5bbb6c1ef7e','922ac616777fac10'
+        self.assertEqual(q.resolve('Arcane Fortifier')['ids'], ['arcane-c87086651abe7182'])
+        self.assertEqual(q.resolve('Vestigial Mote')['ids'], [mote])
+        self.assertEqual(q.resolve('Volatile Mote')['ids'], [operation])
+        self.assertIn('钢铁之路任务结算量为 16–18 个', dict(q.get(mote)['reading']['steps'])['任务完成'])
+        self.assertIn('活动开放时', q.get(operation)['summary'])
+        self.assertIn('兽之腹', q.get(operation)['summary'])
+        arcane_ids=[key for key in guide['links'] if key.startswith('arcane-')]
+        self.assertEqual(len(arcane_ids),5)
+        for key in arcane_ids:
+            card=q.get(key)
+            rows=card['reading']['drops']
+            self.assertEqual({(r['gate'],r['percent']) for r in rows},
+                             {('Mod Drop Chance: 33.00%','20.00'),('Mod Drop Chance: 100.00%','20.00')})
+            self.assertTrue(all(r['reward']==card['en'] and r['section']=='Mod Drops by Source' for r in rows))
+            self.assertIn('ascension',card['links'])
+        for name in ('和谐','歌颂','晚祷'):
+            card=q.get(q.resolve(name)['ids'][0])
+            row,=card['reading']['drops']
+            self.assertEqual((row['section'],row['gate'],row['percent']), ('Missions',None,'4.63'))
+
     def test_shield_gate_distinguishes_partial_refill_and_key(self):
         q=self.q
         self.assertEqual(q.resolve('护盾门')['ids'], ['shield-gating'])

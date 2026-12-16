@@ -72,8 +72,12 @@ function pools(map,selected){
   table(rows.map(([zh,,rate])=>[zh,rate]))+'</details>').join('');
 }
 function drops(rows){
- return table(rows.map(r=>[[r.display??r.origin,r.stage,r.quantity>1?'×'+r.quantity:'',
-  r.gate?'进入奖励池条件 '+r.gate:'',r.gate?'池内概率':''].filter(Boolean).join(' · '),r.percent]));
+ return table(rows.map(r=>{
+  const chance=r.gate?.match(/^(?:Mod|Resource) Drop Chance: ([0-9]+(?:\.[0-9]+)?%)$/)?.[1];
+  const gate=r.gate?(chance?'进入奖励池 '+chance:'进入奖励池条件 '+r.gate):'';
+  return [[r.display??r.origin,r.stage,r.quantity>1?'×'+r.quantity:'',gate,
+   r.gate?'池内概率':''].filter(Boolean).join(' · '),r.percent];
+ }));
 }
 function sourceBlock(entry,sourceIndex){
  const ids=new Set([...(entry.sources??[]),...(entry.details?.sources??[]),...(entry.reading?.sources??[]),
