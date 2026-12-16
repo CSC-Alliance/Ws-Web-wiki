@@ -40,6 +40,9 @@ def supplement(bundle,lex):
     public=json.loads(raw)
     topics={k:c['details'] for k,c in public['entries'].items() if 'details' in c and not c.get('guide')}
     decorate(bundle,topics)
+    for k,c in public['entries'].items():
+        if 'skill' in c or 'reading' in c:
+            bundle['entries'][k]=dict(c,alias=[])
     if set(bundle['entries'])!=set(public['entries']):
         raise ValueError('mixed versions')
     for k,e in bundle['entries'].items():
@@ -47,6 +50,9 @@ def supplement(bundle,lex):
         if (e['en'],e['zh'],e['summary'])!=(c['en'],c['zh'],c['summary']):
             raise ValueError('summary mismatch '+k)
         e['links']=c.get('links',[])
+        for attr in ('tip','skillSlots'):
+            if attr in c:
+                e[attr]=c[attr]
         if k in topics:
             t=topics[k]
             if 'origin' in t:

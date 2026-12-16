@@ -1,0 +1,130 @@
+"""Local only. Exact sentence families, risk checks and live concordance of reviewed sources."""
+import csv
+import hashlib
+from pathlib import Path
+import json
+import re
+from collections import Counter
+from contextlib import closing
+from desk import connect,NUM,INBOX
+from wiki import LOCAL
+
+LABS={'Tenno':'Tenno','Bio':'生物','Energy':'能源','Chem':'化学'}
+CHECKS=[
+    ('否定',r"\b(?:not|never|no|without|cannot|neither|unless)\b|n't\b",'不|无|非|未|没|禁|免|无法|除非|无需|切勿|否则|以外'),
+    ('上限',r'\b(?:up to|at most|no more than)\b','最高|至多|最多|上限|不超过|高达|最大|可达|为止'),
+    ('下限',r'\b(?:at least|or more|no less than)\b','至少|起|最低|以上|及更高|不低于|不少于'),
+    ('例外',r'\b(?:except|excluding|other than|with the exception of)\b','除|例外|以外|不包括|不适用'),
+    ('历史条件',r'\b(?:formerly|previously|originally|prior to|used to be)\b','原|曾|早期|之前|过去|最初|以前|此前|一度|先前|旧'),
+    ('时长',r'\b(?:seconds?|minutes?|hours?)\b','秒|分钟|小时|时长|分内')]
+GUARDS=[(k,re.compile(a,re.I),re.compile(b)) for k,a,b in CHECKS]
+
+
+def risk(en,zh):
+    flags=[name for name,pattern,expected in GUARDS if pattern.search(en) and not expected.search(zh)]
+    if sorted(NUM.findall(en))!=sorted(NUM.findall(zh)):
+        flags.append('数字或单位')
+    return flags
+
+
+def closed(en,terms):
+    """Require all variable names to appear in this segment's resolved bilingual terms."""
+    names=dict(terms)
+    if any(names[k]!=v or not v or k not in en for k,v in terms):
+        return None
+    m=re.fullmatch(r"The (.+?)'s blueprint can be purchased from the Market\.",en)
+    if m and m[1] in names:
+        return '商城蓝图',f'可在游戏内商城购买「{names[m[1]]}」的蓝图。'
+    m=re.fullmatch(r"The (.+?)'s blueprint can be researched from the (Tenno|Bio|Energy|Chem) Lab in the dojo\.",en)
+    if m and m[1] in names:
+        return '道场研究',f'可在氏族道场的{LABS[m[2]]}实验室研究「{names[m[1]]}」的蓝图。'
+    m=re.fullmatch(r"The (.+?) Mk (III|II|I) is researched in the Clan Dojo's Dry Dock\.",en)
+    if m and m[1] in names:
+        return '干船坞研究',f'可在氏族道场的干船坞研究「{names[m[1]]} Mk {m[2]}」。'
+    m=re.fullmatch(r"Upon completion of The Duviri Paradox and Angels of the Zariman, and unlocking The Steel Path, players can earn (.+?) Incarnon Genesis from The Circuit's Steel Path to place on their \1 with the help of Cavalero in the Chrysalith\.",en)
+    if m and all(k in names for k in [m[1],m[1]+' Incarnon Genesis','The Duviri Paradox','Angels of the Zariman','The Circuit']):
+        return '灵化之源',f"完成《{names['The Duviri Paradox']}》与《{names['Angels of the Zariman']}》并解锁钢铁之路后，可在钢铁之路的{names['The Circuit']}中获得「{names[m[1]+' Incarnon Genesis']}」，再到扎里曼的羽化之穹找卡瓦莱罗，为「{names[m[1]]}」安装。"
+    m=re.fullmatch(r"Players must have a Mastery Rank of at least (\d+) to acquire the (.+?), either through trading or through the Syndicates themselves\.",en)
+    if m and m[2] in names:
+        return '段位条件',f'无论通过交易还是直接从集团获取「{names[m[2]]}」，玩家都必须至少达到段位 {m[1]}。'
+    m=re.fullmatch(r"The trading recipient must also have a Mastery Rank of at least (\d+)\.",en)
+    if m:
+        return '接收条件',f'交易中接收物品的一方也必须至少达到段位 {m[1]}。'
+
+
+def candidate(row):
+    pair=closed(row['en'],json.loads(row['terms']))
+    if pair and row['flags']!='markup' and not risk(row['en'],pair[1]):
+        return pair
+
+
+def phrases(s):
+    words=re.findall(r"[a-z]+(?:'[a-z]+)?",s.lower())
+    return set(zip(words,words[1:],words[2:]))-{('one','of','the'),('as','well','as')}
+
+
+def suggest(db,row):
+    """Re-evaluate decisions on each request, so reverted or stale edits cannot be reused."""
+    needles=phrases(row['en'])
+    hits=[]
+    for r in db.execute("""select i.stamp,i.title,i.en,h.edit,h.reason,h.seq from history h
+            join queue.item i on h.stamp=i.stamp where h.status='approved' and h.stamp!=?
+            and h.seq=(select max(seq) from history where stamp=h.stamp)""",(row['stamp'],)):
+        same=needles & phrases(r['en'])
+        if same:
+            hits.append((len(same),dict(r)))
+    hits.sort(key=lambda p:(-p[0],p[1]['stamp']))
+    examples=[]
+    for score,x in hits[:3]:
+        c=db.execute('select id,rev,part,line from context join item using(key) where stamp=? order by id,part,line limit 1',(x['stamp'],)).fetchone()
+        examples.append(dict(x,source=dict(c),shared=score))
+    return dict(examples=examples,checks=risk(row['en'],row['alt'] or row['zh']),candidate=candidate(row))
+
+
+INDEX=LOCAL/'desk-review'/'checks.json'
+
+
+def inputs():
+    return [hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),INBOX.stat().st_mtime_ns,INBOX.stat().st_size]
+
+
+def selection(name):
+    if name not in ('alerts','patterns') or not INDEX.is_file():
+        raise ValueError('audit')
+    record=json.loads(INDEX.read_bytes())
+    if record['inputs']!=inputs():
+        raise ValueError('audit')
+    return json.dumps(record[name])
+
+
+def audit():
+    out=LOCAL/'desk-review'
+    out.mkdir(exist_ok=True,parents=True)
+    totals=Counter()
+    index=dict(inputs=inputs(),alerts=[],patterns=[])
+    with closing(connect()) as db,(out/'language.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        report=csv.writer(f)
+        report.writerow(['stamp','topic','status','priority','scope','existing','risks','proposal','method'])
+        for r in db.execute('select * from jobs order by priority,title,key'):
+            flags=risk(r['en'],r['alt'] or r['zh'])
+            pattern=candidate(r)
+            scope='priority' if r['topic'] in ('core','guide','tau') else 'other'
+            totals[scope]+=1
+            if flags:
+                index['alerts'].append(r['stamp'])
+                totals[scope+'-alerts']+=1
+            if pattern:
+                index['patterns'].append(r['stamp'])
+                totals[pattern[0]]+=1
+            report.writerow([r['stamp'],r['topic'],r['status'],r['priority'],r['places'],r['method'],
+                             '、'.join(flags),pattern[1] if pattern else '',pattern[0] if pattern else ''])
+    if index['inputs']!=inputs():
+        raise ValueError('changed while scanning')
+    temp=INDEX.with_suffix('.next')
+    temp.write_text(json.dumps(index),'utf8')
+    temp.replace(INDEX)
+    print(totals)
+
+
+if __name__=='__main__':
+    audit()

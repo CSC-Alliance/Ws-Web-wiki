@@ -61,6 +61,20 @@ class Query:
         return dict(id=key,en=r[0],zh=r[3],revision=r[1],target=r[2],anchor=r[4],type='维基索引',
             path='#wiki/'+quote(r[0],safe="~()*!.'-_"))
 
+    def skill(self,frame_id,slot):
+        if not isinstance(frame_id,str) or type(slot) is not int or not 1<=slot<=4:
+            raise ValueError('skill')
+        key=(self.get(frame_id) or {}).get('skillSlots',{}).get(str(slot))
+        return self.get(key) if key else None
+
+    def recall(self,key,pool):
+        entry=self.get('perita-rebellion')
+        path=next((p for p in entry['reading']['paths'] if p['key']==key),None) if entry else None
+        if not path or pool not in ('A','B','C'):
+            raise ValueError('recall')
+        return dict(origin=path['origin'],pool=pool,rows=path['pools'][pool],sources=entry['reading']['sources'],
+                    path=entry['path']+'?recall='+key+'&pool='+pool)
+
     def lookup(self,queries,kind=None):
         """Bounded exact lookup. Preserve repeated questions, ambiguity and conflicts."""
         if not isinstance(queries,list) or not 1<=len(queries)<=100 or not all(

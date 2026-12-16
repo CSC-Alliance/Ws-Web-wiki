@@ -64,3 +64,8 @@ nav{gap:0;justify-content:space-between}nav button{font-size:14px}
 h2{font-size:22px}.copy .en{font-size:18px}article{scroll-margin-top:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.parallel section{padding:14px 0;border-top:1px solid currentColor;overflow-wrap:anywhere}
+.parallel section p{margin:5px 0;line-height:1.65}
+.parallel section small{line-height:1.65;opacity:.8}
+.review-risk{padding:10px 14px;border-left:2px solid currentColor;background:#b6843914;line-height:1.65}

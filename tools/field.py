@@ -1,0 +1,145 @@
+"""Player-facing quick answers, scoped to stable export IDs and separate mission entries."""
+from collections import defaultdict
+from atlas import digest,paired
+from editor import normalize
+from wiki import require
+
+ZH41='https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0'
+MECHANICS='https://wiki.warframe.com/w/The_Perita_Rebellion#Rewards'
+DE='https://www.warframe.com/droptables'
+CAPACITY='https://www.warframe.com/en/news/rukovodstvo-po-modam'
+BASE='https://wiki.warframe.com/w/Module:'
+RECALL=[
+    ('Hunhullus','英魂统使','Lyroic Bridge','抒情桥'),
+    ('Dactolyst','指节使','Ren Hypercore','人格超核'),
+    ('Vanguard','先锋','Ascaris Prime','蛔虫 Prime')]
+NOTES={
+    'forma':('极化卡槽','在军械库的升级界面选择极化，先对照常用 Mod 的极性。普通 Forma 改变槽位极性，匹配时可减少容量消耗。',CAPACITY,['极化','Forma 怎么用','怎么改极性']),
+    '0131dd654f158b41':('用于武器','奥罗金催化剂使武器的 Mod 容量翻倍。需要改变某个槽位的极性时，另查 Forma。',CAPACITY,['武器扩容','武器怎么扩容','蓝土豆']),
+    '2841cfd806cc3f88':('用于战甲和同伴等装备','奥罗金反应堆使战甲、同伴、曲翼、殁世机甲、K 式悬浮板等装备的 Mod 容量翻倍。',CAPACITY,['战甲扩容','战甲怎么扩容','金土豆']),
+    '9a7f26f348a1e7ec':('不带遗物也能收集','进入虚空裂缝并拾取 10 个反应物，即使没有装备遗物也能获得虚空光体。未装备遗物时不能选择遗物奖励。','https://wiki.warframe.com/w/Void_Traces#Acquisition',['怎么刷虚空光体','不带遗物','无遗物刷光体'])}
+
+
+def extend(book,db,load,lock,labels):
+    entries=book['entries']
+    index=book['index']
+    def register(k,c,aliases):
+        require(k not in entries,k)
+        entries[k]=dict(c,id=k,path='#entry/'+k)
+        for n in [k,c['zh'],c['en'],*aliases]:
+            norm=normalize(n)
+            if norm and k not in index.setdefault(norm,[]):
+                index[norm].append(k)
+    def bridge(k,target):
+        require(target in entries,target)
+        if target not in entries[k].setdefault('links',[]):
+            entries[k]['links'].append(target)
+    for k,(title,note,url,aliases) in NOTES.items():
+        entries[k]['tip']=dict(title=title,text=note,url=url)
+        for n in aliases:
+            if k not in index.setdefault(normalize(n),[]):
+                index[normalize(n)].append(k)
+    for k in ('0131dd654f158b41','2841cfd806cc3f88'):
+        bridge(k,'forma')
+        bridge('forma',k)
+    for k in ('guide-1014636','guide-1014641'):
+        bridge('9a7f26f348a1e7ec',k)
+
+    skills=defaultdict(list)
+    mods={r['game']:k for k,r in entries.items() if r.get('source')=='ExportUpgrades'}
+    effects=defaultdict(list)
+    for gid,x,y in paired('ExportUpgrades'):
+        if gid in mods and x.get('levelStats'):
+            line=x['levelStats'][0].get('stats') or ['']
+            effects[x['name'],x.get('compatName'),line[0].split(':')[0].casefold()].append(mods[gid])
+    frames={r['game']:k for k,r in entries.items() if r.get('type')=='战甲' and r.get('attributes',{}).get('abilityIds')}
+    for id,en,zh in paired('ExportWarframes'):
+        if id not in frames or en.get('codexSecret') or zh.get('codexSecret'):
+            continue
+        owner=frames[id]
+        for i,(x,y) in enumerate(zip(en['abilities'],zh['abilities'],strict=True),1):
+            gid=x['abilityUniqueName']
+            require(gid==y['abilityUniqueName']==entries[owner]['attributes']['abilityIds'][i-1],'slot '+gid)
+            skills[gid].append((owner,i,x['abilityName'],y['abilityName']))
+    source=defaultdict(list)
+    for name,r in load('Ability-data')['Ability'].items():
+        source[r.get('InternalName')].append((name,r))
+    mod_source=load('Mods-data')['Mods']
+    issues=[]
+    for gid,rows in sorted(skills.items()):
+        owners=[i[0] for i in rows]
+        slot,en,zh=rows[0][1:]
+        require(all(t[1:]==(slot,en,zh) for t in rows),gid)
+        uid='skill-'+digest(gid.encode())[:16]
+        names=[entries[o]['zh'] for o in owners]
+        aliases=[gid,en.replace('’',"'")]
+        for o in owners:
+            for name in (entries[o]['en'],entries[o]['zh']):
+                aliases.extend([name+str(slot)+'技能',name+'技能'+str(slot),name+zh,name+en])
+        extra=[]
+        by_effect=[]
+        verified=False
+        if len(source[gid])==1:
+            ref,r=source[gid][0]
+            if (r.get('Powersuit') in [entries[o]['en'] for o in owners] and r.get('Key')==slot
+                and ref.replace('’',"'")==en.replace('’',"'")):
+                verified=True
+                for m in r.get('Augments',[]):
+                    mr=mod_source.get(m,{})
+                    target=mods.get(mr.get('InternalName'))
+                    # If the module has a stale ID or lacks a flag, require independent DE
+                    # evidence from the exact English effect prefix, mod name and frame.
+                    prefix=(en+' Augment').casefold()
+                    matches=effects.get((m,r['Powersuit'],prefix),[])
+                    if (not target or mr.get('IsAbilityAugment') is None) and len(matches)==1 and (
+                            mr.get('Description','').split(':')[0].casefold()==prefix
+                            and mr.get('Type')==r['Powersuit'] and mr.get('Name')==m
+                            and (not target or target==matches[0])):
+                        extra.append(matches[0])
+                        by_effect.append(matches[0])
+                    elif (target and mr.get('IsAbilityAugment') is True and
+                        mr.get('Type')==r['Powersuit'] and entries[target]['en']==mr.get('Name')==m):
+                        if target not in extra:
+                            extra.append(target)
+                    else:
+                        issues.append([gid,'augment',m])
+        if not verified:
+            issues.append([gid,'identity'])
+        skill=dict(slot=slot,owners=owners,augments=extra,matched=verified,byEffect=by_effect)
+        summary='、'.join(names)+' 的第 '+str(slot)+' 个技能。'
+        if extra:
+            summary+='已关联强化 Mod：'+'、'.join(entries[k]['zh'] for k in extra)+'。'
+        register(uid,dict(zh=zh,en=en,game=gid,source='Ability',type='技能',summary=summary,
+            skill=skill,links=owners+extra),aliases)
+        for m in extra:
+            bridge(m,uid)
+        for owner in owners:
+            entries[owner].setdefault('skillSlots',{})[str(slot)]=uid
+    book['skillSource']={k:lock['selected'][k] for k in ('Ability-data','Mods-data')}
+    register('tauron-strike',dict(en='Tauron Strike',zh='Tauron 打击',type='机制',
+        summary='在佩里塔叛乱里可试用所选学派的 Tauron 打击。想带到其他任务中，需要取得该学派的工匠使文物。',
+        links=['perita-rebellion'],reading=dict(sources=[ZH41],steps=[
+        ['永久解锁','完成《旧日和平》后，以漂泊者进入解剖圣所的大教堂，向玛丽购买对应学派的工匠使文物。'],
+        ['击杀与专精晶体','不装晶体也能通过击杀充能，共享经验范围内的队友击杀也算。各等级晶体提供相同的 10% 充能速率加成。'],
+        ['拾取专精球','每个专精球立即补充 20% 充能，并在 45 秒内加快击杀充能。达到每日专精上限后，蓝色专精球仍可充能。'],
+        ['头目战例外','佩里塔叛乱的最终决战可自动充能一次。若入场时已满，施放后不会再获得这次自动充能。']])),
+        ['工匠使文物','Tektolyst Artifact','Tauron 充能','Tauron 打击怎么充能','专精球','Tauron 打击怎么解锁'])
+    paths=[]
+    for boss,cn,material,name in RECALL:
+        origin='Dark Refractory, Deimos/Recall: '+boss+' (The Perita Rebellion)'
+        pools=defaultdict(list)
+        for stage,reward,pct,block,pos in db.execute("""select stage,reward,percent,block,pos from rewards
+                where origin=? and section='Missions' order by block,pos""",(origin,)):
+            pools[stage.removeprefix('Rotation ')].append([labels.get(reward,[reward])[0],reward,pct,block,pos])
+        require(set(pools)==set('ABC') and len(pools['B'])==1 and pools['B'][0][1:3]==[material,'100.00'],origin)
+        pools['B'][0][0]=name
+        paths.append(dict(key=boss,zh=cn,origin=origin,pools=pools))
+    register('perita-rebellion',dict(en='The Perita Rebellion',zh='佩里塔叛乱',type='任务',
+        summary='从深溯池选择回忆。每完成 1 次遭遇战结算 B 池，每满 3 次额外结算 A 池，完成任务结算 C 池。',
+        links=['tauron-strike','perita'],reading=dict(sources=[ZH41,DE,MECHANICS],paths=paths,steps=[
+        ['进入任务','在导航中打开深溯池。完成《旧日和平》或使用任务预览后可进入。预览不解锁系列任务专属商人。'],
+        ['12 分钟战场','选择回忆决定 B 池材料。计时结束后进入最终决战，完成任务才获得 C 池奖励。'],
+        ['奖励示例','若完成 6 次遭遇战并通关，共结算 6 次 B 池、2 次 A 池、1 次 C 池。这里只计算任务奖励池。']])),
+        ['佩里塔叛乱 C 轮','佩里塔叛乱怎么打','深溯池 佩里塔','佩里塔叛乱奖励','The Perita Rebellion C','佩里塔叛乱 B 轮','佩里塔叛乱 A 轮'])
+    bridge('perita','perita-rebellion')
+    return issues

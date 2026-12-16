@@ -42,9 +42,9 @@ def classify(old,new):
             for k in sorted(set(old)|set(new)) if old.get(k)!=new.get(k)}
 
 
-def tree(rev):
+def tree(rev,fetch=None):
     require(re.fullmatch('[0-9a-f]{40}',rev),'revision')
-    t=json.loads(read(URL+'/git/trees/'+rev+'?recursive=1'))
+    t=json.loads((fetch or read)(URL+'/git/trees/'+rev+'?recursive=1'))
     require(not t['truncated'] and t['sha']==rev,'tree')
     return {i['path'][12:-5]:i['sha'] for i in t['tree'] if i['path'].startswith('json/Module-')
             and i['path'].endswith('.json') and not i['path'].endswith('.meta.json')}

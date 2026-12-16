@@ -143,7 +143,11 @@ def listing(db,params):
         if params.get(field):
             sql+=' and '+field+'=?'
             args.append(params[field])
-    if params.get('flag'):
+    if params.get('flag') in ('alerts','patterns'):
+        from concordance import selection
+        sql+=' and stamp in (select value from json_each(?))'
+        args.append(selection(params['flag']))
+    elif params.get('flag'):
         sql+=' and instr(flags,?)'
         args.append(params['flag'])
     if q:=params.get('q','').strip()[:120]:

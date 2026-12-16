@@ -1,0 +1,83 @@
+from pathlib import Path
+import sqlite3
+import sys
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'examples')]
+from concordance import closed,risk,suggest
+from desk import SCHEMA
+from unified import Query
+from watch import localized_digest
+
+
+class Field(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.q=Query(ROOT)
+
+    def test_slots(self):
+        q=self.q
+        frames=[v for v in q.book['entries'].values() if 'skillSlots' in v]
+        self.assertEqual(len(frames),119)
+        found={}
+        for f in frames:
+            for i,name in enumerate(f['attributes']['abilityIds'],1):
+                item=q.skill(f['id'],i)
+                self.assertEqual((item['game'],item['skill']['slot']),(name,i))
+                self.assertIn(f['id'],item['skill']['owners'])
+                found[name]=item
+        self.assertEqual(len(found),268)
+        self.assertEqual(sum(len(v['skill']['augments']) for v in found.values()),204)
+        self.assertEqual(sum(len(v['skill']['byEffect']) for v in found.values()),9)
+        for item in found.values():
+            if not item['skill']['matched']:
+                self.assertFalse(item['skill']['augments'])
+            for k in item['skill']['augments']:
+                self.assertIn(item['id'],q.get(k)['links'])
+        self.assertEqual(q.skill('loki',1)['en'],'Decoy')
+        self.assertIsNone(q.skill('forma',1))
+        self.assertRaises(ValueError,q.skill,'loki',True)
+        self.assertEqual(q.resolve('Brysko 1 技能')['ids'],[q.skill('brysko',1)['id']])
+
+    def test_pool(self):
+        for boss,reward in zip(['Hunhullus','Dactolyst','Vanguard'],['Lyroic Bridge','Ren Hypercore','Ascaris Prime']):
+            for stage,count in zip('ABC',[30,1,5]):
+                result=self.q.recall(boss,stage)
+                self.assertIn('Recall: '+boss+' (',result['origin'])
+                self.assertEqual(len(result['rows']),count)
+                self.assertTrue(result['path'].endswith('recall='+boss+'&pool='+stage))
+                if stage=='B':
+                    self.assertEqual(result['rows'][0][1:3],[reward,'100.00'])
+        self.assertRaises(ValueError,self.q.recall,'Unknown','A')
+        self.assertRaises(ValueError,self.q.recall,'Vanguard','Extra')
+
+    def test_closed(self):
+        s="The Gunsen's blueprint can be researched from the Tenno Lab in the dojo."
+        self.assertIn('军扇',closed(s,[['Gunsen','军扇']])[1])
+        self.assertIsNone(closed(s,[]))
+        self.assertIsNone(closed(s+' Except during events.',[['Gunsen','军扇']]))
+        self.assertIsNone(closed(s,[['Gunsen','军扇'],['Gunsen','冲突']]))
+        self.assertEqual(risk('Not available for at least 10 minutes.','等待 10 分钟。'),['否定','下限'])
+        self.assertIn('数字或单位',risk('Up to 50%.','最多 5%。'))
+
+    def test_reverted(self):
+        db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.row_factory=sqlite3.Row
+        db.executescript(SCHEMA+"""
+          attach ':memory:' as queue;
+          create table queue.item(stamp,title,en,key);
+          create table queue.context(key,id,rev,part,line);
+          insert into queue.item values('a','Sample','At least three items.',1);
+          insert into queue.context values(1,2,17,0,3);
+          insert into history(stamp,status,edit) values('a','approved','至少三件。');
+        """)
+        row=dict(stamp='b',en='At least three mods.',terms='[]',alt='',zh='三张。')
+        self.assertEqual(suggest(db,row)['examples'][0]['source']['rev'],17)
+        db.execute("insert into history(stamp,status) values('a','open')")
+        self.assertEqual(suggest(db,row)['examples'],[])
+
+    def test_english_fallback(self):
+        with self.assertRaises(ValueError):
+            localized_digest('<div class="content">'+'A'*40000+'detail-navigation')

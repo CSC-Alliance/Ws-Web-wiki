@@ -66,3 +66,14 @@ main:has(.picks) .choosing #list .listrow:has(.brief) .rank{display:inline}
 main:has(.picks) .choosing #list .listrow small.brief{display:block;color:var(--prose);margin-top:6px;white-space:normal;font-size:14px}
 main:has(.choosing .brief) #answer:has(.picks){display:none}
 }
+
+.skill-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.skill-menu span{min-width:0;overflow-wrap:anywhere}
+.recall .pool-tabs button{flex-direction:column;gap:3px;padding:10px 4px;min-height:66px}
+.recall .pool-tabs small{display:block}
+.recall .pool-tabs [aria-pressed=true] small,.skill-menu i{color:var(--accent)}
+@media(max-width:440px){.skill-menu{grid-template-columns:1fr}.recall .pool-tabs button{padding:9px 1px}.recall .pool-tabs small{font-size:11px}}
+.recall .prize:only-child{grid-column:1/-1}
+.recall .pool-tabs button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
+.recall .pool-tabs small{font-size:13px}
+@media(max-width:430px){.recall .pool-tabs small{font-size:11px}}

@@ -62,5 +62,17 @@ export async function createQuery(root, read=async path=>{
     });
     return {version:m.version,results};
   }
-  return {resolve,get,lookup,manifest:m,sources:book.sources};
+  function skill(frameId,slot){
+    if(typeof frameId!=='string'||!Number.isInteger(slot)||slot<1||slot>4)throw Error('skill');
+    const id=get(frameId)?.skillSlots?.[slot];
+    return id?get(id):null;
+  }
+  function recall(key,pool){
+    const entry=get('perita-rebellion');
+    const path=entry?.reading.paths.find(x=>x.key===key);
+    if(!path||!['A','B','C'].includes(pool))throw Error('recall');
+    return {origin:path.origin,pool,rows:path.pools[pool],sources:entry.reading.sources,
+      path:entry.path+'?recall='+key+'&pool='+pool};
+  }
+  return {resolve,get,lookup,skill,recall,skillSource:book.skillSource,manifest:m,sources:book.sources};
 }

@@ -49,3 +49,7 @@ python tools/translate.py --device cpu --limit 128
 ## 验收
 
 完整输入设 FULL、ARCHIVE、PASSAGES、MODULES 均为 1 后执行 `python -m unittest discover -s tests`。运行 tests 下的 reader、atlas、reference、unified 四组 Node 读取检查。安装 Playwright 后启动回环站点，运行 `node tests/preview.mjs` 及 `node tests/tau-preview.mjs`，需要时使用 WIKI_CHROMIUM 指定 Chromium。截图写入 .local，不在工作流推送。
+
+## 简中来源与模块读取
+
+[简中公告基线](../data/zh-patches.json)单独记录 DE 41.0.0 正文指纹。watch 先核对文章结构和中文正文规模，英文回退或明显残缺记为不可用。更改进入复核队列，需对照深溯池、佩里塔叛乱与 Tauron 打击术语后再更新基线。技能或 Mod 模块有变化时检查 skillReview、重新生成本机 skill-gaps.json 并复查技能关联。若匿名 GitHub API 不可用，在已经配置 gh 的维护机上可运行 `python tools/watch.py --github-cli`。此选项只对固定模块库的 dev 提交与 Git 树发出读取请求，未启用写入或排程。

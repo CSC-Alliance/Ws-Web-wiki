@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const flags={number:'数值',term:'术语',condition:'条件',unit:'单位',language:'语言',length:'截断',markup:'疑似标记',plain:'常规'};
+const flags={alerts:'语义风险提示',patterns:'同类句式',number:'数值',term:'术语',condition:'条件',unit:'单位',language:'语言',length:'截断',markup:'疑似标记',plain:'常规'};
 const states={open:'未处理',skip:'已排除',approved:'已校订',hold:'需复核'};
 let page,topic='tau',offset=0,epoch=0,current,dirty=false,timer,busy=false;
 const picked=new Set();
@@ -16,7 +16,10 @@ function buttons(){
 }
 async function read(args){
  const res=await fetch('/queue?'+new URLSearchParams(args));
- if(!res.ok)throw Error('读取失败，请重新加载');
+ if(!res.ok){
+   if((await res.json()).error==='audit')throw Error('请先运行 python tools/concordance.py 更新检查索引');
+   throw Error('读取失败，请重新加载')
+ }
  return res.json()
 }
 async function load(keep){
@@ -57,6 +60,10 @@ async function show(i,focus){
    copy('英文原句',r.en,true)+copy('离线初译',r.zh)+
    (r.method?copy(r.method==='de'?'DE 简中原句匹配':r.method==='rule'?'固定句式 · 候选':'术语保护重译 · 候选',r.alt):'')+
    '<p class="muted">'+[...new Set(JSON.parse(r.terms).map(pair=>pair.join(' · ')))].map(esc).join('　')+'</p>'+
+   (r.memory.checks.length?'<p class="review-risk">核对初稿　'+esc(r.memory.checks.join(' · '))+'</p>':'')+
+   (r.memory.candidate?copy('同类句式 · '+esc(r.memory.candidate[0])+' · 仅供比对',r.memory.candidate[1])+(!r.edit?'<button id="usePattern" type="button">带入编辑框</button>':''):'')+
+   (r.memory.examples.length?'<details class="parallel"><summary>相似校订例句　'+r.memory.examples.length+'</summary>'+
+   r.memory.examples.map(e=>'<section><small>'+esc(e.title)+' · 修订 '+e.source.rev+' · 第 '+(e.source.line+1)+' 句</small><p lang="en">'+esc(e.en)+'</p><p>'+esc(e.edit)+'</p><small>'+esc(e.reason)+'</small></section>').join('')+'</details>':'')+
    '<details><summary>查看引用与校订历史</summary>'+r.contexts.map(c=>'<p><a target="_blank" rel="noreferrer" href="http://127.0.0.1:18569/#wiki/'+encodeURIComponent(c.title.replaceAll(' ','_'))+'">'+esc(c.title)+'</a> · '+esc(c.heading||'导言')+' · '+c.rev+' / '+(c.line+1)+'</p>'+(c.before!=null?'<p class="muted">'+esc(c.before)+' <b>'+esc(r.en)+'</b> '+esc(c.after)+'</p>':'')).join('')+
    r.history.map(v=>'<p>'+esc(v.time)+' UTC · '+states[v.status]+'　'+esc(v.reason)+'　'+esc(v.edit)+'</p>').join('')+'</details>'+
    '<section class="copy"><label for="edit">校订稿　·　仅本机保存</label><textarea id="edit" rows="3" maxlength="1600">'+esc(r.edit||r.alt||r.zh)+'</textarea></section>'+
@@ -70,7 +77,11 @@ async function show(i,focus){
    $('approve').disabled=true;
    el.insertAdjacentHTML('beforeend','<p class="muted">疑似页面标记，请单独复核。</p>')
   }
-  el.oninput=()=>dirty=true;
+  if($('usePattern'))$('usePattern').onclick=()=>{
+    if(dirty&&!confirm('用同类句式替换编辑框里的内容？'))return;
+    $('edit').value=r.memory.candidate[1];$('confirm').checked=false;dirty=true;$('edit').focus()
+  };
+  el.oninput=e=>{dirty=true;if(e.target.id==='edit')$('confirm').checked=false};
   $('approve').onclick=()=>save('approved',[r],$('reason').value);
   $('pause').onclick=()=>{if(leave())save('hold',[r],$('reason').value)};
   $('reopen').onclick=()=>{if(leave())save('open',[r],'')};

@@ -41,17 +41,50 @@ def patch_check():
     return dict(status='candidate' if changes else 'unchanged',changed=changes,version=now['latest'])
 
 
-def modules():
-    rev=json.loads(read(URL+'/commits/dev'))['sha']
+def localized_digest(html):
+    body=html.split('<div class="content">',1)
+    require(len(body)==2 and 'detail-navigation' in body[1],'article structure')
+    text=body[1].split('detail-navigation')[0]
+    text=re.sub(r'<(style|script)\b[^>]*>.*?</\1>',' ',text,flags=re.I|re.S)
+    text=' '.join(unescape(re.sub('<[^>]*>',' ',text)).split())
+    require(len(re.findall('[一-龥]',text))>=10000,'unexpected language or incomplete article')
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def terminology():
+    baseline=data('zh-patches.json')
+    now={}
+    for version,original in baseline.items():
+        url='https://www.warframe.com/zh-hans/patch-notes/pc/'+version
+        require(original['url']==url,'language source')
+        now[version]=dict(url=url,sha256=localized_digest(read(url).decode()))
+    changes=classify(baseline,now)
+    write(WATCH/'observed-zh.json',now)
+    return dict(status='candidate' if changes else 'unchanged',changed=changes,
+                topics=['perita-rebellion','tauron-strike'] if changes else [])
+
+
+def github_read(url):
+    """Optional maintenance mode. Limit gh to the fixed public repository only."""
+    import subprocess
+    path=url.removeprefix(URL+'/')
+    require(url.startswith(URL+'/') and re.fullmatch(r'commits/dev|git/trees/[0-9a-f]{40}\?recursive=1',path),'endpoint')
+    return subprocess.check_output(['gh','api','--hostname','github.com',url.removeprefix('https://api.github.com/')],
+                                   timeout=45,stderr=subprocess.DEVNULL)
+
+
+def modules(fetch=read):
+    rev=json.loads(fetch(URL+'/commits/dev'))['sha']
     old=data('modules.json')
-    changes=classify(old['blobs'],tree(rev))
+    changes=classify(old['blobs'],tree(rev,fetch))
     affected=[]
     for t in data('tau.json'):
         if (t.get('module') and 'DropTables-data' in changes) or 'Version-data' in changes:
             affected.append(t['id'])
     groups=[m for m in changes if m.startswith('Enemies-data-')]
     return dict(status='candidate' if changes else 'unchanged',revision=rev,changed=changes,
-                topics=affected,enemyGroups=groups)
+                topics=affected,enemyGroups=groups,
+                skillReview=any(k in changes for k in ('Ability-data','Mods-data')))
 
 
 def release():
@@ -77,8 +110,12 @@ def observe(probes):
 
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--github-cli',action='store_true',help='Read the two module metadata endpoints via gh')
+    args=parser.parse_args()
     WATCH.mkdir(exist_ok=True,parents=True)
-    results=observe(dict(snapshot=release,modules=modules,publicExport=exports,patches=patch_check))
+    results=observe(dict(snapshot=release,modules=(lambda:modules(github_read)) if args.github_cli else modules,publicExport=exports,patches=patch_check,zh=terminology))
     now=datetime.now(timezone.utc).isoformat()
     with sqlite3.connect(WATCH/'events.sqlite') as db:
         db.executescript("""create table if not exists history(at text, source text, status text, payload text);

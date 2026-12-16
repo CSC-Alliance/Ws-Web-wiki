@@ -9,7 +9,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | [清单](../v4/manifest.json) | v4 结构号、长度、SHA-256、引用的前三版版本、模块提交与掉落日期 |
-| [中文资料与索引](../v4/lookup.json) | entries、index、exclusions、sources、patches、labelSource |
+| [中文资料与索引](../v4/lookup.json) | entries、index、exclusions、sources、patches、labelSource、skillSource |
 | [主空间目录](../v3/pages.json) | 固定历史版本的页面 ID、标题、修订、重定向、标签和锚点 |
 
 `version` 标识中文查询包内容。完整缓存键应使用 Git 提交，或同时锁定 version、wikiHash、modules 和 versions。历史目录来自 2026-04-09 的第三方快照，模块与 DE 的日期分别列示。
@@ -61,3 +61,25 @@ v4 以 DE 表为概率依据。2026-12-16 对照 Wiki 模块时，橄榄石与�
 Python 和 JavaScript 均可调用 `lookup(["膛线", "护送车队 C 轮", "wiki:Disruption"])`。第二参数可选，例如 `lookup(["作乱"], "任务")`。每次接收 1 至 100 个非空字符串，每个最多 256 个 Unicode 码点。按输入顺序返回 version 与 results，保留重复问题。每项包含 query、status、options。match 才是唯一命中。choose 显示所有候选及版本，missing 无匹配，conflict 保留 reason 和 see。类型精确筛选不会取消冲突，不能用第一项代替玩家选择。
 
 每个选项含 id、type、en、zh、path 及可用的 variant 和 summary。历史档案另含 revision、target、anchor，可能没有中文说明。需要完整字段再用 get(id)。相对路径由下游拼接自己的前端地址。无须增加网络请求。此扩展只改变 SDK，沿用原 v4 数据和哈希。
+
+## 技能和深溯池
+
+在包含 skillSource 的 v4 版本中，两个客户端提供相同的可选方法。下面的 q 表示已通过清单校验的实例。
+
+```python
+decoy = q.skill("loki", 1)
+for key in decoy["skill"]["augments"]:
+    print(q.get(key)["zh"])
+reward = q.recall("Dactolyst", "B")
+print(reward["rows"], reward["path"])
+```
+
+```js
+const decoy = q.skill('loki', 1);
+const names = decoy.skill.augments.map(k => q.get(k).zh);
+const reward = q.recall('Dactolyst', 'B');
+```
+
+- skill 接受战甲条目 ID 和 1 到 4 的整数。未知战甲返回空，非法槽位报错。战甲的 skillSlots 以槽位字符串为键，共用同一 DE 技能 ID 时共用技能条目。skill.owners 包含该技能对应的全部已收录战甲。matched 表示与 Wiki 技能模块的一致性。augments 是已绑定的 Mod 条目 ID，空数组不能推断没有强化。byEffect 是其中经 DE 英文技能强化说明、适用战甲及名称唯一交叉确认的子集。其余关联按模块标识核对。来源见 skillSource 和 [署名与复用](../NOTICE.md)。
+- recall 接受 Hunhullus、Dactolyst 或 Vanguard 和大写 A、B 或 C，非法参数报错。每行依次为显示名、英文名、百分数字符串、DE 原表块和行位置。origin、sources 和 path 分别给出原表入口、出处与选中状态链接。每次遭遇战结算 B，每满三次另结算 A，任务完成时结算 C。三场回忆各自保留全部行，不跨入口合并。结算条件查[英文 Wiki](https://wiki.warframe.com/w/The_Perita_Rebellion#Rewards)，入口及名称查[DE 简中](https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0)，数值以 [DE 掉落表](https://www.warframe.com/droptables)固定快照为准。
+- 机器人可以先展示 summary，再附上 path。应用自行提供站点基址。原始正文与 DE 长文仍仅在本机阅读。

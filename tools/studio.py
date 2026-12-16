@@ -6,6 +6,7 @@ from contextlib import closing
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit,parse_qsl
+from concordance import suggest
 from desk import connect,listing,change,INBOX,LOG
 
 class Editor(BaseHTTPRequestHandler):
@@ -46,8 +47,10 @@ class Editor(BaseHTTPRequestHandler):
                     result=change(db,json.loads(self.rfile.read(size)))
                 else:
                     result=listing(db,dict(parse_qsl(u.query,max_num_fields=9)))
+                    if 'stamp' in result:
+                        result['memory']=suggest(db,result)
         except (sqlite3.Error,ValueError,KeyError,TypeError,AttributeError) as e:
-            return self.respond(409,{'error':'stale' if str(e)=='stale' else 'invalid'})
+            return self.respond(409,{'error':str(e) if str(e) in ('stale','audit') else 'invalid'})
         self.respond(200,result)
 
     def do_GET(self):

@@ -63,8 +63,11 @@ function chapterButtons(info){
  '</div><div class="chapter-text" aria-live="polite"></div></div>'
 }
 function templateReading(items){
- const cards=[],choices=[],links=new Set(),terms=new Set();
+ const cards=[],choices=[],links=new Set(),terms=new Set(),articles=new Map();
  for(const [name,target,kind,ids] of items||[]){
+   if(kind==='article'&&Object.hasOwn(pages,ids[0])){
+     articles.set(ids[0],refButton(pages[ids[0]][0],ids[1]));continue
+   }
    if(kind==='term'&&lookups[1].has(ids[0])){terms.add(ids[0]);continue}
    if(kind==='title'||!ids.length||!ids.every(k=>Object.hasOwn(book.entries,k)))continue;
    if(kind==='card'){
@@ -74,7 +77,7 @@ function templateReading(items){
      choices.push('<div class="bound"><small>同名版本　/　'+html(target)+'</small><div class="links">'+ids.map(jump).join('')+'</div></div>')
    }else links.add(ids[0]);
  }
- const more=[...links].map(jump).concat([...terms].map(id=>{
+ const more=[...links].map(jump).concat([...articles.values()],[...terms].map(id=>{
    const [zh,en]=db.terms[lookups[1].get(id)];
    return '<button class="minor" data-term="'+html(id)+'">'+html(zh)+(en===zh?'':' · '+html(en))+icon('arrow',16)+'</button>'
  }));
@@ -126,4 +129,45 @@ function switchGrade(btn){
  panel.querySelectorAll('[data-grade]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
  target.innerHTML=relicGrade(db.relics[panel.dataset.relic],Number(btn.dataset.grade));
  if(motion())target.animate([{opacity:.45,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'})
+}
+
+function skillMenu(c){
+ if(!c.skillSlots)return '';
+ return '<div class="part"><h3>'+icon('star')+'技能与强化</h3><div class="stations skill-menu">'+Object.entries(c.skillSlots).map(([slot,k])=>{
+  const skill=book.entries[k];
+  return '<button data-link="'+k+'"><i>0'+slot+'</i><span><b>'+html(skill.zh)+'</b><small>'+html(skill.en)+'</small></span>'+icon('next',14)+'</button>'
+ }).join('')+'</div></div>'
+}
+function skillDetails(c){
+ const {owners,augments,slot}=c.skill,frame=book.entries[owners[0]];
+ const text=db.detail[frame.game]?.abilities?.[slot-1];
+ const mods=augments.map(k=>{
+  const m=book.entries[k],r=db.detail[m.game]?.ranks;
+  return '<section class="ability">'+jump(k)+(r?.length?'<p><small>等级 '+(r.length-1)+'</small>　'+html(r.at(-1))+'</p>':'')+'</section>'
+ }).join('');
+ return (text?'<div class="official"><div>国际服简中 · 技能说明</div><p>'+html(text)+'</p></div>':'')+
+ '<div class="part"><h3>'+icon('frame')+'所属战甲</h3><div class="links">'+owners.map(jump).join('')+'</div></div>'+
+ (mods?'<div class="part"><h3>'+icon('mod')+'技能强化</h3>'+mods+'</div><div class="cite">DE 游戏导出 · '+aLink('https://github.com/420gaming420/wf-wiki-module-data/tree/'+db.modules,'WARFRAME Wiki contributors · 模块快照')+'　'+aLink('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')+'</div>':'')+refDetails(c)
+}
+function readingCard(c){
+ const {sources,steps,paths}=c.reading;
+ const pool=norm($('q').value).match(/([abc])轮?$/i)?.[1].toUpperCase()||'B';
+ const tabs=paths?'<div class="part recall"><h3>'+icon('map')+'选择回忆</h3><div class="pool-tabs" role="group" aria-label="回忆">'+paths.map((x,i)=>
+ '<button aria-pressed="'+(i===0)+'" data-recall="'+x.key+'">'+html(x.zh)+'<small>'+html(x.pools.B[0][0])+'</small></button>').join('')+
+ '</div><div class="pool-tabs" role="group" aria-label="结算条件">'+['B','A','C'].map((s,i)=>'<button aria-pressed="'+(pool===s)+'" data-payout="'+s+'">'+s+' 池<small>'+['每次遭遇战','每满 3 次','任务完成'][i]+'</small></button>').join('')+'</div><div aria-live="polite" class="prize-list">'+poolItems(paths[0],pool)+'</div><p class="note">DE 国际服 PC · 单行概率 · 2026.12.10</p></div>':'';
+ return tabs+'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div><div class="cite links">'+sources.map((u,i)=>aLink(u,['DE 简中 · 旧日和平','DE 掉落表','英文 Wiki · 结算规则'][i])).join('')+'</div>'+refDetails(c,c.links)
+}
+function recallValue(k){
+ return document.querySelector('.recall [data-'+k+'][aria-pressed=true]')?.dataset[k]
+}
+function chooseRecall(key,pool,animate){
+ const panel=document.querySelector('.recall');
+ if(!panel)return;
+ const paths=book.entries[current].reading.paths;
+ const path=paths.find(x=>x.key===key)||paths[0];
+ if(!['A','B','C'].includes(pool))pool=recallValue('payout');
+ for(const b of panel.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.recall===path.key||b.dataset.payout===pool));
+ const results=panel.querySelector('.prize-list');
+ results.innerHTML=poolItems(path,pool);
+ if(animate&&motion())results.animate([{opacity:.5,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'})
 }

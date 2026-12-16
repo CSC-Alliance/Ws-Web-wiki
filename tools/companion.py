@@ -134,7 +134,8 @@ def generate(db):
     from render import attach
     attach(catalogue,cards)
     directory=merge(catalogue,data('wiki-index.json'))
-    topics,report=facts(db,derive(db)[1]['labels'])
+    labels=derive(db)[1]['labels']
+    topics,report=facts(db,labels)
     decorate(catalogue,topics)
     output={}
     for k,c in catalogue['entries'].items():
@@ -179,6 +180,10 @@ def generate(db):
         if v['id'] in topics:
             v['details']['links']=v['links']
     payload=dict(entries=output,index=catalogue['index'],exclusions=catalogue['exclusions'],sources=catalogue['sources'],patches=data('patches.json'),labelSource=data('tau-labels.json')['version'])
+    from field import extend
+    gaps=extend(payload,db,load_module,LOCK,labels)
+    if __name__=='__main__':
+        (LOCAL/'skill-gaps.json').write_text(json.dumps(gaps,ensure_ascii=False),'utf8')
     return payload,report
 
 

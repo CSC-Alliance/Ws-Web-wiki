@@ -47,7 +47,7 @@ def expand(x,part,sha):
         if db.execute('select * from meta').fetchone()!=(data('archive.json')['revision'],release):
             return
         rows=db.execute("""select name,target,kind,ids from binding
-            where id=? and rev=? and part=? and signature=? and kind in ('card','link','choose','title','term')
+            where id=? and rev=? and part=? and signature=? and kind in ('card','link','choose','title','term','article')
             order by ordinal""",(x['id'],x['revision'],part,sha))
         x['bindings']=[[n,t,k,json.loads(ids)] for n,t,k,ids in dict.fromkeys(rows)]
 

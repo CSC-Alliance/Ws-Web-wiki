@@ -16,7 +16,7 @@ const paths={
  arrow:'M4 12h16m-6-6 6 6-6 6',out:'M6 18 18 6M6 6h12v12',
  list:'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1'};
 const icon=(k,n=19)=>'<svg width="'+n+'" height="'+n+'" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+paths[k]+'"/></svg>';
-const types={'敌人':'frame','机制':'book','同伴':'frame','道具':'box','钥匙':'link','采集器':'stack','制作品':'box','任务':'star','蓝图':'paper','战甲':'frame','剧情':'book','装备':'box','更新':'stack','地图':'map','材料':'box','遗物':'box','Mod':'mod','赋能':'mod','公告':'paper'};
+const types={'技能':'star','敌人':'frame','机制':'book','同伴':'frame','道具':'box','钥匙':'link','采集器':'stack','制作品':'box','任务':'star','蓝图':'paper','战甲':'frame','剧情':'book','装备':'box','更新':'stack','地图':'map','材料':'box','遗物':'box','Mod':'mod','赋能':'mod','公告':'paper'};
 const tabs=['知识词条','双语术语','掉落表','维基索引'], modes=['entry','term','drop','wiki'],icons=['book','globe','box','stack'];
 const hints=['搜索词条、物品或问题','简中、英文或完整游戏 ID','奖励中英文名、任务或轮次','英文 Wiki 标题或章节'];
 const tries=[['Tau 入门','熔城','佩里塔','黑产 C 轮','膛线'],['Serration','Loki','神经元'],['Vondar Stock','Forma Blueprint','Racket'],['中断','Loki','Brysko']];
@@ -100,7 +100,7 @@ function detailsFor(c){
 function facts(c){
  const p=c.profile,values=[];
  if(!p)return craft(c.game);
- if(p.skills)p.skills.forEach((name,i)=>values.push(['技能 0'+(i+1),name]));
+ if(!c.skillSlots&&p.skills)p.skills.forEach((name,i)=>values.push(['技能 0'+(i+1),name]));
  if(p.levels)values.push(['所属区域',p.region],['敌人等级',[...new Set(p.levels)].join(' – ')]);
  if(p.visibleRecipeCount!==p.recipeCount)values.push(['全部关联配方',p.recipeCount],['可展开配方',p.visibleRecipeCount]);
  if('maxRank' in p)values.push(['最高等级',p.maxRank]);
@@ -108,7 +108,7 @@ function facts(c){
  if('mastery' in p)values.push(['段位要求',p.mastery],['装备分类',({Pistols:'次要武器',LongGuns:'主要武器',Melee:'近战武器',SentinelWeapons:'守护武器',SpaceGuns:'曲翼枪械',SpaceMelee:'曲翼近战武器'})[p.category]||p.category]);
  const rows=values.map(([a,b])=>'<div><small>'+html(a)+'</small><strong>'+html(b)+'</strong></div>').join('');
  const files=[c.source,...(byProduct.has(c.game)||p.recipeCount?['ExportRecipes']:[])];
- return (rows?'<div class="specs">'+rows+'</div>':'')+detailsFor(c)+craft(c.game)+fold('数据依据 · DE 公开导出',
+ return (rows?'<div class="specs">'+rows+'</div>':'')+skillMenu(c)+detailsFor(c)+craft(c.game)+fold('数据依据 · DE 公开导出',
    '<p class="note">'+html(c.game)+'</p>'+files.map(f=>'<div class="cite">'+['zh','en'].map(lang=>{
      const file=f+'_'+lang+'.json',ref=db.atlas.sources[file];
      return aLink(ref.url,file)+' <small>'+html(ref.sha256.slice(0,12))+'</small>'
@@ -220,6 +220,8 @@ async function fullText(){
  }catch{toast('本地全文检索暂不可用')}
 }
 function content(c){
+ if(c.reading)return readingCard(c);
+ if(c.skill)return skillDetails(c);
  if(c.guide)return guide(c);
  const topic=db.topics[c.id];
  if(topic&&!c.cycle)return fieldGuide(c,topic);
@@ -269,7 +271,7 @@ function show(animate=false){
  }
  let [,zh,en,ico]=row,k=tabs[mode],lead='',body='';
  if(mode===0){
-   const c=book.entries[current];k=c.type;en=c.en;lead=html(c.summary);body=content(c);
+   const c=book.entries[current];k=c.type;en=c.en;lead=html(c.summary);body=(c.tip?'<div class="official"><div>'+html(c.tip.title)+'</div><p>'+html(c.tip.text)+'　'+aLink(c.tip.url,'查看依据')+'</p></div>':'')+content(c);
    if(c.auto)lead=lead.replace(/[0-9][0-9,]* (?:现金|小时|项材料|张配方|级|段)/g,v=>'<span class="together">'+v+'</span>');
    if(c.cycle)lead=lead.replace('第二组可撤离','<span class="together">第二组可撤离</span>').replace('第八组首次结算 C 轮','<strong>第八组首次结算 <span class="together">C 轮</span></strong>');
    if(c.variant)k+='　/　'+c.variant;
@@ -348,6 +350,7 @@ function pathFor(key,q=''){
  if(q)args.push('q='+encodeURIComponent(q));
  const rank=document.querySelector('.level-panel [aria-pressed=true]');
  const stage=document.querySelector('.prizes [data-stage][aria-pressed=true]');
+ if(key===current&&recallValue('recall'))args.push('recall='+recallValue('recall'),'pool='+recallValue('payout'));
  if(stage&&key===current)args.push('pool='+stage.dataset.stage);
  if(rank&&key===current)args.push('rank='+rank.dataset.rank);
  return '#'+modes[mode]+'/'+encodeURIComponent(key)+(args.length?'?'+args.join('&'):'');
@@ -385,6 +388,7 @@ function restore(state){
  try{id=type&&!modes.includes(type)?'invalid':raw?decodeURIComponent(raw):undefined}catch{id='invalid'}
  navigation();filter(id);
  const pool=new URLSearchParams(query).get('pool');
+ if(mode===0)chooseRecall(new URLSearchParams(query).get('recall'),pool,false);
  if(mode===0&&pool&&/^[ABC]$/.test(pool)){
    const b=document.querySelector('.prizes [data-stage="'+pool+'"]');
    if(b)swapPool(b)
@@ -464,6 +468,13 @@ document.addEventListener('click',async e=>{
  }
  if(b.dataset.grade!==undefined){switchGrade(b);return}
  if(b.dataset.part!==undefined){await passage(b);return}
+ if(b.dataset.recall||b.dataset.payout){
+   chooseRecall(b.dataset.recall||recallValue('recall'),b.dataset.payout||recallValue('payout'),true);
+   if(b.dataset.payout&&/^(佩里塔叛乱|The Perita Rebellion)\s*[abc]\s*轮?$/i.test(q.value)){
+     q.value='佩里塔叛乱 '+b.dataset.payout+' 轮'
+   }
+   history.replaceState(record(),'',pathFor(current,q.value));return
+ }
  if(b.dataset.stage){swapPool(b);history.replaceState(record(),'',pathFor(current,q.value));return}
  if(b.id==='more'){limit+=40;rows();$('r'+(limit-40))?.focus({preventScroll:true});return}
  if(b.id==='clear'){change(mode);q.focus();return}

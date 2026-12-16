@@ -40,3 +40,19 @@ assert.deepEqual(batch.results[0],batch.results[4]);
 assert.deepEqual(batch.results.map(r=>r.status),['choose','conflict','match','match','choose']);
 assert.equal(client.lookup(['作乱'],'任务').results[0].status,'match');
 for(const bad of [[],['  '],Array(101).fill('a'),'Tau'])assert.throws(()=>client.lookup(bad));
+
+assert.equal(client.skill('loki',1).en,'Decoy');
+assert.equal(client.skill('forma',1),null);
+assert.throws(()=>client.skill('loki',true));
+assert.throws(()=>client.recall('bad','B'));
+assert.throws(()=>client.recall('Vanguard','__proto__'));
+assert.equal(client.recall('Dactolyst','B').rows[0][0],'人格超核');
+for(const x of Object.values(publicData.entries)){
+ if(!x.skillSlots)continue;
+ for(const slot of [1,2,3,4]){
+  const skill=client.skill(x.id,slot);
+  assert.ok(skill.skill.owners.includes(x.id));
+  assert.equal(skill.game,x.attributes.abilityIds[slot-1]);
+  assert.ok(skill.skill.augments.every(id=>client.get(id).links.includes(skill.id)));
+ }
+}
