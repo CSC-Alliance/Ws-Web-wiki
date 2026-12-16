@@ -108,6 +108,20 @@ h3,summary{font-size:17px}.part{margin-top:21px}.cell{gap:15px;line-height:1.75;
 .manual{border:1px solid var(--hair);border-radius:6px;padding:8px;color:var(--ink);margin-bottom:12px}
 .rank{display:none}.together{white-space:nowrap}
 @media(min-width:1081px){.sky .inner{padding:40px 0 36px}.sky{min-height:300px}.scene{height:calc(100% + 24px)}}
+@media(orientation:landscape) and (max-height:480px) and (min-width:530px){
+ header .inner{padding:0;gap:17px;height:48px;flex-wrap:nowrap}
+ #brand span+span,.eyebrow,nav svg{display:none}
+ nav{order:0;height:100%;flex:1;gap:6px;width:auto;justify-content:space-around}
+ nav button{font-size:13px}#snapshot{white-space:nowrap;font-size:12px;gap:6px}
+ .sky,.sky .inner{min-height:0}.sky .inner{display:flex;align-items:center;gap:18px;padding:9px 0}
+ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .scene{height:100%;top:0;right:0;width:100%;opacity:.52}
+ form{height:48px;width:54%;padding:3px}input{font-size:15px}.go{height:40px;width:60px}
+ #quick{margin:0;flex:1;overflow:auto;scrollbar-width:none;flex-wrap:nowrap;font-size:13px;gap:16px;white-space:nowrap;color:#fff6ea}
+ #quick span{display:none}#quick button{min-height:44px;flex:none}
+ main.inner{padding-top:9px}aside{margin-bottom:3px}article{padding-top:9px}.title h2{font-size:24px}
+ .title{margin-bottom:5px}.lead{font-size:15px;line-height:1.7}.mast{margin-bottom:0}
+}
 @media(max-width:840px){aside:not(.choosing) #list{mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);padding-right:24px}}
 @media(max-width:840px){aside:not(.choosing) .rank{display:inline}}
 .lead strong{white-space:nowrap}.tools{flex-shrink:0}
