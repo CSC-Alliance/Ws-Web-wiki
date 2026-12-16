@@ -46,6 +46,12 @@ const q = await createQuery(location.origin + '/')
 console.log(q.manifest.version, q.resolve('穿甲口径'))
 ```
 
+## 查询熔城活动
+
+`informer` 的 `reading.cases` 列出各案 ID 及指认前所需线索数。案件的 `reading.hub`、`reading.clues` 与 `reading.reward` 分别提供案发据点、线索总数和装饰词条 ID。`nightwalk` 的 `reading.scenes` 以终点据点映射首次抵达奖励。
+
+三个前注详情的 `reading.challenges` 每行含挑战条件和两项可选效果，`reading.final` 提供完成全部五项后取得的升级。前注数值适用于熔城任务和赏金。查询一般技能或伤害机制时，可通过关联词条识别此地区限定条件。
+
 ## 查询熔城的声望和资源
 
 波陶奖章可按名称或游戏 ID 读取。每张牌兑换的声望在 `reading.standing`，赏金记录的单次结算数量在 `reading.drops[].quantity`。例如原表 55–60 级赏金结果中的 J 牌是一次 4 张，每张向加尔文兑换 1,000 声望。赏金的原表等级不替代接取面板。

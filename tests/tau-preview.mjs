@@ -10,7 +10,7 @@ const base='http://127.0.0.1:18569/';
 const root=new URL('../.local/tau-review/'+api.manifest.version+'/',import.meta.url);
 await mkdir(root,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
-let checked=0,pools=0,rows=0,modCards=0,modRows=0,weaponCards=0,weaponRows=0,resourceViews=0,resourceRows=0;
+let checked=0,pools=0,rows=0,modCards=0,modRows=0,weaponCards=0,weaponRows=0,resourceViews=0,resourceRows=0,activityViews=0;
 const errors=[];
 async function visit(w,h,url){
  const p=await browser.newPage({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600});
@@ -242,10 +242,26 @@ try{
     if([390,1440].includes(width))await snap(m,'fornax-jack-'+width);
    }
   }
+  const activities=[
+   ['熔城线报','08:00'],['终绽谜案','10 张'],['运输队的债务','10 张'],['初代缸体','9 张'],
+   ['夜游','首次抵达'],['洛科达场景','以长者锈园为终点'],
+   ['娜塔喀萨','5 级'],['熔城前注','三个据点各 5 项'],
+   ['血腥撕裂','能量球的几率翻倍'],['穿骨传染','7 米'],['大束缚','上限增加 2 层'],
+  ];
+  for(const [query,expected] of activities){
+   const {ids:[id]}=api.resolve(query);
+   const c=api.get(id);
+   await search(m,query);
+   await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,c.zh);
+   assert.ok((await m.innerText('#answer')).includes(expected),query);
+   await fits(m,id);
+   activityViews++;
+   if([390,1440].includes(width)&&['informer','nightwalk','ante-manifold'].includes(id))await snap(m,id+'-'+width);
+  }
  }
  await m.close();
  assert.deepEqual(errors,[]);
- const result={checked,pools,rows,modCards,modRows,weaponCards,weaponRows,resourceViews,resourceRows,errors};
+ const result={checked,pools,rows,modCards,modRows,weaponCards,weaponRows,resourceViews,resourceRows,activityViews,errors};
  await writeFile(new URL('browser.json',root),JSON.stringify(result));
  console.log(result);
 }finally{await browser.close()}

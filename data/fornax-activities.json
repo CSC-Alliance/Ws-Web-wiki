@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "case-lastbloom",
+      "en": "Scandal at the Lastbloom",
+      "zh": "终绽休息室的丑闻",
+      "hub": "终绽休息室",
+      "clues": 10,
+      "topic": "勒索案",
+      "aliases": ["终绽丑闻", "终绽谜案"],
+      "reward": ["/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue5Poster", "Scandal at the Lastbloom Newspaper Display", "终绽丑闻报纸展示图"]
+    },
+    {
+      "id": "case-hauler",
+      "en": "The Hauler’s Debt",
+      "zh": "运输队的债务",
+      "hub": "万生巢 90-BF",
+      "clues": 10,
+      "topic": "谋杀案",
+      "aliases": ["The Hauler's Debt", "The Haulers' Debt", "运输队的债务谜案"],
+      "reward": ["/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue2Poster", "The Haulers' Debt Newspaper Display", "运输队的债务报纸展示图"]
+    },
+    {
+      "id": "case-first-block",
+      "en": "The First Block",
+      "zh": "初代缸体",
+      "hub": "长者锈园",
+      "clues": 9,
+      "topic": "死亡和盗窃案",
+      "aliases": ["初代缸体谜案"],
+      "reward": ["/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperClue7Poster", "The First Block Newspaper Display", "初代缸体报纸展示图"]
+    }
+  ],
+  "scenes": [
+    ["终绽休息室", "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkCasino", "New Caradosi Scene", "新卡拉多西场景"],
+    ["万生巢 90-BF", "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkDocks", "Plantux Scene", "园区场景"],
+    ["长者锈园", "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkJunkyard", "Locorda Scene", "洛科达场景"]
+  ],
+  "ante": [
+    {
+      "id": "ante-lastbloom",
+      "en": "Lastbloom Lounge Ante",
+      "zh": "终绽休息室前注",
+      "aliases": ["终绽前注", "血腥撕裂"],
+      "damage": "tau-rend",
+      "final": ["血腥撕裂", "受撕裂异常影响的敌人掉落能量球的几率翻倍。"],
+      "challenges": [
+        ["操作三眼小丑 10 次", "活力旋转同时给出生命值和能量，当三眼小丑开出其中一项时生效。", "偏心小丑使开出头奖武器的几率提高 10%。"],
+        ["用三眼小丑提供的武器击杀 500 名敌人", "幸运掉落提高用头奖武器击杀敌人时出现球类奖励的几率。简中公告写的是能量球，英文公告统称球类。", "阔绰小丑使头奖武器获得更多弹药。"],
+        ["未被发现地完成 15 个间谍金库", "宽限时刻使间谍警报时限延长 10 秒。", "翻滚无阻允许翻滚穿过激光而不触发警报，每次任务可用 2 次。"],
+        ["赢得 10 场波陶牌对局", "续航之力使技能持续时间提高 15%。", "持久攻势使近战连击持续时间延长 5 秒。"],
+        ["从垂死的巢溺敌人或秃鹫处吸收 20 次保护微粒", "爆裂之雨在吸收微粒后给出 30 秒爆炸弹药。", "黑雨病在吸收微粒后给出 30 秒病毒弹药。"]
+      ]
+    },
+    {
+      "id": "ante-manifold",
+      "en": "Manifold 90-BF Ante",
+      "zh": "万生巢 90-BF 前注",
+      "aliases": ["万生巢前注", "穿骨传染"],
+      "damage": "tau-marrow",
+      "final": ["穿骨传染", "DE 公告描述了第 8 层后的扩散，每层有 10% 几率，范围为 7 米。公告未说明这项升级是否改变层数上限。"],
+      "challenges": [
+        ["在熔城环道收集 100,000 筹码", "街道清扫车在环道上扩大 50% 拾取范围。", "路怒缩短 3 秒环道技能冷却时间。"],
+        ["对空飞使或翠莺完成 25 次怜悯之击", "炸飞让对这两类敌人的抓钩怜悯之击产生更强的爆炸，公告数值为 25%。", "致命吸引让这类抓钩怜悯之击产生宽 15 米的爆炸漩涡。"],
+        ["完成 20 个熔城赏金任务", "剧烈坠落使连击倍率为 8 倍及以上的近战攻击可击倒敌人。", "精确失衡使 10 米内的弱点命中可击退敌人。"],
+        ["摧毁 60 个花盆（首发公告）", "雨水浸透增加 25% 冰冻和辐射伤害。", "街头恶棍增加 25% 物理伤害。"],
+        ["完成 10 个熔城刺杀任务", "联盟打手支援提供可重复使用的空中支援装备，暂时召来 1 名线轴使及 2 名打手。", "联盟突击队员支援提供可重复使用的空中支援装备，暂时召来 1 名空飞使及 4 名打手。"]
+      ],
+      "note": "PC 45.0.2 修正了其他区域的刺杀被计入进度的问题，也修正了前注把 Eidolon Rainseeds 写成「boils」的提示。采集或摧毁目标以当前挑战面板为准。"
+    },
+    {
+      "id": "ante-rustgarden",
+      "en": "Elder Rustgarden Ante",
+      "zh": "长者锈园前注",
+      "aliases": ["锈园前注", "大束缚"],
+      "damage": "tau-bind",
+      "final": ["大束缚", "束缚异常的叠层上限增加 2 层。"],
+      "challenges": [
+        ["在环道摧毁 100 个载具使", "醉醺醺的打手使打手精准度降低 25%。", "破碎狂战使让狂战使移动速度降低 25%。"],
+        ["在部署部队前摧毁 50 辆遗孀礼车", "重金属使重型武器对 Sentient 的伤害提高 25%。", "豪华礼车使遗孀礼车有 50% 几率掉落重型弹药。"],
+        ["用抓钩接触锚点 100 次", "锚定加速在抓住锚点后提供 25% 跑酷速度，持续 20 秒。", "锚定滋养在抓住锚点后每秒恢复 5 点能量，持续 10 秒。"],
+        ["击杀 2,000 名受黑雨影响的敌人", "夜灵滋养在黑雨期间提供 +2 能量恢复。", "夜灵复苏在黑雨期间提供 +15 生命恢复。"],
+        ["击杀 100 个轰击使", "双管齐下使打到超宏防护上的伤害提高 50%。", "精疲力尽的卓越者使卓越者的技能伤害降低 25%。"]
+      ],
+      "note": "PC 45.0.2 修复了「重金属」未对 Sentient 生效的问题。"
+    }
+  ]
+}

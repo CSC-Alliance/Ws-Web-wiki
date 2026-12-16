@@ -117,6 +117,8 @@ def extend(book,db,load,lock,labels):
     from fornax_resources import extend as extend_fornax_resources
     for alias,key in extend_fornax_resources(db,entries,register,bridge):
         require(index.setdefault(normalize(alias),[key])==[key],alias)
+    from fornax_activities import extend as extend_fornax_activities
+    extend_fornax_activities(entries,register,bridge)
     effects=defaultdict(list)
     for gid,(x,y) in upgrades.items():
         if gid in mods and x.get('levelStats'):

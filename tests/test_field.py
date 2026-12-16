@@ -210,6 +210,45 @@ class Field(unittest.TestCase):
         self.assertIn('8 件赋能中给 1 件',vor)
         self.assertNotIn('%',vor)
 
+    def test_fornax_activities(self):
+        q=self.q
+        guide=q.get('informer')
+        self.assertEqual(guide['reading']['cases'],[
+            ['case-lastbloom',10],['case-hauler',10],['case-first-block',9]])
+        self.assertIn('北京时间 08:00',dict(guide['reading']['steps'])['指认与重试'])
+        for name,key,hub in [
+            ('终绽谜案','case-lastbloom','终绽休息室'),
+            ("The Hauler's Debt",'case-hauler','万生巢 90-BF'),
+            ('初代缸体','case-first-block','长者锈园'),
+        ]:
+            self.assertEqual(q.resolve(name)['ids'],[key])
+            case=q.get(key)
+            self.assertEqual(case['reading']['hub'],hub)
+            reward=q.get(case['reading']['reward'])
+            self.assertIn(key,reward['links'])
+            self.assertEqual(q.resolve(reward['game'])['ids'],[reward['id']])
+            self.assertIn('夜游',dict(case['reading']['steps'])['搜集线索'])
+        n=q.get('nightwalk')
+        self.assertEqual(q.resolve('夜游')['ids'],['nightwalk'])
+        self.assertEqual([(hub,q.get(k)['zh']) for hub,k in n['reading']['scenes']],[
+            ('终绽休息室','新卡拉多西场景'),('万生巢 90-BF','园区场景'),('长者锈园','洛科达场景')])
+        self.assertIn('小队成员可以共享',dict(n['reading']['steps'])['物品到账'])
+        self.assertIn('只登记给拾取的玩家',dict(n['reading']['steps'])['线报进度'])
+        for target,damage,field_effect in [
+            ('ante-lastbloom','tau-rend','能量球的几率翻倍'),
+            ('ante-manifold','tau-marrow','10% 几率，范围为 7 米'),
+            ('ante-rustgarden','tau-bind','上限增加 2 层'),
+        ]:
+            a=q.get(target)
+            self.assertEqual(len(a['reading']['challenges']),5)
+            self.assertTrue(all(len(row)==3 for row in a['reading']['challenges']))
+            self.assertIn(field_effect,a['reading']['final'][1])
+            self.assertIn(field_effect,dict(q.get(damage)['reading']['steps'])['熔城前注'])
+            self.assertIn(target,q.get(damage)['links'])
+        self.assertIn('10 个熔城刺杀任务',q.get('ante-manifold')['reading']['challenges'][-1][0])
+        self.assertEqual(q.resolve('Nataghasa')['ids'],['natahgasa'])
+        self.assertIn('5 级（传奇人物）',q.get('natahgasa')['summary'])
+
     def test_fornax_resources_and_standing(self):
         from collections import Counter
         q=self.q
