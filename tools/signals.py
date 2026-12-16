@@ -15,7 +15,7 @@ URL='https://api.github.com/repos/'+REPO
 MODULES='''Warframes-data Ability-data Mods-data Blueprints-data Weapons-data-primary Weapons-data-secondary
 Weapons-data-melee Resources-data Enemies-data-fornaxdrowners Enemies-data-sumpdazannah Enemies-data-anarchs
 Vendors-data Syndicates-data Factions-data Version-data DropTables-data DropTables-JSON-Missions
-Acquisition-data Arcane-data GuaranteedRewards-data Companions-data Void-data'''.split()
+Acquisition-data Arcane-data GuaranteedRewards-data Companions-data Void-data Honorias-data'''.split()
 
 
 def read(url,limit=12000000):

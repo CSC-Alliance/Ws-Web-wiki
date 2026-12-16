@@ -501,6 +501,8 @@ def extend(book,db,load,lock,labels):
     for target in ('prime-legends','fornax-survival','fornax-cascade','harvest','convoy','steel-tau'):
         bridge('tau-fissure',target)
         bridge(target,'tau-fissure')
+    from steel_path import extend as extend_steel_path
+    extend_steel_path(db,entries,load,register,bridge)
     catalyzing,dragon_key='5492a5db0ed94200','317bc29f463009a6'
     require(entries[catalyzing]['zh']=='催化护盾' and entries[dragon_key]['zh']=='腐朽龙钥',
             'shield gate equipment identity')
@@ -525,4 +527,6 @@ def extend(book,db,load,lock,labels):
         for target in note['links']:
             bridge(note['id'], target)
             bridge(target, note['id'])
+    from honoria_old_peace import extend as extend_honoria_old_peace
+    extend_honoria_old_peace(entries,load,register,bridge)
     return issues

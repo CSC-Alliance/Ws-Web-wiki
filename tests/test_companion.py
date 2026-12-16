@@ -47,7 +47,8 @@ class Companion(unittest.TestCase):
         c=self.q.get('convoy')['details']['pools']['C']
         self.assertIn(['后纪 F6 遗物','Axi F6 Relic','6.67'],c)
         self.assertEqual(len(self.q.get('bounties')['details']['parts']),3)
-        self.assertEqual(len(LOCK['selected']),22)
+        self.assertEqual(len(LOCK['selected']),23)
+        self.assertEqual(LOCK['selected']['Honorias-data']['page'],'Module:Honorias/data')
         pc='https://www.warframe.com/en/patch-notes/pc/45-0-4'
         for key,affected in [('fornax','单独撤离'),('mayhem','非房主'),('bounties','有时不刷敌人')]:
             topic=self.q.get(key)['details']

@@ -16,6 +16,72 @@ class Field(unittest.TestCase):
     def setUpClass(cls):
         cls.q=Query(ROOT)
 
+    def test_steel_path_unlocks_separate_rewards_and_teshin_limits(self):
+        q=self.q
+        path=q.get(q.resolve('怎么解锁钢铁之路')['ids'][0])
+        self.assertEqual(path['id'],'steel-path')
+        steps=dict(path['reading']['steps'])
+        self.assertIn('最多 3 颗',steps['查还缺什么'])
+        self.assertIn('深矿赏金无需',steps['始源星图的前置'])
+        self.assertIn('普通难度的双衍历程、孤独纪事和无尽回廊',steps['双衍王境'])
+        self.assertIn('要挑战的航道星舰节点',steps['航道星舰'])
+        essence=q.get(q.resolve('钢铁精华')['ids'][0])
+        self.assertEqual(essence['game'],'/Lotus/Types/Items/MiscItems/SteelEssence')
+        rows=essence['reading']['drops']
+        self.assertEqual(len(rows),11)
+        self.assertEqual({(r['section'],r['quantity'],r['percent']) for r in rows},
+                         {('Resource Drops by Source',2,'100.00')})
+        self.assertEqual(sum(r['origin'].startswith('Hokra-') for r in rows),5)
+        self.assertEqual({r['kind']:r['quantity'] for r in essence['reading']['fixedRewards']},
+                         {'incursion':5,'railjack-completion':2,'own-relic-opened':1,'fornax-bounty-completion':1})
+        incursion=q.get('steel-incursions')['reading']['completion']
+        self.assertEqual((incursion['quantity'],incursion['unlocksNode']),(5,True))
+        rail=q.get('steel-railjack')['reading']
+        self.assertEqual((rail['completion']['quantity'],rail['trophy']['quantity']),(2,50))
+        completion_step=dict(rail['steps'])['单场奖励']
+        self.assertIn('随任务结算发放',completion_step)
+        self.assertIn('卓越者掉落规则已被移除',completion_step)
+        shop=q.get('teshin-steel-shop')
+        offers={r['en']:r for r in shop['reading']['offers']}
+        self.assertEqual({r['currency'] for r in offers.values()},{essence['id']})
+        self.assertEqual((offers['Kuva']['price'],offers['Kuva']['quantity'],offers['Kuva']['limit']),(15,10000,25))
+        self.assertEqual((offers['Relic Pack']['price'],offers['Relic Pack']['relicsPerPack'],
+                          offers['Relic Pack']['limit']),(15,3,25))
+        self.assertEqual((offers['Veiled Riven Cipher']['price'],offers['Veiled Riven Cipher']['limit']),(20,1))
+        self.assertEqual(offers['Counterbalance']['price'],35)
+
+    def test_old_peace_honoria_keeps_names_and_multi_material_costs(self):
+        q=self.q
+        roathe=q.get('roathe-honoria')
+        focus=q.get('focus-honoria')
+        self.assertEqual((len(roathe['reading']['offers']),len(focus['reading']['offers'])),(44,5))
+        all_offers=roathe['reading']['offers']+focus['reading']['offers']
+        items=[q.get(r['item']) for r in all_offers]
+        self.assertEqual(len({r['game'] for r in items}),49)
+        self.assertEqual(sum(r['reading']['titlePlacement'].get('status')=='source-conflict' for r in items),5)
+        for r in all_offers:
+            self.assertEqual(q.get(r['item'])['reading']['exchange'],r)
+            self.assertIn(r['item'],q.get(r['merchant'])['links'])
+        for zh,en,price in (('大手笔','Big Spender',100000),('一掷千金','Bigger Spender',1000000),
+                            ('挥金如土','Biggest Spender',2500000)):
+            key,=q.resolve(zh)['ids']
+            self.assertEqual(q.get(key)['en'],en)
+            self.assertEqual(q.get(key)['reading']['exchange']['costs'],
+                             [dict(en='Credits',zh='现金',quantity=price)])
+        matriarch=q.get(q.resolve('女家主')['ids'][0])
+        patriarch=q.get(q.resolve('男家主')['ids'][0])
+        self.assertEqual((matriarch['en'],patriarch['en']),('Matriarch','Patriarch'))
+        self.assertEqual(patriarch['reading']['exchange']['costs'][0]['quantity'],75)
+        self.assertIn('EntratiFragmentUncommonA',patriarch['reading']['exchange']['costs'][0]['game'])
+        pair=q.get(q.resolve('热情守护')['ids'][0])['reading']['exchange']['costs']
+        self.assertEqual({(r['zh'],r['quantity']) for r in pair},{('贝里克水晶碎片',200),('拉尼娅水晶碎片',200)})
+        hydra=q.get(q.resolve('打不死的')['ids'][0])['reading']['exchange']['costs']
+        self.assertEqual({(r['zh'],r['quantity']) for r in hydra},
+                         {('脉动节瘤',50),('感染触肢',50),('几丁质外壳',50),('胆囊块',50)})
+        knight=q.get(q.resolve('钢铁战士')['ids'][0])['reading']['exchange']['costs'][0]
+        self.assertEqual((knight['id'],knight['quantity']),('678257de492a86d0',200))
+        self.assertFalse(q.resolve('Blood in the Sand')['ids'])
+
     def test_historical_arcane_shops_bind_each_currency_and_keep_drops_separate(self):
         q=self.q
         expected={

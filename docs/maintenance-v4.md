@@ -79,6 +79,16 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 已有四个称号可查具体声望商人，一个可查解锁条件，两个可查购买位置。候选 `Honorias-data` 补充了「佩里塔昆虫学家」可能的等级和费用，以及另一称号可能的声望等级来源。公开字段目前取自 DE 公告。要加入精确费用、集团等级或其他未公开列明的解锁条件，先核对对应版本的游戏面板、官方说明或可定位到原始出处的证据。若后续公告提到价格、兑换限制或新途径，按同一个站内 ID 补充并复验关联页和消费者。
 
+### 《旧日和平》公开商店货单
+
+[英文公告](https://www.warframe.com/en/patch-notes/pc/41-0-0)与[简中公告](https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0)列出的 44 个罗瑟称号、5 个学派先锋称号可逐项查询。[对照表](../data/honoria-old-peace.json)记录原公告位置、稳定称号 ID 及材料 ID。构建分别对照固定的 Honorias 与 Vendors 模块。大手笔、一掷千金、挥金如土按英文公告和商人货单取 100,000、1,000,000、2,500,000 现金。男家主在简中公告误复用了女家主的名称与货币，现用 [Warplan 简中条目](https://warplantool.com/zh/decorate/patriarch-honoria)复查名称，付款项由英文公告、商人货单及游戏资源 ID 共同确认。五个称号的前后位置在英文公告与固定模块之间有分歧，词条保留两方字段，等待游戏预览确认。
+
+Tau 的「佩里塔昆虫学家」仍沿用公告确认的商人和货币，补记公告展示的后缀位置。镜像新增的 5,000 声望、5 级门槛和 Blood in the Sand 授予条件等待同版接取或标题授予画面。镜像另两处变化仅为素材文件名。
+
+## 始源钢铁之路与钢铁精华
+
+[PC 38.5.3](https://www.warframe.com/en/patch-notes/pc/38-5-3)与 [39.1](https://www.warframe.com/zh-hans/patch-notes/pc/39-1-0)分别核对始源星图解锁范围与 Teshin 的缺项提示。双衍和 Tau 进入条件独立维护。每日警报按 30.5 的每场奖励、35.5 的区域扩展以及 45 的 Tau 入口分别核对。[PC 43.0.6](https://www.warframe.com/en/patch-notes/pc/43-0-6)把钢铁航道星舰的钢铁精华改为成功结算固定发放 2 个。击败六个追随者或五位霍克拉兄弟的拾取独立保留 DE 原表位置。Teshin 的常见商品金额使用固定商人模块，对照 [DE 32.3](https://www.warframe.com/en/patch-notes/pc/32-3-0) 限购及 [30.5](https://www.warframe.com/en/patch-notes/pc/30-5-0) 的每周商品条件。
+
 ## 护盾保险
 
 「护盾保险」的常规时长、催化护盾与腐朽龙钥的变化来自 [DE PC 更新 34](https://www.warframe.com/en/patch-notes/pc/34-0-0)的护盾调整章节。国际服术语核对 [DE 简中开发直播总结](https://www.warframe.com/zh-hans/news/devstream-173-overview)，满级名称和描述同时对照锁定的双语升级导出。固定旧稿中「恢复任意护盾后都能获得 1.33 秒」的说法留作待复核。官方例子区分破盾前实际护盾和最大护盾，其中 1.33 秒对应催化护盾装备后从满值被打空。

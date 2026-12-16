@@ -82,6 +82,12 @@ console.log(q.manifest.version, q.resolve('穿甲口径'))
 
 `reading.effectRanks.levels` 从 0 级排至 5 级。每级分别提供 `weakPoint` 的暴击几率和 `nonWeakPoint` 的暴击伤害，弹丸数、时长与效果值都在对应分支。实际生效版本见 `version`，低等级证据见 `source`，满级再以 `maxRankSource` 指向的公告核对。
 
+## 查询荣誉称号和钢铁精华
+
+搜索称号可读取 `reading.exchange.costs`，每项列出数量、游戏 ID，以及存在相应公开条目时可供 `get` 使用的 `id`。罗瑟称号商店与专精学派称号的完整公告清单读取 `reading.offers`。昵称位置以 `reading.titlePlacement` 给出。若状态是 `source-conflict`，读取两条来源字段，等待客户端确认。
+
+钢铁精华的 `reading.drops` 是按敌人区分的掉落记录，`reading.fixedRewards` 按警报完成、航道星舰结算、开启自己的遗物和熔城赏金分别给出固定数量及证据。航道星舰的 `reading.trophy` 为独立的一次性奖杯奖励。Teshin 商店用 `reading.offers` 保存常见商品的价格、每份数量及适用的周期限购。
+
 ## 查询熔城的声望和资源
 
 波陶奖章可按名称或游戏 ID 读取。每张牌兑换的声望在 `reading.standing`，赏金记录的单次结算数量在 `reading.drops[].quantity`。例如原表 55–60 级赏金结果中的 J 牌是一次 4 张，每张向加尔文兑换 1,000 声望。赏金的原表等级不替代接取面板。
