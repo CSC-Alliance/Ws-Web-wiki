@@ -44,3 +44,25 @@
 .chapter-text .lexemes{margin:12px 0 15px}
 .chapter-choose button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
 .prizes>.note{text-wrap:balance}
+.bound{margin:16px 0;padding:clamp(16px,3vw,26px);background:linear-gradient(118deg,var(--tint),transparent);border:1px solid var(--hair);border-radius:12px;overflow-wrap:anywhere}
+.bound small{color:var(--accent);letter-spacing:.08em}.bound h4{font-size:24px;margin:6px 0}.bound p{color:var(--prose)}.bound .links{margin-top:10px}
+.picks{margin:0 clamp(16px,4vw,44px) 32px;text-align:left}
+.picks h3{font-size:14px;color:var(--accent);margin:18px 0 3px}
+.pick{display:grid;width:100%;align-items:center;grid-template-columns:22px 1fr 18px;gap:14px;border:0;border-top:1px solid var(--hair);background:transparent;color:var(--accent);padding:16px 6px;text-align:left;transition:background .2s var(--ease)}
+.pick b,.pick small{display:block;overflow-wrap:anywhere}
+.pick b{font-size:17px;color:var(--ink)}
+.pick small{margin-top:4px;line-height:1.65;font-size:14px;color:var(--prose)}
+.pick:hover,.pick:focus-visible{background:var(--tint)}
+#answer:has(.picks) .empty{min-height:0;padding-block:28px 4px}
+@media(prefers-reduced-motion:reduce){.pick{transition:none}}
+#answer:has(.picks) .empty{padding-block:24px}
+#list .listrow small.brief{display:none}
+@media(max-width:840px){
+main:has(.picks) .choosing #list:has(.brief){max-height:none;overflow:visible}
+main:has(.picks) .choosing #list .listrow:has(.brief){align-items:start;padding:16px;line-height:1.65}
+main:has(.picks) .choosing #list .listrow:has(.brief) svg{margin-top:4px}
+main:has(.picks) .choosing #list .listrow:has(.brief) small:not(.brief){display:none}
+main:has(.picks) .choosing #list .listrow:has(.brief) .rank{display:inline}
+main:has(.picks) .choosing #list .listrow small.brief{display:block;color:var(--prose);margin-top:6px;white-space:normal;font-size:14px}
+main:has(.choosing .brief) #answer:has(.picks){display:none}
+}

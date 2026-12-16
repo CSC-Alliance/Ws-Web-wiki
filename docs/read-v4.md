@@ -55,3 +55,9 @@ Tau 的 12 个星图任务各自绑定 DE PC 原表完整地点键。详情中�
 v4 以 DE 表为概率依据。2026-12-16 对照 Wiki 模块时，橄榄石与硅石均有 1,500 内融核心和 Coleoptera Lashalus 的概率记录差异，玄武岩 C 轮有 Axi F6 与 Neo F6 名称差异。逐行复核由 `python tools/companion.py` 生成到本机 `.local/tau-comparison.json`。同名货币的数量比较允许计算捆数与单份数量的乘积，页面保留原始数量表示。
 
 敌人模块只提供有依据的区域、派系和已知档案字段。扫描数不明确时省略。项目名称对照来自 [固定词表](../data/tau-labels.json)。引用与改编的模块数据按 [模块源说明](../NOTICE.md) 保留来源和署名。
+
+## 一次查询多个名称
+
+Python 和 JavaScript 均可调用 `lookup(["膛线", "护送车队 C 轮", "wiki:Disruption"])`。第二参数可选，例如 `lookup(["作乱"], "任务")`。每次接收 1 至 100 个非空字符串，每个最多 256 个 Unicode 码点。按输入顺序返回 version 与 results，保留重复问题。每项包含 query、status、options。match 才是唯一命中。choose 显示所有候选及版本，missing 无匹配，conflict 保留 reason 和 see。类型精确筛选不会取消冲突，不能用第一项代替玩家选择。
+
+每个选项含 id、type、en、zh、path 及可用的 variant 和 summary。历史档案另含 revision、target、anchor，可能没有中文说明。需要完整字段再用 get(id)。相对路径由下游拼接自己的前端地址。无须增加网络请求。此扩展只改变 SDK，沿用原 v4 数据和哈希。

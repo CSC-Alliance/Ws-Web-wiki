@@ -4,6 +4,10 @@ CSC-Alliance 维护的 Warframe 双语知识库试点。为中文玩家、机器
 
 **2026-12-16 · 试点阶段**　[19 个原创中文条目](data/entries.json)覆盖战甲、武器、Mod、遗物、赋能、资源、任务、地图、剧情及公告。可直接查看[术语差异与规模](data/baseline.json)、[来源清单](data/sources.lock.json)、[引用索引](data/wiki-index.json)和[数据结构](data/schema.sql)。英文 Wiki 引用保留具体历史版本。未直接抓取 Wiki 站点，不发送邮件，尚未部署动态接口或正式站点。
 
+## 本机翻译校订与模板关联
+
+[工作台和 XML 导入说明](docs/studio.md)覆盖英文导出分批对照、历史模板关联、重译、批量复核和独立校订记录。工作台仅在维护者本机运行。网页与公开 SDK 不读取任何机器草稿或校订决定。第三方可通过 [v4 批量查询](docs/read-v4.md#一次查询多个名称) 同时解析多个名称并按词条类型选择。
+
 ## 统一查询 v4 与 Tau
 
 [第三方查询说明](docs/read-v4.md)提供 [Python](examples/unified.py) 和 [JavaScript](examples/unified.mjs) 的统一入口。4,421 个知识条目可按名称、别名或稳定 ID 读取，另可定位 v3 的 28,949 条历史页面记录。Tau 的 12 个任务按入口展示，收录普通星图的奖励列、三个据点的 Brysko 部件对应、39 个地区敌人记录以及 PC 45.0.3 的相关变化。旧版本仍可独立读取。

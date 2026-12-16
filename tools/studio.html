@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>译文校订 · WFSpeed Wiki</title><link rel="stylesheet" href="/studio.css"><script src="/studio.js" defer></script></head>
+<body><header><div><span class="sig">◇</span> WFSpeed <i>Wiki</i></div><span>本机工作台　/　历史正文</span><button id="theme">浅色阅读</button></header>
+<main><section class="head"><div><small>TRANSLATION DESK</small><h1>译文校订</h1></div><div id="stats"></div></section>
+<nav aria-label="专题"><button data-t="tau">Tau 专题</button><button data-t="core">常用词条</button><button data-t="guide">获取与机制</button><button data-t="">全部</button></nav>
+<div class="layout"><aside>
+<input type="search" id="q" aria-label="搜索" placeholder="搜索标题、英文或译文">
+<div class="filters"><label>进度<select id="status"><option value="">全部状态</option><option value="open">未处理</option><option value="hold">需复核</option><option value="approved">已校订</option><option value="skip">排除</option></select></label>
+<label>关注项<select id="flag"><option value="">全部检查</option></select></label>
+<label>对照<select id="method"><option value="">所有来源</option><option value="de">DE 原句</option><option value="rule">固定句式</option><option value="retry">二次翻译</option></select></label></div>
+<div class="bar"><strong id="count"></strong><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页">›</button></div>
+<div id="list"></div><div class="batch"><button id="all">全选本页</button><button id="hold">转复核</button><button id="skip">排除</button></div>
+</aside><article id="detail"></article></div>
+<p id="message" role="status"></p></main></body></html>

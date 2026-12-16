@@ -60,3 +60,27 @@ class Query:
             return None
         return dict(id=key,en=r[0],zh=r[3],revision=r[1],target=r[2],anchor=r[4],type='维基索引',
             path='#wiki/'+quote(r[0],safe="~()*!.'-_"))
+
+    def lookup(self,queries,kind=None):
+        """Bounded exact lookup. Preserve repeated questions, ambiguity and conflicts."""
+        if not isinstance(queries,list) or not 1<=len(queries)<=100 or not all(
+            isinstance(s,str) and 0<len(s.strip()) and len(s)<=256 for s in queries):
+            raise ValueError('queries')
+        if kind is not None and (not isinstance(kind,str) or not kind.strip()):
+            raise ValueError('kind')
+        out=[]
+        for query in queries:
+            result=self.resolve(query)
+            options=[]
+            for key in result['ids']:
+                entry=self.get(key)
+                if kind is not None and kind!=entry['type']:
+                    continue
+                options.append({k:entry[k] for k in ('id','type','en','zh','variant','summary','path',
+                               'revision','target','anchor') if k in entry})
+            status=result['status']
+            if status!='conflict':
+                status='match' if len(options)==1 else 'choose' if options else 'missing'
+            out.append(dict(query=query,status=status,options=options,
+                            **{k:result[k] for k in ('reason','see') if k in result}))
+        return dict(version=self.manifest['version'],results=out)

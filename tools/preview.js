@@ -24,7 +24,7 @@ const variants=new Map(Object.values(book.entries).filter(a=>a.variant).map(a=>[
 const snapshotKey=book.sources['drops.html'].revision.slice(0,12);
 const {labels,origins,stages,sections}=db.lex;
 const {pages,notes}=db.directory,titleToId=new Map(db.directory.rows.map(([t,i])=>[t,i]));
-const prepared = [Object.values(book.entries).map(a=>[a.id,a.zh,a.variant||(a.zh===a.en?a.type:a.en),types[a.type],[a.zh,a.en,a.type,...a.alias,...(db.topics[a.id]?['Tau',db.topics[a.id].zone||db.topics[a.id].node||'',db.topics[a.id].faction||'']:[])]]),
+const prepared = [Object.values(book.entries).map(a=>[a.id,a.zh,a.variant||(a.zh===a.en?a.type:a.en),types[a.type],[a.zh,a.en,a.type,...a.alias,...(db.topics[a.id]?['Tau',db.topics[a.id].zone||db.topics[a.id].node||'',db.topics[a.id].faction||'']:[]),...(a.variant?[a.variant]:[])]]),
  db.terms.map(([zh,en,id,cat,,alt])=>[id,zh,variants.get(id)||en+(db.extra[id]&&cat==='ExportUpgrades'?' · '+(db.extra[id].match(/最高等级为 (\d+ 级)/)?.[1]||''):''),'globe',[zh,en,id,alt||'']]),
  db.drops.map(([name,origin,stage,ch,sec,gate,block,pos])=>[snapshotKey+'-'+block+'-'+pos,labels[name]?.[0]||name,[origins[origin]||origin,stages[stage]||stage,ch+'%'].filter(Boolean).join(' · '),'box',[name,origin,stage,labels[name]?.[0]||'',origins[origin]||'',stages[stage]||'',sections[sec]||'']]),
  db.directory.rows.map(([t,id,refs,heads])=>{
@@ -243,6 +243,16 @@ function content(c){
  }).join('')+'<p class="note">复核于 '+html(c.reviewed)+(c.game?'　 /　'+html(c.game):'')+'</p>','book');
  return s+refDetails(c,c.links);
 }
+function compareMatches(){
+ if(mode!==0||!hits.length)return '';
+ const groups=new Map();
+ for(const i of hits.slice(0,12)){
+   const c=book.entries[prepared[0][i][0]],name=c.type;
+   if(!groups.has(name))groups.set(name,[]);
+   groups.get(name).push('<button class="pick" data-link="'+html(c.id)+'">'+icon(types[name]||'book')+'<span><b>'+html(c.zh)+(c.variant?' · '+html(c.variant):'')+'</b><small>'+html(c.summary)+'</small></span>'+icon('next',16)+'</button>');
+ }
+ return '<div class="picks">'+[...groups].map(([k,buttons])=>'<h3>'+html(k)+'</h3>'+buttons.join('')).join('')+(hits.length>12?'<p class="note">这里列出前 12 项，完整结果见检索列表。</p>':'')+'</div>'
+}
 function show(animate=false){
  const el=$('answer'),index=lookups[mode].get(current),row=prepared[mode][index];
  $('state').textContent='';
@@ -254,7 +264,7 @@ function show(animate=false){
   const reason=mode===0?search(book,$('q').value):{};
   const alternative=mode===0&&!hits.length&&!reason.see&&$('q').value.trim()?
     '<div class="links">'+[1,2,3].map(n=>'<button class="minor" data-scope="'+n+'">查'+tabs[n]+icon('arrow',15)+'</button>').join('')+'</div>':'';
-  el.innerHTML='<div class="empty"><span class="smallcap">'+icon('lens')+tabs[mode]+'</span><h2>'+(hits.length?'请选择具体条目':reason.reason?'获取条件不匹配':'没有匹配结果')+'</h2><p>'+html(reason.reason||(hits.length?'找到 '+hits.length+' 条记录，请按名称与版本选择。':'请检查名称或切换到其他资料范围。'))+'</p>'+(reason.see?jump(reason.see):alternative)+'</div>';
+  el.innerHTML='<div class="empty"><span class="smallcap">'+icon('lens')+tabs[mode]+'</span><h2>'+(hits.length?'请选择具体条目':reason.reason?'获取条件不匹配':'没有匹配结果')+'</h2><p>'+html(reason.reason||(hits.length?'找到 '+hits.length+' 条记录，请按名称与版本选择。':'请检查名称或切换到其他资料范围。'))+'</p>'+(reason.see?jump(reason.see):alternative)+'</div>'+compareMatches();
   return;
  }
  let [,zh,en,ico]=row,k=tabs[mode],lead='',body='';
@@ -294,7 +304,8 @@ function rows(){
  list.innerHTML=hits.slice(0,limit).map((index,i)=>{
   const [id,zh,en,ico]=prepared[mode][index];
   const suffix=variants.get(id)||book.entries[id]?.variant||(mode===0&&hits.length>1&&$('q').value?book.entries[id]?.type:'');
-  return '<button id="r'+i+'" class="listrow" data-i="'+i+'"'+(id===current?' aria-current="true"':'')+'>'+icon(ico)+'<span><b>'+html(zh)+(suffix?'<span class="rank"> · '+html(suffix.replace('最高 ',''))+'</span>':'')+'</b><small>'+html(en)+'</small></span>'+(id===current?icon('next',16):'')+'</button>'
+  const brief=mode===0&&hits.length<=12&&!current?'<small class="brief">'+html(book.entries[id].summary)+'</small>':'';
+  return '<button id="r'+i+'" class="listrow" data-i="'+i+'"'+(id===current?' aria-current="true"':'')+'>'+icon(ico)+'<span><b>'+html(zh)+(suffix?'<span class="rank"> · '+html(suffix.replace('最高 ',''))+'</span>':'')+'</b><small>'+html(en)+'</small>'+brief+'</span>'+(id===current?icon('next',16):'')+'</button>'
  }).join('')+(hits.length>limit?'<button id="more">更多结果</button>':'');
  list.scrollTop=scrollTop;list.scrollLeft=scrollLeft;
 }

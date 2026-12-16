@@ -62,6 +62,24 @@ function chapterButtons(info){
  choices.slice(0,16).join('')+(choices.length>16?fold('其余 '+(choices.length-16)+' 节','<div class="chapter-choose">'+choices.slice(16).join('')+'</div>'):'')+
  '</div><div class="chapter-text" aria-live="polite"></div></div>'
 }
+function templateReading(items){
+ const cards=[],choices=[],links=new Set(),terms=new Set();
+ for(const [name,target,kind,ids] of items||[]){
+   if(kind==='term'&&lookups[1].has(ids[0])){terms.add(ids[0]);continue}
+   if(kind==='title'||!ids.length||!ids.every(k=>Object.hasOwn(book.entries,k)))continue;
+   if(kind==='card'){
+     const c=book.entries[ids[0]];
+     cards.push('<section class="bound"><small>'+html(c.type)+'　/　关联词条</small><h4>'+html(c.zh)+'</h4><p>'+html(c.summary)+'</p><button class="minor" data-link="'+html(c.id)+'">查看详情'+icon('arrow',16)+'</button></section>')
+   }else if(kind==='choose'){
+     choices.push('<div class="bound"><small>同名版本　/　'+html(target)+'</small><div class="links">'+ids.map(jump).join('')+'</div></div>')
+   }else links.add(ids[0]);
+ }
+ const more=[...links].map(jump).concat([...terms].map(id=>{
+   const [zh,en]=db.terms[lookups[1].get(id)];
+   return '<button class="minor" data-term="'+html(id)+'">'+html(zh)+(en===zh?'':' · '+html(en))+icon('arrow',16)+'</button>'
+ }));
+ return cards.join('')+choices.join('')+(more.length?fold('模板关联 · '+more.length+' 项','<div class="links">'+more.join('')+'</div>','link'):'')
+}
 async function passage(btn){
  const frame=btn.closest('#reading'),pane=frame.querySelector('.chapter-text'),id=frame.dataset.pid;
  const seq=String(1+Number(frame.dataset.seq||0));frame.dataset.seq=seq;
@@ -72,13 +90,13 @@ async function passage(btn){
    if(!frame.isConnected||frame.dataset.seq!==seq||p.revision!==pages[id][1])return;
    if(start==='0'){
      frame.querySelectorAll('.chapter-choose button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-     pane.innerHTML='<p class="note">英文历史正文　·　'+p.calls+' 处模板调用　·　'+p.tables+' 张表<br>仅显示可提取文字。动态模板及复杂表格请对照下方源文。</p>'
+     pane.innerHTML='<p class="note">英文历史正文　·　'+p.calls+' 处模板调用　·　'+p.tables+' 张表<br>仅显示可提取文字。下列资料按模板名称与 DE 导出匹配，复杂内容请对照源文。</p>'+templateReading(p.bindings)
    }else btn.remove();
    if(p.parallel?.length)pane.insertAdjacentHTML('beforeend',p.parallel.map(([en,zh])=>
      '<div class="official"><div>DE 国际服简中 · 英文原句匹配</div><p>'+html(zh)+'</p><small lang="en">'+html(en)+'</small></div>').join(''));
    if(p.terms.length)pane.insertAdjacentHTML('beforeend','<div class="lexemes">'+p.terms.map(([en,zh])=>'<span>'+html(en)+' · '+html(zh)+'</span>').join('')+'</div>');
    const rest=p.plain.split('\n').filter(line=>!p.parallel?.some(([en])=>en===line.trim())).join('\n');
-   if(rest||!p.parallel?.length){
+   if(rest||(!p.parallel?.length&&!p.bindings?.some(x=>x[3].length))){
      const para=document.createElement('p');para.lang='en';para.textContent=rest||'本节没有独立文字，可查看源文。';pane.append(para);
    }
    for(const table of (p.grids||[])){

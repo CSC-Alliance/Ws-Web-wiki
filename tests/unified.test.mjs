@@ -34,3 +34,9 @@ for(const name of ['v4/lookup.json','v3/pages.json']){
  }),/integrity/);
 }
 console.log('v4 checked',client.manifest.version,client.manifest.entries,'entries, historical IDs, ambiguity, invalid payloads');
+const batch=client.lookup(['膛线','Yareli 主蓝图 道场','护送车队 C 轮','wiki:Disruption','膛线']);
+assert.equal(batch.version,client.manifest.version);
+assert.deepEqual(batch.results[0],batch.results[4]);
+assert.deepEqual(batch.results.map(r=>r.status),['choose','conflict','match','match','choose']);
+assert.equal(client.lookup(['作乱'],'任务').results[0].status,'match');
+for(const bad of [[],['  '],Array(101).fill('a'),'Tau'])assert.throws(()=>client.lookup(bad));

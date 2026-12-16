@@ -49,5 +49,18 @@ export async function createQuery(root, read=async path=>{
     const [en,revision,target,zh,anchor]=pages[k];
     return {id,en,revision,target,zh,anchor,type:'维基索引',path:'#wiki/'+encodeURIComponent(en)};
   }
-  return {resolve,get,manifest:m,sources:book.sources};
+  function lookup(queries,kind=null){
+    if(!Array.isArray(queries)||queries.length<1||queries.length>100||
+       !Array.from(queries).every(s=>typeof s==='string'&&s.trim()&&[...s].length<=256))throw Error('queries');
+    if(kind!==null&&(typeof kind!=='string'||!kind.trim()))throw Error('kind');
+    const fields=['id','type','en','zh','variant','summary','path','revision','target','anchor'];
+    const results=queries.map(query=>{
+      const {ids,status,...notes}=resolve(query);
+      const options=ids.map(get).filter(e=>kind===null||e.type===kind)
+        .map(e=>Object.fromEntries(fields.filter(f=>Object.hasOwn(e,f)).map(f=>[f,e[f]])));
+      return {query,status:status==='conflict'?status:options.length===1?'match':options.length?'choose':'missing',options,...notes};
+    });
+    return {version:m.version,results};
+  }
+  return {resolve,get,lookup,manifest:m,sources:book.sources};
 }

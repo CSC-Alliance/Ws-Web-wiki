@@ -38,6 +38,20 @@ def simple_tables(raw):
     return grids
 
 
+def expand(x,part,sha):
+    path=LOCAL/'expansion.sqlite'
+    if not path.is_file():
+        return
+    with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)) as db:
+        release=json.loads((LOCAL.parent/'v4/manifest.json').read_text('utf8'))['version']
+        if db.execute('select * from meta').fetchone()!=(data('archive.json')['revision'],release):
+            return
+        rows=db.execute("""select name,target,kind,ids from binding
+            where id=? and rev=? and part=? and signature=? and kind in ('card','link','choose','title','term')
+            order by ordinal""",(x['id'],x['revision'],part,sha))
+        x['bindings']=[[n,t,k,json.loads(ids)] for n,t,k,ids in dict.fromkeys(rows)]
+
+
 def passages(x,params):
     source=LOCAL/'passages.sqlite'
     if not source.is_file():
@@ -59,6 +73,8 @@ def passages(x,params):
         if not rec:
             raise ValueError('missing section')
         title,plain,calls,tables,sha,raw=rec
+        if pos==0:
+            expand(x,part,sha)
         terms=[]
         for word in dict.fromkeys(re.findall(r"\b[A-Z][A-Za-z'-]{2,}(?: [A-Z][A-Za-z'-]{1,}){0,3}",plain[:3600])):
             label=db.execute('select zh from lemma where en=?',(word.strip(),)).fetchone()
