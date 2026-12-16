@@ -38,6 +38,14 @@ for (const id of result.ids) console.log(client.get(id))
 
 通过 HTTPS 读取时，Python 使用 `Query(root)`，现代浏览器或 Node 20+ 使用 `await createQuery(root)`。root 为 `https://raw.githubusercontent.com/CSC-Alliance/Ws-Web-wiki/<完整提交号>/`，末尾保留斜线。浏览器需要安全上下文提供 Web Crypto。发布包不读玩家账号、Cookie、存储和交易服务。
 
+需要在本机验证浏览器读取时，启动 `python tools/serve.py 18569`。打开 [v4 清单](http://127.0.0.1:18569/v4/manifest.json)，在该页的开发者控制台中运行以下示例。阅读首页仅使用内嵌脚本，禁止动态加载模块。预览服务只提供列明的公开文件和本机阅读功能，不能用作生产服务器。
+
+```js
+const { createQuery } = await import('/examples/unified.mjs')
+const q = await createQuery(location.origin + '/')
+console.log(q.manifest.version, q.resolve('穿甲口径'))
+```
+
 ## 读取 Mod 的满级效果
 
 用 `resolve` 选定版本后，读取 `get(id)` 返回的可选 `tip`。当前 51 张 Mod 卡沿用已有的 `title`、`text` 和 `url` 字段。机器人可将标题和正文一起发送并保留引用链接。标题明确适用对象与满级等级。缺少该字段的同名版本不能借用别张卡的效果。多档数值仅供本机阅读，客户端不可根据满级数值作线性推算。

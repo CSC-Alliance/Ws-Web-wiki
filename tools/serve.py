@@ -21,6 +21,9 @@ for name in ['manifest','names',*('part-'+p for p in '0123456789abcdef')]:
 for name in ('manifest','pages','guides','uses','skills','headings','metrics'):
     files['/v3/'+name+'.json']='v3/'+name+'.json'
 files['/examples/reference.mjs']='examples/reference.mjs'
+files['/examples/unified.mjs']='examples/unified.mjs'
+for name in ('manifest','lookup'):
+    files['/v4/'+name+'.json']='v4/'+name+'.json'
 
 
 class Review(BaseHTTPRequestHandler):

@@ -19,6 +19,21 @@ try{
   const p=await browser.newPage({viewport:{width,height},isMobile:width<900,hasTouch:width<900,reducedMotion:width===320?'reduce':'no-preference'});
   p.setDefaultTimeout(30000);
   p.on('pageerror',e=>report.errors.push(String(e)));
+  if(width===1440){
+   // Standalone SDK consumer. The self-contained reader disallows external scripts.
+   await p.goto('http://127.0.0.1:18569/v4/manifest.json');
+   const readback=await p.evaluate(async ids=>{
+    const {createQuery}=await import('/examples/unified.mjs');
+    const q=await createQuery(location.origin+'/');
+    const blocked=await Promise.all(['/.local/decisions.sqlite','/.local/passages.sqlite','/v4/other.json']
+      .map(async path=>(await fetch(path)).status));
+    return {version:q.manifest.version,tips:ids.map(id=>q.get(id).tip),blocked};
+   },entries.map(c=>c.id));
+   assert.equal(readback.version,client.manifest.version);
+   assert.deepEqual(readback.tips,entries.map(c=>c.tip));
+   assert.deepEqual(readback.blocked,[404,404,404]);
+   report.http={tips:readback.tips.length,blocked:readback.blocked};
+  }
   await p.goto('http://127.0.0.1:18569/'+(width===844?'?edition=orbit':''));
   const counts=report.counts[width]={checked:0,choose:0};
   for(const row of entries){
