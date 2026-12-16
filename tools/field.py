@@ -2,7 +2,7 @@
 from collections import defaultdict
 from atlas import digest,paired
 from editor import normalize
-from wiki import require
+from wiki import data,require
 
 ZH41='https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0'
 MECHANICS='https://wiki.warframe.com/w/The_Perita_Rebellion#Rewards'
@@ -160,4 +160,15 @@ def extend(book,db,load,lock,labels):
         ['奖励示例','若完成 6 次遭遇战并通关，共结算 6 次 B 池、2 次 A 池、1 次 C 池。这里只计算任务奖励池。']])),
         ['佩里塔叛乱 C 轮','佩里塔叛乱怎么打','深溯池 佩里塔','佩里塔叛乱奖励','The Perita Rebellion C','佩里塔叛乱 B 轮','佩里塔叛乱 A 轮'])
     bridge('perita','perita-rebellion')
+    for note in data('mission-notes.json'):
+        key=note['id']
+        for origin in note['origins']:
+            stages=db.execute('select distinct stage from rewards where section=? and origin=?',
+                              (note['section'],origin))
+            require({v for v, in stages}=={'Rotation A','Rotation B','Rotation C'},origin)
+        register(key,dict(zh=note['zh'],en=note['en'],type='任务',summary=note['summary'],
+            reading=dict(sources=note['sources'],steps=note['steps'])),note['aliases'])
+        for target in note['links']:
+            bridge(key,target)
+            bridge(target,key)
     return issues

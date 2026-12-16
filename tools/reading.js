@@ -155,7 +155,16 @@ function readingCard(c){
  const tabs=paths?'<div class="part recall"><h3>'+icon('map')+'选择回忆</h3><div class="pool-tabs" role="group" aria-label="回忆">'+paths.map((x,i)=>
  '<button aria-pressed="'+(i===0)+'" data-recall="'+x.key+'">'+html(x.zh)+'<small>'+html(x.pools.B[0][0])+'</small></button>').join('')+
  '</div><div class="pool-tabs" role="group" aria-label="结算条件">'+['B','A','C'].map((s,i)=>'<button aria-pressed="'+(pool===s)+'" data-payout="'+s+'">'+s+' 池<small>'+['每次遭遇战','每满 3 次','任务完成'][i]+'</small></button>').join('')+'</div><div aria-live="polite" class="prize-list">'+poolItems(paths[0],pool)+'</div><p class="note">DE 国际服 PC · 单行概率 · 2026.12.10</p></div>':'';
- return tabs+'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div><div class="cite links">'+sources.map((u,i)=>aLink(u,['DE 简中 · 旧日和平','DE 掉落表','英文 Wiki · 结算规则'][i])).join('')+'</div>'+refDetails(c,c.links)
+ const announcements=sources.filter(u=>u.includes('/patch-notes/')||u.startsWith('https://forums.warframe.com/'));
+ const references=sources.map(u=>{
+  let label='出处';
+  if(u.endsWith('/droptables'))label='DE 官方掉落表';
+  else if(u.startsWith('https://wiki.warframe.com/'))label='英文 Wiki · 机制与结算';
+  else if(u.endsWith('/pc/41-0-0'))label='DE 简中 · 旧日和平';
+  else if(announcements.includes(u))label='DE 更新说明'+(announcements.length>1?' '+(announcements.indexOf(u)+1):'');
+  return aLink(u,label)
+ }).join('');
+ return tabs+'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div><div class="cite links">'+references+'</div>'+refDetails(c,c.links)
 }
 function recallValue(k){
  return document.querySelector('.recall [data-'+k+'][aria-pressed=true]')?.dataset[k]

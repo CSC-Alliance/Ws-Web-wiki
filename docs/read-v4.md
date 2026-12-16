@@ -84,6 +84,8 @@ Tau 的 12 个星图任务各自绑定 DE PC 原表完整地点键。详情中�
 
 v4 以 DE 表为概率依据。2026-12-16 对照 Wiki 模块时，橄榄石与硅石均有 1,500 内融核心和 Coleoptera Lashalus 的概率记录差异，玄武岩 C 轮有 Axi F6 与 Neo F6 名称差异。逐行复核由 `python tools/companion.py` 生成到本机 `.local/tau-comparison.json`。同名货币的数量比较允许计算捆数与单份数量的乘积，页面保留原始数量表示。
 
+通过现有的 resolve 和 get 可读到五个任务说明。例如「异化区 C 轮」定位 mission-alchemy，「仲裁挖掘」定位 mission-arbitrations，「Harrow 系统 叛逃」定位 mission-defection，「墓垒 镜像防御」定位 mission-mirror-defense，「涂沃主厅 C 轮」定位 mission-zariman-cascade。简明答复读取 summary，分步说明和出处读取 reading.steps 与 reading.sources。「虚空覆涌」可返回多个候选。只要查询指定了扎里曼节点，就能定位其单独的词条。
+
 敌人模块只提供有依据的区域、派系和已知档案字段。扫描数不明确时省略。项目名称对照来自 [固定词表](../data/tau-labels.json)。引用与改编的模块数据按 [模块源说明](../NOTICE.md) 保留来源和署名。
 
 ## 一次查询多个名称

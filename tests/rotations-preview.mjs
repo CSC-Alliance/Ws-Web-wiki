@@ -11,7 +11,7 @@ const notes=JSON.parse(await bytes('v3/guides.json'));
 const dir=new URL('../.local/desk-review/',import.meta.url);
 await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
-const report={version:q.manifest.version,guides:[],pools:[],links:[],errors:[]};
+const report={version:q.manifest.version,guides:[],missionNotes:[],pools:[],links:[],errors:[]};
 try{
  for(const [width,height] of [[1440,960],[390,844]]){
   const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
@@ -51,6 +51,30 @@ try{
    if(['Disruption','Excavation','Survival'].includes(g.page))await snap(g.page);
    report.guides.push({width,key});
   }
+  for(const [term,key] of [
+   ['元素转换 C 轮','mission-alchemy'],
+   ['仲裁 C 轮','mission-arbitrations'],
+   ['Harrow 系统 叛逃','mission-defection'],
+   ['墓垒 镜像防御','mission-mirror-defense'],
+   ['涂沃主厅 C 轮','mission-zariman-cascade']
+  ]){
+   await search(term,key);
+   const card=q.get(key);
+   for(const [label,body] of card.reading.steps){
+    const text=await answer.innerText();
+    assert.ok(text.includes(label)&&text.includes(body),key);
+   }
+   const source=answer.getByRole('link',{name:'DE 官方掉落表'});
+   assert.equal(await source.getAttribute('href'),'https://www.warframe.com/droptables');
+   assert.deepEqual(await answer.locator('.cite.links a').evaluateAll(a=>a.map(l=>l.getAttribute('href'))),card.reading.sources);
+   if(['mission-alchemy','mission-zariman-cascade'].includes(key))await snap(key);
+   report.missionNotes.push({width,key,term});
+  }
+  await page.fill('#q','虚空覆涌');
+  await page.press('#q','Enter');
+  const byLocation=width<500?page.locator('#list .listrow'):answer.locator('.pick');
+  await byLocation.filter({hasText:'扎里曼虚空覆涌'}).click();
+  await ready('mission-zariman-cascade');
   for(const [key,card] of Object.entries(JSON.parse(await bytes('v4/lookup.json')).entries)){
    const pools=card.details?.pools;
    if(!pools?.A)continue;

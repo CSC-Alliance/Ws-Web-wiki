@@ -52,6 +52,24 @@ class Field(unittest.TestCase):
         self.assertRaises(ValueError,self.q.recall,'Unknown','A')
         self.assertRaises(ValueError,self.q.recall,'Vanguard','Extra')
 
+    def test_mission_entries(self):
+        examples=(
+            ('异化区 C 轮','mission-alchemy','第 4 个坩埚'),
+            ('仲裁挖掘','mission-arbitrations','第 5 轮'),
+            ('Harrow 系统 叛逃','mission-defection','2 支小队'),
+            ('墓垒 镜像防御','mission-mirror-defense','每端完成一次'),
+            ('扎里曼 虚空覆涌 C 轮','mission-zariman-cascade','4 台'),
+        )
+        for query,key,answer in examples:
+            with self.subTest(query=query):
+                self.assertEqual(self.q.resolve(query)['ids'],[key])
+                card=self.q.get(key)
+                self.assertIn(answer,card['summary'])
+                self.assertIn('https://www.warframe.com/droptables',card['reading']['sources'])
+                self.assertTrue(all(key in self.q.get(k)['links'] for k in card['links']))
+        self.assertEqual(set(self.q.resolve('虚空覆涌')['ids']),
+                         {'f11b4c0914a6cc3d','mission-zariman-cascade'})
+
     def test_closed(self):
         s="The Gunsen's blueprint can be researched from the Tenno Lab in the dojo."
         self.assertIn('军扇',closed(s,[['Gunsen','军扇']])[1])
