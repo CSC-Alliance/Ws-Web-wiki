@@ -6,20 +6,23 @@
     "type": "剧情",
     "summary": "完成通往 Tau 的全部主线，包括 Lua、Vessel 和 Eris Mortem 三段序章，再从资料库开启《Tau》。",
     "how": "完成后先查收收件箱里的 Brysko 主蓝图。想制作这套战甲，可去熔城的三个据点分别接赏金。",
-    "note": "要进入佩里塔，先完成《Tau》，再从橄榄石开始。",
+    "note": "完成《Tau》后，星图上的 Tau 入口会打开 Tau 导航；通过行动基地快速旅行轮盘选择「导航」，则会打开上次访问的星图。要进入佩里塔，从橄榄石开始。",
     "alias": [
       "Tau怎么解锁",
       "Tau怎么进",
       "Tau前置",
-      "Tau入门"
+      "Tau入门",
+      "Tau星图怎么切换",
+      "Tau Navigation"
     ],
     "links": [
       "tau",
       "brysko",
       "fornax",
-      "perita"
+      "perita",
+      "tau-fixes"
     ],
-    "patch": 0
+    "patch": 3
   },
   {
     "id": "fornax",

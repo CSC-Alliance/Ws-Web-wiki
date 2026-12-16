@@ -1,5 +1,6 @@
 """Run independent read-only update checks. Never publish, schedule or send notifications."""
 from datetime import datetime,timezone
+from difflib import SequenceMatcher
 from html import unescape
 import hashlib
 import json
@@ -14,7 +15,28 @@ BASE='https://www.warframe.com/en/patch-notes'
 WATCH=LOCAL/'watch'
 
 
-def patches():
+def article_text(html):
+    return ' '.join(unescape(re.sub('<[^>]*>', ' ', html)).split())
+
+
+def paragraph_hashes(html):
+    html=re.sub(r'<(style|script)\b[^>]*>.*?</\1>', ' ', html, flags=re.I|re.S)
+    html=re.sub(r'<[^>]*$', '', html)
+    blocks=re.split(r'</(?:p|li|h[1-6]|tr)\s*>', html, flags=re.I)
+    return [hashlib.sha256(text.encode()).hexdigest() for block in blocks if (text:=article_text(block))]
+
+
+def compare_paragraphs(previous, current):
+    return [
+        dict(kind=kind,previous=[old_start,old_end],current=[new_start,new_end])
+        for kind,old_start,old_end,new_start,new_end in
+        SequenceMatcher(None,previous,current,autojunk=False).get_opcodes()
+        if kind!='equal'
+    ]
+
+
+def patches(paragraphs):
+    """Keep the original full-page fingerprint while recording precise body blocks separately."""
     html=read(BASE).decode()
     versions={k for k in re.findall(r'/patch-notes/pc/(\d+(?:-\d+){2,3})"',html)}
     require('45-0-0' in versions and len(versions)>=4,'patch index missing')
@@ -27,17 +49,47 @@ def patches():
         page=read(url).decode()
         payload=page.split('<div class="content">',1)
         require(len(payload)==2 and 'detail-navigation' in payload[1],v)
-        text=' '.join(unescape(re.sub('<[^>]*>',' ',payload[1].split('detail-navigation')[0])).split())
+        body=payload[1].split('detail-navigation')[0]
+        text=article_text(body)
         require((len(text)>100 and v.replace('-','.') in page) or (len(text)>10000 and v in ('34-0-0','35-5-0','37-0-0','38-5-0','42-0-0','45-0-0')),v)
         out[v]=dict(url=url,sha256=hashlib.sha256(text.encode()).hexdigest())
+        paragraphs[v]=paragraph_hashes(body)
     return dict(latest=last,notes=out)
+
+
+def record_paragraphs(approved, observed, now, paragraphs):
+    store=WATCH/'patch-paragraphs'
+    store.mkdir(exist_ok=True,parents=True)
+    report={}
+    for version, blocks in paragraphs.items():
+        fingerprint=now[version]['sha256']
+        current=store/f'{version}-{fingerprint}.json'
+        item=dict(sha256=fingerprint,blocks=len(blocks),baseline='unavailable',
+                  approvedSha256=approved.get(version,{}).get('sha256'))
+        for label, notes in [('approved',approved),('prior observation',observed)]:
+            predecessor=notes.get(version,{}).get('sha256','')
+            if not re.fullmatch('[0-9a-f]{64}',predecessor):
+                continue
+            candidate=store/f'{version}-{predecessor}.json'
+            if candidate.exists():
+                item.update(baseline=label,baselineSha256=predecessor,
+                            changes=compare_paragraphs(json.loads(candidate.read_text('utf8')),blocks))
+                break
+        if not current.exists():
+            write(current,blocks)
+        report[version]=item
+    write(WATCH/'patch-paragraph-report.json',report)
 
 
 def patch_check():
     previous=data('patches.json')
-    now=patches()
+    paragraphs={}
+    now=patches(paragraphs)
     changes=classify(previous['notes'],now['notes'])
-    write(WATCH/'observed-patches.json',now)
+    observed=WATCH/'observed-patches.json'
+    prior=json.loads(observed.read_text('utf8'))['notes'] if observed.exists() else {}
+    record_paragraphs(previous['notes'],prior,now['notes'],paragraphs)
+    write(observed,now)
     return dict(status='candidate' if changes else 'unchanged',changed=changes,version=now['latest'])
 
 
