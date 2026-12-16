@@ -163,10 +163,12 @@ function readingCard(c){
  '</div><div class="pool-tabs" role="group" aria-label="结算条件">'+['B','A','C'].map((s,i)=>'<button aria-pressed="'+(pool===s)+'" data-payout="'+s+'">'+s+' 池<small>'+['每次遭遇战','每满 3 次','任务完成'][i]+'</small></button>').join('')+'</div><div aria-live="polite" class="prize-list">'+poolItems(paths[0],pool)+'</div><p class="note">DE 国际服 PC · 单行概率 · 2026.12.10</p></div>':'';
  const announcements=sources.filter(u=>u.includes('/patch-notes/')||u.startsWith('https://forums.warframe.com/'));
  const references=sources.map(u=>{
+  const pc=/^https:\/\/www\.warframe\.com\/en\/patch-notes\/pc\/(\d+(?:-\d+)+)$/.exec(u);
   let label='出处';
   if(u.endsWith('/droptables'))label='DE 官方掉落表';
   else if(u.startsWith('https://wiki.warframe.com/'))label='英文 Wiki · 机制与结算';
   else if(u.endsWith('/pc/41-0-0'))label='DE 简中 · 旧日和平';
+  else if(pc)label='DE PC · '+pc[1].replaceAll('-','.');
   else if(announcements.includes(u))label='DE 更新说明'+(announcements.length>1?' '+(announcements.indexOf(u)+1):'');
   return aLink(u,label)
  }).join('');
@@ -176,7 +178,8 @@ function readingCard(c){
  ].filter(([,rows])=>rows.length).map(([label,rows])=>
   '<section class="part"><div class="origin-header"><span>'+label+'</span><span>原表概率</span></div>'+rewardRows(rows)+'</section>'
  ).join(''):'';
- return tabs+'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div>'+verified+'<div class="cite links">'+references+'</div>'+refDetails(c,c.links)
+ return tabs+(steps.length?'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div>':'')+verified+
+    '<div class="cite links">'+references+'</div>'+refDetails(c,c.links)
 }
 function recallValue(k){
  return document.querySelector('.recall [data-'+k+'][aria-pressed=true]')?.dataset[k]

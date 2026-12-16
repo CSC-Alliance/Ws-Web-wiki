@@ -125,6 +125,12 @@ class Field(unittest.TestCase):
         slug,=q.resolve('Vespidae Lashalus')['ids']
         self.assertEqual({(r['stage'],r['percent']) for r in q.get(slug)['reading']['drops']},
                          {('Rotation B','7.55'),('Rotation C','6.67')})
+        vespidae=q.get(slug)['reading']
+        self.assertIn('固定掉 1 份拉沙利胡蜂',dict(vespidae['steps'])['钢铁之路固定掉落'])
+        self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-2',vespidae['sources'])
+        garnet=q.get('garnet')['details']
+        self.assertIn('钢铁之路固定给 10 份，并固定掉 1 份拉沙利胡蜂',garnet['note'])
+        self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-2',garnet['sources'])
         self.assertIn(key,q.get('unit-b267f8d0c4386809')['links'])
 
     def test_reviewed_arcane_routes(self):
@@ -203,6 +209,43 @@ class Field(unittest.TestCase):
         self.assertIn('水星 Tolstoj 刺杀',vor)
         self.assertIn('8 件赋能中给 1 件',vor)
         self.assertNotIn('%',vor)
+
+    def test_tau_mod_acquisition(self):
+        from wiki import data
+        q=self.q
+        mods=data('tau-mods.json')['mods']
+        count=unlocated=0
+        for record in mods:
+            with self.subTest(name=record['en']):
+                key,=q.resolve(record['en'])['ids']
+                card=q.get(key)
+                self.assertEqual(card['game'],record['game'])
+                self.assertEqual(q.resolve(record['zh'])['ids'],[key])
+                self.assertEqual(q.resolve(record['game'])['ids'],[key])
+                self.assertEqual(card['attributes']['maxRank'],record['maxRank'])
+                self.assertIn(record['family'],card['links'])
+                self.assertIn(key,q.get(record['family'])['links'])
+                if old:=record.get('previousEn'):
+                    self.assertEqual(q.resolve(old),q.resolve(record['en']))
+                for row in card['reading']['drops']:
+                    count+=1
+                    self.assertEqual(row['section'],'Mod Drops by Source')
+                    self.assertEqual(row['gate'],'Mod Drop Chance: 3.00%')
+                    if row['entry']:
+                        enemy=q.get(row['entry'])
+                        self.assertEqual(enemy['en'],row['origin'])
+                        self.assertIn(key,enemy['links'])
+                    else:
+                        unlocated+=1
+                        self.assertEqual(row['origin'],'Alliance Clotholyst')
+        self.assertEqual((len(mods),count,unlocated),(21,58,6))
+        for query,source,weight in [
+            ('Caustic Trigger','Sump Captor','14.29'),
+            ('感知弹壳','Drowner Clotholyst','4.31'),
+            ('集中火力','Drowner Clotholyst','0.54'),
+        ]:
+            key,=q.resolve(query)['ids']
+            self.assertIn(weight,[r['percent'] for r in q.get(key)['reading']['drops'] if r['origin']==source])
 
     def test_vendor_arcanes(self):
         from collections import Counter

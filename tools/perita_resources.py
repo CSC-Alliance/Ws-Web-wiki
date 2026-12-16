@@ -6,6 +6,7 @@ from wiki import require
 
 UPDATE='https://www.warframe.com/en/patch-notes/pc/45-0-0'
 UPDATE_ZH='https://forums.warframe.com/topic/1534725/'
+HOTFIX_2='https://www.warframe.com/en/patch-notes/pc/45-0-2'
 HOTFIX='https://www.warframe.com/en/patch-notes/pc/45-0-3'
 DE='https://www.warframe.com/droptables'
 BASE='/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallion'
@@ -27,7 +28,8 @@ MISSIONS={
     'Perita/Garnet (Assassination)':'garnet',
 }
 ENEMIES={'Ancient Thumper':'远古重击者','Sandstorm Commander':'Sandstorm Commander'}
-THUMPER='击败远古重击者后，英文更新公告确认会掉 1 份标本。掉落表的击杀池仅列蜚蠊疾行者和螳螂女皇，各占池内 50%。公告还列出两种，实际出现范围有待逐种实机核验。石榴石任务结算另列。'
+THUMPER_STEEL='从 PC 45.0.2 起，钢铁之路击败远古重击者，固定掉 1 份拉沙利胡蜂。'
+THUMPER='远古重击者的击杀奖励包含 1 份标本。PC 45.0.2 已调整击杀奖励；未标难度的掉落表仍仅列蜚蠊疾行者和螳螂女皇，各占池内 50%。普通难度的当前品种和概率仍需实机确认。石榴石任务结算另列。'
 TURN_IN='带回世界播种器绿洲，交给卡图拉斯特换取裂刃部落声望。部分标本也用于提升集团等级。'
 
 
@@ -68,17 +70,23 @@ def cards(db,entries):
         steps=[['声望兑换',TURN_IN]]
         if variant in 'ABCD':
             steps.append(['远古重击者',THUMPER])
+            steps.append(['钢铁之路',THUMPER_STEEL])
+        elif variant=='F':
+            refs.append('garnet')
+            steps.insert(0,['钢铁之路固定掉落',THUMPER_STEEL])
         yield (key,dict(zh=zh,en=en,game=game,type='集团奖章',source='ExportResources',links=refs,
                    summary=f'每份可向卡图拉斯特兑换 {standing:,} 裂刃部落声望。下方列出 DE 原表中可定位的获取记录。',
-                   reading=dict(sources=sources,steps=steps,standing=standing,drops=result[en])),
+                   reading=dict(sources=[*sources,HOTFIX_2] if variant!='E' else sources,
+                                steps=steps,standing=standing,drops=result[en])),
                [game,zh+'怎么获得',zh+'哪里刷',zh+'声望'])
     yield GUIDE,dict(zh='佩里塔珍稀标本',en='Perita Rare Specimens',type='指南',
         summary='完成《Tau》后，在佩里塔收集六种珍稀标本，带到世界播种器绿洲交给卡图拉斯特换声望。',
         links=[*keys,'perita','sandstorm','garnet','unit-b267f8d0c4386809','b24bb7558e8f056b'],
-        reading=dict(sources=[*sources,HOTFIX],steps=[
+        reading=dict(sources=[*sources,HOTFIX_2,HOTFIX],steps=[
             ['寻找标本','在佩里塔任务中留意发蓝光的幼虫。硅石任务在各个中继装置附近有标记区域。拾取后完成任务并撤离。'],
             ['沙暴生存','拾取并存放拉沙利碎石，加快卵石的任务进度并引出污沼派精英。45.0.3 已修复拾到标本却未计数的问题。'],
             ['石榴石刺杀',THUMPER],
+            ['钢铁之路',THUMPER_STEEL],
             ['其他敌人','英文更新公告也提到污沼派重骑兵可掉落标本。当前 DE 表未列该敌人的标本品种和概率。'],
             ['声望兑换',TURN_IN],
             ['阿耶精华','卡图拉斯特另用提纯拉沙利兑换每周组合包，三档分别含 5、10 和 15 个阿耶精华。所需提纯拉沙利以当期兑换界面为准。'],

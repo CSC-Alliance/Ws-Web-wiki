@@ -73,6 +73,17 @@ def extend(book,db,load,lock,labels):
     from mod_notes import annotate
     upgrades={key:(x,y) for key,x,y in paired('ExportUpgrades')}
     annotate(book,upgrades)
+    from tau_mods import review as tau_mod_sources
+    tau_mods,tau_guides=tau_mod_sources(db,entries,upgrades)
+    for key,card,aliases,region in tau_guides:
+        register(key,card,aliases)
+        bridge(region,key)
+    for key,aliases,related in tau_mods:
+        for word in aliases:
+            require(index.setdefault(normalize(word),[key])==[key],word)
+        for target in related:
+            bridge(key,target)
+            bridge(target,key)
     effects=defaultdict(list)
     for gid,(x,y) in upgrades.items():
         if gid in mods and x.get('levelStats'):

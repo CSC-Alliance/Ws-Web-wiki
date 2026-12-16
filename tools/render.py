@@ -41,7 +41,12 @@ def supplement(bundle,lex):
     topics={k:c['details'] for k,c in public['entries'].items() if 'details' in c and not c.get('guide')}
     decorate(bundle,topics)
     for k,c in public['entries'].items():
-        if 'skill' in c or 'reading' in c or k=='frame-atlas':
+        if k in bundle['entries'] and 'reading' in c and 'attributes' in c:
+            entry=bundle['entries'][k]
+            if (entry['game'],entry.get('profile'))!=(c['game'],c['attributes']):
+                raise ValueError('reading profile mismatch '+k)
+            entry.update(summary=c['summary'],reading=c['reading'])
+        elif 'skill' in c or 'reading' in c or k=='frame-atlas':
             bundle['entries'][k]=dict(c,alias=[])
     if set(bundle['entries'])!=set(public['entries']):
         raise ValueError('mixed versions')

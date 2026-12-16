@@ -221,7 +221,7 @@ async function fullText(){
 }
 function content(c){
  if(c.id==='frame-atlas')return atlasPage();
- if(c.reading)return readingCard(c);
+ if(c.reading)return (c.type==='Mod'&&c.auto?sourceNote(c.game)+facts(c):'')+readingCard(c);
  if(c.skill)return skillDetails(c);
  if(c.guide)return guide(c);
  const topic=db.topics[c.id];

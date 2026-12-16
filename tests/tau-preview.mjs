@@ -10,7 +10,7 @@ const base='http://127.0.0.1:18569/';
 const root=new URL('../.local/tau-review/'+api.manifest.version+'/',import.meta.url);
 await mkdir(root,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
-let checked=0,pools=0,rows=0;
+let checked=0,pools=0,rows=0,modCards=0,modRows=0;
 const errors=[];
 async function visit(w,h,url){
  const p=await browser.newPage({viewport:{width:w,height:h},isMobile:w<600,hasTouch:w<600});
@@ -93,6 +93,10 @@ try{
  assert.match(await p.innerText('#answer .lex'),/5、10 和 15/);
  await fits(p,'specimen-guide');
  await snap(p,'specimen-guide-desktop');
+ await search(p,'佩里塔腐蚀 Mod');
+ await p.waitForSelector('#answer h2:has-text("佩里塔腐蚀 Mod")');
+ assert.match(await p.innerText('#answer .lex'),/卵石.*硅石/s);
+ await snap(p,'caustic-guide-desktop');
  await p.close();
  const m=await visit(390,844,'?edition=orbit#entry/bounties');
  await fits(m,'bounties');
@@ -121,8 +125,19 @@ try{
  assert.match(await m.innerText('#answer .origin-row:has-text("远古重击者") b'),/池内 50\.00%/);
  assert.match(await m.innerText('#answer .origin-row:has-text("石榴石") b'),/12\.50%/);
  await snap(m,'specimen-item-mobile');
+ await search(m,'拉沙利胡蜂');
+ await m.waitForSelector('#answer h2:has-text("拉沙利胡蜂")');
+ assert.match(await m.innerText('#answer .lex'),/钢铁之路.*固定掉 1 份拉沙利胡蜂/s);
+ assert.equal(await m.locator('.origin-row:has-text("远古重击者")').count(),0);
+ await snap(m,'vespidae-mobile');
+ await search(m,'Caustic Trigger');
+ await m.waitForSelector('#answer h2:has-text("腐蚀扳机")');
+ assert.equal(await m.getByRole('link',{name:'DE PC · 45.0.2'}).getAttribute('href'),
+              'https://www.warframe.com/en/patch-notes/pc/45-0-2');
+ await snap(m,'caustic-item-mobile');
  await m.emulateMedia({reducedMotion:'reduce'});
  const topics=JSON.parse(await bytes('data/tau.json'));
+ const registry=JSON.parse(await bytes('data/tau-mods.json'));
  const specimens=['拉沙利鞘翅虫','食粪饕客','蜚蠊疾行者','螳螂女皇','顶级开膛手','拉沙利胡蜂'];
  for(const width of [320,390,844,1440]){
   await m.setViewportSize({width,height:850});
@@ -154,9 +169,23 @@ try{
    assert.equal(await m.locator('.origin-row').count(),item.reading.drops.length);
    await fits(m,name);
   }
+  for(const mod of registry.mods){
+   const {ids:[id]}=api.resolve(mod.en);
+   const item=api.get(id);
+   await m.goto(base+item.path);
+   await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,item.zh);
+   assert.equal(await m.locator('.specs > div:has-text("最高等级") strong').innerText(),String(mod.maxRank));
+   assert.equal(await m.locator('[data-rank]').count(),mod.maxRank+1);
+   const rendered=await m.locator('.origin-row').evaluateAll(nodes=>
+    nodes.map(n=>[n.querySelector('span').title,n.querySelector('b').textContent]));
+   assert.deepEqual(rendered,item.reading.drops.map(r=>
+    [r.origin,'进入奖励池 '+r.gate.split(': ')[1]+'池内 '+r.percent+'%']));
+   await fits(m,item.zh);
+   modCards++;modRows+=rendered.length;
+  }
  }
  await m.close();
  assert.deepEqual(errors,[]);
- await writeFile(new URL('browser.json',root),JSON.stringify({checked,pools,rows,errors}));
- console.log({checked,pools,rows,errors});
+ await writeFile(new URL('browser.json',root),JSON.stringify({checked,pools,rows,modCards,modRows,errors}));
+ console.log({checked,pools,rows,modCards,modRows,errors});
 }finally{await browser.close()}
