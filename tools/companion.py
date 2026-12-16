@@ -54,6 +54,9 @@ def facts(db,labels):
         t['sources']=[HOT+'0']
         if t.get('patch'):
             t['sources']+=([HOT+'2'] if key=='meso-change' else [])+[HOT+str(t['patch'])]
+        if issue:=t.get('knownIssue'):
+            require(issue['version'].replace('.','-') in data('patches.json')['notes'] and issue['text'] and
+                    re.fullmatch(r'https://forums\.warframe\.com/topic/[0-9]+-[a-z0-9-]+/',issue['source']),key)
         if 'origin' not in t:
             continue
         groups=defaultdict(list)

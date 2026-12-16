@@ -7,7 +7,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const bytes=file=>readFile(new URL('../'+file,import.meta.url));
 const api=await createQuery('',bytes);
 const base='http://127.0.0.1:18569/';
-const root=new URL('../.local/tau-review/',import.meta.url);
+const root=new URL('../.local/tau-review/'+api.manifest.version+'/',import.meta.url);
 await mkdir(root,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
 let checked=0,pools=0,rows=0;
@@ -31,7 +31,7 @@ async function search(p,s){
 }
 async function fits(p,key){
  const result=await p.evaluate(()=>[innerWidth,document.body.scrollWidth,
-   [...document.querySelectorAll('#answer h2,.stations button,.prize,.pool-tabs button,.hubs>div,.odds, .lex .cell,.links button')]
+   [...document.querySelectorAll('#answer h2,.stations button,.prize,.pool-tabs button,.hubs>div,.odds, .lex .cell,.links button,.known-issue')]
       .filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent.slice(0,30))]);
  assert(result[0]>=result[1]&&!result[2].length,key+' '+JSON.stringify(result));
  checked++;
@@ -84,10 +84,15 @@ try{
  await p.locator('[data-relic="Meso_V21"] [data-grade="2"]').click();
  assert.equal(await p.locator('[data-relic="Meso_V20"] [data-grade="0"]').getAttribute('aria-pressed'),'true');
  await snap(p,'meso-v21');
+ await search(p,'作乱 C 轮');
+ assert.equal(await p.getAttribute('[data-stage=C]','aria-pressed'),'true');
+ assert.match(await p.innerText('.known-issue'),/非房主/);
+ await snap(p,'mayhem-desktop');
  await p.close();
  const m=await visit(390,844,'?edition=orbit#entry/bounties');
  await fits(m,'bounties');
  assert.equal(await m.locator('.odds tbody td').count(),12);
+ assert.match(await m.innerText('.known-issue'),/未生成敌人/);
  await snap(m,'bounties');
  await search(m,'护送车队 C 轮');
  assert.match(await m.innerText('.prize-list'),/后纪 F6/);
@@ -98,8 +103,12 @@ try{
  await m.tap('#theme');
  await search(m,'作乱');
  assert.equal(await m.innerText('#answer h2'),'作乱');
+ assert.match(await m.innerText('.known-issue'),/45\.0\.3.*非房主/s);
+ assert.match(await m.getAttribute('.known-issue a','href'),/1534579-known-issues-tau/);
  await m.tap('[data-stage=C]');
  await snap(m,'mayhem-mobile');
+ await search(m,'熔城任务');
+ assert.match(await m.innerText('.known-issue'),/单独撤离.*全队/);
  await search(m,'佩里塔');await snap(m,'perita-mobile');
  await m.emulateMedia({reducedMotion:'reduce'});
  const topics=JSON.parse(await bytes('data/tau.json'));

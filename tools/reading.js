@@ -21,6 +21,11 @@ function poolItems(t,stage){
  const rows=t.pools[stage];
  return rows.map(([name,en,p])=>'<div class="prize"><span lang="zh" title="'+html(en)+'">'+html(name)+'</span><strong>'+html(p)+'%</strong></div>').join('')
 }
+function knownIssueNote(t){
+ const issue=t.knownIssue;
+ return issue?'<div class="official known-issue"><div>PC '+html(issue.version)+' · 已知问题</div><p>'+
+    html(issue.text)+'　'+aLink(issue.source,'查看 DE 当前状态')+'</p></div>':''
+}
 function prizes(t){
  const stages=Object.keys(t.pools),wanted=norm($('q').value).match(/([abc])轮?$|轮([abc])$/i);
  const prefer=(wanted?.[1]||wanted?.[2]||'').toUpperCase();
@@ -39,6 +44,7 @@ function fieldGuide(c,t){
  const map=['fornax','perita'].includes(t.id);
  let text=map?itineraries(t):t.parts?chart(t):'';
  text+='<div class="lex">'+cell(t.id==='tau-fixes'?'玩法变化':'行动要点',t.how)+cell(t.parts?'档位说明':'注意事项',t.note)+'</div>';
+ text+=knownIssueNote(t);
  if(t.pools)text+=prizes(t);
  if(c.id==='meso-change')text+=['Meso_V21','Meso_V20'].map(k=>db.relics[k]?relicTable(db.relics[k]):'').join('');
  let links=c.links.filter(k=>!map||!db.topics[k]?.origin);

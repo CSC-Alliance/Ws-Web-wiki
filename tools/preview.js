@@ -233,7 +233,7 @@ function content(c){
    s='<div class="timeline"><div class="caption"><b>普通星图 · 奖励轮次</b><span>每 '+cycle.groups+' 组结算一次</span></div><div class="steps">'+cycle.order.map((t,i)=>'<div class="step"><i>'+html(t)+'</i><span>'+(i+1)*cycle.groups+' 组</span><small>'+['可撤离','继续任务','首次 B 轮','首次 C 轮'][i]+'</small></div>').join('')+'</div></div>';
  }
  s+='<div class="part"><h3>'+icon('list')+(c.cycle?'任务说明':'详细资料')+'</h3><div class="lex">'+c.rows.filter((r,i)=>!c.cycle||i>0).map(r=>cell(r.title,r.value)).join('')+'</div></div>';
- if(c.cycle&&topic)s+='<div class="official"><div>热修 45.0.3</div><p>'+html(topic.note)+'　'+aLink(topic.sources[1],'查看热修')+'</p></div>'+prizes(topic);
+ if(c.cycle&&topic)s+='<div class="official"><div>热修 45.0.3</div><p>'+html(topic.note)+'　'+aLink(topic.sources[1],'查看热修')+'</p></div>'+knownIssueNote(topic)+prizes(topic);
  if(c.game)s+=facts(c);
  if(c.facts.length&&!topic)s+=fold('奖励记录 · '+c.facts.length,'<p class="note">按原表入口与阶段分列。重复表块不合并概率。</p>'+c.facts.map(k=>{
   const r=book.facts[k];

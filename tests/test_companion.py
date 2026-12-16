@@ -48,6 +48,12 @@ class Companion(unittest.TestCase):
         self.assertIn(['后纪 F6 遗物','Axi F6 Relic','6.67'],c)
         self.assertEqual(len(self.q.get('bounties')['details']['parts']),3)
         self.assertEqual(len(LOCK['selected']),22)
+        for key,affected in [('fornax','单独撤离'),('mayhem','非房主'),('bounties','未生成敌人')]:
+            issue=self.q.get(key)['details']['knownIssue']
+            self.assertIn(affected,issue['text'])
+            self.assertEqual(issue['version'],'45.0.3')
+            self.assertEqual(issue['source'],'https://forums.warframe.com/topic/1534579-known-issues-tau/')
+        self.assertNotIn('knownIssue',self.q.get('racket')['details'])
 
     def test_repeated_credit_value_cannot_hide_duplicates(self):
         v=('','5X 5,000 Bits Cache','6.31')
