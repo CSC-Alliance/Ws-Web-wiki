@@ -409,6 +409,8 @@ def extend(book,db,load,lock,labels):
         bridge(target,'status-recursion')
         bridge('status-recursion',target)
 
+    from companion_bonds import extend as extend_companion_bonds
+    extend_companion_bonds(entries,load,register,bridge)
     from ascension import extend as extend_ascension
     extend_ascension(db,entries,labels,register,bridge)
     from constellations import extend as extend_constellations

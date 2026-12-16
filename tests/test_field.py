@@ -395,6 +395,32 @@ class Field(unittest.TestCase):
             self.assertEqual({(r['quantity'],r['percent'],r['stage']) for r in rows},{(quantity,'3.00','Rotation A')})
             self.assertEqual(len({r['origin'] for r in rows}),3)
 
+    def test_companion_bond_routes_and_effects(self):
+        q=self.q
+        key,=q.resolve('同伴连结在哪买')['ids']
+        self.assertEqual(key,'companion-bond-mods')
+        guide=q.get(key)
+        cards=[q.get(target) for target in guide['links'] if q.get(target)['type']=='Mod']
+        self.assertEqual(len(cards),14)
+        groups={'希图斯':5,'福尔图娜':5,'殁世幽都':4}
+        for place,count in groups.items():
+            self.assertEqual(sum(place in dict(c['reading']['steps'])['声望兑换'] for c in cards),count)
+        for card in cards:
+            self.assertIn('20,000 声望',dict(card['reading']['steps'])['声望兑换'])
+            self.assertIn(key,card['links'])
+        manifold=q.get(q.resolve('多种连结')['ids'][0])
+        self.assertIn('机器',manifold['tip']['title'])
+        self.assertIn('希图斯',dict(manifold['reading']['steps'])['声望兑换'])
+        self.assertIn('首发公告',dict(manifold['reading']['steps'])['按商店货单查找'])
+        aerial=q.get(q.resolve('空中连结')['ids'][0])
+        self.assertIn('冰冻异常触发几率最高 35%',aerial['tip']['text'])
+        tenacious=q.get(q.resolve('坚韧连结')['ids'][0])
+        self.assertIn('直接加上 1.2×',tenacious['tip']['text'])
+        contagious=q.get(q.resolve('传染连结')['ids'][0])
+        self.assertIn('50% 的异常层数',contagious['tip']['text'])
+        self.assertIn('单个目标由传染连结获得的异常层数总上限为 100 层',contagious['tip']['text'])
+        self.assertIn('每跳伤害的 50%',dict(contagious['reading']['steps'])['层数与伤害'])
+
     def test_status_recursion_preserves_the_two_patch_scopes(self):
         q=self.q
         key,=q.resolve('酸性弹药回退')['ids']
