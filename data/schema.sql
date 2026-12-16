@@ -19,6 +19,19 @@ CREATE TABLE aliases (label TEXT NOT NULL, article TEXT REFERENCES articles, PRI
 CREATE TABLE citations (article TEXT REFERENCES articles, field TEXT NOT NULL,
  source TEXT REFERENCES sources, PRIMARY KEY(article,field,source));
 CREATE INDEX reverse_citations ON citations(source);
+CREATE TABLE facts (id TEXT PRIMARY KEY, section TEXT, origin TEXT, stage TEXT,
+ reward TEXT, quantity INTEGER CHECK(quantity>0), percent TEXT, source TEXT REFERENCES sources,
+ UNIQUE(section,origin,stage,reward));
+CREATE TABLE fact_rows (fact TEXT REFERENCES facts, block INTEGER, pos INTEGER,
+ PRIMARY KEY(fact,block,pos), FOREIGN KEY(block,pos) REFERENCES rewards);
+CREATE TABLE fields (article TEXT REFERENCES articles, id TEXT, title TEXT, pattern TEXT,
+ rendered TEXT, PRIMARY KEY(article,id), UNIQUE(article,title));
+CREATE TABLE field_sources (article TEXT, field TEXT, source TEXT REFERENCES sources,
+ PRIMARY KEY(article,field,source), FOREIGN KEY(article,field) REFERENCES fields);
+CREATE TABLE field_facts (article TEXT, field TEXT, fact TEXT REFERENCES facts, ordinal INTEGER,
+ PRIMARY KEY(article,field,ordinal), FOREIGN KEY(article,field) REFERENCES fields);
+CREATE INDEX affected_by_fact ON field_facts(fact);
+CREATE INDEX affected_by_source ON field_sources(source);
 CREATE TABLE edges (article TEXT REFERENCES articles, related TEXT REFERENCES articles,
  PRIMARY KEY(article,related), CHECK(article <> related));
 CREATE TABLE identities (article TEXT REFERENCES articles, game_id TEXT NOT NULL,

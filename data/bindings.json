@@ -1,0 +1,936 @@
+{
+  "revisions": {
+    "ExportKeys_zh.json": "a8a5c8bcd6db5a2cad44a2289d9268c57b9027ef9b68b0b4231ae7a202ed359c",
+    "ExportRecipes_en.json": "b729e265b215ebbaa36a910fa09d33e627f33f8cb32bdeca9cdb6542c03a4138",
+    "ExportRegions_zh.json": "8770861dbc57a183335578ac4bfd921d38b5076688bec61f18f41c1fa8cfba89",
+    "ExportRelicArcane_zh.json": "4f564849b8445cc0e0a9b896ce3f0e8e4e5ab67c7d0b367fe1efdef3d239375b",
+    "ExportResources_zh.json": "cf566a1855fab81a289307f2abd6635c15d7d603b9756f021602cfd9b7000961",
+    "ExportUpgrades_zh.json": "30ffbea507102e217d1d739aa114c66069bd931b959210c1b70734358c06d463",
+    "ExportWeapons_zh.json": "5650c1e5376ac62e27be2275a23ca8b0a88107b8b7b6e6aea0d1a3d74c1eef96",
+    "drops.html": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+    "pc305.html": "3f782eab1e3ae7c6f2e03aa81fbeeacc14f052fb51a74d0f727acc2881ec1dc0",
+    "pc45.html": "a0d055d9c08690ecbe3014969d31642e90b3f035a88aad2da2e5c32fdd3de4b8",
+    "tau.html": "8524efad944d35ef2a86a038e8606cdb2db420381aaf16ce21c9be272defcf9c",
+    "wiki-racket": "2831556",
+    "loki-market": null,
+    "de-forum": null
+  },
+  "facts": {
+    "rw-ef18874590ac8818": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "3500 Endo", "percent": "10.00", "quantity": 3500, "positions": [[431, 31], [432, 31]]},
+    "rw-2e541ee74bfdb473": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "4000X Chips", "percent": "10.00", "quantity": 4000, "positions": [[431, 32], [432, 32]]},
+    "rw-a424bd95ffab6788": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "6X 10,000 Bits Cache", "percent": "10.00", "quantity": 6, "positions": [[431, 30], [432, 30]]},
+    "rw-a485098739004a77": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Axi A24 Relic", "percent": "6.67", "quantity": 1, "positions": [[431, 37], [432, 37]]},
+    "rw-a10d666d401cf210": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Axi A25 Relic", "percent": "6.67", "quantity": 1, "positions": [[431, 33], [432, 33]]},
+    "rw-8e28f45651cb9b37": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Axi C12 Relic", "percent": "6.67", "quantity": 1, "positions": [[431, 36], [432, 36]]},
+    "rw-c35c0198419c1437": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Axi C13 Relic", "percent": "6.67", "quantity": 1, "positions": [[431, 38], [432, 38]]},
+    "rw-5cedb233a496e785": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Axi K13 Relic", "percent": "6.67", "quantity": 1, "positions": [[431, 34], [432, 34]]},
+    "rw-28bae7ade2eca03a": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Axi K14 Relic", "percent": "6.67", "quantity": 1, "positions": [[431, 39], [432, 39]]},
+    "rw-d54f95679d27305e": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Axi V14 Relic", "percent": "6.67", "quantity": 1, "positions": [[431, 35], [432, 35]]},
+    "rw-a3101f31d2f1c9ce": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Dabormu Blade Blueprint", "percent": "4.67", "quantity": 1, "positions": [[431, 40], [432, 40]]},
+    "rw-63fc2f2e4810a335": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Dabormu Blueprint", "percent": "4.67", "quantity": 1, "positions": [[431, 42], [432, 42]]},
+    "rw-aac897fd199dbb2e": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Dabormu Handle Blueprint", "percent": "4.67", "quantity": 1, "positions": [[431, 41], [432, 41]]},
+    "rw-98d9b49ed038defa": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Rain & Shine Left Gauntlet Blueprint", "percent": "4.67", "quantity": 1, "positions": [[431, 44], [432, 44]]},
+    "rw-2407d319767b4af1": {"section": "Missions", "origin": "Fornax/Racket (Racket)", "stage": "Rotation C", "reward": "Vondar Stock Blueprint", "percent": "4.67", "quantity": 1, "positions": [[431, 43], [432, 43]]},
+    "rw-90c1062b65348f85": {"section": "Missions", "origin": "Event: Fornax/Elder Rustgarden To Lastbloom Lounge (Racket)", "stage": "", "reward": "Vondar Stock Blueprint", "percent": "4.70", "quantity": 1, "positions": [[440, 14]]},
+    "rw-080c3d36bd5f1e5e": {"section": "Missions", "origin": "Event: Fornax/Elder Rustgarden To Lastbloom Lounge (Spy)", "stage": "Rotation A", "reward": "Vondar Stock Blueprint", "percent": "0.78", "quantity": 1, "positions": [[441, 12]]},
+    "rw-d4cd9ce2cbc2326e": {"section": "Missions", "origin": "Event: Fornax/Manifold 90-Bf To Elder Rustgarden (Survival)", "stage": "Rotation A", "reward": "Vondar Stock Blueprint", "percent": "0.77", "quantity": 1, "positions": [[439, 12]]},
+    "rw-1b8b1fed880ee215": {"section": "Missions", "origin": "Event: Fornax/Manifold 90-Bf To Elder Rustgarden (Survival)", "stage": "Rotation B", "reward": "Vondar Stock Blueprint", "percent": "1.96", "quantity": 1, "positions": [[439, 31]]},
+    "rw-1c8b7a634c58e68a": {"section": "Missions", "origin": "Event: Fornax/Manifold 90-Bf To Elder Rustgarden (Survival)", "stage": "Rotation C", "reward": "Vondar Stock Blueprint", "percent": "4.46", "quantity": 1, "positions": [[439, 45]]},
+    "rw-5be6f5e41d1a68db": {"section": "Missions", "origin": "Event: Fornax/Manifold 90-Bf To Lastbloom Lounge (Mayhem)", "stage": "Rotation C", "reward": "Vondar Stock Blueprint", "percent": "4.67", "quantity": 1, "positions": [[438, 43]]},
+    "rw-99cdfb3dcf4f6484": {"section": "Missions", "origin": "Fornax/Assassination (Assassination)", "stage": "", "reward": "Vondar Stock Blueprint", "percent": "4.70", "quantity": 1, "positions": [[424, 14], [434, 14]]},
+    "rw-13819ef824aadd83": {"section": "Missions", "origin": "Fornax/Survival (Survival)", "stage": "Rotation A", "reward": "Vondar Stock Blueprint", "percent": "0.78", "quantity": 1, "positions": [[427, 12], [430, 12]]},
+    "rw-fcec8315a4dd43c3": {"section": "Missions", "origin": "Fornax/Void Cascade (Void Cascade)", "stage": "Rotation A", "reward": "Vondar Stock Blueprint", "percent": "0.77", "quantity": 1, "positions": [[425, 12], [435, 12]]},
+    "rw-57a28b3e0210b150": {"section": "Missions", "origin": "Fornax/Void Cascade (Void Cascade)", "stage": "Rotation B", "reward": "Vondar Stock Blueprint", "percent": "1.96", "quantity": 1, "positions": [[425, 31], [435, 31]]},
+    "rw-9a3c246c9c9b2e7e": {"section": "Missions", "origin": "Fornax/Void Cascade (Void Cascade)", "stage": "Rotation C", "reward": "Vondar Stock Blueprint", "percent": "4.46", "quantity": 1, "positions": [[425, 45], [435, 45]]},
+    "rw-dc5800e551989075": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  55 - 60 Tau Fornax Casino Bounty", "stage": "Final stage", "reward": "Brysko Neuroptics Blueprint", "percent": "13.16", "quantity": 1, "positions": [[3978, 6]]},
+    "rw-8a08f1b9ee6f056b": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  55 - 60 Tau Fornax Docks Bounty", "stage": "Final stage", "reward": "Brysko Systems Blueprint", "percent": "13.16", "quantity": 1, "positions": [[3966, 6]]},
+    "rw-00817bf53c780f06": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  55 - 60 Tau Fornax Junkyard Bounty", "stage": "Final stage", "reward": "Brysko Chassis Blueprint", "percent": "13.16", "quantity": 1, "positions": [[3972, 6]]},
+    "rw-1348cd1bb1dbe2d8": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  65 - 70 Tau Fornax Casino Bounty", "stage": "Final stage", "reward": "Brysko Neuroptics Blueprint", "percent": "13.16", "quantity": 1, "positions": [[3979, 6]]},
+    "rw-92a82ab3545f1508": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  65 - 70 Tau Fornax Docks Bounty", "stage": "Final stage", "reward": "Brysko Systems Blueprint", "percent": "13.16", "quantity": 1, "positions": [[3967, 6]]},
+    "rw-39cdf0d63fe9e7d1": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  65 - 70 Tau Fornax Junkyard Bounty", "stage": "Final stage", "reward": "Brysko Chassis Blueprint", "percent": "13.16", "quantity": 1, "positions": [[3973, 6]]},
+    "rw-c5fce4bc2f3efe4f": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  75 - 80 Tau Fornax Casino Bounty", "stage": "Final stage", "reward": "Brysko Neuroptics Blueprint", "percent": "13.89", "quantity": 1, "positions": [[3980, 6]]},
+    "rw-4f3d132ab831da3a": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  75 - 80 Tau Fornax Docks Bounty", "stage": "Final stage", "reward": "Brysko Systems Blueprint", "percent": "13.89", "quantity": 1, "positions": [[3968, 6]]},
+    "rw-0c8383233cfe7184": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  75 - 80 Tau Fornax Junkyard Bounty", "stage": "Final stage", "reward": "Brysko Chassis Blueprint", "percent": "13.89", "quantity": 1, "positions": [[3974, 6]]},
+    "rw-42099db7ffdf1788": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  85 - 90 Tau Fornax Casino Bounty", "stage": "Final stage", "reward": "Brysko Neuroptics Blueprint", "percent": "13.89", "quantity": 1, "positions": [[3981, 6]]},
+    "rw-86ae927c6ff6bcf1": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  85 - 90 Tau Fornax Docks Bounty", "stage": "Final stage", "reward": "Brysko Systems Blueprint", "percent": "13.89", "quantity": 1, "positions": [[3969, 6]]},
+    "rw-9a7caf7582b1af50": {"section": "Tau Fornax Bounty Rewards", "origin": "Level  85 - 90 Tau Fornax Junkyard Bounty", "stage": "Final stage", "reward": "Brysko Chassis Blueprint", "percent": "13.89", "quantity": 1, "positions": [[3975, 6]]},
+    "rw-36fa78780e8b4fe1": {"section": "Missions", "origin": "Neptune/Psamathe (Assassination)", "stage": "", "reward": "Loki Chassis Blueprint", "percent": "38.72", "quantity": 1, "positions": [[195, 2]]},
+    "rw-a3e5ad0abb2f46aa": {"section": "Missions", "origin": "Neptune/Psamathe (Assassination)", "stage": "", "reward": "Loki Neuroptics Blueprint", "percent": "38.72", "quantity": 1, "positions": [[195, 1]]},
+    "rw-3c1fb32c3013a27a": {"section": "Missions", "origin": "Neptune/Psamathe (Assassination)", "stage": "", "reward": "Loki Systems Blueprint", "percent": "22.56", "quantity": 1, "positions": [[195, 3]]},
+    "rw-9c0eef7bcf31e8d7": {"section": "Missions", "origin": "Venus/Fossa (Assassination)", "stage": "", "reward": "Rhino Chassis Blueprint", "percent": "38.72", "quantity": 1, "positions": [[34, 2]]},
+    "rw-2440c241df5371d7": {"section": "Missions", "origin": "Venus/Fossa (Assassination)", "stage": "", "reward": "Rhino Neuroptics Blueprint", "percent": "38.72", "quantity": 1, "positions": [[34, 1]]},
+    "rw-0adbfcaa300ecf36": {"section": "Missions", "origin": "Venus/Fossa (Assassination)", "stage": "", "reward": "Rhino Systems Blueprint", "percent": "22.56", "quantity": 1, "positions": [[34, 3]]},
+    "rw-503e2ea4dd410df5": {"section": "Relics", "origin": "Lith A1 Relic (Intact)", "stage": "", "reward": "Akstiletto Prime Blueprint", "percent": "2.00", "quantity": 1, "positions": [[1300, 4]]},
+    "rw-c6d3dd2010c63b23": {"section": "Relics", "origin": "Lith A1 Relic (Intact)", "stage": "", "reward": "Braton Prime Barrel", "percent": "25.33", "quantity": 1, "positions": [[1300, 3]]},
+    "rw-a02d6b027a67578b": {"section": "Relics", "origin": "Lith A1 Relic (Intact)", "stage": "", "reward": "Forma Blueprint", "percent": "25.33", "quantity": 1, "positions": [[1300, 5]]},
+    "rw-090045e71bdb61a8": {"section": "Relics", "origin": "Lith A1 Relic (Intact)", "stage": "", "reward": "Saryn Prime Neuroptics Blueprint", "percent": "11.00", "quantity": 1, "positions": [[1300, 1]]},
+    "rw-106050648092ed19": {"section": "Relics", "origin": "Lith A1 Relic (Intact)", "stage": "", "reward": "Vasto Prime Receiver", "percent": "25.33", "quantity": 1, "positions": [[1300, 6]]},
+    "rw-9dc158cca1562be8": {"section": "Relics", "origin": "Lith A1 Relic (Intact)", "stage": "", "reward": "Vectis Prime Blueprint", "percent": "11.00", "quantity": 1, "positions": [[1300, 2]]},
+    "rw-f1cbd9cd0ea6427f": {"section": "Relics", "origin": "Axi A22 Relic (Intact)", "stage": "", "reward": "2X Forma Blueprint", "percent": "11.00", "quantity": 2, "positions": [[524, 2]]},
+    "rw-dc845492ad6af70d": {"section": "Relics", "origin": "Axi A22 Relic (Intact)", "stage": "", "reward": "Afentis Prime Blueprint", "percent": "2.00", "quantity": 1, "positions": [[524, 1]]},
+    "rw-6bd7a9f45b05245c": {"section": "Relics", "origin": "Axi A22 Relic (Intact)", "stage": "", "reward": "Burston Prime Blueprint", "percent": "25.33", "quantity": 1, "positions": [[524, 5]]},
+    "rw-209eeb3a83e797fc": {"section": "Relics", "origin": "Axi A22 Relic (Intact)", "stage": "", "reward": "Dual Zoren Prime Handle", "percent": "25.33", "quantity": 1, "positions": [[524, 4]]},
+    "rw-17559b6ad3698e28": {"section": "Relics", "origin": "Axi A22 Relic (Intact)", "stage": "", "reward": "Kompressa Prime Receiver", "percent": "11.00", "quantity": 1, "positions": [[524, 3]]},
+    "rw-5b92c02e9b900fcd": {"section": "Relics", "origin": "Axi A22 Relic (Intact)", "stage": "", "reward": "Venato Prime Handle", "percent": "25.33", "quantity": 1, "positions": [[524, 6]]}
+  },
+  "articles": {
+    "racket": {
+      "identity": [
+        "黑产",
+        "Racket",
+        null,
+        "任务"
+      ],
+      "proof": [
+        "rw-ef18874590ac8818",
+        "rw-2e541ee74bfdb473",
+        "rw-a424bd95ffab6788",
+        "rw-a485098739004a77",
+        "rw-a10d666d401cf210",
+        "rw-8e28f45651cb9b37",
+        "rw-c35c0198419c1437",
+        "rw-5cedb233a496e785",
+        "rw-28bae7ade2eca03a",
+        "rw-d54f95679d27305e",
+        "rw-a3101f31d2f1c9ce",
+        "rw-63fc2f2e4810a335",
+        "rw-aac897fd199dbb2e",
+        "rw-98d9b49ed038defa",
+        "rw-2407d319767b4af1"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "pc45.html",
+            "wiki-racket"
+          ],
+          "facts": [],
+          "pattern": "从熔城星图进入普通黑产，每帮助两组同胞结算一次。第二组可撤离，继续到第八组首次结算 C 轮。赏金版不适用。"
+        },
+        "s-0af4e71854": {
+          "title": "普通星图",
+          "refs": [
+            "wiki-racket"
+          ],
+          "facts": [],
+          "pattern": "累计 2、4、6、8 组依次结算 A、A、B、C。"
+        },
+        "s-2dddc23391": {
+          "title": "撤离",
+          "refs": [
+            "pc45.html"
+          ],
+          "facts": [],
+          "pattern": "交给两组同胞后即可撤离。选择继续，才能推进后续结算。"
+        },
+        "s-44780ee092": {
+          "title": "赏金",
+          "refs": [
+            "wiki-racket",
+            "drops.html"
+          ],
+          "facts": [],
+          "pattern": "赏金版无法沿用普通无尽轮换。跨据点的同名表也应单独查询。"
+        },
+        "s-746409b740": {
+          "title": "万噩枪托蓝图",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-2407d319767b4af1"
+          ],
+          "pattern": "普通黑产 C 轮单次 {p0}，达到轮次只代表获得抽取机会。"
+        }
+      },
+      "cycle": {
+        "groups": 2,
+        "order": [
+          "A",
+          "A",
+          "B",
+          "C"
+        ],
+        "firstC": 8,
+        "task": "Fornax/Racket (Racket)"
+      }
+    },
+    "stock": {
+      "identity": [
+        "万噩枪托蓝图",
+        "Vondar Stock Blueprint",
+        "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint",
+        "蓝图"
+      ],
+      "proof": [
+        "rw-90c1062b65348f85",
+        "rw-080c3d36bd5f1e5e",
+        "rw-d4cd9ce2cbc2326e",
+        "rw-1b8b1fed880ee215",
+        "rw-1c8b7a634c58e68a",
+        "rw-5be6f5e41d1a68db",
+        "rw-99cdfb3dcf4f6484",
+        "rw-2407d319767b4af1",
+        "rw-13819ef824aadd83",
+        "rw-fcec8315a4dd43c3",
+        "rw-57a28b3e0210b150",
+        "rw-9a3c246c9c9b2e7e"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "drops.html",
+            "wiki-racket",
+            "ExportRecipes_en.json"
+          ],
+          "facts": [
+            "rw-2407d319767b4af1"
+          ],
+          "pattern": "熔城普通黑产 C 轮有 {p0} 的单次机会。若从星图进普通黑产，首次 C 轮要累计帮助八组同胞。"
+        },
+        "s-56a8b41e4f": {
+          "title": "星图刺杀",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-99cdfb3dcf4f6484"
+          ],
+          "pattern": "熔城刺杀 {p0}。"
+        },
+        "s-6887f1685f": {
+          "title": "虚空覆涌",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-fcec8315a4dd43c3",
+            "rw-57a28b3e0210b150",
+            "rw-9a3c246c9c9b2e7e"
+          ],
+          "pattern": "熔城 A、B、C 轮分别为 {p0}、{p1}、{p2}。"
+        },
+        "s-cf8ea744de": {
+          "title": "生存",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-13819ef824aadd83"
+          ],
+          "pattern": "熔城生存 A 轮 {p0}。"
+        },
+        "s-ab7574fc5b": {
+          "title": "跨据点",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-90c1062b65348f85"
+          ],
+          "pattern": "长者锈园至终绽休息室的黑产表另列 {p0}，没有轮次字段。此处不推断开放状态。"
+        }
+      }
+    },
+    "vondar": {
+      "identity": [
+        "万噩",
+        "Vondar",
+        "/Lotus/Weapons/Sentients/SentBryskoShotgun/SentBryskoShotgunPlayer",
+        "装备"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "tau.html",
+            "ExportWeapons_zh.json"
+          ],
+          "facts": [],
+          "pattern": "万噩是 Tau 更新加入的 Sentient 霰弹枪。查询组件时请区分枪托、枪管和枪机的蓝图。"
+        },
+        "s-fbf5a482a1": {
+          "title": "段位需求",
+          "refs": [
+            "ExportWeapons_zh.json"
+          ],
+          "facts": [],
+          "pattern": "公开导出列为 14 段。"
+        },
+        "s-a3df4de5e9": {
+          "title": "名称",
+          "refs": [
+            "tau.html"
+          ],
+          "facts": [],
+          "pattern": "游戏简中保留英文 Sentient。万噩对应 Vondar。"
+        }
+      }
+    },
+    "brysko": {
+      "identity": [
+        "Brysko",
+        "Brysko",
+        "/Lotus/Powersuits/Brysko/Brysko",
+        "战甲"
+      ],
+      "proof": [
+        "rw-dc5800e551989075",
+        "rw-8a08f1b9ee6f056b",
+        "rw-00817bf53c780f06",
+        "rw-1348cd1bb1dbe2d8",
+        "rw-92a82ab3545f1508",
+        "rw-39cdf0d63fe9e7d1",
+        "rw-c5fce4bc2f3efe4f",
+        "rw-4f3d132ab831da3a",
+        "rw-0c8383233cfe7184",
+        "rw-42099db7ffdf1788",
+        "rw-86ae927c6ff6bcf1",
+        "rw-9a7caf7582b1af50"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "pc45.html"
+          ],
+          "facts": [
+            "rw-dc5800e551989075",
+            "rw-8a08f1b9ee6f056b",
+            "rw-00817bf53c780f06",
+            "rw-1348cd1bb1dbe2d8",
+            "rw-92a82ab3545f1508",
+            "rw-39cdf0d63fe9e7d1",
+            "rw-c5fce4bc2f3efe4f",
+            "rw-4f3d132ab831da3a",
+            "rw-0c8383233cfe7184",
+            "rw-42099db7ffdf1788",
+            "rw-86ae927c6ff6bcf1",
+            "rw-9a7caf7582b1af50"
+          ],
+          "pattern": "完成《Tau》可获主蓝图。头部在终绽休息室，机体在长者锈园，系统在万生巢 90-BF。主蓝图和组件也可用声望兑换。"
+        },
+        "s-1494bba040": {
+          "title": "四档赏金",
+          "refs": [
+            "drops.html",
+            "pc45.html"
+          ],
+          "facts": [
+            "rw-dc5800e551989075",
+            "rw-8a08f1b9ee6f056b",
+            "rw-00817bf53c780f06",
+            "rw-1348cd1bb1dbe2d8",
+            "rw-92a82ab3545f1508",
+            "rw-39cdf0d63fe9e7d1",
+            "rw-c5fce4bc2f3efe4f",
+            "rw-4f3d132ab831da3a",
+            "rw-0c8383233cfe7184",
+            "rw-42099db7ffdf1788",
+            "rw-86ae927c6ff6bcf1",
+            "rw-9a7caf7582b1af50"
+          ],
+          "pattern": "按接取地点选择部件。DE 原表的四档最终阶段都列有对应部件。"
+        },
+        "s-f36470c738": {
+          "title": "兑换",
+          "refs": [
+            "pc45.html"
+          ],
+          "facts": [],
+          "pattern": "终绽休息室的塔卡塔玛提供蓝图兑换。"
+        },
+        "s-7f71740688": {
+          "title": "档位",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [],
+          "pattern": "按接取面板选档，表内等级只表示原表标签，不能直接换算成面板等级。"
+        }
+      }
+    },
+    "loki": {
+      "identity": [
+        "Loki",
+        "Loki",
+        "/Lotus/Powersuits/Loki/Loki",
+        "战甲"
+      ],
+      "proof": [
+        "rw-36fa78780e8b4fe1",
+        "rw-a3e5ad0abb2f46aa",
+        "rw-3c1fb32c3013a27a"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "loki-market",
+            "drops.html"
+          ],
+          "facts": [],
+          "pattern": "主蓝图可从游戏内商城取得，三个部件蓝图来自海王星 Psamathe 刺杀。仅适用于普通 Loki。"
+        },
+        "s-53ba7e66f4": {
+          "title": "头部神经光元",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-a3e5ad0abb2f46aa"
+          ],
+          "pattern": "{p0}"
+        },
+        "s-c0c96949ac": {
+          "title": "机体",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-36fa78780e8b4fe1"
+          ],
+          "pattern": "{p0}"
+        },
+        "s-ea8cc7ff3f": {
+          "title": "系统",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-3c1fb32c3013a27a"
+          ],
+          "pattern": "{p0}"
+        },
+        "s-59e6574bf4": {
+          "title": "制作",
+          "refs": [
+            "ExportRecipes_en.json"
+          ],
+          "facts": [],
+          "pattern": "普通战甲本体配方基础制作时间为 72 小时。"
+        }
+      }
+    },
+    "loki-system": {
+      "identity": [
+        "Loki 系统蓝图",
+        "Loki Systems Blueprint",
+        "/Lotus/Types/Recipes/WarframeRecipes/LOKISystemsBlueprint",
+        "蓝图"
+      ],
+      "proof": [
+        "rw-3c1fb32c3013a27a"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-3c1fb32c3013a27a"
+          ],
+          "pattern": "海王星 Psamathe 刺杀结算有 {p0} 的机会获得普通 Loki 系统蓝图。"
+        },
+        "s-81644aa34b": {
+          "title": "奖励归属",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [],
+          "pattern": "这是任务结算奖励，不能解释为击杀任意敌人时掉落。"
+        }
+      }
+    },
+    "psamathe": {
+      "identity": [
+        "Psamathe",
+        "Psamathe",
+        "SolNode127",
+        "地图"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "drops.html",
+            "ExportRegions_zh.json"
+          ],
+          "facts": [],
+          "pattern": "海王星刺杀节点。普通 Loki 的头部神经光元、机体和系统蓝图都列在这里的结算表中。"
+        },
+        "s-56631ba0be": {
+          "title": "星球",
+          "refs": [
+            "ExportRegions_zh.json"
+          ],
+          "facts": [],
+          "pattern": "海王星 · Neptune"
+        },
+        "s-efbc560e4c": {
+          "title": "任务原键",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [],
+          "pattern": "Neptune/Psamathe (Assassination)"
+        }
+      }
+    },
+    "rhino": {
+      "identity": [
+        "Rhino",
+        "Rhino",
+        "/Lotus/Powersuits/Rhino/Rhino",
+        "战甲"
+      ],
+      "proof": [
+        "rw-9c0eef7bcf31e8d7",
+        "rw-2440c241df5371d7",
+        "rw-0adbfcaa300ecf36"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [],
+          "pattern": "普通 Rhino 的三件组件来自金星 Fossa 刺杀。三张蓝图各自对应同一张任务奖励表中的一个结果。"
+        },
+        "s-53ba7e66f4": {
+          "title": "头部神经光元",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-2440c241df5371d7"
+          ],
+          "pattern": "{p0}"
+        },
+        "s-c0c96949ac": {
+          "title": "机体",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-9c0eef7bcf31e8d7"
+          ],
+          "pattern": "{p0}"
+        },
+        "s-ea8cc7ff3f": {
+          "title": "系统",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-0adbfcaa300ecf36"
+          ],
+          "pattern": "{p0}"
+        }
+      }
+    },
+    "yareli": {
+      "identity": [
+        "Yareli",
+        "Yareli",
+        "/Lotus/Powersuits/Yareli/Yareli",
+        "战甲"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "pc305.html"
+          ],
+          "facts": [],
+          "pattern": "完成《驭浪者》获得 Yareli 主蓝图，三张组件蓝图在氏族道场的通风小子重工实验室研究后复制。"
+        },
+        "s-e2ffb67648": {
+          "title": "主蓝图补领",
+          "refs": [
+            "pc305.html"
+          ],
+          "facts": [],
+          "pattern": "完成任务后可检查中枢 Simaris 的兑换列表。"
+        },
+        "s-900b65a615": {
+          "title": "三个部件",
+          "refs": [
+            "pc305.html"
+          ],
+          "facts": [],
+          "pattern": "头部神经光元、机体、系统都走道场研究。无需寻找对应的随机任务奖励池。"
+        }
+      }
+    },
+    "waverider": {
+      "identity": [
+        "驭浪者",
+        "The Waverider",
+        "/Lotus/Types/Keys/YareliQuest/YareliQuestKeyChain",
+        "剧情"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "pc305.html",
+            "ExportKeys_zh.json"
+          ],
+          "facts": [],
+          "pattern": "与通风小子有关的系列任务。完成后可获得普通 Yareli 主蓝图。"
+        },
+        "s-3336c5c7c9": {
+          "title": "后续制作",
+          "refs": [
+            "pc305.html",
+            "ExportKeys_zh.json"
+          ],
+          "facts": [],
+          "pattern": "三件组件需另行前往氏族道场。"
+        }
+      }
+    },
+    "tau": {
+      "identity": [
+        "Tau",
+        "Tau",
+        "/Lotus/Types/Keys/TauFornaxQuest/TauFornaxQuestKeyChain",
+        "剧情"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "pc45.html"
+          ],
+          "facts": [],
+          "pattern": "系列任务《Tau》完成后，通过收件箱取得 Brysko 主蓝图，后续可在熔城继续收集部件。"
+        },
+        "s-afe620e44a": {
+          "title": "故事范围",
+          "refs": [
+            "pc45.html"
+          ],
+          "facts": [],
+          "pattern": "本条仅介绍奖励和后续入口，不披露结局。"
+        },
+        "s-10074c22f4": {
+          "title": "后续入口",
+          "refs": [
+            "pc45.html"
+          ],
+          "facts": [],
+          "pattern": "星图任务与据点赏金分别查看。"
+        }
+      }
+    },
+    "u45": {
+      "identity": [
+        "更新 45 · Tau",
+        "Update 45: Tau",
+        null,
+        "更新"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "pc45.html",
+            "tau.html"
+          ],
+          "facts": [],
+          "pattern": "国际服 PC 更新 45 引入 Tau 系列任务、熔城、Brysko 和万噩。查找具体奖励时应区分星图任务、据点赏金和声望兑换。"
+        },
+        "s-f0888c36bb": {
+          "title": "资料范围",
+          "refs": [
+            "pc45.html",
+            "tau.html"
+          ],
+          "facts": [],
+          "pattern": "本条概述更新发布时的内容。后续变更需要查阅相应热修复记录。"
+        },
+        "s-614ead18ae": {
+          "title": "简中专名",
+          "refs": [
+            "tau.html"
+          ],
+          "facts": [],
+          "pattern": "万噩对应 Vondar。"
+        }
+      }
+    },
+    "serration": {
+      "identity": [
+        "膛线",
+        "Serration",
+        "/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod",
+        "Mod"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "ExportUpgrades_zh.json"
+          ],
+          "facts": [],
+          "pattern": "标准版膛线是步枪伤害 Mod，最高 10 级，满级提供 +165% 伤害。"
+        },
+        "s-755006b27d": {
+          "title": "同名版本",
+          "refs": [
+            "ExportUpgrades_zh.json"
+          ],
+          "facts": [],
+          "pattern": "公开导出另有最高 3 级及 5 级的同名记录，这里的数值仅对应标准版。"
+        }
+      }
+    },
+    "energize": {
+      "identity": [
+        "赋能·充沛",
+        "Arcane Energize",
+        "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup",
+        "赋能"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "ExportRelicArcane_zh.json"
+          ],
+          "facts": [],
+          "pattern": "满级拾取能量时，有 60% 几率为本人和 15 米内友军恢复 150 能量，冷却 15 秒。"
+        },
+        "s-c7febe9741": {
+          "title": "触发条件",
+          "refs": [
+            "ExportRelicArcane_zh.json"
+          ],
+          "facts": [],
+          "pattern": "拾取能量。"
+        },
+        "s-f7056efacd": {
+          "title": "数值范围",
+          "refs": [
+            "ExportRelicArcane_zh.json"
+          ],
+          "facts": [],
+          "pattern": "仅展示最高等级效果。"
+        }
+      }
+    },
+    "neurodes": {
+      "identity": [
+        "神经元",
+        "Neurodes",
+        "/Lotus/Types/Items/MiscItems/Neurode",
+        "材料"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "ExportResources_zh.json"
+          ],
+          "facts": [],
+          "pattern": "可在地球、月球、死之阋神星和火卫二寻找神经元。这里只说明资源分布区域。"
+        },
+        "s-c9ea7ac5ea": {
+          "title": "地图范围",
+          "refs": [
+            "ExportResources_zh.json"
+          ],
+          "facts": [],
+          "pattern": "资源说明没有给出逐个节点的掉率，不能据此计算刷取效率。"
+        }
+      }
+    },
+    "lith-a1": {
+      "identity": [
+        "古纪 A1 遗物",
+        "Lith A1 Relic",
+        "/Lotus/Types/Game/Projections/T1VoidProjectionGBronze",
+        "遗物"
+      ],
+      "proof": [
+        "rw-503e2ea4dd410df5",
+        "rw-c6d3dd2010c63b23",
+        "rw-a02d6b027a67578b",
+        "rw-090045e71bdb61a8",
+        "rw-106050648092ed19",
+        "rw-9dc158cca1562be8"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-a02d6b027a67578b"
+          ],
+          "pattern": "古纪 A1 完整品质的 Forma 蓝图为单张，表列概率 {p0}。不同品质应分别查表。"
+        },
+        "s-e19194cf88": {
+          "title": "奖励示例",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-503e2ea4dd410df5"
+          ],
+          "pattern": "Akstiletto Prime 蓝图 {p0}。"
+        },
+        "s-eb91ceb2ed": {
+          "title": "范围",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [],
+          "pattern": "只表示开启已有遗物的奖励，不据此推断当前遗物是否出库。"
+        }
+      }
+    },
+    "axi-a22": {
+      "identity": [
+        "后纪 A22 遗物",
+        "Axi A22 Relic",
+        "/Lotus/Types/Game/Projections/T4VoidProjectionStyanaxPrimeCBronze",
+        "遗物"
+      ],
+      "proof": [
+        "rw-f1cbd9cd0ea6427f",
+        "rw-dc845492ad6af70d",
+        "rw-6bd7a9f45b05245c",
+        "rw-209eeb3a83e797fc",
+        "rw-17559b6ad3698e28",
+        "rw-5b92c02e9b900fcd"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-f1cbd9cd0ea6427f"
+          ],
+          "pattern": "后纪 A22 完整品质中，一次抽中 Forma 蓝图可获得两张，该奖励项概率为 {p0}。"
+        },
+        "s-9453b6667d": {
+          "title": "数量",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-f1cbd9cd0ea6427f"
+          ],
+          "pattern": "×{q0} 表示一次结算的数量，不会将概率翻倍。"
+        },
+        "s-eb91ceb2ed": {
+          "title": "范围",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [],
+          "pattern": "仅对应完整品质，不表示获取该遗物的概率。"
+        }
+      }
+    },
+    "forma": {
+      "identity": [
+        "Forma",
+        "Forma",
+        "/Lotus/Types/Items/MiscItems/Forma",
+        "材料"
+      ],
+      "proof": [
+        "rw-f1cbd9cd0ea6427f",
+        "rw-a02d6b027a67578b"
+      ],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-a02d6b027a67578b",
+            "rw-f1cbd9cd0ea6427f"
+          ],
+          "pattern": "遗物奖励中的 Forma 蓝图有单张和两张两种数量。请同时核对遗物编号、品质、数量与概率。"
+        },
+        "lith": {
+          "title": "古纪 A1 · 完整",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-a02d6b027a67578b"
+          ],
+          "pattern": "Forma 蓝图 ×{q0}　{p0}"
+        },
+        "axi": {
+          "title": "后纪 A22 · 完整",
+          "refs": [
+            "drops.html"
+          ],
+          "facts": [
+            "rw-f1cbd9cd0ea6427f"
+          ],
+          "pattern": "Forma 蓝图 ×{q0}　{p0}"
+        }
+      }
+    },
+    "wiki-move": {
+      "identity": [
+        "英文 Wiki 迁移",
+        "Wiki Updates & Bug Reporting",
+        null,
+        "公告"
+      ],
+      "proof": [],
+      "fields": {
+        "summary": {
+          "title": "summary",
+          "refs": [
+            "de-forum"
+          ],
+          "facts": [],
+          "pattern": "DE 员工 [DE]Ronnie 在官方论坛确认英文 Wiki 与 Weird Gloop 合作迁移，英文资料入口为 wiki.warframe.com。"
+        },
+        "s-6fc9151395": {
+          "title": "公告日期",
+          "refs": [
+            "de-forum"
+          ],
+          "facts": [],
+          "pattern": "2025 年 2 月 19 日。"
+        },
+        "s-bf33d63923": {
+          "title": "适用范围",
+          "refs": [
+            "de-forum"
+          ],
+          "facts": [],
+          "pattern": "本条记录官方社区公告，不能作为批量访问或再分发授权。"
+        }
+      }
+    }
+  }
+}

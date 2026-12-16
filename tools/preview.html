@@ -1,72 +1,28 @@
 <!doctype html>
-<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
-<title>星际战甲知识库 · CSC Alliance</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#f6efdf;background:radial-gradient(1000px 450px at 30% 0,#29251f,transparent),#101114;--g:#ebc383;--mute:#b7b6b3;--line:#383637;font:15px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}header,main,footer{max-width:1300px;padding:0 4vw;margin:auto}header,.flex,nav,form{display:flex;align-items:center;gap:12px}header{min-height:90px;justify-content:space-between;flex-wrap:wrap}strong{font-size:19px;line-height:1.25}svg{flex-shrink:0}small,.caps,footer{font-size:13px;color:var(--mute)}.caps{display:block;letter-spacing:.15em;color:var(--g);font:600 11px/1.6 "Segoe UI";letter-spacing:.15em}nav{gap:6px}button,input{font:inherit;color:inherit;border:none;background:none}button{cursor:pointer;padding:8px 13px;border-radius:7px;transition:background .18s,color .18s;min-height:42px;display:inline-flex;align-items:center;justify-content:center}button:hover{background:#ffffff0c;color:var(--g)}button[aria-selected=true]{color:#ffddaa;background:#ebbd7821;box-shadow:inset 0 0 0 1px #e5c08350}button:focus-visible,a:focus-visible{outline:2px solid var(--g)}main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:25px}aside,article{border-radius:16px;border:1px solid var(--line);background:#191a1df2;overflow-wrap:anywhere;min-width:0}aside{align-self:start;padding:16px;position:sticky;top:14px}form{border-radius:9px;padding:2px 5px 2px 14px;border:1px solid #665338;background:#101113;gap:0}form:focus-within{border-color:var(--g)}input{outline:none;min-width:0;flex:1}input::placeholder{color:#aba8a1}form button{color:var(--g)}#counter{display:block;margin:13px 6px 10px}#list{overflow:auto;max-height:calc(100vh - 270px);scrollbar-width:thin}#list button{text-align:left;width:100%;justify-content:flex-start;gap:10px;padding:10px 12px}#list b{font-size:15px;font-weight:600}#list small{display:block;font-size:12px}#list .no{font:13px Georgia;color:#ad926a}article{overflow:hidden;position:relative;background:#18191c}#page{animation:appear .24s ease-out both}@keyframes appear{from{transform:translateY(4px);opacity:.5}}.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#28241e 4%,#201f21 66%,#29231e);border-bottom:1px solid #433b31}h1{font-size:clamp(31px,3.3vw,48px);line-height:1.23;margin:13px 0 5px;letter-spacing:.01em}h2{font-size:18px;margin:0 0 12px}p{margin:0}.hero,.content{padding:clamp(20px,2.6vw,36px)}.hero p{max-width:86%;font-size:17px;color:#ede6da;margin-top:18px}.en{font:italic 21px Georgia;color:var(--g)}.orbit{position:absolute;width:370px;right:-34px;top:-96px;z-index:-1;opacity:.45}.line{display:grid;grid-template-columns:135px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.line b{font-weight:600;color:#e6c69a}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}.step{text-align:center;padding:11px 0;border:1px solid #494238;border-radius:8px;background:#ffffff04}.step span{font:26px Georgia;display:block}.step:last-child{background:#efd196;color:#201d19}.step:last-child small{color:#544329}.group{margin-top:22px}.group button{border:1px solid #544837;color:var(--g);margin:0 8px 8px 0}a{color:var(--g);text-underline-offset:4px}.sources{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;color:var(--mute)}details div{margin-top:9px;font-size:14px}footer{margin:24px auto 50px}#more{margin:8px 0;color:var(--g)}.tip{font-size:14px;color:var(--mute);margin-top:12px}.short{display:none}
-@media(max-width:880px){main{grid-template-columns:1fr;gap:12px}header{padding-top:18px;margin-bottom:12px;gap:12px}nav{width:100%;justify-content:space-between}nav button{font-size:14px;flex:1;padding:6px 0}.full{display:none}.short{display:block}aside{position:static;padding:12px}#list{display:flex;max-height:none;gap:6px}#list button{width:auto;flex:none;min-width:76px;max-width:215px;padding:6px 11px}#list b{font-size:14px}#list .no{display:none}#counter{margin:8px 3px}.hero p{max-width:100%;font-size:16px}.orbit{opacity:.25;width:270px;right:-70px;top:-76px}.line{grid-template-columns:1fr;gap:3px;padding:12px 0}input{font-size:16px}.step span{font-size:22px}#list small{max-width:175px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.orbit{mask-image:linear-gradient(to bottom,black 45%,transparent 75%)}.fact{display:grid;grid-template-columns:1fr max-content;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}.fact b{color:var(--g);font-variant-numeric:tabular-nums}
-</style>
-<header><div class="flex"><svg width="42" height="48" viewBox="0 0 42 48" fill="none" stroke="#edca8a" stroke-width="1.6" aria-hidden="true"><path d="M21 2 40 13V35L21 46 2 35V13ZM2 13 21 24 40 13M21 24V46M9 18V31L15 35V22M33 18V31L27 35V22"/><path d="m21 8 4 6-4 6-4-6Z" fill="#edca8a"/></svg><div><strong>星际战甲知识库</strong><span class="caps">CSC ALLIANCE　/　WIKI</span></div></div><small class="short">本地试点</small><nav id="nav"></nav><small class="full">本地审阅　·　2026.12.16</small></header>
-<main><aside><form id="form"><input type="search" id="q" aria-label="搜索当前分类" autocomplete="off"><button aria-label="查询"><svg viewBox="0 0 20 20" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg></button></form><small id="counter"></small><div id="list"></div></aside><article id="result"></article></main>
-<footer>CSC-Alliance 社区资料试点　·　DE PC 掉落表标注日期 2026-12-10　·　Wiki 索引只记录引用，未同步全文。原始资料仅供本地复核。</footer>
-<script id="payload" type="application/json">__PACK__</script><script>
-const $=id=>document.getElementById(id),db=JSON.parse($('payload').textContent),esc=v=>String(v??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
-const link=(url,s)=>'<a href="'+esc(url)+'" rel="noreferrer" target="_blank">'+esc(s)+' ↗</a>';
-const orbit='<svg class="orbit" viewBox="-180 -180 360 360" fill="none" stroke="#cfab6d" stroke-width=".8" aria-hidden="true"><circle r="122"/><circle r="112" stroke-dasharray="1 5" stroke-width="6"/><circle r="84"/><path d="M0-145 90 0 0 145 -90 0Z M0-115 48 0 0 115 -48 0Z M-154 0H154 M0-160V160"/><ellipse rx="172" ry="48" transform="rotate(-30)"/><circle r="8" fill="#dab16b"/><circle cx="90" r="4" fill="#dab16b"/></svg>';
-const tabs=['词条','术语','掉落','引用'], hints=['黑产、战甲或英文名','中英名称或游戏 ID','物品、来源或轮次原文','页面或修订号'];
-const norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/\s+/g,'').replace(/\?$/,'');
-let tab=0,items=[],selected=0,limit=60;
-const sets=[db.entries.map(e=>[e.zh,e.en,e.type,...e.alias]),db.terms.map(t=>t.slice(0,4)),db.drops,db.index.map(r=>[r.title,r.revisions.join(' '),...r.sections])];
-const corpus=sets.map(rows=>rows.map(row=>norm(row.join('|'))));
-const line=(k,v)=>'<div class="line"><b>'+esc(k)+'</b><div>'+esc(v)+'</div></div>';
-const jump=id=>'<button data-link="'+esc(id)+'">'+esc(db.entries.find(e=>e.id===id).zh)+' ↗</button>';
-function render(){
- const id=items[selected],r=sets[tab][id];
- if(!r){$('result').innerHTML='<div class="content">无匹配记录。可切换分类或试用英文原名。</div>';return}
- let t=r[0],e=r[1],desc='',body='',category=tabs[tab],refs=[];
- if(!tab){
-  const a=db.entries[id];category=a.type;desc=a.summary;
-  if(a.cycle)body+='<h2>累计帮助的同胞组数</h2><div class="steps">'+a.cycle.order.map((s,i)=>'<div class="step"><small>'+(i+1)*a.cycle.groups+' 组</small><span>'+s+'</span></div>').join('')+'</div>';
-  body+=a.rows.map(x=>line(x.title,x.value)).join('');
-  if(a.proof?.length)body+='<details class="sources"><summary>原表核对 · '+a.proof.length+' 项</summary>'+a.proof.map(([src,stage,item,ch])=>'<div class="fact"><span>'+esc(item)+'<small style="display:block">'+esc([src,stage].filter(Boolean).join(' · '))+'</small></span><b>'+esc(ch)+'%</b></div>').join('')+'</details>';
-  body+='<div class="group"><h2>关联阅读</h2>'+a.links.map(jump).join('')+'</div>';
-  refs=[...new Set([...a.sources,...a.rows.flatMap(r=>r.sources)])].map(k=>{const f=db.refs[k];return link(f.url,f.credit||k)+'　'+esc([...(a.sources.includes(k)?['摘要']:[]),...a.rows.filter(v=>v.sources.includes(k)).map(v=>v.title)].join(' · '))+(f.history?'　'+link(f.history,'贡献历史'):'')});
-  if(a.game)refs.push('游戏 ID　'+esc(a.game));
- }else if(tab===1){
-  const [zh,en,key,cat,cmp,other]=db.terms[id];
-  desc=({'same':'DE 与 WFCD 名称一致','short-label':'WFCD 使用短名，展示 DE 全名','different':'译名有差异，保留 DE 简中','no-reference':'仅有 DE 双语对照'})[cmp];
-  body=line('DE 简中',zh)+line('英文原名',en)+line('WFCD 对照',other||'未收录')+line('类别',cat)+line('游戏 ID',key);
- }else if(tab===2){
-  const [name,src,stage,ch,sec,gate,block]=db.drops[id];
-  desc=gate?'本行百分比只对应奖励池内的记录，不能直接当作击杀获得率。':'按 DE 原表逐行显示。相同条目保留各自表块，概率不相加。';
-  body=line('分类',sec)+line('轮次或阶段',stage||'原表未列')+line('原表行概率',ch+'%')+(gate?line('来源表头原文',gate):'')+line('表块编号',block);refs=[link(db.refs['drops.html'].url,'DE PC 掉落表')];
- }else{
-  const row=db.index[id];e='WARFRAME Wiki';desc='用于定位历史依据。记录修订号不表示当前版本已经复核。';
-  body=line('修订号',row.revisions.join(' / ')||'未留存')+line('章节',row.sections.join(' / ')||'页面级引用');
-  refs=[link(row.url,'打开词条'),...row.revisions.map(v=>link(row.url+'?oldid='+v,v))];
- }
- $('result').innerHTML='<div id="page"><div class="hero">'+orbit+'<div class="caps">WARFRAME　 /　 '+esc(category)+'</div><h1>'+esc(t)+'</h1><div class="en">'+esc(e)+'</div><p>'+esc(desc)+'</p></div><div class="content">'+body+(refs.length?'<details class="sources" '+(tab?'open':'')+'><summary>资料来源与身份</summary>'+refs.map(s=>'<div>'+s+'</div>').join('')+'</details>':'')+'</div></div>';
-}
-function list(){
- $('counter').textContent=items.length.toLocaleString()+' 条'+(items.length>1?'　·　选择一项查看详情':'');
- $('list').innerHTML=items.slice(0,limit).map((id,i)=>{const row=sets[tab][id];return '<button data-i="'+i+'" aria-selected="'+(i===selected)+'"><span class="no">'+String(i+1).padStart(2,'0')+'</span><span><b>'+esc(row[0])+'</b><small>'+esc(tab===2?row[1]+' · '+row[3]+'%':row[1]||'页面索引')+'</small></span></button>'}).join('')+(items.length>limit?'<button id="more">更多结果</button>':'');
-}
-function filter(){
- const key=norm($('q').value),exact=[],other=[];
- corpus[tab].forEach((s,i)=>{if(!key||s.includes(key))(key&&s.split('|').includes(key)?exact:other).push(i)});
- items=exact.concat(other);selected=0;limit=60;list();$('list').scrollTo(0,0);render();
-}
-function init(n,id){
- tab=n;$('q').value='';$('q').placeholder=hints[n];$('nav').innerHTML=tabs.map((t,i)=>'<button data-n="'+i+'" aria-selected="'+(n===i)+'">'+t+'</button>').join('');filter();
- if(id){selected=Math.max(0,db.entries.findIndex(a=>a.id===id));list();render();$('list').querySelector('[aria-selected=true]').scrollIntoView({block:'nearest',inline:'nearest'})}
-}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.n!==undefined)init(+b.dataset.n);
- if(b.dataset.i!==undefined){selected=+b.dataset.i;for(const x of $('list').querySelectorAll('button[data-i]'))x.setAttribute('aria-selected',+x.dataset.i===selected);render();window.scrollTo(0,0)}
- if(b.dataset.link){init(0,b.dataset.link);window.scrollTo(0,0)}
- if(b.id==='more'){limit+=60;list()}
-});
-$('form').onsubmit=e=>{e.preventDefault();filter()};$('q').oninput=filter;init(0);
-</script></html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>星际战甲知识库 · WFSpeed</title>
+<style>__CSS__</style></head>
+<body><script>if(new URLSearchParams(location.search).get('edition')==='orbit')document.body.className='orbit'</script>
+<header><div class="inner">
+<a id="brand" href="#entry/racket" aria-label="知识库首页"><span class="mark">__LOGOA____LOGOB__</span><span>WFSpeed <i>Wiki</i></span></a>
+<nav id="nav" aria-label="资料范围"></nav>
+<button id="snapshot" aria-expanded="false" aria-controls="meta"><span class="light"></span>国际服 PC <span id="down"></span></button>
+<div id="meta" hidden>掉落快照　__SNAPSHOT__<br>词条复核　__REVIEW__<br>社区资料试点 · 非官方</div>
+</div></header>
+<div class="sky"><div class="scene">__ART__</div>
+<div class="inner">
+<p class="eyebrow"><i></i> WARFRAME ARCHIVE</p>
+<h1>星际战甲知识库</h1>
+<form id="form" role="search"><span id="lens"></span><input type="search" id="q" placeholder="搜索词条、物品或问题" autocomplete="off" aria-label="搜索当前栏目" aria-controls="list"><button type="button" id="clear" aria-label="清除搜索" hidden></button><button class="go" aria-label="搜索">搜索</button></form>
+<div id="quick"></div></div></div>
+<main class="inner">
+<aside><div class="heading"><h2 id="heading"></h2><span id="total"></span></div><div id="list"></div></aside>
+<div id="right"><div id="answer" tabindex="-1"></div><div id="state" role="status"></div></div>
+</main>
+<footer class="inner"><span>WFSpeed Wiki　·　CSC Alliance</span><span>Warframe © Digital Extremes　 /　社区资料试点</span></footer>
+<script>
+const db=__PACK__;
+__SDK__
+__APP__
+</script></body></html>

@@ -58,6 +58,7 @@ def check_translation(db, en, zh, ids):
                                   unicodedata.normalize('NFKC',s)))
     if tokens(en)!=tokens(zh):
         errors.append('numbers or placeholders')
+    errors.extend(check_attributes(db,en,zh,ids))
     if bool(re.search(r"\b(not|never|no|without|except)\b|n't\b",en,re.I)) != bool(re.search('不|无|未|除外|禁止',zh)):
         errors.append('negation')
     for unit,zhunit in [(r'seconds?|s','秒'),(r'meters?|m','米'),(r'minutes?|min','分钟')]:
@@ -66,6 +67,35 @@ def check_translation(db, en, zh, ids):
         if Counter(a)!=Counter(b):
             errors.append('unit:'+zhunit)
     return errors
+
+
+def check_attributes(db, en, zh, ids):
+    """Compare modifier/quantity pairs. Unknown multi-stat syntax needs a human."""
+    number = re.compile(r'(?<![\w.])([+-]?\d+(?:\.\d+)?%)', re.ASCII)
+    phrases = [('critical chance','暴击几率'),('damage','伤害'),('critical damage','暴击伤害'),
+               ('status chance','触发几率'),('multishot','多重射击'),('fire rate','射速')]
+    for key in ids:
+        row = db.execute('select en,zh from terms where id=?',(key,)).fetchone()
+        if row:
+            phrases.append(row)
+    def pairs(text, lang):
+        text = unicodedata.normalize('NFKC', text).casefold()
+        result = []
+        for clause in re.split(r'[,;，。；、\n]|\band\b|以及',text):
+            values = number.findall(clause)
+            if not values:
+                continue
+            tags = sorted((len(p[lang]),p[0]) for p in phrases if p[lang].casefold() in clause)
+            label = re.search(r'(?<![a-z])[a-z](?![a-z])',clause)
+            subject = tags[-1][1] if tags else label[0] if label else None
+            result.extend((subject, v) for v in values)
+        return result
+    left,right = pairs(en,0),pairs(zh,1)
+    if max(len(left),len(right))<2:
+        return []
+    if any(k is None for k,v in left+right) or len({k for k,v in left})!=len(left):
+        return ['multi-stat manual review']
+    return [] if Counter(left)==Counter(right) else ['attribute/value mismatch']
 
 
 def draft(db, record):

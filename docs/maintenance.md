@@ -30,4 +30,10 @@ draft 检查专名、数字、占位符、常见否定和时间距离单位。�
 
 ## 试点验收
 
+1. `python tools/wiki.py build` 从固定输入构建本地库。data/bindings.json 单独维护批准过的语句模板、事实键、来源修订和表块位置。新增或修改语句时同时审查原始证据及兼容词条。禁止从待检稿件自动重置通过基线。相同概率或同标题不足以合并两个事实。修改标题时保留字段键。
+2. `python tools/impact.py wiki-racket` 或传入事实键，列出直接受影响的字段和需核对的关联入口。它只产生复核清单。自动访问、持久通知和外发不在该脚本内。data/usage.json 为各来源设置六个独立使用边界，未知来源拒绝打包。适用条件变化后重新复核。
+3. `python tools/calibrate.py` 用固定源先跑 20 条，再跑五组各 20 条的整批样本。未确认简中的敌人来源保留英文，样本只写入本地 .local/review。用例覆盖不能换算成 Wiki 正文翻译率。
+4. `python tools/release.py --write` 需通过完整来源验证后才生成 v1 下的两份文件。先生成内容，再写清单，同一个 Git 提交发布。离线运行 `python tools/release.py`、`python -m unittest discover -s tests -v` 和 `node tests/reader.test.mjs` 检查文件集合。完整测试另设 FULL=1。下游读取遵循[版本合同](read-v1.md)。
+5. 回退时从仍允许使用的旧提交重新取得整套文件，复核摘要与授权，禁用撤回的数据。编辑库保留 revisions、dependencies、translations，使用独立副本演练后再切换。读者端拒绝损坏包与未知结构。
+
 运行 README 的离线和完整检查。全量核对通过后才替换本地数据库。用 preview 检查移动与桌面宽度、同名候选、数字、证据及异常。公开快照、署名清单和第三方下载包另行验收。首版通过后再实施每日两次变更检查。检测游标、提醒状态、审查状态和发布指针分开管理，独立观察漏跑。

@@ -4,6 +4,17 @@ CSC-Alliance 维护的 Warframe 双语知识库试点。为中文玩家、机器
 
 **2026-12-16 · 试点阶段**　[19 个原创中文条目](data/entries.json)覆盖战甲、武器、Mod、遗物、赋能、资源、任务、地图、剧情及公告。可直接查看[术语差异与规模](data/baseline.json)、[来源清单](data/sources.lock.json)、[引用索引](data/wiki-index.json)和[数据结构](data/schema.sql)。英文 Wiki 索引只含公开页面定位信息。未启用全站抓取、翻译发布、定时邮件、公共 API 或线上部署。
 
+## 读取公库数据
+
+试点提供独立的 [v1 版本清单](v1/manifest.json)和[读取合同](docs/read-v1.md)。19 条编辑词条加上膛线的 2 条同名版本记录，合计 21 个稳定查询 ID。可逐项读取、遍历所有关联和核实字段证据。无须构建 SQLite、登录或访问任何游戏服务。
+
+```sh
+python examples/reader.py v1 "黑产 C 轮怎么打？"
+node examples/query.mjs v1 "膛线"
+```
+
+本地预览还包括独立的术语、原表和 Wiki 引用索引。运行 `python tools/wiki.py preview` 后打开 `.local/index.html` 选择暗金书页方案，地址末尾加 `?edition=orbit` 查看青铜星轨方案。需要本机 HTTP 预览时运行 `python tools/serve.py`，仅在 127.0.0.1:18569 提供列入清单的文件。生成的预览包含本地数据，不作公开发布包。
+
 ## 一个查询
 
 搜「黑产 C 轮怎么打？」时，摘要直接解释首次 C 轮所需的累计组数和赏金限制，详情展示各阶段、奖励表及引用。查「Tau」会得到剧情与更新两个候选项。查「膛线」时，完整词典仍保留不同等级的同名游戏 ID。调用方需明确选择，不能取第一个模糊结果。

@@ -80,7 +80,8 @@ def build(db,full):
     else:
         for f,x in data('sources.lock.json').items():
             db.execute("insert into sources values(?,?,?,?)",(f,x['url'],x['sha256'],'reference only'))
-    articles(db,full)
+    from bindings import bind
+    bind(db, articles(db,full), data('bindings.json'), full)
     require(not db.execute('pragma foreign_key_check').fetchall(),'broken reference')
     require(db.execute('pragma integrity_check').fetchone()==('ok',),'SQLite integrity')
     for table in ('articles','edges','identities','sources','citations','terms','rewards','recipes'):
@@ -124,7 +125,7 @@ def publish_local():
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('command',choices=['build','query','terms','rewards','preview','inbox','draft'])
+    p.add_argument('command',choices=['build','query','search','terms','rewards','preview','inbox','draft'])
     p.add_argument('arg',nargs='?')
     a=p.parse_args()
     if a.command=='build':
@@ -137,8 +138,12 @@ def main():
     db=sqlite3.connect(DB)
     db.execute('PRAGMA foreign_keys=ON')
     with db:
-        if a.command=='query':
-            result=lookup(db,a.arg)
+        if a.command in ('query','search'):
+            from release import catalog, query
+            bundle=catalog(db,True)
+            match=query(bundle,a.arg)
+            old={row['id']:row for row in lookup(db,a.arg)}
+            result=match if a.command=='search' else [old.get(k,bundle['entries'][k]) for k in match['ids']]
         elif a.command=='terms':
             result=db.execute('select * from terms where en=? or zh=? or id=? order by id',(a.arg,)*3).fetchall()
         elif a.command=='rewards':
