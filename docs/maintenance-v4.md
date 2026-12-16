@@ -17,6 +17,24 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 正式更新前，在 .local 中核对候选差异，保留原有快照。检查 module 中的 page、wiki_timestamp、原始链接、许可与稳定 ID，尤其注意同名地图、任务和跨据点奖励。旧模块不能自动降级较新的引用。授权维护者审核后才更新来源锁和中文说明，执行 `python tools/companion.py --write` 并检查整个版本。未改变的 v1、v2、v3 保持兼容。继续采用第一版定稿后再开启每天两次检查的约定。
 
+## 任务轮次和术语
+
+准备好历史库、章节库和同版中英导出后，运行 `python tools/verify_rotations.py`。本机的 `.local/desk-review/rotation-evidence.json` 记录 8 篇资料的 13 个章节定位和指纹。逐项核对由人完成，程序检查来源是否漂移、v3 与 v4 是否一致，并独立解析中断的四行四列。不要把指纹复算当作新版本机制认证。
+
+| 页面与固定版本 | 复核位置及边界 |
+| --- | --- |
+| [中断](https://wiki.warframe.com/w/Disruption?oldid=2758698#Rewards) | 机制和奖励。先按轮数选行，再按成功守住的导管数选列。表头、末行的加号、单元格有变化时重新核对 |
+| [生存](https://wiki.warframe.com/w/Survival?oldid=2760468#Security_Bypass) | 安保速通装置及奖励。计时与现实时间分开 |
+| [防御](https://wiki.warframe.com/w/Defense?oldid=2730045#Rewards) | 普通防御结算间隔及失败后果。固定波数任务另计 |
+| [挖掘](https://wiki.warframe.com/w/Excavation?oldid=2758682#Rewards) | 机制和奖励。完成台数、永冻晶矿数量、遗物开启条件分开。材料名称核对 ExportResources 中的 `/Lotus/Types/Items/MiscItems/Cryotic` |
+| [拦截](https://wiki.warframe.com/w/Interception?oldid=2654932#Mechanics) | 机制和奖励。控制进度满后还有清敌阶段 |
+| [间谍](https://wiki.warframe.com/w/Spy?oldid=2758694#Affinity) | 机制、经验章节中关于奖励顺序的说明。按成功取得的数据份数判断 |
+| [虚空裂缝](https://wiki.warframe.com/w/Void_Fissure?oldid=2759896#Gameplay) · [能量电池](https://wiki.warframe.com/w/Power_Cell?oldid=2657010) | 分别核对玩法章节和开头的挖掘说明 |
+
+普通生存的控制台和计时见 [PC 42](https://www.warframe.com/en/patch-notes/pc/42-0-0) 与 [DE 简中更新 42](https://forums.warframe.com/topic/1497703-%E6%9B%B4%E6%96%B0-42%EF%BC%9A%E3%80%8A%E7%BB%98%E5%BD%B1%E8%80%85%E3%80%8B/)。熔城生存的交付对象见 [PC 45](https://www.warframe.com/en/patch-notes/pc/45-0-0) 与 [DE 简中更新 45](https://forums.warframe.com/topic/1534725-%E6%9B%B4%E6%96%B0-45%EF%BC%9A%E3%80%8Atau%E3%80%8B/)。英文公告在维护清单中比对，论坛简中帖仅人工核对术语。文章更新时逐项复核来源和适用场景。
+
+在回环服务运行 `node tests/rotations-preview.mjs`，检查 14 篇攻略、Tau 分池、同名选择、关联和前进返回。首次运行先安装与其他浏览器检查相同的 Playwright 环境。
+
 ## 本地解析和单页修订
 
 ```sh

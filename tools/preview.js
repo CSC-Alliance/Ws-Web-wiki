@@ -146,7 +146,7 @@ function guide(c){
  }
  return out+'<div class="lex">'+cell('操作要点',g.how)+cell('适用范围',g.note)+'</div>'+
    '<div class="cite">'+aLink(refBase(t)+'?oldid='+g.revision,'英文 Wiki · 依据版本 '+g.revision)+'<p>历史快照 '+html(db.directory.version)+'　·　WARFRAME Wiki contributors</p></div>'+
-   '<div class="part"><h3>'+icon('book')+'关联阅读</h3><div class="links">'+g.links.map(i=>jump('guide-'+i)).join('')+refButton(t,'核对页面版本')+'</div></div>';
+   '<div class="part"><h3>'+icon('book')+'关联阅读</h3><div class="links">'+[...new Set([...g.links.map(i=>'guide-'+i),...(c.links||[])])].map(jump).join('')+refButton(t,'核对页面版本')+'</div></div>';
 }
 function refDetails(c,related=[]){
  const title=c.en.replaceAll(' ','_'),pid=titleToId.get(title);

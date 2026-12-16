@@ -98,6 +98,23 @@ class ModifierTests(unittest.TestCase):
                     '「穿透力」初始增加 2.1 米穿透，5 级时最高增加 0.4 米。']:
             self.assertTrue(compare(en, bad))
 
+    def test_rotation_order_and_units(self):
+        for source, good, wrong in (
+            ('Rotation A: 5, 10 minutes; 25, 30 minutes; etc.',
+             'A 轮在任务计时达到 5、10、25、30 分钟时结算，依此类推。', '5、25、10、30'),
+            ('Rotation C: 4th; 8th; 12th; etc.',
+             'C 轮对应第 4、8、12 次成功挖掘，依此类推。', '8、4、12'),
+            ('Rotation B: 6 squads; 14 squads; etc.',
+             'B 轮在累计撤离 6、14 支小队时结算，依此类推。', '14、6'),
+        ):
+            with self.subTest(source=source):
+                self.assertIsNone(compare(source, good))
+                self.assertTrue(compare(source, 'X' + good[1:]))
+                self.assertTrue(compare(source, good.replace('分钟', '秒').replace('次', '秒').replace('支小队', '人')))
+                self.assertEqual(compare(source, good.replace('、'.join(sorted(wrong.split('、'), key=int)), wrong)).code, 'mismatch')
+        self.assertIsNone(compare('Rotation A: 1st, 2nd; 5th, 6th; 9th, 10th; etc.',
+                                  'A 轮对应第 1、2 次，第 5、6 次，第 9、10 次，依此类推。'))
+
     def test_caller_terms(self):
         self.db.execute('create table terms(id, en, zh)')
         self.db.execute("insert into terms values (1,'Affinity','经验值')")

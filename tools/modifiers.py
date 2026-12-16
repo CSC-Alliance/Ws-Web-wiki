@@ -197,6 +197,32 @@ class Issue:
     details: tuple = ()
 
 
+def rotation(source, target):
+    """Keep the tier, unit and ordered milestones together in literal schedule rows."""
+    row = re.fullmatch(r'rotation ([abc]): (.+); etc\.', source)
+    if not row:
+        return NotImplemented
+    tier, body = row.groups()
+    numbers = r'\d+(?:, \d+)*'
+    ordinal = r'\d+(?:st|nd|rd|th)'
+    for unit, label, form in (
+        ('minutes', '分钟', r'在任务计时达到\s*\d+(?:、\s*\d+)*\s*分钟时结算'),
+        ('squads', '支小队', r'在累计撤离\s*\d+(?:、\s*\d+)*\s*支小队时结算'),
+        ('', '次', r'对应第\s*\d+(?:、\s*\d+)*\s*次(?:,\s*第\s*\d+(?:、\s*\d+)*\s*次)*(?:成功挖掘)?'),
+    ):
+        group = numbers + ' ' + unit if unit else ordinal + '(?:, ' + ordinal + ')*'
+        if not all(re.fullmatch(group, part) for part in body.split('; ')):
+            continue
+        if not re.fullmatch(tier + r'\s*轮' + form + r',\s*依此类推。?', target):
+            return Issue('ambiguous')
+        expected = VALUE.findall(source)
+        actual = VALUE.findall(target)
+        if expected != actual:
+            return Issue('mismatch', ((tier.upper() + ' 轮 · ' + label, '、'.join(expected), '、'.join(actual)),))
+        return None
+    return NotImplemented
+
+
 def compare(en, zh, extra=()):
     """Flag unresolved multi-stat clauses instead of guessing at their alignment."""
     source, target = normalize(en), normalize(zh)
@@ -205,6 +231,9 @@ def compare(en, zh, extra=()):
         return Issue('numbers')
     if not values:
         return None
+    schedule = rotation(source, target)
+    if schedule is not NotImplemented:
+        return schedule
     if len(values) == 1:
         # A single percentage can still migrate to a different named stat.
         if '%' not in source:

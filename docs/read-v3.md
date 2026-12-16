@@ -56,6 +56,10 @@ console.log(await r.relation(card.facts.abilityIds[0]));
 
 远端使用 `https://raw.githubusercontent.com/CSC-Alliance/Ws-Web-wiki/<40位提交哈希>/` 作为 root。远端只提供静态目录，下载字节损坏或 v2 版本不兼容时应保持旧实例并报告。页面链接指向历史修订。暴击几率和触发几率为 0 到 1 的比值，显示时乘 100。暴击倍率为倍数。数值对应导出记录，其他攻击模式可能不同。
 
+## 读取轮次表
+
+`guides.json` 按页面 ID 查找。中断的 `matrix` 四行对应第 1、2、3、4 轮起，每行的第 1 至 4 个字符分别对应守住 1 至 4 个导管。其他带时间、波数、台数或轮数的数组给出普通模式首次 A、A、B、C 的达成点。间谍按成功取回的数据份数查看说明，不要给没有数组的条目补通用轮次。页面的 `revision` 和关联页面仍按原结构读取。
+
 ## 自建本地历史资料库
 
 1. 按 README 完成固定版数据构建。可选保留在 .local 的独立依赖通过 `python -m pip install --only-binary=:all: --target .local/columnar duckdb==1.4.3` 安装。本地历史库需要 Python SQLite 启用 FTS5。

@@ -42,6 +42,21 @@ def extend(book,db,load,lock,labels):
     for k in ('0131dd654f158b41','2841cfd806cc3f88'):
         bridge(k,'forma')
         bridge('forma',k)
+    ore = '0c63ca0f8dc1f67e'
+    require(entries[ore]['game'] == '/Lotus/Types/Items/MiscItems/Cryotic'
+            and entries[ore]['zh'] == '永冻晶矿' and entries[ore]['en'] == 'Cryotic', 'Cryotic identity')
+    entries[ore]['tip'] = dict(title='挖掘任务',
+        text='普通挖掘中，完成一台挖掘机的基础产出为 100 个永冻晶矿。中途被毁也会按已完成的进度获得矿物。',
+        url='https://wiki.warframe.com/w/Excavation?oldid=2758682#Mechanics')
+    for alias in ('永冻晶矿怎么刷', '永冻晶矿哪里刷', '永冻晶矿获取', '永冻晶矿掉落', '永冻晶矿挖掘'):
+        require(normalize(alias) not in index, alias)
+        index[normalize(alias)] = [ore]
+    for left, right in ((ore, 'guide-534729'), ('guide-180619', 'fornax-survival')):
+        bridge(left, right)
+        bridge(right, left)
+    entries['guide-180619']['tip'] = dict(title='安保速通装置生效时',
+        text='生存裂缝里的反应物掉落数量翻倍。双衍王境生存、霍尔瓦尼亚地狱净化和阿尔布雷希特实验室生存不使用这套装置。',
+        url=book['patches']['notes']['42-0-0']['url'])
     for k in ('guide-1014636','guide-1014641'):
         bridge('9a7f26f348a1e7ec',k)
 

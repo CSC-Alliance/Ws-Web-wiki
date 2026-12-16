@@ -74,6 +74,9 @@ def facts(db,labels):
             names.extend([region+t['zh'].removeprefix(region)])
         for s in t['pools']:
             if s!='single':
+                # Only the chapter-specific English name may claim the short pool alias.
+                if t['en'] not in {'Survival','Spy','Void Cascade','Assassination'}:
+                    t['alias'].extend([t['en']+' '+s, t['en']+' Rotation '+s])
                 for word in names:
                     if word not in {'Survival','Spy','Void Cascade','Assassination'}:
                         t['alias'].append(word+' '+s+' 轮')
