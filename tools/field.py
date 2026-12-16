@@ -184,6 +184,11 @@ def extend(book,db,load,lock,labels):
     index[key]=[lashali]
     bridge(lashali,'garnet')
     bridge('garnet',lashali)
+    from perita_resources import GUIDE,MISSIONS,cards as perita_cards
+    for key,card,aliases in perita_cards(db,entries):
+        register(key,card,aliases)
+    for target in dict.fromkeys([*entries[GUIDE]['links'],*MISSIONS.values()]):
+        bridge(target,GUIDE)
     for note in data('mission-notes.json'):
         key=note['id']
         for origin in note['origins']:

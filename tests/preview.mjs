@@ -1,10 +1,11 @@
 // Optional local acceptance using an installed Playwright and the loopback review server.
 import {createRequire} from 'node:module';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const {chromium}=createRequire(import.meta.url)('playwright');
-const target=new URL('../.local/library-review/',import.meta.url);
+const manifest=JSON.parse(await readFile(new URL('../v4/manifest.json',import.meta.url)));
+const target=new URL('../.local/library-review/'+manifest.version+'/',import.meta.url);
 await mkdir(target,{recursive:true});
 const home='http://127.0.0.1:18569/';
 const errors=[];
@@ -26,7 +27,7 @@ try{
     await p.waitForTimeout(340);
   };
   assert.equal(await p.getAttribute('#theme','aria-pressed'),'false');
-  assert.equal(await p.innerText('#total'),'4,870');
+  assert.equal(await p.innerText('#total'),manifest.entries.toLocaleString('en-US'));
   await snap(p,'dark');
   await search('中断 C 轮');
   assert.equal(await p.locator('.tier-C').count(),3);

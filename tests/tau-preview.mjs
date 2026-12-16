@@ -31,7 +31,7 @@ async function search(p,s){
 }
 async function fits(p,key){
  const result=await p.evaluate(()=>[innerWidth,document.body.scrollWidth,
-   [...document.querySelectorAll('#answer h2,.stations button,.prize,.pool-tabs button,.hubs>div,.odds, .lex .cell,.links button,.known-issue')]
+   [...document.querySelectorAll('#answer h2,.stations button,.prize,.pool-tabs button,.hubs>div,.odds, .lex .cell,.links button,.known-issue,.origin-row')]
       .filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent.slice(0,30))]);
  assert(result[0]>=result[1]&&!result[2].length,key+' '+JSON.stringify(result));
  checked++;
@@ -88,6 +88,11 @@ try{
  assert.equal(await p.getAttribute('[data-stage=C]','aria-pressed'),'true');
  assert.match(await p.innerText('.known-issue'),/非房主/);
  await snap(p,'mayhem-desktop');
+ await search(p,'裂刃部落声望');
+ await p.waitForSelector('#answer h2:has-text("佩里塔珍稀标本")');
+ assert.match(await p.innerText('#answer .lex'),/5、10 和 15/);
+ await fits(p,'specimen-guide');
+ await snap(p,'specimen-guide-desktop');
  await p.close();
  const m=await visit(390,844,'?edition=orbit#entry/bounties');
  await fits(m,'bounties');
@@ -110,8 +115,15 @@ try{
  await search(m,'熔城任务');
  assert.match(await m.innerText('.known-issue'),/单独撤离.*全队/);
  await search(m,'佩里塔');await snap(m,'perita-mobile');
+ await m.locator('#answer [data-link=perita-specimens]').click();
+ await m.locator('#answer button:has-text("蜚蠊疾行者")').click();
+ await m.waitForSelector('#answer h2:has-text("蜚蠊疾行者")');
+ assert.match(await m.innerText('#answer .origin-row:has-text("远古重击者") b'),/池内 50\.00%/);
+ assert.match(await m.innerText('#answer .origin-row:has-text("石榴石") b'),/12\.50%/);
+ await snap(m,'specimen-item-mobile');
  await m.emulateMedia({reducedMotion:'reduce'});
  const topics=JSON.parse(await bytes('data/tau.json'));
+ const specimens=['拉沙利鞘翅虫','食粪饕客','蜚蠊疾行者','螳螂女皇','顶级开膛手','拉沙利胡蜂'];
  for(const width of [320,390,844,1440]){
   await m.setViewportSize({width,height:850});
   for(const t of topics){
@@ -133,6 +145,14 @@ try{
     }
    }
    await fits(m,t.id);
+  }
+  for(const name of specimens){
+   const {ids:[id]}=api.resolve(name);
+   const item=api.get(id);
+   await m.goto(base+item.path);
+   await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,name);
+   assert.equal(await m.locator('.origin-row').count(),item.reading.drops.length);
+   await fits(m,name);
   }
  }
  await m.close();

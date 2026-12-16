@@ -95,6 +95,38 @@ class Field(unittest.TestCase):
         key,=self.q.resolve('Brysko 2 技能')['ids']
         self.assertIn('护甲重复减免',self.q.get(key)['tip']['text'])
 
+    def test_perita_specimens(self):
+        q=self.q
+        key,=q.resolve('裂刃部落声望')['ids']
+        self.assertEqual(key,'perita-specimens')
+        self.assertEqual(q.resolve('提纯拉沙利 换阿耶精华')['ids'],[key])
+        self.assertEqual(q.resolve('提纯拉沙利')['ids'],['b24bb7558e8f056b'])
+        self.assertEqual(q.resolve('石榴石 提纯拉沙利')['ids'],['garnet'])
+        expected=[
+            ('拉沙利鞘翅虫',500,6),('食粪饕客',1000,6),('蜚蠊疾行者',2000,11),
+            ('螳螂女皇',2500,11),('顶级开膛手',2500,3),('拉沙利胡蜂',5000,6),
+        ]
+        for variant,(name,standing,count) in zip('ABCDEF',expected,strict=True):
+            with self.subTest(name=name):
+                slug,=q.resolve(name)['ids']
+                card=q.get(slug)
+                self.assertTrue(card['game'].endswith('HMSyndicateMedallion'+variant))
+                self.assertEqual(q.resolve(card['game'])['ids'],[slug])
+                self.assertEqual((card['reading']['standing'],len(card['reading']['drops'])),(standing,count))
+                self.assertIn(key,card['links'])
+                self.assertIn(slug,q.get(key)['links'])
+        slug,=q.resolve('Blattodea Skitter')['ids']
+        rows=q.get(slug)['reading']['drops']
+        boss,=[r for r in rows if r['origin']=='Ancient Thumper']
+        mission,=[r for r in rows if r['origin']=='Perita/Garnet (Assassination)']
+        self.assertEqual((boss['section'],boss['gate'],boss['percent']),
+                         ('Mod Drops by Source','Mod Drop Chance: 100.00%','50.00'))
+        self.assertEqual((mission['section'],mission['gate'],mission['percent']),('Missions',None,'12.50'))
+        slug,=q.resolve('Vespidae Lashalus')['ids']
+        self.assertEqual({(r['stage'],r['percent']) for r in q.get(slug)['reading']['drops']},
+                         {('Rotation B','7.55'),('Rotation C','6.67')})
+        self.assertIn(key,q.get('unit-b267f8d0c4386809')['links'])
+
     def test_reviewed_arcane_routes(self):
         from wiki import data
         notes=data('reviewed-arcanes.json')

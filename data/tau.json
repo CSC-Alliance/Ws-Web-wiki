@@ -382,8 +382,8 @@
     "module": "PeritaSandstormSurvival",
     "origin": "Perita/Ooid (Survival)",
     "summary": "依靠防护装置抵御沙暴。每轮结束在结算界面选择留下或撤离。",
-    "how": "从敌人和箱子获取防护补给，或启用防护塔支援全队。提交沙暴掀出的沉积物可以加速推进。",
-    "note": "沙暴会消耗生命并降低护甲。撤离采用防御任务的选择方式，无需寻找撤离点。",
+    "how": "从敌人和箱子获取防护补给，或启用防护塔支援全队。存放拉沙利碎石会加快进度并引来可掉珍稀标本的污沼派精英。",
+    "note": "沙暴会消耗生命并降低护甲。每轮结束时选择离开或继续。PC 45.0.3 已修复拾到珍稀标本却未计入目标进度的问题。",
     "alias": [
       "Ooid",
       "佩里塔生存",
@@ -395,7 +395,7 @@
       "fornax-survival"
     ],
     "type": "任务",
-    "patch": 0
+    "patch": 3
   },
   {
     "id": "harvest",
@@ -429,7 +429,7 @@
     "module": "PeritaEngineerDefense",
     "origin": "Perita/Silica (Mobile Defense)",
     "summary": "护送工程师依次前往三处中继装置，保护其完成操作。",
-    "how": "优先处理针对工程师的敌人。各处装置附近的标记区域可额外寻找稀有标本。",
+    "how": "优先处理针对工程师的敌人。各处装置附近的标记区域可额外寻找珍稀标本。",
     "note": "DE 表在硅石节点使用 Mobile Defense 分类。",
     "alias": [
       "Silica",
@@ -474,13 +474,13 @@
     "node": "石榴石",
     "module": "PeritaAssassination",
     "origin": "Perita/Garnet (Assassination)",
-    "summary": "在石榴石阻止 Kigah 驾驶的远古机械。击败目标可获得提纯拉沙利。",
+    "summary": "在石榴石阻止基加驾驶的远古重击者。击杀固定掉落提纯拉沙利和一份珍稀标本。",
     "how": "先完成玄武岩的护送车队，再进入石榴石。",
     "note": "45.0.3 修正远古重击者掉出的提纯拉沙利数量。击败目标后，普通难度固定给 5 份，钢铁之路固定给 10 份。任务随机结算另算。",
     "alias": [
       "Garnet",
       "Kigah",
-      "提纯拉沙利"
+      "石榴石 提纯拉沙利"
     ],
     "links": [
       "perita",

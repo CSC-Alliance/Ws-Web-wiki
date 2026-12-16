@@ -156,7 +156,7 @@ function skillDetails(c){
  (mods?'<div class="part"><h3>'+icon('mod')+'技能强化</h3>'+mods+'</div><div class="cite">DE 游戏导出 · '+aLink('https://github.com/420gaming420/wf-wiki-module-data/tree/'+db.modules,'WARFRAME Wiki contributors · 模块快照')+'　'+aLink('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')+'</div>':'')+refDetails(c)
 }
 function readingCard(c){
- const {sources,steps,paths}=c.reading;
+ const {sources,steps,paths,drops}=c.reading;
  const pool=norm($('q').value).match(/([abc])轮?$/i)?.[1].toUpperCase()||'B';
  const tabs=paths?'<div class="part recall"><h3>'+icon('map')+'选择回忆</h3><div class="pool-tabs" role="group" aria-label="回忆">'+paths.map((x,i)=>
  '<button aria-pressed="'+(i===0)+'" data-recall="'+x.key+'">'+html(x.zh)+'<small>'+html(x.pools.B[0][0])+'</small></button>').join('')+
@@ -170,7 +170,13 @@ function readingCard(c){
   else if(announcements.includes(u))label='DE 更新说明'+(announcements.length>1?' '+(announcements.indexOf(u)+1):'');
   return aLink(u,label)
  }).join('');
- return tabs+'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div><div class="cite links">'+references+'</div>'+refDetails(c,c.links)
+ const verified=drops?.length?[
+  ['任务结算',drops.filter(r=>r.section==='Missions')],
+  ['敌人掉落',drops.filter(r=>r.section!=='Missions')]
+ ].filter(([,rows])=>rows.length).map(([label,rows])=>
+  '<section class="part"><div class="origin-header"><span>'+label+'</span><span>原表概率</span></div>'+rewardRows(rows)+'</section>'
+ ).join(''):'';
+ return tabs+'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div>'+verified+'<div class="cite links">'+references+'</div>'+refDetails(c,c.links)
 }
 function recallValue(k){
  return document.querySelector('.recall [data-'+k+'][aria-pressed=true]')?.dataset[k]
