@@ -5,6 +5,16 @@ from editor import normalize
 from wiki import data,require
 
 ZH41='https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0'
+EN41='https://www.warframe.com/en/patch-notes/pc/41-0-0'
+MARIE='marie-leroux'
+MARIE_SHOP='https://wiki.warframe.com/w/Marie#Browse_Items'
+ARTIFACT_WIKI='https://wiki.warframe.com/w/Tektolyst_Artifact'
+ARTIFACTS=[
+    ('Madurai','Thara','狂勇','弓','向空中射箭，在目标区域持续落下爆炸箭雨。'),
+    ('Naramon','Vexoric','断命','巨剑','挥剑发出能量波，命中敌人可增加近战连击。'),
+    ('Unairu','Cogron','克戎','战锤','挥锤击地，发出向外扩散的冲击波。'),
+    ('Vazarin','Nidri','义决','法杖','插下法杖生成漩涡。敌人受到伤害时，其中一部分也会波及漩涡内的其他敌人。'),
+    ('Zenurik','Lorak','落书','魔典','射出贯穿敌人的光束。敌人在命中后的限定时间内被击杀时，会掉落能量球。')]
 MECHANICS='https://wiki.warframe.com/w/The_Perita_Rebellion#Rewards'
 DE='https://www.warframe.com/droptables'
 CAPACITY='https://www.warframe.com/en/news/rukovodstvo-po-modam'
@@ -193,7 +203,7 @@ def extend(book,db,load,lock,labels):
     register('tauron-strike',dict(en='Tauron Strike',zh='Tauron 打击',type='机制',
         summary='在佩里塔叛乱里可试用所选学派的 Tauron 打击。想带到其他任务中，需要取得该学派的工匠使文物。',
         links=['perita-rebellion'],reading=dict(sources=[ZH41],steps=[
-        ['永久解锁','完成《旧日和平》后，以漂泊者进入解剖圣所的大教堂，向玛丽购买对应学派的工匠使文物。'],
+        ['永久解锁','完成《旧日和平》后，以漂泊者进入解剖圣所的大教堂。先解锁专精学派，再向玛丽购买对应的工匠使文物。'],
         ['击杀与专精晶体','不装晶体也能通过击杀充能，共享经验范围内的队友击杀也算。各等级晶体提供相同的 10% 充能速率加成。'],
         ['拾取专精球','每个专精球立即补充 20% 充能，并在 45 秒内加快击杀充能。达到每日专精上限后，蓝色专精球仍可充能。'],
         ['头目战例外','佩里塔叛乱的最终决战可自动充能一次。若入场时已满，施放后不会再获得这次自动充能。']])),
@@ -217,6 +227,46 @@ def extend(book,db,load,lock,labels):
         ['佩里塔叛乱 C 轮','佩里塔叛乱怎么打','深溯池 佩里塔','佩里塔叛乱奖励','The Perita Rebellion C','佩里塔叛乱 B 轮','佩里塔叛乱 A 轮'])
     bridge('perita','perita-rebellion')
     resources={key:(en['name'],zh['name']) for key,en,zh in paired('ExportResources')}
+    vendor=load('Vendors-data')['Vendors']['Marie']
+    prices={tuple(row) for row in vendor['Offerings']}
+    require(vendor['Currency']==[entry[2] for entry in RECALL]
+            and prices=={(entry[1],'Antique',150,1) for entry in ARTIFACTS},'Marie artifact offerings')
+    artifact_keys=['artifact-'+entry[1].lower() for entry in ARTIFACTS]
+    supply_ids=['930a4da3bcfa00f0','00f69b076e1d8fa6','885462c3072f883c']
+    register(MARIE,dict(zh='玛丽·勒鲁',en='Marie Leroux',type='商人',
+        summary='完成《旧日和平》后，以漂泊者进入解剖圣所的大教堂。玛丽出售五学派的工匠使文物，也用佩里塔叛乱材料兑换每日轮换商品。',
+        links=[*artifact_keys,'tauron-strike','perita-rebellion',*supply_ids],reading=dict(sources=[ZH41,EN41,MARIE_SHOP],steps=[
+        ['购买工匠使文物','先解锁对应专精学派。每件需要抒情桥、人格超核、蛔虫 Prime 各 150 份。'],
+        ['轮换商店','每日 00:00 UTC（北京时间 08:00）刷新。可用名盘、荣誉勋章和军功勋章兑换轮换的工匠使文物 Mod、赋能及材料。'],
+        ['回忆材料包','英文 Wiki 记录每日从三种回忆材料中轮换一种，每包 15 份，所需材料从上述三种中取两种。资源包每日限购，当日品种及花费以游戏面板为准。'],
+    ])),['玛丽','玛丽商店','玛丽轮换','玛丽兑换','工匠使文物在哪买','Marie','Marie shop'])
+    for key,(school,en,zh,form,effect) in zip(artifact_keys,ARTIFACTS,strict=True):
+        register(key,dict(zh=zh,en=en,type='工匠使文物',
+            summary=school+' 学派的工匠使文物（'+form+'）。解锁学派后，可在大教堂向玛丽购买，启用该学派的 Tauron 打击。',
+            links=[MARIE,'tauron-strike'],reading=dict(sources=[ZH41,EN41,ARTIFACT_WIKI],steps=[
+                ['购买材料','抒情桥、人格超核、蛔虫 Prime 各 150 份。'],
+                ['购买前提','完成《旧日和平》并解锁 '+school+' 学派，再以漂泊者前往解剖圣所的大教堂。'],
+                ['装备与试用','取得后激活对应学派即可装备。佩里塔叛乱内可先试用所选学派的 Tauron 打击。'],
+                ['打击方式',effect],
+            ])),[zh+'怎么获得',zh+'怎么解锁',school+' 工匠使文物',school+' Tauron 打击'])
+        bridge('tauron-strike',key)
+    bridge('tauron-strike',MARIE)
+    bridge('perita-rebellion',MARIE)
+    for key,quantity in zip(supply_ids,[150,60,25],strict=True):
+        resource=entries[key]
+        require(resources.get(resource['game'])==(resource['en'],resource['zh']),key)
+        drops=[]
+        for path in paths:
+            row,=[r for r in path['pools']['A'] if r[1]==str(quantity)+'X '+resource['en']]
+            _,_,percent,block,pos=row
+            drops.append(dict(section='Missions',origin=path['origin'],display='回忆：'+path['zh'],
+                              stage='Rotation A',gate=None,percent=percent,block=block,pos=pos,quantity=quantity))
+        resource['reading']=dict(sources=[ZH41,MARIE_SHOP,DE],drops=drops,steps=[
+            ['任务获取','在深溯池的佩里塔叛乱击败敌人、开容器或完成遭遇战。普通回忆每累计完成 3 次遭遇战，还会结算一次 A 池。'],
+            ['兑换用途','在大教堂向玛丽兑换轮换的 Mod、赋能及材料。当日搭配及费用查看商店。'],
+        ])
+        bridge(key,MARIE)
+        bridge(key,'perita-rebellion')
     guilty=entries[GUILTY]
     require((guilty['game'],guilty['en'],guilty['zh'])==('SolNode257','The Guilty','有罪之人'),GUILTY)
     guilty_origin='Dark Refractory, Deimos/The Guilty (The Perita Rebellion)'
@@ -241,8 +291,9 @@ def extend(book,db,load,lock,labels):
                ['系列任务','完成《旧日和平》后，收件箱奖励含 75 份。'],
                ['钢铁之路','普通回忆里的受控 Prime 战甲也有机会掉落 2 份。该掉落可出现在其他回忆入口，最终先锋战不计入这条。'],
                ['购买与用途','工匠使文物获取组合包含三种回忆材料各 150 份，限购一次。向玛丽购买任一学派的工匠使文物需三种各 150 份。材料也用于升级 Tauron 专精节点。']]
-        links=['perita-rebellion','tauron-strike']
-        sources=[ZH41,MECHANICS,DE]
+        steps.insert(2,['玛丽轮换','大教堂每日 00:00 UTC 刷新。轮到该材料时可兑换 15 份，具体花费以当日面板为准。'])
+        links=['perita-rebellion','tauron-strike',MARIE]
+        sources=[ZH41,MECHANICS,DE,MARIE_SHOP]
         if boss=='Hunhullus':
             steps.insert(2,['有罪之人','还可通过该首领连战的通关奖励获得 10 份。'])
             links.append(GUILTY)

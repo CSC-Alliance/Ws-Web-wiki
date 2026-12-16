@@ -101,6 +101,32 @@ class Field(unittest.TestCase):
         self.assertIn('/The Guilty ',row['origin'])
         self.assertEqual((row['reward'],row['stage'],row['percent']),('Lyroic Bridge','Rotation B','100.00'))
 
+    def test_marie_permanent_artifacts_and_rotating_materials(self):
+        q=self.q
+        vendor,=q.resolve('玛丽轮换')['ids']
+        self.assertEqual(vendor,'marie-leroux')
+        steps=dict(q.get(vendor)['reading']['steps'])
+        self.assertIn('00:00 UTC（北京时间 08:00）',steps['轮换商店'])
+        self.assertIn('轮换一种，每包 15 份',steps['回忆材料包'])
+        self.assertIn('以游戏面板为准',steps['回忆材料包'])
+        cases=[('Madurai','Thara','狂勇'),('Naramon','Vexoric','断命'),('Unairu','Cogron','克戎'),
+               ('Vazarin','Nidri','义决'),('Zenurik','Lorak','落书')]
+        for school,en,zh in cases:
+            with self.subTest(school=school):
+                key,=q.resolve(school+' 工匠使文物')['ids']
+                card=q.get(key)
+                self.assertEqual((card['zh'],card['en']),(zh,en))
+                self.assertEqual(q.resolve(en)['ids'],[key])
+                self.assertIn('各 150 份',dict(card['reading']['steps'])['购买材料'])
+                self.assertEqual(card['links'],[vendor,'tauron-strike'])
+                self.assertIn(key,q.get(vendor)['links'])
+        for name,quantity in [('名盘',150),('荣誉勋章',60),('军功勋章',25)]:
+            key,=q.resolve(name)['ids']
+            rows=q.get(key)['reading']['drops']
+            self.assertEqual(len(rows),3)
+            self.assertEqual({(r['quantity'],r['percent'],r['stage']) for r in rows},{(quantity,'3.00','Rotation A')})
+            self.assertEqual(len({r['origin'] for r in rows}),3)
+
     def test_tau_arcane_sources_and_hotfixes(self):
         from wiki import data
         notes=data('tau-arcanes.json')

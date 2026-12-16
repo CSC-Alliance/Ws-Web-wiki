@@ -83,6 +83,7 @@ try{
  const lyroic=page.locator('#answer');
  assert.match(await lyroic.innerText(),/回忆：英魂统使\s*· Rotation B\s+100\.00%/);
  assert.match(await lyroic.innerText(),/《旧日和平》.*75 份/);
+ assert.match(await lyroic.innerText(),/玛丽轮换\s+.{0,45}15 份/);
  assert.doesNotMatch(await lyroic.innerText(),/回忆：指节使|回忆：先锋/);
  await page.screenshot({path:output+'/recall-resource.png',fullPage:true});
  await page.getByRole('link',{name:'有罪之人',exact:true}).click();
@@ -91,6 +92,23 @@ try{
  assert.match(await page.locator('#answer').innerText(),/首次通关\s+.{0,25}Ayatan/);
  assert.equal(await page.locator('#answer details[data-pool]').count(),0);
  assert.match(await page.locator('#answer').innerText(),/原表附注.*\n[\s\S]*有罪之人 · 抒情桥 · Rotation B/);
+
+ await page.locator('#q').fill('玛丽轮换');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'玛丽·勒鲁',exact:true}).waitFor();
+ const marie=page.locator('#answer');
+ assert.match(await marie.innerText(),/北京时间 08:00/);
+ assert.match(await marie.innerText(),/轮换一种，每包 15 份/);
+ assert.equal(await marie.getByRole('link',{name:'DE PC 41.0.0 · 简中',exact:true}).count(),1);
+ assert.equal(await marie.getByRole('link',{name:'DE PC 41.0.0 · 英文',exact:true}).count(),1);
+ assert.ok(await marie.getByRole('link',{name:'英文 Wiki · 玛丽的轮换商店',exact:true}).count());
+ await page.screenshot({path:output+'/marie.png',fullPage:true});
+ await marie.getByRole('link',{name:'落书',exact:true}).click();
+ await page.getByRole('heading',{name:'落书',exact:true}).waitFor();
+ assert.match(await marie.innerText(),/各 150 份/);
+ assert.match(await marie.innerText(),/Zenurik/);
+ await page.goBack();
+ await page.getByRole('heading',{name:'玛丽·勒鲁',exact:true}).waitFor();
 
  await page.goto(base+'#entry/frame-atlas?filter=dojo');
  await page.locator('#answer a[aria-current]').filter({hasText:'道场整套'}).waitFor();
@@ -148,6 +166,10 @@ try{
  assert.equal(await audit.getByRole('link',{name:'有罪之人',exact:true}).count(),0);
  assert.equal(await audit.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await audit.screenshot({path:output+'/recall-resource-mobile.png',fullPage:true});
+ await audit.getByRole('link',{name:'玛丽·勒鲁',exact:true}).click();
+ await audit.getByRole('heading',{name:'玛丽·勒鲁',exact:true}).waitFor();
+ assert.equal(await audit.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await audit.screenshot({path:output+'/marie-mobile.png',fullPage:true});
  for(const [owner,parts] of Object.entries(foundry.frames)){
   for(const part of parts){
    const route='#entry/'+encodeURIComponent(owner)+'?piece='+encodeURIComponent(part.entry);
@@ -234,7 +256,7 @@ try{
  const result={version:boot.version,build,evidence:output,browser:browser.version(),base,
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
-   recallEntryAndPool:true,recallMaterialAndGuilty:true,foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
+   recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile(output+'/browser.json',JSON.stringify(result,null,2));
  console.log(JSON.stringify(result));

@@ -50,10 +50,17 @@ function sourceTitle(url){
  if(typeof url!=='string'||!url.startsWith('https://'))return url;
  const site=new URL(url);
  const patch=site.pathname.match(/\/patch-notes\/pc\/(\d+(?:-\d+)+)$/);
- if(site.hostname==='www.warframe.com'&&patch)return 'DE PC '+patch[1].replaceAll('-','.');
+ if(site.hostname==='www.warframe.com'&&patch){
+  const locale={'zh-hans':'简中',en:'英文'}[site.pathname.split('/')[1]];
+  return 'DE PC '+patch[1].replaceAll('-','.')+(locale?' · '+locale:'');
+ }
  if(site.hostname==='forums.warframe.com')return 'DE 论坛公告';
  if(site.hostname==='www.warframe.com'&&site.pathname==='/droptables')return 'DE 官方掉落表';
- if(site.hostname==='wiki.warframe.com')return '英文 WARFRAME Wiki';
+ if(site.hostname==='wiki.warframe.com'){
+  const title={'/w/Marie':'玛丽的轮换商店','/w/Tektolyst_Artifact':'工匠使文物',
+   '/w/The_Perita_Rebellion':'佩里塔叛乱','/w/The_Guilty':'有罪之人'}[site.pathname];
+  return title?'英文 Wiki · '+title:'英文 WARFRAME Wiki';
+ }
  return site.hostname;
 }
 function table(rows){
