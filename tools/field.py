@@ -184,11 +184,6 @@ def extend(book,db,load,lock,labels):
     index[key]=[lashali]
     bridge(lashali,'garnet')
     bridge('garnet',lashali)
-    for key, card, aliases, links in arcane_cards(db):
-        register(key,card,aliases)
-        for target in links:
-            bridge(key,target)
-            bridge(target,key)
     for note in data('mission-notes.json'):
         key=note['id']
         for origin in note['origins']:
@@ -198,6 +193,11 @@ def extend(book,db,load,lock,labels):
         register(key,dict(zh=note['zh'],en=note['en'],type='任务',summary=note['summary'],
             reading=dict(sources=note['sources'],steps=note['steps'])),note['aliases'])
         for target in note['links']:
+            bridge(key,target)
+            bridge(target,key)
+    for key, card, aliases, links in arcane_cards(db):
+        register(key,card,aliases)
+        for target in links:
             bridge(key,target)
             bridge(target,key)
     return issues

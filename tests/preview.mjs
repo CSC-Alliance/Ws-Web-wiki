@@ -26,7 +26,7 @@ try{
     await p.waitForTimeout(340);
   };
   assert.equal(await p.getAttribute('#theme','aria-pressed'),'false');
-  assert.equal(await p.innerText('#total'),'4,710');
+  assert.equal(await p.innerText('#total'),'4,739');
   await snap(p,'dark');
   await search('中断 C 轮');
   assert.equal(await p.locator('.tier-C').count(),3);

@@ -6,9 +6,10 @@ import {createQuery} from '../examples/unified.mjs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const root=new URL('../',import.meta.url);
-const notes=JSON.parse(await readFile(new URL('data/tau-arcanes.json',root)));
+const read=async name=>JSON.parse(await readFile(new URL('data/'+name+'.json',root)));
+const notes=[...await read('tau-arcanes'),...await read('reviewed-arcanes')];
 const q=await createQuery('',name=>readFile(new URL(name,root)));
-const output=new URL('.local/desk-review/',root);
+const output=new URL('.local/desk-review/arcane-'+q.manifest.version+'/',root);
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
 const report={version:q.manifest.version,queries:[],links:[],errors:[]};
@@ -40,7 +41,7 @@ try{
     for(const [,body] of card.reading.steps)assert.ok((await answer.innerText()).includes(body),note.en);
     report.queries.push({width,term,path:card.path});
    }
-   if(['Arcane Excision','Shotgun Chipflip'].includes(note.en)){
+   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite'].includes(note.en)){
     await page.evaluate(()=>document.fonts.ready);
     await page.screenshot({path:fileURLToPath(new URL('tau-arcane-'+note.en.toLowerCase().replaceAll(' ','-')+'-'+width+'.png',output)),animations:'disabled',fullPage:true});
    }
@@ -57,9 +58,18 @@ try{
   assert.match(await answer.innerText(),/护甲重复减免/);
   await search('提纯拉沙利 固定获取');
   assert.match(await answer.innerText(),/普通难度固定掉落 5 份.*钢铁之路固定掉落 10 份/);
+  await page.fill('#q','无情赋能');
+  await page.press('#q','Enter');
+  const options=width<500?page.locator('#list .listrow'):answer.locator('.pick');
+  await options.filter({hasText:'次要·无情'}).click();
+  assert.equal(await answer.locator('h2').innerText(),'次要·无情');
+  await page.goBack();
+  await options.filter({hasText:'主要·无情'}).click();
+  assert.equal(await answer.locator('h2').innerText(),'主要·无情');
+  report.links.push({width,query:'无情赋能',choices:2});
   await page.close();
  }
  assert.deepEqual(report.errors,[]);
- await writeFile(new URL('goal-09-browser.json',output),JSON.stringify(report,null,2));
+ await writeFile(new URL('browser.json',output),JSON.stringify(report,null,2));
  console.log(report.version,report.queries.length,report.links.length);
 }finally{await browser.close()}

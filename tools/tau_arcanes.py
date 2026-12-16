@@ -1,4 +1,4 @@
-"""Build reviewed Tau Arcane cards from the pinned bilingual export."""
+"""Build reviewed Arcane cards from the pinned bilingual export."""
 from atlas import digest, encode, paired
 from wiki import data, require
 
@@ -27,19 +27,40 @@ ROUTES = {
 }
 
 
+def validated(note, exported):
+    game = note['game']
+    en, zh = exported[game]
+    require((en['name'], zh['name']) == (note['en'], note['zh']), game)
+    ranks = [row['levelStats'] for row in (en, zh)]
+    require(len(ranks[0]) == len(ranks[1]) == 6 and
+            digest(encode(ranks)) == note['sha256'], game + ' effect review')
+    revive_en = any('+1 Arcane Revive' in stat for stat in ranks[0][-1]['stats'])
+    revive_zh = any('赋能复活次数 +1' in stat for stat in ranks[1][-1]['stats'])
+    require(revive_en == revive_zh, game + ' revival review')
+    return game, revive_en
+
+
+def entry(note, game, revive, sources, steps):
+    if revive:
+        steps.append(['满级附带效果', '赋能复活次数 +1。'])
+    if note['slot'] in ('主要武器', '次要武器'):
+        slot = '上' if note['slot']=='主要武器' else '下'
+        steps.append(['曲翼枪械',f'安装曲翼枪械赋能槽连接器后，可将此赋能装入曲翼枪械的{slot}槽。'])
+        sources=[*sources,'https://www.warframe.com/en/patch-notes/pc/40-0-0']
+    return 'arcane-' + digest(game.encode())[:16], dict(
+        en=note['en'], zh=note['zh'], game=game, source='ExportRelicArcane',
+        type='赋能', variant=note['slot'], summary=note['summary'],
+        reading=dict(sources=sources, steps=steps))
+
+
 def cards(db):
     exported = {game: (en, zh) for game, en, zh in paired('ExportRelicArcane')}
     for note in data('tau-arcanes.json'):
-        game = note['game']
-        en, zh = exported[game]
-        require((en['name'], zh['name']) == (note['en'], note['zh']), game)
-        ranks = [row['levelStats'] for row in (en, zh)]
-        require(len(ranks[0]) == len(ranks[1]) == 6 and
-                digest(encode(ranks)) == note['sha256'], game + ' effect review')
+        game, revive = validated(note, exported)
         route, links, origins = ROUTES[note['region']]
         if origins:
             observed = {row[0] for row in db.execute(
-                'select distinct origin from rewards where reward=?', (en['name'],))}
+                'select distinct origin from rewards where reward=?', (note['en'],))}
             require(observed == origins, game + ' acquisition review')
         steps = [*note['steps'], ['获取途径', route]]
         sources = [RELEASE] + ([DE] if origins else [])
@@ -48,8 +69,13 @@ def cards(db):
             links += ('tau-fixes',)
         if 'chipflip' in note['notes']:
             sources.append(CHIPFLIP_PSA)
-        key = 'arcane-' + digest(game.encode())[:16]
-        yield key, dict(
-            en=en['name'], zh=zh['name'], game=game, source='ExportRelicArcane',
-            type='赋能', variant=note['slot'], summary=note['summary'],
-            reading=dict(sources=sources, steps=steps)), note['aliases'], links
+        key, row = entry(note, game, revive, sources, steps)
+        yield key, row, note['aliases'], links
+    for note in data('reviewed-arcanes.json'):
+        game, revive = validated(note, exported)
+        rows = db.execute(
+            'select section,origin,stage,gate,percent,block,pos from rewards '
+            'where reward=? order by section,block,pos', (note['en'],)).fetchall()
+        require(rows and digest(encode(rows)) == note['dropsSha256'], game + ' acquisition review')
+        key, row = entry(note, game, revive, note['sources'], list(note['steps']))
+        yield key, row, note['aliases'], note['links']

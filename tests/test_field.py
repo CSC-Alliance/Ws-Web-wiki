@@ -95,6 +95,29 @@ class Field(unittest.TestCase):
         key,=self.q.resolve('Brysko 2 技能')['ids']
         self.assertIn('护甲重复减免',self.q.get(key)['tip']['text'])
 
+    def test_reviewed_arcane_routes(self):
+        from wiki import data
+        notes=data('reviewed-arcanes.json')
+        self.assertEqual(len(notes),29)
+        for note in notes:
+            with self.subTest(arcane=note['en']):
+                key,=self.q.resolve(note['en'])['ids']
+                card=self.q.get(key)
+                self.assertEqual(self.q.resolve(note['zh'])['ids'],[key])
+                self.assertEqual((card['game'],card['variant']),(note['game'],note['slot']))
+                self.assertIn('https://www.warframe.com/droptables',card['reading']['sources'])
+        for name in ('无情','死首','熟练'):
+            result=self.q.resolve(name+'赋能')
+            self.assertEqual(result['status'],'choose')
+            self.assertEqual({self.q.get(k)['variant'] for k in result['ids']},
+                             {'主要武器','次要武器'})
+        battery=self.q.get(self.q.resolve('赋能·电池')['ids'][0])
+        steps=dict(battery['reading']['steps'])
+        self.assertIn('33%',steps['两种难度'])
+        self.assertIn('20%',steps['两种难度'])
+        self.assertIn('漂泊者营地',steps['获取途径'])
+        self.assertEqual(steps['满级附带效果'],'赋能复活次数 +1。')
+
     def test_closed(self):
         s="The Gunsen's blueprint can be researched from the Tenno Lab in the dojo."
         self.assertIn('军扇',closed(s,[['Gunsen','军扇']])[1])

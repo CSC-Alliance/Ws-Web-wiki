@@ -1,0 +1,708 @@
+[
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnKill",
+    "zh": "主要·无情",
+    "en": "Primary Merciless",
+    "slot": "主要武器",
+    "summary": "满级在击杀时获得 30% 武器伤害，持续 4 秒，最多叠 12 层。",
+    "steps": [
+      [
+        "满级被动",
+        "装填速度提高 30%。"
+      ],
+      [
+        "获取途径",
+        "六名钢铁之路追随者被击败后，每名对应的赋能奖励池都列有这一版本，原表单行概率为 16.67%。追随者能否登场和登场时间不由此概率决定。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/30-5-0"
+    ],
+    "aliases": [
+      "无情赋能"
+    ],
+    "links": [],
+    "sha256": "05fd2019f07c1a8cd318a51f182c440de4ce346966385121f191eeb9f71383ae",
+    "dropsSha256": "b016417faf3098cabd6c709b99b6a8ce5063fa6a5a7b072adc6ed570de389c44"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnNoMelee",
+    "zh": "主要·死首",
+    "en": "Primary Deadhead",
+    "slot": "主要武器",
+    "summary": "满级在弱点击杀时获得 120% 武器伤害，持续 24 秒，最多叠 3 层。",
+    "steps": [
+      [
+        "满级被动",
+        "爆头倍率提高 30%，武器后坐力降低 50%。"
+      ],
+      [
+        "获取途径",
+        "六名钢铁之路追随者被击败后，每名对应的赋能奖励池都列有这一版本，原表单行概率为 16.67%。追随者能否登场和登场时间不由此概率决定。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/30-5-0",
+      "https://wiki.warframe.com/w/Primary_Deadhead"
+    ],
+    "aliases": [
+      "死首赋能"
+    ],
+    "links": [],
+    "sha256": "9c3dc39bb0dd4be87218a65d19883df4a0b3a979448d2b6e0e7440cf9ee3f9f3",
+    "dropsSha256": "2e355cf8cbaa652aa2f78d68d87ff1189cc8e17870b9b30fa4e4fd69c117cda6"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamageOnMeleeKill",
+    "zh": "主要·熟练",
+    "en": "Primary Dexterity",
+    "slot": "主要武器",
+    "summary": "满级在近战击杀时获得 60% 武器伤害，持续 20 秒，最多叠 6 层。",
+    "steps": [
+      [
+        "满级被动",
+        "近战连击持续时间延长 7.5 秒。"
+      ],
+      [
+        "获取途径",
+        "六名钢铁之路追随者被击败后，每名对应的赋能奖励池都列有这一版本，原表单行概率为 16.67%。追随者能否登场和登场时间不由此概率决定。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/30-5-0"
+    ],
+    "aliases": [
+      "熟练赋能"
+    ],
+    "links": [],
+    "sha256": "5efea66795c535129258de297057524477fcd2c26820cd840a7ddd8b0b1989b9",
+    "dropsSha256": "3efc721cc7d6e3647334ef945c8dfd00835fc03fad4baf220de28f8b380d11b4"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnKill",
+    "zh": "次要·无情",
+    "en": "Secondary Merciless",
+    "slot": "次要武器",
+    "summary": "满级在击杀时获得 30% 武器伤害，持续 4 秒，最多叠 12 层。",
+    "steps": [
+      [
+        "满级被动",
+        "装填速度提高 30%。"
+      ],
+      [
+        "获取途径",
+        "六名钢铁之路追随者被击败后，每名对应的赋能奖励池都列有这一版本，原表单行概率为 16.67%。追随者能否登场和登场时间不由此概率决定。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/30-5-0"
+    ],
+    "aliases": [
+      "无情赋能"
+    ],
+    "links": [],
+    "sha256": "05fd2019f07c1a8cd318a51f182c440de4ce346966385121f191eeb9f71383ae",
+    "dropsSha256": "87656ac43335021f1e60ebb5c9520051597a8dbd005197beedeccbfa7819bd8a"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnNoMelee",
+    "zh": "次要·死首",
+    "en": "Secondary Deadhead",
+    "slot": "次要武器",
+    "summary": "满级在弱点击杀时获得 120% 武器伤害，持续 24 秒，最多叠 3 层。",
+    "steps": [
+      [
+        "满级被动",
+        "爆头倍率提高 30%，武器后坐力降低 50%。"
+      ],
+      [
+        "获取途径",
+        "六名钢铁之路追随者被击败后，每名对应的赋能奖励池都列有这一版本，原表单行概率为 16.67%。追随者能否登场和登场时间不由此概率决定。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/30-5-0",
+      "https://wiki.warframe.com/w/Secondary_Deadhead"
+    ],
+    "aliases": [
+      "死首赋能"
+    ],
+    "links": [],
+    "sha256": "9c3dc39bb0dd4be87218a65d19883df4a0b3a979448d2b6e0e7440cf9ee3f9f3",
+    "dropsSha256": "27f234110ea44616def587dd816890ed8df6f6b3a35fca016471e4a8e3e91dc9"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnMeleeKill",
+    "zh": "次要·熟练",
+    "en": "Secondary Dexterity",
+    "slot": "次要武器",
+    "summary": "满级在近战击杀时获得 60% 武器伤害，持续 20 秒，最多叠 6 层。",
+    "steps": [
+      [
+        "满级被动",
+        "近战连击持续时间延长 7.5 秒。"
+      ],
+      [
+        "获取途径",
+        "六名钢铁之路追随者被击败后，每名对应的赋能奖励池都列有这一版本，原表单行概率为 16.67%。追随者能否登场和登场时间不由此概率决定。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/30-5-0"
+    ],
+    "aliases": [
+      "熟练赋能"
+    ],
+    "links": [],
+    "sha256": "5efea66795c535129258de297057524477fcd2c26820cd840a7ddd8b0b1989b9",
+    "dropsSha256": "51302876348a0f1ce64d082096b9f5db6b91befad0f8ec911547738de220f280"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage",
+    "zh": "赋能·保卫者",
+    "en": "Arcane Guardian",
+    "slot": "战甲",
+    "summary": "满级受伤时有 15% 几率提高 900 点护甲，持续 20 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵巨力使均有机会。海王星比邻星域 Mammon’s Prospect 与 Erato 前哨战的 C 轮也列有该赋能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Guardian"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "5ed16c16e9b23a2975aa0b5ae7c234cead15cbadeda66c6971b92d3ffde4d22f",
+    "dropsSha256": "debe9368bad699e863f1ac6ac855fe8cfa1397f0d1623331b8ac7b62e6be7802"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage",
+    "zh": "赋能·复仇者",
+    "en": "Arcane Avenger",
+    "slot": "战甲",
+    "summary": "满级受伤时有 21% 几率获得 45 个百分点的暴击几率，持续 12 秒。",
+    "steps": [
+      [
+        "暴击几率",
+        "直接加到计入其他加成后的暴击几率上。例如原本为 30%，触发后变为 75%。"
+      ],
+      [
+        "获取途径",
+        "击败或捕获夜灵水力使均有机会。冥王星比邻星域 Khufu Envoy 与 Erato 前哨战的 C 轮也列有该赋能。双衍王境普通无尽回廊第 1、3、9 档也列有该赋能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Avenger"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "c9eed4ad8ecc34c6acc62667244408dd7037406c094116b4ea1a581bbdc996de",
+    "dropsSha256": "bf9354926a081930b985f1c37213589e7b78db52aecdfca3d2be891f4c92a6f1"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage",
+    "zh": "赋能·神盾",
+    "en": "Arcane Aegis",
+    "slot": "战甲",
+    "summary": "满级护盾受伤时有 3% 几率获得 30% 护盾恢复加成，持续 12 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "捕获夜灵巨力使有机会。金星比邻星域 Vesper Strait 与 Erato 前哨战的 C 轮也列有该赋能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Aegis"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "5bf21f3c62439889de5e01605321cfec917a9945da896a3e294e3e78e6db3203",
+    "dropsSha256": "a61fb9c30e42a5d855299f97cb48f28ced1111910849b33e9b6aa2160fbb7f64"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage",
+    "zh": "赋能·优雅",
+    "en": "Arcane Grace",
+    "slot": "战甲",
+    "summary": "满级生命值受伤时有 9% 几率每秒恢复最大生命值的 6%，持续 9 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "捕获夜灵水力使有机会。也可从虚空比邻星域 Erato 前哨战 C 轮获得。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Grace"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "da72d6535a87d93ccc1090bbd52b10d3a53a305458180a31295f691f209d5344",
+    "dropsSha256": "9b9555b381c68e52b7eccf1fe133266aa3715a9148313d768dd9958f3d1fdfb8"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist",
+    "zh": "赋能·消磁",
+    "en": "Arcane Nullifier",
+    "slot": "战甲",
+    "summary": "满级导出列出的磁力异常状态抵抗几率为 102%。",
+    "steps": [
+      [
+        "效果范围",
+        "这项赋能对应磁力异常状态的抵抗。"
+      ],
+      [
+        "获取途径",
+        "击败或捕获夜灵兆力使均有机会。Vesper Strait、Mammon’s Prospect、Khufu Envoy 的前哨战 C 轮以及双衍王境普通地穴传送门奖励也有记录。双衍王境普通无尽回廊第 1、3、9 档也列有该赋能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Nullifier"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "6d4fc60bffbce858fa562fc40d8690e6253de4d8f9128ee12c68aac1c12dbb56",
+    "dropsSha256": "8c68c0e9de72937b120be2be85743c630f268e93ccb163c7c7f1f3808b4a8ad8"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot",
+    "zh": "赋能·胜利",
+    "en": "Arcane Victory",
+    "slot": "战甲",
+    "summary": "满级爆头击杀有 75% 几率每秒恢复最大生命值的 3%，持续 9 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "捕获夜灵兆力使有机会。Vesper Strait 与 Erato 前哨战的 C 轮也列有该赋能。双衍王境普通无尽回廊第 1、3、9 档也列有该赋能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Victory"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "c88650fdbcbc917e38c17357ba6a32fee6b88074eef1521761478dabdcca3961",
+    "dropsSha256": "de6a0edc0c0ef7c62173cb934d2f4dcd1d323aeb3fa38296e64139992526c669"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit",
+    "zh": "赋能·狂怒",
+    "en": "Arcane Fury",
+    "slot": "战甲",
+    "summary": "满级造成暴击后有 60% 几率提高 180% 近战武器伤害，持续 18 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵水力使均有机会。Mammon’s Prospect 与 Erato 前哨战的 C 轮也列有该赋能。双衍王境普通无尽回廊第 1、3、9 档也列有该赋能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Fury"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "b6ef2136a84451d7da089764883ad75b61f663b9d4e2f2230ed59b44c3f8e57a",
+    "dropsSha256": "3b96c362cdd184fb360ab40f646ade6814ff84bb71caee2ad495b689d40d01cf"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit",
+    "zh": "赋能·速攻",
+    "en": "Arcane Strike",
+    "slot": "战甲",
+    "summary": "满级命中时有 15% 几率提高 60% 近战武器攻击速度，持续 18 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵巨力使均有机会。Vesper Strait 与 Erato 前哨战的 C 轮也列有该赋能。双衍王境普通无尽回廊第 1、3、9 档也列有该赋能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Strike"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "4e762b007fb938fa7b3c61b848f76958c5b7bf8cc599a7179b01443d909578da",
+    "dropsSha256": "8015946661accd3d8adaceac9203551bd9231995b4143e0b3edf6bcd925d6ca5"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PowerStrengthOnKill",
+    "zh": "蜕化·升腾",
+    "en": "Molt Augmented",
+    "slot": "战甲",
+    "summary": "每击杀一名敌人，满级增加 0.24% 技能强度，最多叠 250 层。",
+    "steps": [
+      [
+        "满层上限",
+        "击杀 250 名敌人时达到 60% 技能强度加成。"
+      ],
+      [
+        "获取途径",
+        "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Molt_Augmented"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "11e56fda81eb0ac6492de64884e92cf0435b303ebe148ac9633a34fd50d69034",
+    "dropsSha256": "db5424ba59595c9290e54995747595e781b946e0fb0a8bd8edabb364eaa7dd57"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/WarframeOnShieldUptimePowerDuration",
+    "zh": "蜕化·效能",
+    "en": "Molt Efficiency",
+    "slot": "战甲",
+    "summary": "护盾处于激活状态时，满级每秒积累 6% 技能持续时间，最多增加 36%。",
+    "steps": [
+      [
+        "获取途径",
+        "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Molt_Efficiency"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "b70484f55e1de17ea3bdbb5c1fc37b72a9b8640540bd312779d467db1f4baf6d",
+    "dropsSha256": "845c815e654347f347b008e74f4867fa5f793be917b5a1ed782373b3e83cfad2"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/WarframeOnOperatorAbilityPowerStrength",
+    "zh": "蜕化·活力",
+    "en": "Molt Vigor",
+    "slot": "战甲",
+    "summary": "使用指挥官技能后，满级使下一次战甲技能获得 45% 技能强度加成。",
+    "steps": [
+      [
+        "获取途径",
+        "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Molt_Vigor"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "55bee0d2213a6c02f551542ed6a2a1ca2c0110c54700096ee9af651bd83eb3fa",
+    "dropsSha256": "06059138ce423498e9829d28d9c85bf0f33bf5a024b8c50b548531a4d992885e"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/HealAlliesOnEnergySpent",
+    "zh": "蜕化·重塑",
+    "en": "Molt Reconstruct",
+    "slot": "战甲",
+    "summary": "满级时，施放技能的初始耗能每 1 点可恢复 6 点生命，覆盖自身及经验共享范围内的队友。",
+    "steps": [
+      [
+        "耗能条件",
+        "计算技能施放时直接花费的能量。持续开启技能所消耗的能量另看对应机制。"
+      ],
+      [
+        "获取途径",
+        "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Molt_Reconstruct"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "16a11d4d7971cc03c7b307dd0928bf22aa8cf0b0548bfae1cd45b4705b6e6872",
+    "dropsSha256": "b8acdf7cb56ad6cf17f4bb622753258e388f1b666ed821e388693fbcc5574e41"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryDamageOnHeatProc",
+    "zh": "瀑流·耀炎",
+    "en": "Cascadia Flare",
+    "slot": "次要武器",
+    "summary": "触发火焰异常状态后，满级增加 12% 次要武器伤害，持续 10 秒，最多增加 480%。",
+    "steps": [
+      [
+        "获取途径",
+        "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+      "https://wiki.warframe.com/w/Cascadia_Flare"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "3d4f06fd2e6852489ed3b8e16b566c463469e31262f337b518f9b8ecaa4951e2",
+    "dropsSha256": "5f8b19904dd5be056ea841e80d88050408f5edccee76f0feecc7907d8e9599d6"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnOperatorAbilityIncreaseDamage",
+    "zh": "永恒·湮灭",
+    "en": "Eternal Eradicate",
+    "slot": "增幅器",
+    "summary": "使用指挥官技能后，满级提高 60% 增幅器伤害，持续 8 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Eternal_Eradicate"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "5b3d7810428ba9cd90a259c87178650fd36e8c8a7ebb5c43ad4e4556bd5e2658",
+    "dropsSha256": "ffe6b575ea0475b2f88fb41154db92b5437d2362349a66de04bce3639050984e"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/AmpOnEnergyDepletedCritChance",
+    "zh": "永恒·猛攻",
+    "en": "Eternal Onslaught",
+    "slot": "增幅器",
+    "summary": "指挥官自身能量耗尽时，满级为增幅器提供 180% 暴击几率加成，持续 8 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Eternal_Onslaught"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "f313c75a6fc072eb595b74fe4e5b08bcad34f7e213c6fb7b95d890a883ec1e53",
+    "dropsSha256": "2fc5aa8c2c0b7e27d709d09f789795f5bcf0f796fd8fc7bf8e20d92c54509bbf"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/EnergyOnGhostDissipate",
+    "zh": "始现·消散",
+    "en": "Emergence Dissipate",
+    "slot": "指挥官",
+    "summary": "虚空弹射中按主开火键，在端点周围 10 米散发能量。击中的敌人会留下短时存在的微粒，满级每次拾取恢复 10 点能量。",
+    "steps": [
+      [
+        "获取途径",
+        "DE 表列出虚空天使、贪婪虚空天使、凶魂百夫长和凶魂副将。各敌人的掉落触发率与池内概率分别计算。也可在扎里曼向卡瓦莱罗兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/31-5-0",
+      "https://wiki.warframe.com/w/Emergence_Dissipate"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "4061760b4c9a7c5d023c7ec4f12a2c374d828ae1ea906415c4196895642ad151",
+    "dropsSha256": "5435407cd4edd742718ecbc8809e1dff93a33034cdf65f05ac967caeec346bea"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/IncreaseMaxHealthOnHealthPickup",
+    "zh": "赋能·赐福",
+    "en": "Arcane Blessing",
+    "slot": "战甲",
+    "summary": "每拾取一个生命球，满级增加 24 点最大生命值，最多叠加 50 层。",
+    "steps": [
+      [
+        "满层上限",
+        "拾满 50 个生命球可增加 1,200 点最大生命值。"
+      ],
+      [
+        "获取途径",
+        "月球 Circulus 的联结生存 C 轮有掉落。也可向扎里曼的哲士杨塔兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+      "https://wiki.warframe.com/w/Arcane_Blessing"
+    ],
+    "aliases": [],
+    "links": [
+      "5e7d19d3258d6f81"
+    ],
+    "sha256": "00f68e1cabaa7e0e64f7b3fcd500089197706b696bb066fb14c6023219fec432",
+    "dropsSha256": "b430ad4fafd7c894c2846dd70510cf0478d386f714ef5e031cd325214892bab0"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MaxEnergyForArmor",
+    "zh": "赋能·电池",
+    "en": "Arcane Battery",
+    "slot": "战甲",
+    "summary": "每点护甲令最大能量提高 0.30，满级最多额外增加 1,000 点能量。",
+    "steps": [
+      [
+        "两种难度",
+        "原表普通难度的池触发率为 33%，钢铁之路为 100%。两边池内这件赋能均为 20%。"
+      ],
+      [
+        "获取途径",
+        "完成《Jade 之影》后进入天王星布鲁图斯（Brutus）的扬升任务。收集 3 个姐妹信标可召唤帕尔沃斯的姐妹。普通与钢铁之路各有独立掉落行。活动结束后可在漂泊者营地用残存微粒向 Ordis 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+      "https://wiki.warframe.com/w/Arcane_Battery",
+      "https://forums.warframe.com/topic/1400331/"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "2009cd70f87fb295dc155e5a8fd6734f83ccd2e6cc89dca77a77c0027d040001",
+    "dropsSha256": "c016ba89181ddadfa9b20db5944ee78c0922cb5a110ecb3338ed0e804f9a8726"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityDurationOnCast",
+    "zh": "赋能·专注",
+    "en": "Arcane Concentration",
+    "slot": "战甲",
+    "summary": "施放技能后，满级获得 60% 技能持续时间加成，增益持续 3 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Arcane_Concentration"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "81f1a5b8a16f821044737b7a93eceae7792d83240059a6c1f6fa951c4a085401",
+    "dropsSha256": "3ae035396c6166e1ad292f6bd9e825b7e4e5b6e587026682f670364f0c775b3d"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ExtraProcOnProc",
+    "zh": "次要·妨害",
+    "en": "Secondary Encumber",
+    "slot": "次要武器",
+    "summary": "次要武器触发异常状态时，满级有 24% 几率额外施加一种随机异常状态。",
+    "steps": [
+      [
+        "Nokko 任务原表",
+        "三类任务普通难度的 B、C 池分别为 4% 与 8%，钢铁之路的 B、C 池分别为 8% 与 10%。按所选任务、难度和轮次读数。"
+      ],
+      [
+        "获取途径",
+        "火星 Tyana Pass 镜像防御 C 轮有掉落，也可向 Otak 用水晶碎片兑换。Nokko 的三类动态任务在普通和钢铁之路的 B、C 轮也各有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+      "https://wiki.warframe.com/w/Secondary_Encumber"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-mirror-defense"
+    ],
+    "sha256": "2b523dacbe64484b4b1914ccf41c6d235cedaad9372fde1013f7b1f10b402151",
+    "dropsSha256": "2dbef8e1235b9b1eae8080da752783f1574d7381a8135c5c8432f371d97d40c7"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryCritDmgAndMultishotOnColdProc",
+    "zh": "主要·霜冻",
+    "en": "Primary Frostbite",
+    "slot": "主要武器",
+    "summary": "触发冰冻异常状态时，满级每层增加 3% 暴击伤害和 2.25% 多重射击，持续 12 秒，最多叠 40 层。",
+    "steps": [
+      [
+        "Nokko 任务原表",
+        "三类任务普通难度的 B、C 池分别为 4% 与 8%，钢铁之路的 B、C 池分别为 8% 与 10%。月球 Circulus 的 C 池另表记录。"
+      ],
+      [
+        "获取途径",
+        "月球 Circulus 的联结生存 C 轮有掉落。Nokko 的三类动态任务在普通和钢铁之路的 B、C 轮也各有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-2-0",
+      "https://wiki.warframe.com/w/Primary_Frostbite"
+    ],
+    "aliases": [],
+    "links": [
+      "5e7d19d3258d6f81"
+    ],
+    "sha256": "213187b803be5fe14ebba38694fc720512a8a386e9491214e31a86b0014f9ca1",
+    "dropsSha256": "caa5becba0f1463f6c9ac20fab1aca0ecb34d7df3308bc97b704b07a1cb60096"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeProcsSpread",
+    "zh": "近战·侵染",
+    "en": "Melee Influence",
+    "slot": "近战",
+    "summary": "近战触发电击异常状态时，满级有 20% 几率开启持续 18 秒的扩散效果，范围 20 米。",
+    "steps": [
+      [
+        "效果和适用版本",
+        "生效期间，近战武器触发的元素异常状态可以扩散，原卡说明持续时间无法刷新。45.0.3 调整了异常状态的递归触发机制，DE 已预告在后续热修回退此全局改动。"
+      ],
+      [
+        "获取途径",
+        "原表列出 Mocking Whisper、Scathing Whisper 和断肢宗主的对应奖励池。也可通过科维兽的声望商人 Bird 3 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Melee_Influence",
+      "https://www.warframe.com/en/patch-notes/pc/45-0-3",
+      "https://forums.warframe.com/topic/1538614/",
+      "https://wiki.warframe.com/w/Bird_3"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "35e96072e7b45f8a5cd27da49e28ac88dd08a30a9f6cfd723963c277a18d4b2c",
+    "dropsSha256": "bffa583a97fc1b7afd4ac81333206c0b90255d0b98c353b96df530ae5349e4a7"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthRegenAndArmorOnMeleeKill",
+    "zh": "赋能·收割",
+    "en": "Arcane Reaper",
+    "slot": "战甲",
+    "summary": "近战击杀时，满级每秒恢复 24 点生命值并提高 660 点护甲，持续 10 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "钢铁之路的双衍王境地穴传送门奖励及无尽回廊第 2、6、7、8 档有掉落。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Reaper"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "3bc414915ed6e18c866bbe064c14e6789f8a770dcd8f39ea33325e34d21f7781",
+    "dropsSha256": "3ec210cbf0041b8853dda06677170dc0e1d9168edba9eeafb055b63a85059bf9"
+  }
+]
