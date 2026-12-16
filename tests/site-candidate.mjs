@@ -156,6 +156,23 @@ try{
  assert.deepEqual(errors,[]);
  await page.close();
 
+ const recoveryContext=await browser.newContext();
+ const recovery=await recoveryContext.newPage();
+ await recovery.goto(base+'#entry/artifact-lorak');
+ await recovery.getByRole('heading',{name:'落书',exact:true}).waitFor();
+ await recovery.getByRole('link',{name:'玛丽·勒鲁',exact:true}).click();
+ await recovery.getByRole('heading',{name:'玛丽·勒鲁',exact:true}).waitFor();
+ await recoveryContext.setOffline(true);
+ await recovery.getByRole('link',{name:'落书',exact:true}).click();
+ await recovery.getByRole('heading',{name:'落书',exact:true}).waitFor();
+ await recovery.getByRole('link',{name:'Tauron 打击',exact:true}).click();
+ await recovery.getByRole('heading',{name:'暂时无法载入资料',exact:true}).waitFor();
+ assert.equal(await recovery.getByRole('heading',{name:'落书',exact:true}).count(),0);
+ await recoveryContext.setOffline(false);
+ await recovery.getByRole('button',{name:'重试',exact:true}).click();
+ await recovery.getByRole('heading',{name:'Tauron 打击',exact:true}).waitFor();
+ await recoveryContext.close();
+
  const foundry=await (await fetch(new URL(boot.foundry[0],base))).json();
  const audit=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  let pieces=0, archivePieces=0, evidenceLinks=0, visibleRows=0;
@@ -198,7 +215,7 @@ try{
  const rows=[];
  for(const profile of [
   {name:'desktop-loopback',width:1440,height:900,rounds:5},
-  {name:'mobile-emulation',width:390,height:844,rounds:3,cpu:4,latency:150,down:1250000},
+  {name:'mobile-emulation',width:390,height:844,rounds:6,cpu:4,latency:150,down:1250000},
  ]){
   for(let i=0;i<profile.rounds;i++){
    const ctx=await browser.newContext({viewport:{width:profile.width,height:profile.height},isMobile:!!profile.cpu,hasTouch:!!profile.cpu});
@@ -207,15 +224,21 @@ try{
    p.on('response',res=>{bytes+=Number(res.headers()['content-length']??0)});
    await p.addInitScript(()=>{
     window.sample={lcp:null,shift:0};
-    document.addEventListener('input',e=>{
+    const startSearch=e=>{
      if(e.target.id!=='q')return;
-     window.beginSearch=performance.now();
-     window.domSearch=null;
-    },true);
+     if(e.type==='input'&&e.isComposing)return;
+     window.searchProbe={query:e.target.value,start:performance.now(),dom:null,frame:null};
+    };
+    document.addEventListener('input',startSearch,true);
+    document.addEventListener('compositionend',startSearch,true);
     addEventListener('DOMContentLoaded',()=>{
      new MutationObserver(()=>{
-      if(window.beginSearch===undefined||window.domSearch!==null)return;
-      window.domSearch=performance.now()-window.beginSearch;
+      const probe=window.searchProbe;
+      if(!probe||probe.dom!==null)return;
+      probe.dom=performance.now()-probe.start;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+       probe.frame=performance.now()-probe.start;
+      }));
      }).observe(document.getElementById('list'),{childList:true});
     });
     new PerformanceObserver(list=>{
@@ -237,26 +260,72 @@ try{
    const ready=await p.evaluate(()=>performance.now());
    await p.waitForTimeout(300);
    const initial={...await p.evaluate(()=>window.sample),ready,bytes};
-   const search=[],domSearch=[];
+   const search=[],domSearch=[],cases=[];
    for(const [name,expected] of [['熔城线报','熔城线报'],['初代缸体','初代缸体'],['穿骨传染','万生巢 90-BF 前注'],['夜游','熔城夜游']]){
     await p.evaluate(()=>performance.mark('input-start'));
     await p.locator('#q').fill(name);
     await p.waitForFunction(v=>document.querySelector('#list')?.textContent.includes(v),expected);
     search.push(await p.evaluate(()=>performance.now()-performance.getEntriesByName('input-start').at(-1).startTime));
-    const renderTime=await p.evaluate(()=>window.domSearch);
+    const renderTime=await p.evaluate(()=>window.searchProbe.dom);
     assert.equal(typeof renderTime,'number');
     domSearch.push(renderTime);
    }
+   const measure=async (kind,query,target,heading)=>{
+    await p.locator('#q').fill(query);
+    await p.waitForFunction(({query,target,heading})=>{
+     const probe=window.searchProbe;
+     if(probe?.query!==query||probe.frame===null)return false;
+     if(target&&!document.querySelector('#list a[href="'+target+'"]'))return false;
+     return !heading||document.querySelector('#answer h2')?.textContent===heading;
+    },{query,target,heading});
+    const {dom,frame}=await p.evaluate(()=>window.searchProbe);
+    cases.push({kind,dom,frame});
+   };
+   await measure('mixed-language','Cyte-09 机体蓝图','#entry/f3f057078e254402');
+   await measure('substring','熔城夜','#entry/nightwalk');
+   await measure('constraint-conflict','Yareli 主蓝图 道场',null,'获取条件不匹配');
+   await measure('exact-after-conflict','Loki 主蓝图','#entry/loki');
+   await measure('long-empty','不存在的物品'.repeat(25),null,'没有匹配结果');
+   await measure('before-clearing','夜游','#entry/nightwalk');
+   await measure('clear-input','',null,'搜索 Warframe 词条');
+   await p.evaluate(()=>{
+    const q=document.getElementById('q');
+    q.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+    q.value='还在拼音输入中';
+    q.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+   });
+   assert.equal(await p.locator('#answer h2').innerText(),'搜索 Warframe 词条');
+   await p.evaluate(()=>{
+    const q=document.getElementById('q');
+    q.value='夜游';
+    q.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'夜游'}));
+   });
+   await p.waitForFunction(()=>window.searchProbe?.query==='夜游'&&window.searchProbe.frame!==null&&
+     !!document.querySelector('#list a[href="#entry/nightwalk"]'));
+   const ime=await p.evaluate(()=>window.searchProbe);
+   await p.evaluate(()=>{
+    const q=document.getElementById('q');
+    for(const text of ['熔城夜游以外的短词','']){
+     q.value=text;
+     q.dispatchEvent(new InputEvent('input',{bubbles:true}));
+    }
+   });
+   await p.waitForFunction(()=>window.searchProbe?.query===''&&window.searchProbe.frame!==null&&
+     document.querySelector('#answer h2')?.textContent==='搜索 Warframe 词条');
+   const rapidClear=await p.evaluate(()=>window.searchProbe);
+   await p.locator('#q').fill('夜游');
    await p.locator('#q').press('Enter');
    await p.getByRole('heading',{name:'熔城夜游',exact:true}).waitFor();
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    if(i===0)await p.screenshot({path:output+'/'+profile.name+'.png',fullPage:true});
-   rows.push({profile:profile.name,round:i+1,...initial,search,domSearch});
+   rows.push({profile:profile.name,round:i+1,...initial,search,domSearch,cases,
+    simulatedEvents:{composition:{dom:ime.dom,frame:ime.frame},rapidClear:{dom:rapidClear.dom,frame:rapidClear.frame}}});
    await ctx.close();
   }
  }
  const result={version:boot.version,build,evidence:output,browser:browser.version(),base,
   functional:{homeOnlySearch:true,detailsFetchedOnSelection:true,corruptShardRejectedAndRetried:true,
+   openSessionOfflineRecovery:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
    recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};

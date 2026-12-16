@@ -54,7 +54,7 @@ node examples/query.mjs v1 "膛线"
 
 静态浏览候选可运行 `python tools/site_candidate.py` 重建。构建仅使用已发布的 v4 查询包和 v3 历史标题索引，按构建指纹写入独立的本机目录。用 `python -m http.server 18571 --bind 127.0.0.1 --directory <生成的目录>` 验收；目录末端包含该次构建的指纹。候选先加载检索索引，选择词条时再读取详情，切换到历史索引时才读取历史目录。浏览器校验每个数据文件的字节数和 SHA-256。公开部署与传播许可须另经项目审核。
 
-本机安装 Playwright 与 Chromium 后，可以把 `WIKI_CANDIDATE_URL` 指向上述服务地址（结尾带斜线），运行 `node tests/site-candidate.mjs` 复验按需加载、坏分片重试、前进返回和限速冷启动。性能记录及截图按构建指纹写入 `.local/desk-review/site-candidate-evidence/`。验收或准备交接时选定单个指纹目录。
+本机安装 Playwright 与 Chromium 后，可以把 `WIKI_CANDIDATE_URL` 指向上述服务地址（结尾带斜线），运行 `node tests/site-candidate.mjs` 复验按需加载、坏分片重试、已打开页面断网后的恢复、前进返回和限速冷启动。性能记录分别保存自动化的完整步骤耗时、浏览器收到输入到候选 DOM 更新的耗时，以及双动画帧代理。后者只表示浏览器已有绘制机会。测试涵盖中英混输、组合条件冲突、部分匹配、无结果与清空。输入法事件和极快清空单列为模拟事件，实际输入法和手机真机另验。截图及报告按构建指纹写入 `.local/desk-review/site-candidate-evidence/`。
 
 ## 一个查询
 
