@@ -395,6 +395,33 @@ class Field(unittest.TestCase):
             self.assertEqual({(r['quantity'],r['percent'],r['stage']) for r in rows},{(quantity,'3.00','Rotation A')})
             self.assertEqual(len({r['origin'] for r in rows}),3)
 
+    def test_tau_known_issues_stay_on_the_affected_entry(self):
+        q=self.q
+        bulletin=q.get('tau-fixes')
+        for cn,en,condition in [
+            ('剧毒鞭笞','Toxic Lash','出现异常'),
+            ('暴怒突进','Wrathful Advance','佩里塔任务'),
+            ('Yareli','Yareli','落地动作'),
+        ]:
+            with self.subTest(query=cn):
+                key,=q.resolve(cn)['ids']
+                card=q.get(key)
+                self.assertEqual(card['en'],en)
+                self.assertEqual(card['tip']['title'],'PC 45.0.3 已知问题')
+                self.assertIn(condition,card['tip']['text'])
+                self.assertTrue(card['tip']['url'].startswith('https://forums.warframe.com/topic/'))
+                self.assertIn(key,bulletin['links'])
+        mod=q.get(q.resolve('回避恢复')['ids'][0])
+        self.assertNotIn('tip',mod)
+        self.assertIn('刷新增益',dict(mod['reading']['steps'])['PC 45.0.3 已知问题'])
+        self.assertIn(mod['id'],bulletin['links'])
+        damage=q.get('tau-damage')
+        self.assertIn('10 层时翻倍',damage['summary'])
+        issue=dict(damage['reading']['steps'])['PC 45.0.3 已知问题']
+        self.assertIn('非房主每次射击只能触发一次',issue)
+        self.assertIn('tau-damage',bulletin['links'])
+        self.assertNotIn('tip',q.get('tau-bind'))
+
     def test_fornax_bounty_hubs_and_standing_vendor(self):
         q=self.q
         modes={

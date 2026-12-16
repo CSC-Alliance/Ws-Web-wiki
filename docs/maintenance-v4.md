@@ -91,6 +91,8 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 [Tau Mod 清单](../data/tau-mods.json)按 21 个游戏 ID 锁定名称、装备槽、满级双语效果和 58 条敌人掉落行。重命名以 [PC 45.0.2 公告](https://www.warframe.com/en/patch-notes/pc/45-0-2) 为准。九个已知敌人按既有条目 ID 绑定，Alliance Clotholyst 按原表名称留存，待独立确认出场位置。核对时分别检查进池率、池内权重和适用任务。只出现平均出场或个人实测时，不改 DE 行。
 
+2026 年 12 月 16 日更新的 [DE 现行问题清单](https://forums.warframe.com/topic/1534579-known-issues-tau/)新增剧毒鞭笞、佩里塔暴怒突进与回避恢复的已知问题。Yareli 的 Tau 落地卡住和非房主每次射击只触发一次 Tau 或组合异常在同一清单。按受影响词条显示版本说明。暴怒突进的佩里塔位置误判与已登记在修复栏的双持卡死须分别追踪。新热修检查当前与已修复两栏，避免旧说明继续出现在现行玩法中。
+
 ## 熔城赏金据点和赋能商人
 
 [PC 45 公告](https://www.warframe.com/en/patch-notes/pc/45-0-0)列出三处接取地点及每处四种可接模式。三张据点卡分别用已固定 DE 原表所对应的 Brysko 部件核对。可接模式是据点能力范围，当前生效的任务和难度档位以接取面板为准。跨据点任务以接取点区别部件。[长者锈园接取画面](https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/05-warframe-brysko-mantanimax-chassis-reward.jpg)与 [45.0.3 公告](https://www.warframe.com/en/patch-notes/pc/45-0-3)共同支持发布人 Mantanimax 的用名。

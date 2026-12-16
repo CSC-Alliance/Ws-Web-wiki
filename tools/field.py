@@ -33,6 +33,22 @@ SKILL_HOTFIX={
     '/Lotus/Powersuits/Mag/Abilities/BulletAttractorAbility':
         '45.0.3 暂时恢复多数弹体在磁吸力场中更新前的交互。只能命中敌人一次的弹体会更快衰减。',
 }
+TAU_KNOWN='https://forums.warframe.com/topic/1534579-known-issues-tau/'
+TOXIC_LASH_KNOWN='https://forums.warframe.com/topic/1538549-saryns-toxic-lash-no-longer-works-after-hotfix-4503/'
+TAU_ISSUES={
+    'skill-402c237f74d241df': (
+        '/Lotus/Powersuits/Saryn/Abilities/WeaponPoisonAbility','Toxic Lash',TOXIC_LASH_KNOWN,
+        'DE 已确认剧毒鞭笞在 PC 45.0.3 出现异常。常规技能说明保留，当前表现以修复公告为准。'),
+    'skill-1ddee58212a9d3bf': (
+        '/Lotus/Powersuits/PaxDuviricus/Abilities/PaxTeleportAbility','Wrathful Advance',TAU_KNOWN,
+        '佩里塔任务中，暴怒突进有时会把目标位置误判为受阻，导致施放失败。这是佩里塔场景相关的已知问题。'),
+    'c477f70b49517d3a': (
+        '/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod','Evasive Recovery',TAU_KNOWN,
+        'DE 确认回避恢复已生效时，执行多种不同的跑酷动作可能错误叠加层数。常规效果是刷新增益。'),
+    'yareli': (
+        '/Lotus/Powersuits/Yareli/Yareli','Yareli',TAU_KNOWN,
+        '在 Tau 中，Yareli 的落地动作被打断时可能卡住。此问题涉及落地状态。'),
+}
 NOTES={
     'forma':('极化卡槽','在军械库的升级界面选择极化，先对照常用 Mod 的极性。普通 Forma 改变槽位极性，匹配时可减少容量消耗。',CAPACITY,['极化','Forma 怎么用','怎么改极性']),
     '0131dd654f158b41':('用于武器','奥罗金催化剂使武器的 Mod 容量翻倍。需要改变某个槽位的极性时，另查 Forma。',CAPACITY,['武器扩容','武器怎么扩容','蓝土豆']),
@@ -312,6 +328,25 @@ def extend(book,db,load,lock,labels):
         entries[key]['tip']=dict(title='PC 热修 45.0.3',text=summary,url=HOTFIX)
         bridge(key,'tau-fixes')
         bridge('tau-fixes',key)
+    for key,(game,name,url,message) in TAU_ISSUES.items():
+        card=entries[key]
+        require((card['game'],card['en'])==(game,name),game)
+        title='PC 45.0.3 已知问题'
+        if card['type']=='Mod':
+            reading=card.setdefault('reading',dict(sources=[],steps=[]))
+            reading['sources']=[*reading['sources'],url]
+            reading['steps'].append([title,message])
+        else:
+            require('tip' not in card,game)
+            card['tip']=dict(title=title,text=message,url=url)
+        bridge(key,'tau-fixes')
+        bridge('tau-fixes',key)
+    damage=entries['tau-damage']['reading']
+    damage['sources']=[*damage['sources'],TAU_KNOWN]
+    damage['steps'].append(['PC 45.0.3 已知问题',
+        '联机时，非房主每次射击只能触发一次 Tau 或 Tau 组合异常。DE 将此条列为需要代码修复。'])
+    bridge('tau-damage','tau-fixes')
+    bridge('tau-fixes','tau-damage')
     lashali='b24bb7558e8f056b'
     require(entries[lashali]['game']=='/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceUncommon',lashali)
     entries[lashali]['tip']=dict(title='石榴石刺杀 · 固定获取',url=HOTFIX,
