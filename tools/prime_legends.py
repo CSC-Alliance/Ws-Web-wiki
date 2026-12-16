@@ -55,7 +55,7 @@ CORRECTIONS = {
 }
 
 
-def opening_rows(db, name, stem, exports, recipes, terms):
+def opening_rows(db, name, stem, exports, recipes, terms, *, origin_name=None):
     rows = []
     for (grade, label), refinement in zip(TIER.items(), REFINEMENTS, strict=True):
         game = stem+refinement
@@ -75,7 +75,7 @@ def opening_rows(db, name, stem, exports, recipes, terms):
             require(raw not in expected and quantity>0,(name,raw))
             expected[raw] = dict(display=name_zh,rewardGame=path,quantity=quantity,
                                  rarity=reward['rarity'],stageLabel=label)
-        pool = reward_rows(db,f'{name} ({grade})','Relics')
+        pool = reward_rows(db,f'{origin_name or name} ({grade})','Relics')
         require(len(pool)==6 and len(expected)==6 and
                 {row['reward'] for row in pool}==expected.keys() and
                 all(row['gate'] is None and not row['stage'] for row in pool),game)

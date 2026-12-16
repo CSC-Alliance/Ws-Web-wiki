@@ -69,6 +69,31 @@ def entry(note, game, revive, sources, steps):
         reading=dict(sources=sources, steps=steps))
 
 
+def chipflip_ranks(note, reading):
+    facts = note['rankEvidence']
+    version, thresholds = facts['version'], facts['pellets']
+    bonus, duration = facts['percent'], facts['seconds']
+    require(version == '45.0.4' and len(thresholds) == 6 and thresholds[-1] == 3
+            and all(type(n) is int and n > 0 for n in thresholds)
+            and thresholds == sorted(set(thresholds), reverse=True)
+            and (bonus, duration) == (150, 5), note['game'] + ' rank review')
+    en, zh = (facts['exports'][language] for language in ('en', 'zh'))
+    for language, spec in (('en', en), ('zh', zh)):
+        require(spec['url'].startswith('https://content.warframe.com/PublicExport/Manifest/'
+                                       + 'ExportRelicArcane_'+language+'.json!')
+                and all(len(spec[key]) == 64 for key in ('sha256','levelStatsSha256')),
+                note['game'] + ' rank source')
+    reading['effectRanks'] = dict(version=version, levels=[
+        dict(rank=rank, weakPoint=dict(pellets=pellets, criticalChancePercent=bonus, seconds=duration),
+             nonWeakPoint=dict(pellets=pellets, criticalDamagePercent=bonus, seconds=duration))
+        for rank,pellets in enumerate(thresholds)
+    ], source=en['url'], maxRankSource=HOTFIX4)
+    reading['sources'].extend((en['url'], zh['url']))
+    per_rank = '、'.join(f'{rank} 级 {pellets} 颗' for rank,pellets in enumerate(thresholds))
+    reading['steps'].insert(1, ['各等级触发门槛', per_rank+'。两项效果在同等级所需弹丸数相同。'])
+    reading['steps'].append(['双语资料差异', '新版简中导出仍沿用旧效果名称和 4 秒时长。这里依据 PC 热修正文和新版英文导出显示暴击效果。'])
+
+
 def vendor_route(note, vendors, definitions):
     name = note['en']
     binding = note['offer']
@@ -169,6 +194,8 @@ def cards(db, load):
             sources.extend([CHIPFLIP_PSA,HOTFIX4])
             links += ('tau-hotfix-45-0-4',)
         key, row = entry(note, game, revive, sources, steps)
+        if 'chipflip' in note['notes']:
+            chipflip_ranks(note, row['reading'])
         yield key, row, note['aliases'], links
     for note in data('reviewed-arcanes.json'):
         game, revive = validated(note, exported)

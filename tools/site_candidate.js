@@ -61,6 +61,8 @@ const eventSources={
  '/topic/1405885/':'DE · 兽之腹首期延期',
  '/en/news/operation-belly-of-the-beast':'DE · 兽之腹 2025',
  '/zh-hans/news/torna-loperazione-belly-of-the-beast':'DE · 兽之腹 2026',
+ '/zh-hans/news/devstream-193':'DE · 安魂遗物改版（简中）',
+ '/zh-hans/news/lich-sistemi-nedir':'DE · 玄骸与安魂遗物（简中）',
 };
 function sourceTitle(url){
  if(typeof url!=='string'||!url.startsWith('https://'))return url;
@@ -80,9 +82,9 @@ function sourceTitle(url){
  if(site.hostname==='forums.warframe.com')return 'DE 论坛公告';
  if(site.hostname==='www.warframe.com'&&site.pathname==='/droptables')return 'DE 官方掉落表';
  if(site.hostname==='www.youtube.com'&&site.pathname==='/watch')return '公开游戏实录';
- const exportName=site.pathname.match(/\/Export(Resources|Recipes|Customs)_(en|zh)\.json!/);
+ const exportName=site.pathname.match(/\/Export(Resources|Recipes|Customs|RelicArcane)_(en|zh)\.json!/);
  if(site.hostname==='content.warframe.com'&&exportName){
-  const kinds={Resources:'物品',Recipes:'配方',Customs:'外观'};
+  const kinds={Resources:'物品',Recipes:'配方',Customs:'外观',RelicArcane:'遗物与赋能'};
   return 'DE '+kinds[exportName[1]]+'导出 · '+(exportName[2]==='zh'?'简中':'英文');
  }
  if(site.hostname==='wiki.warframe.com'){
@@ -90,7 +92,10 @@ function sourceTitle(url){
    '/w/The_Perita_Rebellion':'佩里塔叛乱','/w/The_Guilty':'有罪之人','/w/Dog_Days':'三伏天货单',
    '/w/Redeemer_Abysso_Skin':'救赎者深渊外观','/w/Redeemer_Pyrus_Skin':'救赎者烈焰外观',
    '/w/Operation%3A_Gargoyle%27s_Cry':'兽像货单','/w/Operation%3A_Belly_of_the_Beast':'兽之腹历次档期',
-   '/w/Arcane_Healing':'赋能·复原物品页','/w/Arcane_Resistance':'赋能·抗毒物品页'}[site.pathname];
+   '/w/Arcane_Healing':'赋能·复原物品页','/w/Arcane_Resistance':'赋能·抗毒物品页',
+   '/w/Kuva_Siphon':'赤毒虹吸器与洪潮','/w/Void_Relic':'安魂裂缝与遗物规则',
+   '/w/Requiem_Eterna':'安魂永恒遗物','/w/Palladino':'Palladino 商店',
+   '/w/Requiem_Ultimatum':'安魂通牒'}[site.pathname];
   return title?'英文 Wiki · '+title:'英文 WARFRAME Wiki';
  }
  return site.hostname;

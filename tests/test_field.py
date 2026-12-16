@@ -58,6 +58,43 @@ class Field(unittest.TestCase):
         self.assertIn('ascension',q.get('belly-of-the-beast')['links'])
         self.assertNotIn('drops',q.get('belly-of-the-beast')['reading'])
 
+    def test_requiem_current_drops_opening_conflict_and_legacy_exchange(self):
+        q=self.q
+        key,=q.resolve('安魂永恒遗物')['ids']
+        card=q.get(key)
+        self.assertEqual(card['en'],'Requiem Eterna Relic')
+        self.assertEqual(q.resolve('Requiem Eterna')['ids'],[key])
+        reading=card['reading']
+        self.assertEqual({(r['origin'],r['percent'],r['quantity']) for r in reading['drops']},
+                         {('Kuva Siphon','50.00',1),('Kuva Flood','100.00',1)})
+        self.assertTrue(all(r['section']=='Dynamic Location Rewards' and not r['stage'] for r in reading['drops']))
+        opening=reading['openingPool']
+        self.assertFalse(opening['refinable'])
+        self.assertEqual((opening['weighting'],opening['rawTotalPercent'],opening['status']),
+                         ('equal','76.00','raw-total-incomplete'))
+        self.assertEqual({r['reward'] for r in opening['rawRows']},
+                         {'Fass','Jahu','Khra','Lohk','Netra','Ris','Vome','Xata'})
+        self.assertEqual({r['percent'] for r in opening['rawRows']},{'9.50'})
+        offers=q.get('palladino')['reading']['offers']
+        self.assertEqual(len(offers),5)
+        for roman in ('I','II','III','IV'):
+            with self.subTest(roman=roman):
+                item_id,=q.resolve(f'安魂 {roman} 遗物')['ids']
+                legacy=q.get(item_id)['reading']
+                self.assertEqual(len(legacy['drops']),24)
+                self.assertEqual({r['section'] for r in legacy['drops']},{'Relics'})
+                self.assertEqual({r['stageLabel'] for r in legacy['drops']},{'完整','优良','无暇','光辉'})
+                self.assertIn(legacy['exchange'],offers)
+                self.assertEqual((legacy['exchange']['price'],legacy['exchange']['limit']),(10,10))
+        ultimatum=q.get(q.resolve('安魂通牒')['ids'][0])
+        self.assertIn(ultimatum['reading']['exchange'],offers)
+        self.assertEqual(ultimatum['reading']['exchange']['limit'],1)
+        self.assertEqual({q.get(o['currency'])['zh'] for o in offers},{'裂罅碎块'})
+        siphon=q.get('kuva-siphon')['reading']
+        self.assertEqual(siphon['drops'],reading['drops'])
+        self.assertEqual(siphon['harvest'],dict(version='45.0.0',
+            source='https://www.warframe.com/en/patch-notes/pc/45-0-0',siphon=[1100,1400],flood=[2000,2800]))
+
     def test_coda_exchange_separates_drop_currency_bonus_and_batch(self):
         q=self.q
         shop=q.get(q.resolve('埃莉诺终幕武器')['ids'][0])
@@ -799,6 +836,20 @@ class Field(unittest.TestCase):
         self.assertIn('3 颗弹丸命中非弱点，可获 +150% 暴击伤害，持续 5 秒',chip)
         self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-4',
                       cards['Shotgun Chipflip']['reading']['sources'])
+        reading=cards['Shotgun Chipflip']['reading']
+        effect=reading['effectRanks']
+        self.assertEqual(effect['version'],'45.0.4')
+        self.assertEqual(effect['maxRankSource'],'https://www.warframe.com/en/patch-notes/pc/45-0-4')
+        self.assertIn('ExportRelicArcane_en.json!',effect['source'])
+        self.assertIn(effect['source'],reading['sources'])
+        self.assertEqual([r['rank'] for r in effect['levels']],list(range(6)))
+        for level,pellets in zip(effect['levels'],(8,7,6,5,4,3)):
+            self.assertEqual(level['weakPoint'],
+                             dict(pellets=pellets,criticalChancePercent=150,seconds=5))
+            self.assertEqual(level['nonWeakPoint'],
+                             dict(pellets=pellets,criticalDamagePercent=150,seconds=5))
+        self.assertIn('0 级 8 颗',dict(reading['steps'])['各等级触发门槛'])
+        self.assertIn('简中导出仍沿用旧效果名称',dict(reading['steps'])['双语资料差异'])
         self.assertEqual(len(self.q.get('garnet')['details']['pools']['single']),8)
         key,=self.q.resolve('Brysko 2 技能')['ids']
         self.assertIn('护甲重复减免',self.q.get(key)['tip']['text'])

@@ -29,6 +29,8 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 [DE 官网 PC 正文](https://www.warframe.com/en/patch-notes/pc/45-0-4)确认全局异常递归调整回退，剧毒鞭笞与近战·侵染相关问题修复。霰弹·逆转独立重做。官网正文的满级门槛为 3 颗弹丸，与英文公开导出一致。论坛作者索引早先显示 6 颗，简中公开导出仍保留不同的效果和时长。网页以官网正文发布满级效果，原双语输入继续固定。PC 正文同时修复作乱的非房主轮次奖励、追杀小队未出现和熔城单独撤离带走全队。
 
+霰弹·逆转的 [双语字段证据](../data/tau-arcanes.json)保存两个新版导出地址、整个文件和六档字段的指纹。英文导出从 0 级到满级依次需 8、7、6、5、4、3 颗弹丸，两分支的数值均为 150%、持续 5 秒。简中候选的两项效果名称、时长仍有旧字段残留，因此公开结构化值按英文导出，并与满级公告交叉校对。未整体替换武器和赋能导出锁定版本。
+
 按 PC 正文逐张比对 27 张 Mod 的敌人清单，71 个敌人和 Mod 对应关系同时见于固定掉落表。旧表另有六条 Alliance Clotholyst 记录，公告没有将其列为现行来源。21 张提高掉率的 Mod 使用公告说明，58 条 12 月 10 日原表行降为独立附注。腐蚀系列显示公告 3% 至 6% 的变化，单张当前池内权重和其他 14 张新概率待新版表确认。其余六张战甲、光环和灭骸之刃 Mod 保留已知原表记录。溺亡帮空飞翼绑定到万生巢 90-BF 附近的线索，只使用公告明确点名的区域。
 
 2026-12-17 复查 PC 45 首发和 45.0.4 两份正文。首发公告的七处可见内容变动都修正了腐蚀系列的英文 Mod 名称，已与词条名称一致，数值未变。45.0.4 改的是 Mod 清单标题与折叠呈现。只更新两份公告的指纹，掉落表和双语导出继续固定。
@@ -64,6 +66,12 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 [活动构建模块](../tools/arcane_events.py)按游戏 ID 生成四个活动、三种新增货币和 30 个已有赋能的关联。猩红之矛和奥影之毒核对 DE 活动公告及固定 Vendors 模块，保留 PC 档期。合成兽像的悲鸣按 [DE 结案](https://forums.warframe.com/topic/1375452-operation-gargoyles-cry-has-concluded/page/7/)区分任务结束与商店关门。赋能·复原及赋能·抗毒按 [活动 Wiki 货单](https://wiki.warframe.com/w/Operation%3A_Gargoyle%27s_Cry#Grotesque_Splinters_Rewards)和[同期攻略](https://progametalk.com/warframes/operation-gargoyles-cry-event/)记录 5 个怪异碎片，来源栏也保留物品页标 3 的差异。
 
 兽之腹从 [2025 复刻调价记录](https://www.reddit.com/r/Warframe/comments/1ijasjj/operation_belly_of_the_beast_returns_live_now/)核对首期与首次复刻价格，从 [2026 活动货单](https://warplantool.com/activities/belly-of-the-beast)核对第二次复刻的逐项价格，并用 [DE 2026 简中公告](https://www.warframe.com/zh-hans/news/torna-loperazione-belly-of-the-beast)核对商品范围、氏族商店与每种每位玩家限购 42。将来增加档期时，先查当期名单和价格，再增加独立年份记录。
+
+## 安魂遗物与钢铁守望
+
+[更新 42 的安魂遗物说明](https://www.warframe.com/en/patch-notes/pc/42-0-0)和[简中直播总结](https://www.warframe.com/zh-hans/news/devstream-193)确认永恒遗物的八项等奖励，以及旧安魂 I 至 IV 转由 Palladino 兑换。旧遗物的 96 条开启记录保留原表位置、游戏 ID、数量及精炼档。当前永恒遗物的赤毒虹吸器与赤毒洪潮各有一条结算记录，概率分别是 50% 和 100%。
+
+永恒遗物的八种安魂 Mod 由同版双语导出的奖励游戏 ID 核对。DE 公告确认等权，公开掉落表八行各写 9.50%，不足完整概率总和。公开版单独保留原表八行及 76.00% 总和，等待完整表或实机证据。安魂通牒的 25% 来自 [30.5 官方说明](https://www.warframe.com/en/patch-notes/pc/30-5-0)，作用于处置本人的玄骸或姐妹。Palladino 价格核对固定 Vendors 模块及[商店资料](https://wiki.warframe.com/w/Palladino#Wares)，旧遗物限购 10 枚与通牒限购 1 份分别按周记录。
 
 ## 荣誉称号
 

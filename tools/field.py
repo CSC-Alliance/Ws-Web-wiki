@@ -483,6 +483,8 @@ def extend(book,db,load,lock,labels):
     standing_cards(entries,register,bridge)
     from prime_legends import extend as extend_prime_legends
     extend_prime_legends(db,entries,register,bridge)
+    from requiem import extend as extend_requiem
+    extend_requiem(db,load,register,bridge)
     from research_rewards import extend as extend_research_rewards
     extend_research_rewards(db,entries,load,register,bridge)
     from dog_days import extend as extend_dog_days

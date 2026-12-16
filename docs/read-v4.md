@@ -70,6 +70,18 @@ console.log(q.manifest.version, q.resolve('穿甲口径'))
 
 `price` 是每 `quantity` 份所需的货币数量，`source` 是当期价格证据。`status` 为 `historical` 的记录属于已结束的档期。兽之腹另有每种赋能的玩家限购 `limit` 和是否需氏族商店的 `clan`。活动的 `reading.seasons` 记录各期日期与 UTC 结束时间，兽像商店另有 `shopEndDate`。当前掉落仍查 `reading.drops`，常规扬升兑换的是残存微粒。
 
+## 查询安魂遗物和安魂通牒
+
+读取「安魂永恒遗物」的 `reading.drops` 得到赤毒虹吸器和赤毒洪潮的任务结算。开启规则见 `reading.openingPool`。当 `status` 为 `raw-total-incomplete` 时，`rawRows` 是供核对的原表记录。当前八行各为 9.50%、合计 76.00%，`weighting` 单独记录公告确认的等权机制。
+
+「赤毒虹吸器」的 `reading.harvest` 保存更新 45 确认的成功采集区间。普通虹吸器为 1,100–1,400，洪潮为 2,000–2,800。两项专指赤毒产量，遗物的任务结算仍从 `reading.drops` 取得。
+
+安魂 I 至 IV 遗物的 `reading.drops` 只含四种精炼档的开启奖励，获取途径见 `reading.exchange`。安魂通牒的每周兑换同样读 `reading.exchange`。按 `merchant` 读取 Palladino，可在其 `reading.offers` 查询完整的安魂货单，逐项读取货币 ID、单价、交易数量与限购。
+
+## 查询霰弹·逆转的等级效果
+
+`reading.effectRanks.levels` 从 0 级排至 5 级。每级分别提供 `weakPoint` 的暴击几率和 `nonWeakPoint` 的暴击伤害，弹丸数、时长与效果值都在对应分支。实际生效版本见 `version`，低等级证据见 `source`，满级再以 `maxRankSource` 指向的公告核对。
+
 ## 查询熔城的声望和资源
 
 波陶奖章可按名称或游戏 ID 读取。每张牌兑换的声望在 `reading.standing`，赏金记录的单次结算数量在 `reading.drops[].quantity`。例如原表 55–60 级赏金结果中的 J 牌是一次 4 张，每张向加尔文兑换 1,000 声望。赏金的原表等级不替代接取面板。

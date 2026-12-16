@@ -61,9 +61,27 @@
       ],
       [
         "版本变更",
-        "45.0.3 的非弱点触发几率和弱点伤害效果已被替换。45.0.4 满级门槛以 DE 官网 PC 正文为准。部分语言的公开导出描述仍有差异。"
+        "45.0.4 已替换旧的非弱点触发几率和弱点伤害效果。满级对照 PC 热修正文，0 至 4 级门槛取自新版英文游戏导出。"
       ]
     ],
+    "rankEvidence": {
+      "version": "45.0.4",
+      "pellets": [8, 7, 6, 5, 4, 3],
+      "percent": 150,
+      "seconds": 5,
+      "exports": {
+        "en": {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_8WWOnOtqSRrycsMBE7SVqg",
+          "sha256": "3b7769284901587e81c120a957d2ce04b8639a5c483e0fbbae224e1695689e95",
+          "levelStatsSha256": "ad1a07298c2cdb041c6257a40a64f1111d111711f8ec802cf3e35e183041151b"
+        },
+        "zh": {
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_zh.json!00_tVugYnEAjRiM8q3qlErBFg",
+          "sha256": "26223e6e2484bb0b41d900f907b2615f5b5161f6735fa5dc1c32700bbda75f00",
+          "levelStatsSha256": "396524ef8b5c9359fa571ee43f0dd18356a1b4c4315a5512934817efac82263d"
+        }
+      }
+    },
     "notes": [
       "chipflip"
     ],
