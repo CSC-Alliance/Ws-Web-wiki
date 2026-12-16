@@ -228,7 +228,7 @@ function selectResult(mode,row){
 }
 function paintChoices(){
  list.innerHTML=choices.slice(0,shown).map(([mode,id,zh,en])=>
-  '<a class="listrow" href="'+escapeText(href(mode,id))+'"><span><b>'+escapeText(zh)+'</b><small>'+escapeText(en)+'</small></span></a>').join('')+
+  '<a class="listrow" href="'+escapeText(href(mode,id))+'"><span><b>'+escapeText(zh)+'</b>'+(en&&en!==zh?'<small>'+escapeText(en)+'</small>':'')+'</span></a>').join('')+
   (choices.length>shown?'<button type="button" id="more">更多结果</button>':'');
 }
 async function results(query,request,reload=false,openSingle=true){

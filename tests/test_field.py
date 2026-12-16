@@ -44,6 +44,35 @@ class Field(unittest.TestCase):
                 self.assertIn(key,token['links'])
         self.assertEqual(len(q.get('arcane-1c2b7dd8f74da0c5')['reading']['drops']),2)
 
+    def test_pontis_shop_prices_and_outpost_secrets(self):
+        q=self.q
+        vendor='pontis-hunhow'
+        self.assertEqual(q.resolve('Hunhow')['ids'], [vendor])
+        self.assertEqual(q.resolve('Sirius & Orion 兑换价格')['ids'], [vendor])
+        shop=q.get(vendor)
+        self.assertIn('全部兑换需要 270 个天赋',dict(shop['reading']['steps'])['首次制作'])
+        self.assertIn('四张合计 545 个',dict(shop['reading']['steps'])['首次制作'])
+        foundry=q.book['foundry']
+        frame,=q.resolve('Sirius & Orion Blueprint')['ids']
+        self.assertIn(vendor,q.get(frame)['links'])
+        for part,cost in zip(foundry['frames'][frame],(275,90,90,90),strict=True):
+            route,=[foundry['rules'][r] for r in part['routes'] if foundry['rules'][r]['kind']=='exchange']
+            self.assertIn(f'{cost} 个翠绿天赋或 {cost} 个猩红天赋',route['value'])
+            self.assertIn('完成《Jade 之影：众星》后',route['value'])
+            self.assertEqual(route['source'],'https://wiki.warframe.com/w/Hunhow')
+        for key,query,skin,mechanic,other in (
+            ('kuva-wytch','嗜血头环','GarudaBloodCrown','5 台控制台','scorias-angel'),
+            ('scorias-angel','凯圣头环','ProtoAshCrown','7 个绿色全息目标','kuva-wytch'),
+        ):
+            identity,=q.resolve(query)['ids']
+            card=q.get(identity)
+            self.assertEqual(card['game'],'/Lotus/Upgrades/Skins/Crowns/'+skin)
+            self.assertIn(mechanic,dict(card['reading']['steps'])['开门'])
+            self.assertNotIn('drops',card['reading'])
+            self.assertIn(identity,q.get(key)['links'])
+            self.assertNotIn(identity,q.get(other)['links'])
+            self.assertIn(key,card['links'])
+
     def test_ascension_keeps_completion_encounter_and_event_apart(self):
         q=self.q
         self.assertEqual(q.resolve('Brutus')['ids'], ['ascension'])

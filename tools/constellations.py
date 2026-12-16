@@ -6,6 +6,18 @@ RELEASE = 'https://www.warframe.com/en/patch-notes/pc/43-0-0'
 ZH = 'https://forums.warframe.com/topic/1509594-%E6%9B%B4%E6%96%B0-43%EF%BC%9A%E3%80%8Ajade-%E4%B9%8B%E5%BD%B1%EF%BC%9A%E4%BC%97%E6%98%9F%E3%80%8B/'
 HOTFIX = 'https://www.warframe.com/en/patch-notes/pc/43-0-4'
 DE = 'https://www.warframe.com/droptables'
+PRICE_REFERENCE = 'https://wiki.warframe.com/w/Hunhow'
+PRICE_REPORT = 'https://www.shacknews.com/article/149691/how-to-get-sirius-and-orion-in-warframe'
+SHOP_VIDEO = 'https://www.youtube.com/watch?v=cGazh1M1ml4&t=654s'
+VENDOR = 'pontis-hunhow'
+SIGNAS = {
+    'kuva-wytch': ('GarudaBloodCrown', 'Karotic Signa', '嗜血头环', '赤毒女巫号',
+                  '在维纳的主力战舰找到 5 台控制台，连续激活以打开密室。',
+                  'https://www.youtube.com/watch?v=v3dpn6FnQiI'),
+    'scorias-angel': ('ProtoAshCrown', 'Kyzen Signa', '凯圣头环', '火山石天使号',
+                      '在忍力的主力战舰连续击碎 7 个绿色全息目标，以打开密室。',
+                      'https://www.youtube.com/watch?v=X802KenL9Qo'),
+}
 FRAME = '3f8de4cd963e3cd7'
 MAIN = 'Sirius & Orion Blueprint'
 PARTS = {
@@ -42,14 +54,34 @@ def drop(origin,row,label):
 def extend(db,entries,register,bridge):
     sources = [RELEASE,ZH,DE]
     exports = {key:(en,zh) for key,en,zh in paired('ExportResources')}
+    customs = {key:(en['name'],zh['name']) for key,en,zh in paired('ExportCustoms')}
+    signas = {}
     require(entries[FRAME]['game']=='/Lotus/Powersuits/SiriusOrion/SiriusSuit', FRAME)
     register('pontis-tower',dict(en='Pontis Tower',zh='渡界之塔',type='地图',
         summary='完成《Jade 之影：众星》后解锁的天王星枢纽。可从这里启动两项前哨战、兑换战利品，或切换 Sirius & Orion 的主要战甲。',
         reading=dict(sources=[RELEASE,ZH],steps=[
             ['舰坞出发','到两位指挥官各自的舰坞，从登船控制台进入航道星舰。若想用自己的航道星舰，须在进塔前选择单人匹配。'],
-            ['兑换战甲蓝图','找到秘密商人后，每张 Sirius & Orion 蓝图可支付翠绿天赋或猩红天赋，任选一种。商店将两种支付方式分别列出。'],
+            ['兑换战甲蓝图','完成系列任务后，可在塔内向 Hunhow 兑换 Sirius & Orion 的主蓝图和三个部件。选用翠绿天赋或猩红天赋皆可。'],
             ['更换主要战甲','可以在塔内指定的房间切换主要战甲。更改免费，离开渡界之塔后生效。'],
         ])), ['天王星 渡界之塔','天王星比邻星域','天王星 航道星舰 前哨战','天王星前哨战'])
+    register(VENDOR,dict(en='Hunhow',zh='Hunhow',type='商人',
+        summary='完成《Jade 之影：众星》后，前往渡界之塔，在暂停菜单或快速移动轮盘选择 Hunhow。',
+        reading=dict(sources=[RELEASE,ZH,PRICE_REFERENCE,PRICE_REPORT,SHOP_VIDEO],steps=[
+            ['战甲兑换','主蓝图 275 个天赋，头部神经光元、机体、系统各 90 个。每张蓝图有翠绿天赋和猩红天赋两个商品项，任选一项支付。'],
+            ['首次制作','系列任务送主蓝图。缺三个部件时，全部兑换需要 270 个天赋。主蓝图也需另换时，四张合计 545 个。'],
+            ['兑换武器','用翠绿天赋换骄傲的蓝图，用猩红天赋换愤怒的蓝图。两项前哨战分别提供对应的天赋。'],
+        ])), ['Hunhow 兑换','渡界之塔商人','渡界之塔 兑换','Sirius & Orion 兑换价格'])
+    for mission,(suffix,en,zh,location,puzzle,video) in SIGNAS.items():
+        game='/Lotus/Upgrades/Skins/Crowns/'+suffix
+        require(customs[game]==(en,zh),game)
+        identity=digest(game.encode())[:16]
+        signas[mission]=identity
+        register(identity,dict(en=en,zh=zh,game=game,source='ExportCustoms',type='头环',
+            summary=f'在{location}的敌方主力战舰解谜并打开密室，领取这件头环。',
+            reading=dict(sources=[RELEASE,ZH,video],steps=[
+                ['开门',puzzle+' 超时后机关会重置，可以再试。'],
+                ['领取','门打开后，到密室内与标为 Secret 的箱子互动。建议在打最终首领前领取。'],
+            ])), [game,zh+'怎么获得',location+' 密室',location+' 头环'])
     for key,en,zh,ally,boss,talent,talent_zh,suffix,weapon,weapon_id in MISSIONS:
         origin = 'Uranus/'+en+' (Skirmish)'
         extra = origin+' Extra'
@@ -91,10 +123,17 @@ def extend(db,entries,register,bridge):
                 ['任务结算','DE 更新说明给出的固定数量为普通难度 12–16 个、钢铁之路 18–22 个。前往主力战舰途中射中目标也可奖励天赋。'],
                 ['兑换用途',f'可换取 Sirius & Orion 全部蓝图，或兑换{item["zh"]}的蓝图。'],
             ])), [game,talent_zh+'怎么刷',talent_zh+'在哪兑换'])
-        for target in ('pontis-tower',FRAME,weapon_id,resource_id,*ARCANES.values()):
+        for target in ('pontis-tower',FRAME,weapon_id,resource_id,signas[key],*ARCANES.values()):
             bridge(key,target)
             bridge(target,key)
         bridge(resource_id,'pontis-tower')
+        bridge(VENDOR,resource_id)
+        bridge(resource_id,VENDOR)
+        bridge(VENDOR,weapon_id)
+        bridge(weapon_id,VENDOR)
         bridge('pontis-tower',resource_id)
     bridge(FRAME,'pontis-tower')
     bridge('pontis-tower',FRAME)
+    for target in ('pontis-tower',FRAME):
+        bridge(VENDOR,target)
+        bridge(target,VENDOR)

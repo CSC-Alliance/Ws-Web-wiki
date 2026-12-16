@@ -416,8 +416,13 @@
     },
     "exchange-81": {
       "kind": "exchange",
-      "value": "完成系列任务后 · 天王星渡界之塔 · 秘密商人 · 猩红天赋或翠绿天赋",
-      "source": "https://www.warframe.com/en/patch-notes/pc/43-0-0"
+      "value": "完成《Jade 之影：众星》后 · 渡界之塔 Hunhow · 90 个翠绿天赋或 90 个猩红天赋",
+      "source": "https://wiki.warframe.com/w/Hunhow"
+    },
+    "exchange-sirius-main": {
+      "kind": "exchange",
+      "value": "完成《Jade 之影：众星》后 · 渡界之塔 Hunhow · 275 个翠绿天赋或 275 个猩红天赋",
+      "source": "https://wiki.warframe.com/w/Hunhow"
     },
     "exchange-82": {
       "kind": "exchange",
@@ -675,6 +680,10 @@
         {
           "label": "DE 修正队员结算页缺项",
           "url": "https://www.warframe.com/en/patch-notes/pc/43-0-4"
+        },
+        {
+          "label": "渡界之塔双币兑换项实录",
+          "url": "https://www.youtube.com/watch?v=cGazh1M1ml4&t=654s"
         }
       ]
     }
@@ -2981,7 +2990,7 @@
           "random": true,
           "rules": [
             "quest-80",
-            "exchange-81"
+            "exchange-sirius-main"
           ]
         },
         {

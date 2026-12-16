@@ -309,7 +309,7 @@ function rows(){
   const [id,zh,en,ico]=prepared[mode][index];
   const suffix=variants.get(id)||book.entries[id]?.variant||(mode===0&&hits.length>1&&$('q').value?book.entries[id]?.type:'');
   const brief=mode===0&&hits.length<=12&&!current?'<small class="brief">'+html(book.entries[id].summary)+'</small>':'';
-  return '<button id="r'+i+'" class="listrow" data-i="'+i+'"'+(id===current?' aria-current="true"':'')+'>'+icon(ico)+'<span><b>'+html(zh)+(suffix?'<span class="rank"> · '+html(suffix.replace('最高 ',''))+'</span>':'')+'</b><small>'+html(en)+'</small>'+brief+'</span>'+(id===current?icon('next',16):'')+'</button>'
+  return '<button id="r'+i+'" class="listrow" data-i="'+i+'"'+(id===current?' aria-current="true"':'')+'>'+icon(ico)+'<span><b>'+html(zh)+(suffix?'<span class="rank"> · '+html(suffix.replace('最高 ',''))+'</span>':'')+'</b>'+(en&&en!==zh?'<small>'+html(en)+'</small>':'')+brief+'</span>'+(id===current?icon('next',16):'')+'</button>'
  }).join('')+(hits.length>limit?'<button id="more">更多结果</button>':'');
  list.scrollTop=scrollTop;list.scrollLeft=scrollLeft;
 }

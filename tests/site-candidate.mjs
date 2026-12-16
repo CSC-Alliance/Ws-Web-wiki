@@ -129,6 +129,22 @@ try{
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.screenshot({path:output+'/outpost-talent-mobile.png',fullPage:true});
  await page.setViewportSize({width:1440,height:900});
+ await outpost.getByRole('link',{name:'Hunhow',exact:true}).click();
+ await page.getByRole('heading',{name:'Hunhow',exact:true}).waitFor();
+ assert.equal(await page.locator('#list [aria-current="page"]').innerText(),'Hunhow');
+ assert.match(await outpost.innerText(),/主蓝图 275 个天赋.*各 90 个/);
+ assert.match(await outpost.innerText(),/全部兑换需要 270 个天赋/);
+ await page.screenshot({path:output+'/pontis-shop-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await page.locator('#q').fill('赤毒女巫号 密室');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'嗜血头环',exact:true}).waitFor();
+ assert.match(await outpost.innerText(),/5 台控制台/);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.screenshot({path:output+'/karotic-mobile.png',fullPage:true});
+ await outpost.getByRole('link',{name:'赤毒女巫号',exact:true}).click();
+ await page.getByRole('heading',{name:'赤毒女巫号',exact:true}).waitFor();
+ await page.setViewportSize({width:1440,height:900});
 
  await page.locator('#q').fill('布鲁图斯');
  await page.locator('#q').press('Enter');
@@ -228,7 +244,9 @@ try{
  assert.equal(await page.locator('#q').inputValue(),'');
  assert.match(await page.locator('#list [aria-current="page"]').innerText(),/Sirius & Orion/);
  const siriusSources=sirius.locator('.candidate-panel').filter({hasText:'逐条证据'});
- assert.equal(await siriusSources.locator('a').count(),3);
+ assert.equal(await siriusSources.locator('a').count(),4);
+ assert.match(await sirius.innerText(),/275 个翠绿天赋或 275 个猩红天赋/);
+ assert.equal(await siriusSources.getByRole('link',{name:'渡界之塔双币兑换项实录',exact:true}).count(),1);
  assert.equal(await siriusSources.getByRole('link',{name:'DE 修正队员结算页缺项',exact:true}).count(),1);
  await page.screenshot({path:output+'/sirius.png',fullPage:true});
  await page.goto(base+'#entry/0bff92f9347b6671');
@@ -429,7 +447,7 @@ try{
    openSessionOfflineRecovery:true,
    browserBackAndForward:true,historyFetchedOnRequest:true,missionPool:true,bountyParts:true,
    recallEntryAndPool:true,recallMaterialAndGuilty:true,marieAndArtifact:true,honoriaRoutes:true,cleavingGlaiveTribute:true,shieldGating:true,ascension:true,
-   outpostPools:true,
+   outpostPools:true,pontisShopAndSecret:true,
    foundryFilterAndBill:true,foundryProvenanceAndArchive:true,exactIdAndConflict:true,
    historicalRedirectAnchor:true},foundry:{pieces,archivePieces,evidenceLinks,visibleRows},rows};
  await writeFile(output+'/browser.json',JSON.stringify(result,null,2));
