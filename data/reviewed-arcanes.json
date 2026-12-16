@@ -704,5 +704,1026 @@
     "links": [],
     "sha256": "3bc414915ed6e18c866bbe064c14e6789f8a770dcd8f39ea33325e34d21f7781",
     "dropsSha256": "3ec210cbf0041b8853dda06677170dc0e1d9168edba9eeafb055b63a85059bf9"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist",
+    "zh": "赋能·抗毒",
+    "en": "Arcane Resistance",
+    "slot": "战甲",
+    "summary": "满级导出列出的毒素异常状态抵抗几率为 102%。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵兆力使有机会获得。金星比邻星域 Vesper Strait、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Resistance"
+    ],
+    "aliases": [
+      "赋能抗毒",
+      "赋能抵抗毒素"
+    ],
+    "links": [],
+    "sha256": "c610978e93ba7c3a38c850d96653f0ef25b5e2242bae5d428559ef8b9b3e302b",
+    "dropsSha256": "44011198c5604d5e8d940d0a6429286b3a5ebb2110d57b8f8e5158241c95c9c9"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FireProcResist",
+    "zh": "赋能·冰冷",
+    "en": "Arcane Ice",
+    "slot": "战甲",
+    "summary": "满级导出列出的火焰异常状态抵抗几率为 102%。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵兆力使有机会获得。金星比邻星域 Vesper Strait、海王星比邻星域 Mammon’s Prospect、冥王星比邻星域 Khufu Envoy前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Ice"
+    ],
+    "aliases": [
+      "赋能抗火",
+      "赋能抵抗火焰"
+    ],
+    "links": [],
+    "sha256": "315635a5ca4b3feef11209b8d23c749fe792e65ad557c704f83560c686f4f9b6",
+    "dropsSha256": "a1c12f5c62ac857c31e85d1ee0b110077efbba71c897f2ccc83e32827f9b6380"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist",
+    "zh": "赋能·温暖",
+    "en": "Arcane Warmth",
+    "slot": "战甲",
+    "summary": "满级导出列出的冰冻异常状态抵抗几率为 102%。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵兆力使有机会获得。金星比邻星域 Vesper Strait、海王星比邻星域 Mammon’s Prospect、冥王星比邻星域 Khufu Envoy前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Warmth"
+    ],
+    "aliases": [
+      "赋能抗冰",
+      "赋能抵抗冰冻"
+    ],
+    "links": [],
+    "sha256": "23d2d64d26451e6cedd8f742bea6c049e4e2584e5c1ff4466d21ff359e513200",
+    "dropsSha256": "d042b4f73f431a58980f2572bd2de92010e44c36ed643021787a3c49e4fb35de"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist",
+    "zh": "赋能·复原",
+    "en": "Arcane Healing",
+    "slot": "战甲",
+    "summary": "满级导出列出的辐射异常状态抵抗几率为 102%。",
+    "steps": [
+      [
+        "获取途径",
+        "捕获夜灵兆力使有机会获得。海王星比邻星域 Mammon’s Prospect、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Healing"
+    ],
+    "aliases": [
+      "赋能抗辐射"
+    ],
+    "links": [],
+    "sha256": "105609e29a532dda4aab52726befa8956ad0e82e32882c22fae1c2c505974164",
+    "dropsSha256": "6c641eda1e09497dc0fc87384992ce53b4772804a376ed90808cb817078e64e0"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist",
+    "zh": "赋能·偏折",
+    "en": "Arcane Deflection",
+    "slot": "战甲",
+    "summary": "满级导出列出的切割异常状态抵抗几率为 102%。",
+    "steps": [
+      [
+        "获取途径",
+        "捕获夜灵兆力使有机会获得。冥王星比邻星域 Khufu Envoy、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Deflection"
+    ],
+    "aliases": [
+      "赋能抗切割"
+    ],
+    "links": [],
+    "sha256": "c36a3fb7428cb2ebc47b0d1cd7f8718e4e660b94c3990df55770352c20a4d350",
+    "dropsSha256": "43729bea014aa27e7073a4ff732d7560693f4ce03edace0a5109c65a10a7f5ea"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage",
+    "zh": "赋能·壁垒",
+    "en": "Arcane Barrier",
+    "slot": "战甲",
+    "summary": "满级护盾受伤时，有 6% 几率立刻回满护盾。冷却为 6 秒。",
+    "steps": [
+      [
+        "护盾效果",
+        "壁垒触发时立刻回满护盾，并开始冷却。赋能·神盾则提供持续的护盾恢复效果。"
+      ],
+      [
+        "获取途径",
+        "捕获夜灵水力使有机会获得。虚空比邻星域 Erato前哨战 C 轮也列有该赋能。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Barrier"
+    ],
+    "aliases": [
+      "回满护盾赋能"
+    ],
+    "links": [
+      "arcane-29a1aa402c92cc7d"
+    ],
+    "sha256": "7c459b451cc2a0e7529d4fbb8e641cac3c1f134cde416d042bf90c89d9bd5f33",
+    "dropsSha256": "b70fd31d28052e42fd195f16af8c695110dc36f80a94d646365800aefa6db5ca"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage",
+    "zh": "赋能·灵敏",
+    "en": "Arcane Agility",
+    "slot": "战甲",
+    "summary": "满级受伤时有 60% 几率使跑酷速度提高 60%，持续 18 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵巨力使有机会获得。冥王星比邻星域 Khufu Envoy、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Agility"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "6c300ad6bb7a687c549db3169069524039d812af8242ea8b2e6b773dfa64cbca",
+    "dropsSha256": "517932e84e683ad9bc588a0423e59ceff2613fef6051f02d39b1b537f921278e"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry",
+    "zh": "赋能·幻象",
+    "en": "Arcane Phantasm",
+    "slot": "战甲",
+    "summary": "满级格挡时有 45% 几率使移动速度提高 60%，持续 18 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵巨力使有机会获得。冥王星比邻星域 Khufu Envoy、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Phantasm"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "41451ccc54ff7d1b3945fc8d6164375fec4d88b7486162920048786abd90c807",
+    "dropsSha256": "e1222867dd19c14b856afab5c727a05a3b03f588137ab99320e803a48f8b2665"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher",
+    "zh": "赋能·通牒",
+    "en": "Arcane Ultimatum",
+    "slot": "战甲",
+    "summary": "满级处决击杀后获得 1,200 点护甲，持续 45 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "捕获夜灵巨力使有机会获得。海王星比邻星域 Mammon’s Prospect、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Ultimatum"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "d51725c343089dab19904b40bb7e67c012ab746ee069293894c8304634c1d2ff",
+    "dropsSha256": "a3d102613731aacbd94ca24309f18b27770df390677698678099f53fc61800bc"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot",
+    "zh": "赋能·精确",
+    "en": "Arcane Precision",
+    "slot": "战甲",
+    "summary": "满级命中弱点时，次要武器伤害提高 300%，持续 18 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵巨力使有机会获得。金星比邻星域 Vesper Strait、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Precision"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "75daac1a94dc744f7be4c1ff69125e6174729287675c3357a46bd88aecc8e0f0",
+    "dropsSha256": "921ca6bbfa093514939c86ac65545fda6b64482f4b944d548a759d39080c1901"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit",
+    "zh": "赋能·迅速",
+    "en": "Arcane Velocity",
+    "slot": "战甲",
+    "summary": "满级造成暴击时有 90% 几率使手枪射速提高 120%，持续 9 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵水力使有机会获得。冥王星比邻星域 Khufu Envoy、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Velocity"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "fdb5a431f0e6804246260e97cdb36b1151bade2a526b0c234f2f816e42e949d5",
+    "dropsSha256": "4fb068aeeeba9bbcf324faa3e9b6783aca2037d76ab6cecd0072ff78f6504bec"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit",
+    "zh": "赋能·节奏",
+    "en": "Arcane Tempo",
+    "slot": "战甲",
+    "summary": "满级造成暴击时有 15% 几率使霰弹枪射速提高 90%，持续 12 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵兆力使有机会获得。金星比邻星域 Vesper Strait、海王星比邻星域 Mammon’s Prospect、冥王星比邻星域 Khufu Envoy前哨战 C 轮也列有该赋能。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Tempo"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "d946bd7056296686438a46eb72a61e0230526594974307a3dab4bbe0d2cc740f",
+    "dropsSha256": "ca4be1ceab0969d03f8ea87c61f6227868cd2e763f57a6cf6a9caaf9b951409c"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneSniperSpeedOnCrit",
+    "zh": "赋能·动量",
+    "en": "Arcane Momentum",
+    "slot": "战甲",
+    "summary": "满级造成暴击时有 60% 几率使狙击枪装填速度提高 150%，持续 12 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵兆力使有机会获得。金星比邻星域 Vesper Strait、海王星比邻星域 Mammon’s Prospect、冥王星比邻星域 Khufu Envoy前哨战 C 轮也列有该赋能。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Momentum"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "4af5a14175a38a47d6c0b9b8ae110542cbb315d8488854c50c468e7f298a0221",
+    "dropsSha256": "8caf56c6358803e9916afd882fd19936611772be6dd69b1bec68447afc46c38f"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher",
+    "zh": "赋能·诡计",
+    "en": "Arcane Trickery",
+    "slot": "战甲",
+    "summary": "满级处决击杀时有 15% 几率隐身，持续 30 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵水力使有机会获得。海王星比邻星域 Mammon’s Prospect、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Trickery"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "cbdcd070680bea92e83b9006cf4aee4f783c071942c7df4862395ee51cf2a92a",
+    "dropsSha256": "bffe049328fe7c871e1eb324e750d3b0bd2d318556e29dfd81a141f786699829"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot",
+    "zh": "赋能·愤怒",
+    "en": "Arcane Rage",
+    "slot": "战甲",
+    "summary": "满级爆头时有 15% 几率使主要武器伤害提高 180%，持续 24 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵水力使有机会获得。海王星比邻星域 Mammon’s Prospect、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Rage"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "2d169b5c55e0d5fb2a85fd3f120127e26bac3ec39bbb5d18e5ab297036c06f21",
+    "dropsSha256": "90c9a49e4b611cb2a19d24c192d69854e42f3761f1d7e20e26e4db1573708957"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit",
+    "zh": "赋能·加速",
+    "en": "Arcane Acceleration",
+    "slot": "战甲",
+    "summary": "满级造成暴击时有 30% 几率使主要武器射速提高 90%，持续 9 秒。霰弹枪除外。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵巨力使有机会获得。金星比邻星域 Vesper Strait、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Acceleration"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "5f25947420e4ab38c9b0a2db9aa6fc6bb6192950c5917b54222a7428e5cc5b25",
+    "dropsSha256": "93076795009694ebc3c463d9f0533d36852854366e4aacbcb023dbe85aabc4cd"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialKnockdownOnEnergyPickup",
+    "zh": "赋能·爆发",
+    "en": "Arcane Eruption",
+    "slot": "战甲",
+    "summary": "满级拾取能量时会击倒附近敌人，导出列出的触发几率为 100%。",
+    "steps": [
+      [
+        "获取途径",
+        "击败或捕获夜灵巨力使有机会获得。冥王星比邻星域 Khufu Envoy、虚空比邻星域 Erato前哨战 C 轮也列有该赋能。普通双衍王境地穴传送门的奖励池有记录。普通无尽回廊第 1、3、9 档有记录。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://wiki.warframe.com/w/Arcane_Eruption"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "a7fcafedbf0d564b135084147477652a02f1c2bc419713964bb127ae0a23ee90",
+    "dropsSha256": "f7625ad2025f10e5200391fb2df78f864add7a58fc364d0893d766570dd9d624"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnPistolHeadshot",
+    "zh": "赋能·枪炮",
+    "en": "Arcane Pistoleer",
+    "slot": "战甲",
+    "summary": "满级用手枪弱点击杀时，有 60% 几率获得无限弹药，持续 12 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "仲裁的 A、C 池各有一条本赋能记录，单行概率为 5%。按仲裁的轮次条件判断进入哪个池。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/25-7-0",
+      "https://wiki.warframe.com/w/Arcane_Pistoleer"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-arbitrations"
+    ],
+    "sha256": "7f8293b2db0f6ae14853b37a377a193edf2b685f8a0db54f8327fe6452093bb3",
+    "dropsSha256": "7771c35e6c583f6cf68c2d78a604f0ee91ca7ae828383adbc6b448f9812e849f"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnHeavyGunEquipped",
+    "zh": "赋能·坦克",
+    "en": "Arcane Tanker",
+    "slot": "战甲",
+    "summary": "满级部署曲翼枪械时获得 1,200 点护甲，持续 60 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "仲裁的 A、C 池各有一条本赋能记录，单行概率为 5%。按仲裁的轮次条件判断进入哪个池。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/25-7-0",
+      "https://wiki.warframe.com/w/Arcane_Tanker"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-arbitrations"
+    ],
+    "sha256": "9025fb48b487ba9ff2c259f651fba19ee0b2556f9bd8f2f600b5b7f7c871ae70",
+    "dropsSha256": "d1f5b9434b72583e22a7c93958c8c2b55ff60606669d6b6b2cffa3b5a275a27d"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealCompanionOnSixMeleeKills",
+    "zh": "赋能·卫士",
+    "en": "Arcane Bodyguard",
+    "slot": "战甲",
+    "summary": "满级在 30 秒内用近战击杀 6 名敌人，为同伴恢复 900 点生命值。",
+    "steps": [
+      [
+        "获取途径",
+        "仲裁的 A、B 池各有一条本赋能记录，单行概率为 5%。按仲裁的轮次条件判断进入哪个池。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/25-7-0",
+      "https://wiki.warframe.com/w/Arcane_Bodyguard"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-arbitrations"
+    ],
+    "sha256": "23511a974a210b5b3f3fe89a11772eada90913fcca8c8bffa714060e1c6f02c7",
+    "dropsSha256": "629156b6fd21de6d0745d8fcca9588346e3a09a4615fa95ae906a955a251c326"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDmgOnRifleKill",
+    "zh": "赋能·刀刃充能",
+    "en": "Arcane Blade Charger",
+    "slot": "战甲",
+    "summary": "满级用主要武器击杀时有 30% 几率提高 300% 近战伤害，持续 12 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "仲裁的 B、C 池各有一条本赋能记录，单行概率为 5%。按仲裁的轮次条件判断进入哪个池。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/25-7-0",
+      "https://wiki.warframe.com/w/Arcane_Blade_Charger"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-arbitrations"
+    ],
+    "sha256": "289ed2c8f02181917eced9b7b93e2bcfafb5fe2d1957fa3ca0e91c44be42c2bc",
+    "dropsSha256": "9ac2574733c5d7bfd81bcac70b55a18d036496f9b2109565a33eba5c81a397c4"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDmgOnMeleeKill",
+    "zh": "赋能·主武充能",
+    "en": "Arcane Primary Charger",
+    "slot": "战甲",
+    "summary": "满级用近战击杀时有 30% 几率提高 300% 主要武器伤害，持续 12 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "仲裁的 B、C 池各有一条本赋能记录，单行概率为 5%。按仲裁的轮次条件判断进入哪个池。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/25-7-0",
+      "https://wiki.warframe.com/w/Arcane_Primary_Charger"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-arbitrations"
+    ],
+    "sha256": "7a6328b7030089e17d5624a139cfac370857cd5b537929295083945e2086d876",
+    "dropsSha256": "1049163dadef926615bea1760c5d5274a57c7aa8461515dfc29d36fd50b6349a"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageResistanceStacksOverTime",
+    "zh": "赋能·回返",
+    "en": "Arcane Double Back",
+    "slot": "战甲",
+    "summary": "满级时，闪避、二段跳和旋身飞跃各可提供一层 25% 伤害抗性，持续 4 秒，最多叠 3 层。",
+    "steps": [
+      [
+        "叠层条件",
+        "连续做同一种动作只占一层。要叠满三层可任选顺序做完三种动作，各层独立计时。"
+      ],
+      [
+        "获取途径",
+        "火星 Tyana Pass 镜像防御的 C 池有掉落。也可用该节点的水晶碎片向 Otak 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+      "https://wiki.warframe.com/w/Arcane_Double_Back"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-mirror-defense"
+    ],
+    "sha256": "6b01633ffec35fece1ff9775d627050979b3426dd6e49290ff8bc6296b9af814",
+    "dropsSha256": "5d3690322b9e845898e64d046ee2eaf2b13ab7f209b3b86d2559862450c7a6b8"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDamagePerAmmoOnReload",
+    "zh": "主要·镀金弹头",
+    "en": "Primary Plated Round",
+    "slot": "主要武器",
+    "summary": "装填时获得伤害加成。加成取决于本次装入的弹数与最大弹匣容量，满级持续 10 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "火星 Tyana Pass 镜像防御的 B 池有掉落。也可用该节点的水晶碎片向 Otak 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+      "https://wiki.warframe.com/w/Primary_Plated_Round"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-mirror-defense"
+    ],
+    "sha256": "a6f8a1c2d5f52f828cb136a256ee8545c4f9a45191d2e1b68cc2e054d0ffcff0",
+    "dropsSha256": "83282b07c75da7529153f07bf4b844b42539679f3a5f3b21eac48575fca2b6b3"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/SecondaryCritChancePerBuff",
+    "zh": "次要·手足",
+    "en": "Secondary Kinship",
+    "slot": "次要武器",
+    "summary": "满级为友军战甲提供增益时，每个生效的增益为次要武器增加 20% 暴击几率。",
+    "steps": [
+      [
+        "获取途径",
+        "火星 Tyana Pass 镜像防御的 B 池有掉落。也可用该节点的水晶碎片向 Otak 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/32-3-0",
+      "https://wiki.warframe.com/w/Secondary_Kinship"
+    ],
+    "aliases": [],
+    "links": [
+      "mission-mirror-defense"
+    ],
+    "sha256": "d4103d59061ac88ee0bb686bc369c19c35dd0f2c98df385855b2ad0ce89b9794",
+    "dropsSha256": "0cef262946c7add54874f2f379de2508e764c6277d51efde57044cae499f3136"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityPowerOnFreeze",
+    "zh": "赋能·冰暴",
+    "en": "Arcane Ice Storm",
+    "slot": "战甲",
+    "summary": "满级冻结敌人时增加 2% 技能强度和 2% 技能持续时间，持续 15 秒，最多叠 20 层。",
+    "steps": [
+      [
+        "获取途径",
+        "布鲁图斯扬升中收集 3 个姐妹信标并击败召出的帕尔沃斯姐妹。普通和钢铁之路的姐妹赋能池分别记录。也可用残存微粒向漂泊者营地的 Ordis 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+      "https://wiki.warframe.com/w/Arcane_Ice_Storm"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "8f3250eb2700842bf519e4e513f2df41a1afb963ed92faff4745334f9b9940ed",
+    "dropsSha256": "18632460134f643e54e64ccc8bd892fc3e0a71ff9d4c80776af3cdbdb777b56d"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/BonusDamageNextShotForCurEnergy",
+    "zh": "次要·激涌",
+    "en": "Secondary Surge",
+    "slot": "次要武器",
+    "summary": "施放技能后，满级按当前每 200 点能量提高下一发射击的伤害倍率，倍率上限为 8 倍。",
+    "steps": [
+      [
+        "获取途径",
+        "布鲁图斯扬升中收集 3 个姐妹信标并击败召出的帕尔沃斯姐妹。普通和钢铁之路的姐妹赋能池分别记录。也可用残存微粒向漂泊者营地的 Ordis 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+      "https://wiki.warframe.com/w/Secondary_Surge"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "c7a813dcd833127299abca65e2d40843d2d3777db3da05200a622c4a01ca65bb",
+    "dropsSha256": "1b5b12d0f7c5d5da9a4705634f07af585dcbb38365f6fe6c036892968a6c92dd"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DuplicateStatusOnKnock",
+    "zh": "近战·苦痛",
+    "en": "Melee Afflictions",
+    "slot": "近战",
+    "summary": "满级近战击倒或击飞带有异常状态的敌人时，为其已有的异常状态追加 6 层。",
+    "steps": [
+      [
+        "获取途径",
+        "布鲁图斯扬升中收集 3 个姐妹信标并击败召出的帕尔沃斯姐妹。普通和钢铁之路的姐妹赋能池分别记录。也可用残存微粒向漂泊者营地的 Ordis 兑换。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+      "https://wiki.warframe.com/w/Melee_Afflictions"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "fddd09ddcf3d42e452b4dfb3b194e0293a2ac0fdc912052e8d2c59ee1f39a88c",
+    "dropsSha256": "6e8cd04c268208f7f10f3b4b35db9e5f2ea4c86870a096a8d3104a2b3ee97393"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OverguardSteal",
+    "zh": "次要·筑垒",
+    "en": "Secondary Fortifier",
+    "slot": "次要武器",
+    "summary": "满级对敌人的超宏防护造成 8 倍伤害。每对敌方超宏防护造成 100 点伤害，自身获得 1 点超宏防护。",
+    "steps": [
+      [
+        "超宏防护上限",
+        "由此赋能获得的超宏防护上限为 15,000 点。"
+      ],
+      [
+        "获取途径",
+        "布鲁图斯扬升中收集 3 个姐妹信标并击败召出的帕尔沃斯姐妹。普通和钢铁之路的姐妹赋能池分别记录。也可用残存微粒向漂泊者营地的 Ordis 兑换。Nokko 的三类动态任务在普通及钢铁之路的 B、C 池也有掉落。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/36-0-0",
+      "https://wiki.warframe.com/w/Secondary_Fortifier"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "81b914fdb59f26ccf2b5481d377f640ab84a4ba6fa33c0855737729fd64c4d49",
+    "dropsSha256": "49442afb49a318f3b5f111ea99c3eb30b1d03bd3e8b26f1961f3bd75ac959d46"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnMeleeKill",
+    "zh": "近战·坚壁",
+    "en": "Melee Fortification",
+    "slot": "近战",
+    "summary": "满级近战击杀后获得 210 点护甲，持续 10 秒。",
+    "steps": [
+      [
+        "获取途径",
+        "断肢宗主、Mocking Whisper 与 Scathing Whisper 的奖励池分别有该赋能。可在科维兽的声望商店另查兑换选项。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+      "https://wiki.warframe.com/w/Bird_3",
+      "https://wiki.warframe.com/w/Melee_Fortification"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "52e2b707d6e4de047a36d8b27167dedcc45cb503014f322e1d68c59fc0d973fe",
+    "dropsSha256": "415e0f9d670d34efa89a670fc79fa9d223f65f3208eb61d3b362f5e5bf855920"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CorrosiveMeleePerAbilityCast",
+    "zh": "近战·暴露",
+    "en": "Melee Exposure",
+    "slot": "近战",
+    "summary": "满级施放技能后，近战攻击获得 60% 腐蚀伤害加成，持续 25 秒，最多叠加到 240%。",
+    "steps": [
+      [
+        "获取途径",
+        "断肢宗主、Mocking Whisper 与 Scathing Whisper 的奖励池分别有该赋能。可在科维兽的声望商店另查兑换选项。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+      "https://wiki.warframe.com/w/Bird_3",
+      "https://wiki.warframe.com/w/Melee_Exposure"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "be4f1edb9c4df832435cc3f814e93a4423524c310620c3c3bfaec1fe5243343d",
+    "dropsSha256": "8dcdcf4d1036e448dcc835c730407ea4f18b4a7904aa8027edd1a627d65e6179"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HeavyCritOnRegularMelee",
+    "zh": "近战·憎恶",
+    "en": "Melee Animosity",
+    "slot": "近战",
+    "summary": "满级每次近战命中，为下一次重击增加 42% 暴击几率，最高累积到 420%。",
+    "steps": [
+      [
+        "获取途径",
+        "断肢宗主、Mocking Whisper 与 Scathing Whisper 的奖励池分别有该赋能。可在科维兽的声望商店另查兑换选项。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+      "https://wiki.warframe.com/w/Bird_3",
+      "https://wiki.warframe.com/w/Melee_Animosity"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "a1058a95d0273d4015144b4a865a012201b5e79a82277a2e2166e0d7f7145ac0",
+    "dropsSha256": "5315c1639bf8b6188edf94d5abe93616e43d55fd9726e53c80275abea7484ffe"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDamageForActiveShields",
+    "zh": "近战·报复",
+    "en": "Melee Retaliation",
+    "slot": "近战",
+    "summary": "满级按当前护盾值增加近战伤害，每 200 点护盾增加 30%，上限 420%。来自过载护盾的加成减半。",
+    "steps": [
+      [
+        "获取途径",
+        "断肢宗主、Mocking Whisper 与 Scathing Whisper 的奖励池分别有该赋能。可在科维兽的声望商店另查兑换选项。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+      "https://wiki.warframe.com/w/Bird_3",
+      "https://wiki.warframe.com/w/Melee_Retaliation"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "a5e2dc18be27467e5a021f5f104310081cfa2e43f96cb75aa3c7cd6f29bfae15",
+    "dropsSha256": "d8161ce3cb48ebe6655a75a0e0467ba46c274c73315333ed2693f3e6e64764d7"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PullEnemiesOnMeleeKill",
+    "zh": "近战·漩涡",
+    "en": "Melee Vortex",
+    "slot": "近战",
+    "summary": "满级击杀带有磁力异常状态的敌人时，有 45% 几率拉近半径 18 米内的敌人。",
+    "steps": [
+      [
+        "获取途径",
+        "断肢宗主、Mocking Whisper 与 Scathing Whisper 的奖励池分别有该赋能。可在科维兽的声望商店另查兑换选项。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/35-0-0",
+      "https://wiki.warframe.com/w/Bird_3",
+      "https://wiki.warframe.com/w/Melee_Vortex"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "17c934353f34364306b0cbefecd38ad7d956b733ae03ec41455cec93f400dae6",
+    "dropsSha256": "3f50a98d57f4adaf4776dc9426b4d5091bd267b2a6ee0d76e3f67bdc2a609896"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PermaComboOnFinisher",
+    "zh": "近战·渐强",
+    "en": "Melee Crescendo",
+    "slot": "近战",
+    "summary": "满级用装有此赋能的武器完成处决击杀时，提高该武器 6 点初始连击。加成在当场任务中累计。",
+    "steps": [
+      [
+        "累积范围",
+        "用灭骸之刃（Parazon）处决时，所有装有近战·渐强的武器都可以获得初始连击。持续引导型显赫近战武器只有在激活时才会继续累计。角色死亡时清除本场累积。"
+      ],
+      [
+        "获取途径",
+        "深层科研的银、金、传奇奖励池各有记录。衰退室的奖励容器也列有该赋能，两个入口独立结算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/35-5-3",
+      "https://wiki.warframe.com/w/Melee_Crescendo",
+      "https://www.warframe.com/en/patch-notes/pc/38-5-3"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "cf779b6826bc61f4ac64b606741498026883df629b7f686d1a30422b2d6bcdc3",
+    "dropsSha256": "c4b6f2769efb514de2f7b63ba98a0d4f3b9f75aa997351346136724ae573e3bd"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ReplayLightCritHits",
+    "zh": "近战·刃影",
+    "en": "Melee Duplicate",
+    "slot": "近战",
+    "summary": "满级造成一阶暴击时有 100% 几率追加一次攻击。一阶暴击默认显示为黄色。",
+    "steps": [
+      [
+        "获取途径",
+        "深层科研的银、金、传奇奖励池各有记录。衰退室的奖励容器也列有该赋能，两个入口独立结算。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/35-5-3",
+      "https://wiki.warframe.com/w/Melee_Duplicate"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "9165686182c1caf262e61474f2d13204b799a7bdbd0b9f9e6db98e62ad1fc165",
+    "dropsSha256": "d3cba8a616993bbdf141235332c8c97d2b2293ca0d5bcbaa6a7efec6306d6bcb"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MaxDPSTakenForArmour",
+    "zh": "赋能·坚韧",
+    "en": "Arcane Persistence",
+    "slot": "战甲",
+    "summary": "装备后会移除护盾。满级说明标明护甲高于 700 时，每秒承受的伤害上限为 500。",
+    "steps": [
+      [
+        "保护失效条件",
+        "磁力异常状态和技能无效化效果会停用伤害上限。"
+      ],
+      [
+        "获取途径",
+        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Arcane_Persistence"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "69af52c96aae68a9b017d24df15f38f6ac42c54e441285c83b817b1d908b3b90",
+    "dropsSha256": "862cfe6851d43a6377f5b6e485e84d99dc47d11378c00b7f29cb9629c5026bea"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldMaxForAbilityStrength",
+    "zh": "赋能·精湛",
+    "en": "Arcane Expertise",
+    "slot": "战甲",
+    "steps": [
+      [
+        "低技能强度",
+        "技能强度低于 100% 时，此赋能会降低最大护盾。临时技能强度加成结束时，最大护盾也会重新调整。"
+      ],
+      [
+        "获取途径",
+        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Arcane_Expertise"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "c9212562b120c28ea6baf47ac1881372e5f2022d52d2f6c28eb80f867477499d",
+    "dropsSha256": "abb0aa6eb6c15b8d49c5ee72ad2af5421e8772c46f22bee8ab847773c11cd2b9",
+    "summary": "满级将技能强度调整量的 100% 同时应用于最大护盾。"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/StealDefensiveStatsOnRoll",
+    "zh": "赋能·规避",
+    "en": "Arcane Circumvent",
+    "slot": "战甲",
+    "steps": [
+      [
+        "获取途径",
+        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Arcane_Circumvent"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "03edc8eebcd9b5d302c74d632aebf1ce2a2bc85340548d1efaba4f934e2c7689",
+    "dropsSha256": "2fa513207096dce057230922dc1e3cba64b99197c19a1cc2199b3501e663fb4e",
+    "summary": "满级翻滚穿过敌人时窃取该敌人 50% 的防御。窃取的护甲持续 15 秒。"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MultishotForMaxEnergy",
+    "zh": "主要·过载",
+    "en": "Primary Overcharge",
+    "slot": "主要武器",
+    "steps": [
+      [
+        "获取途径",
+        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Primary_Overcharge"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "bb24b72ce9b0afe88508fc95205490f064bdcec52e61ac2f0c18512e77b8eded",
+    "dropsSha256": "dac84f1d43909574e951847b480c67b34255f58fea1d17987a99f73292df41b0",
+    "summary": "满级在当前能量达到最大能量 90% 时生效。多重射击加成取最大能量数值的 35%，最高为 350%。"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RadialDamageOnMaxRadiationStackHit",
+    "zh": "次要·照射",
+    "en": "Secondary Irradiate",
+    "slot": "次要武器",
+    "steps": [
+      [
+        "获取途径",
+        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Secondary_Irradiate"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "b11584467ab9f7180517eceee1b23ad210930e80a9a0e7050c66e11f0ffdf40c",
+    "dropsSha256": "03fb85c92eec5e4dde793be6ba2acbc13ada9fa684c7e003754a8528c33b4e56",
+    "summary": "满级命中带有 10 层辐射异常状态的敌人时，对 7 米范围内的敌人造成相当于这次命中伤害 180% 的伤害。"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageForBonusArmour",
+    "zh": "主要·堡垒",
+    "en": "Primary Bulwark",
+    "slot": "主要武器",
+    "steps": [
+      [
+        "获取途径",
+        "沉沦之地钢铁之路的第 6 与第 13 狱层有附加赋能奖励。原表以一组记录列出这两层。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+      "https://wiki.warframe.com/w/The_Descendia",
+      "https://wiki.warframe.com/w/Primary_Bulwark"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "21569a9adae03a0cf536d6b4e2457f745e3f28bebbe5ba9ebc0c0e98cad5f903",
+    "dropsSha256": "93e03d3e3c77c5396a0287faefe84d1e18269d47dccb26622af290d94332a27c",
+    "summary": "满级时，超过 1,000 的每 1 点护甲增加 1% 伤害，最高增加 500%。"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InvulnerabilityOnDeathOnMercyKill",
+    "zh": "赋能·脱逃",
+    "en": "Arcane Escapist",
+    "slot": "战甲",
+    "summary": "满级怜悯击杀积 1 层，最多 9 层。受到致命伤害时消耗 3 层保命并获得 12 秒无敌。",
+    "steps": [
+      [
+        "获取途径",
+        "时光科研的银、金、传奇奖励池均有记录。按本次结算的奖励级别查看对应池。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+      "https://wiki.warframe.com/w/Arcane_Escapist",
+      "https://www.warframe.com/en/techrot-encore"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "91ced7396f6f987a174b8c9481dcfe6882cfcbd92e75b49e4a6f0deda147b086",
+    "dropsSha256": "be4b88cdb9a3c23c2a389668db33f2be0ba2568c461946ab41c1ac511c12ae08"
+  },
+  {
+    "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityHeatProcsGiveCritChance",
+    "zh": "赋能·热火",
+    "en": "Arcane Hot Shot",
+    "slot": "战甲",
+    "summary": "满级用技能对敌人施加火焰异常状态时，获得 6% 武器暴击几率，持续 10 秒，最多叠 50 层。",
+    "steps": [
+      [
+        "获取途径",
+        "时光科研的银、金、传奇奖励池均有记录。按本次结算的奖励级别查看对应池。"
+      ]
+    ],
+    "sources": [
+      "https://www.warframe.com/droptables",
+      "https://www.warframe.com/en/patch-notes/pc/38-5-0",
+      "https://wiki.warframe.com/w/Arcane_Hot_Shot"
+    ],
+    "aliases": [],
+    "links": [],
+    "sha256": "154adbf35d061907353cb353c43944652ca0ddb2e1ad03c3a0062ab5a39282b5",
+    "dropsSha256": "fdce71fcea893d40dbc3c7fc568d1297adeb69f6816cc5e3210be7cec5aea2a8"
   }
 ]

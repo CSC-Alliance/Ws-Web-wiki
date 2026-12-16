@@ -98,7 +98,7 @@ class Field(unittest.TestCase):
     def test_reviewed_arcane_routes(self):
         from wiki import data
         notes=data('reviewed-arcanes.json')
-        self.assertEqual(len(notes),29)
+        self.assertEqual(len(notes),73)
         for note in notes:
             with self.subTest(arcane=note['en']):
                 key,=self.q.resolve(note['en'])['ids']
@@ -117,6 +117,22 @@ class Field(unittest.TestCase):
         self.assertIn('20%',steps['两种难度'])
         self.assertIn('漂泊者营地',steps['获取途径'])
         self.assertEqual(steps['满级附带效果'],'赋能复活次数 +1。')
+        for term,name,status in (
+            ('赋能抗火','Arcane Ice','火焰异常状态'),
+            ('赋能抗冰','Arcane Warmth','冰冻异常状态'),
+            ('赋能抗辐射','Arcane Healing','辐射异常状态'),
+        ):
+            key,=self.q.resolve(term)['ids']
+            self.assertEqual(self.q.get(key)['en'],name)
+            self.assertIn(status,self.q.get(key)['summary'])
+        barrier=self.q.get(self.q.resolve('回满护盾赋能')['ids'][0])
+        self.assertEqual(barrier['en'],'Arcane Barrier')
+        self.assertIn('6 秒',barrier['summary'])
+        self.assertIn('神盾',dict(barrier['reading']['steps'])['护盾效果'])
+        irradiate=self.q.get(self.q.resolve('次要·照射')['ids'][0])
+        self.assertIn('10 层辐射',irradiate['summary'])
+        self.assertIn('7 米',irradiate['summary'])
+        self.assertIn('180%',irradiate['summary'])
 
     def test_closed(self):
         s="The Gunsen's blueprint can be researched from the Tenno Lab in the dojo."

@@ -41,7 +41,7 @@ try{
     for(const [,body] of card.reading.steps)assert.ok((await answer.innerText()).includes(body),note.en);
     report.queries.push({width,term,path:card.path});
    }
-   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite'].includes(note.en)){
+   if(['Arcane Excision','Shotgun Chipflip','Arcane Battery','Primary Frostbite','Arcane Ice','Arcane Barrier','Melee Duplicate'].includes(note.en)){
     await page.evaluate(()=>document.fonts.ready);
     await page.screenshot({path:fileURLToPath(new URL('tau-arcane-'+note.en.toLowerCase().replaceAll(' ','-')+'-'+width+'.png',output)),animations:'disabled',fullPage:true});
    }
@@ -58,6 +58,24 @@ try{
   assert.match(await answer.innerText(),/护甲重复减免/);
   await search('提纯拉沙利 固定获取');
   assert.match(await answer.innerText(),/普通难度固定掉落 5 份.*钢铁之路固定掉落 10 份/);
+  for(const [alias,name,status] of [
+   ['赋能抗火','Arcane Ice','火焰异常状态'],
+   ['赋能抗冰','Arcane Warmth','冰冻异常状态'],
+   ['赋能抗辐射','Arcane Healing','辐射异常状态']
+  ]){
+   const card=await search(alias);
+   assert.equal(card.en,name);
+   assert.ok((await answer.innerText()).includes(status),name);
+   report.queries.push({width,term:alias,path:card.path});
+  }
+  await search('回满护盾赋能');
+  assert.match(await answer.innerText(),/立刻回满护盾.*冷却为 6 秒/);
+  const toAegis=q.resolve('赋能·神盾').ids[0];
+  await answer.locator('[data-link="'+toAegis+'"]').click();
+  assert.equal(await answer.locator('h2').innerText(),'赋能·神盾');
+  await page.goBack();
+  await page.waitForFunction(()=>document.querySelector('#answer h2')?.textContent==='赋能·壁垒');
+  report.links.push({width,query:'回满护盾赋能',destination:toAegis});
   await page.fill('#q','无情赋能');
   await page.press('#q','Enter');
   const options=width<500?page.locator('#list .listrow'):answer.locator('.pick');
