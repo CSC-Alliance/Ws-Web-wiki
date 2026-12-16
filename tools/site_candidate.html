@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>星际战甲知识库 · WFSpeed</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,__ICON__">
+<style>__CSS__
+#shell #list{max-height:70vh;overflow:auto}#shell #list a{text-decoration:none;color:inherit}
+#shell .listrow{padding-inline:13px}#shell .listrow span{min-width:0;overflow-wrap:anywhere}
+#shell .mast{justify-content:space-between;gap:14px}#shell .facts{margin-top:22px}
+#shell header .inner{gap:2rem}#shell header button{white-space:nowrap;color:var(--accent)}
+#shell .fact-list{padding-inline-start:1.4rem}#shell .fact-list li{margin:.3rem 0}
+#shell .candidate-panel{margin-top:26px}#shell #answer [data-retry]{color:var(--accent);min-height:44px}
+#shell #answer .links a{margin-inline-end:12px;overflow-wrap:anywhere}
+#shell #answer .table-row span{min-width:0;overflow-wrap:anywhere}
+#shell .table-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;border-bottom:1px solid var(--hair);padding:10px 0}
+#shell .table-row b{color:var(--accent);text-align:right;white-space:nowrap}
+@media(max-width:840px){#shell #list{max-height:38vh}#shell header .inner{gap:1rem}}
+</style>
+</head>
+<body id="shell">
+<header><div class="inner">
+<a id="brand" href="#" aria-label="知识库首页"><span class="mark">__LOGO__</span><span>WFSpeed <i>Wiki</i></span></a>
+<nav aria-label="资料范围"><button type="button" id="scope" aria-pressed="false">维基索引</button></nav>
+<div class="controls"><button type="button" id="theme" aria-pressed="false">浅色</button></div>
+</div></header>
+<div class="sky"><div class="scene">__ART__</div><div class="inner">
+<p class="eyebrow"><i></i> WARFRAME ARCHIVE</p>
+<h1>星际战甲知识库</h1>
+<form id="form" role="search">
+<input type="search" id="q" autocomplete="off" aria-label="搜索词条" aria-controls="list" placeholder="搜索词条、物品或问题">
+<button class="go">搜索</button>
+</form>
+<div id="quick"><a href="#entry/racket">黑产 C 轮</a><a href="#entry/informer">熔城线报</a><a href="#entry/frame-atlas">战甲图册</a></div>
+</div></div>
+<main class="inner">
+<aside aria-label="检索结果"><div class="heading"><h2>检索结果</h2><span id="total" aria-live="polite"></span></div><div id="list"></div></aside>
+<div id="right"><div id="answer" tabindex="-1" aria-busy="true"><div class="empty"><h2>正在载入索引</h2></div></div><div id="state" role="status"></div></div>
+</main>
+<footer class="inner"><span>WFSpeed Wiki　·　CSC Alliance</span><span>社区资料试点 · 非官方</span></footer>
+<script>
+const boot=__BOOT__;
+__SDK__
+__APP__
+</script>
+</body></html>

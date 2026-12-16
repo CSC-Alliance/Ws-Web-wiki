@@ -1,0 +1,260 @@
+const $=id=>document.getElementById(id);
+const box=$('answer'), input=$('q'), list=$('list');
+const escapeText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loaded=new Map();
+const utf8=new TextDecoder('utf-8',{fatal:true});
+let model, words, historyPages, byId, historyById, historyScope=false, choices=[], serial=0, inComposition=false, timer;
+let retry;
+
+async function read(spec,reload=false){
+ const [path,bytes,sha]=spec;
+ if(loaded.has(path))return loaded.get(path);
+ const reading=(async()=>{
+  const response=await fetch('./'+path,{credentials:'omit',cache:reload?'reload':'default',signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const raw=await response.arrayBuffer();
+  if(raw.byteLength!==bytes)throw new Error('length');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),n=>n.toString(16).padStart(2,'0')).join('');
+  if(hash!==sha)throw new Error('integrity');
+  return JSON.parse(utf8.decode(raw));
+ })();
+ loaded.set(path,reading);
+ try{return await reading}catch(error){loaded.delete(path);throw error}
+}
+
+function status(title,body='',again){
+ retry=again;
+ box.setAttribute('aria-busy',String(!body));
+ box.innerHTML='<div class="empty"><h2>'+escapeText(title)+'</h2><p>'+escapeText(body)+'</p>'+
+  (again?'<button data-retry>重试</button>':'')+'</div>';
+}
+function href(kind,key){return '#'+kind+'/'+encodeURIComponent(key)}
+function link(kind,key,label){return '<a href="'+href(kind,key)+'">'+escapeText(label)+'</a>'}
+function heading(title,body){return body?'<section class="candidate-panel"><h3>'+escapeText(title)+'</h3>'+body+'</section>':''}
+function cell(name,value){
+ return '<div class="cell"><b>'+escapeText(name)+'</b><span>'+escapeText(value)+'</span></div>';
+}
+function textList(items){
+ return '<ul class="fact-list">'+items.map(item=>'<li>'+escapeText(item)+'</li>').join('')+'</ul>';
+}
+function external(url,label=url){
+ if(typeof url!=='string'||!url.startsWith('https://'))return escapeText(label);
+ return '<a href="'+escapeText(url)+'" target="_blank" rel="noopener noreferrer">'+escapeText(label)+'</a>';
+}
+function sourceTitle(url){
+ if(typeof url!=='string'||!url.startsWith('https://'))return url;
+ const site=new URL(url);
+ const patch=site.pathname.match(/\/patch-notes\/pc\/(\d+(?:-\d+)+)$/);
+ if(site.hostname==='www.warframe.com'&&patch)return 'DE PC '+patch[1].replaceAll('-','.');
+ if(site.hostname==='forums.warframe.com')return 'DE 论坛公告';
+ if(site.hostname==='www.warframe.com'&&site.pathname==='/droptables')return 'DE 官方掉落表';
+ if(site.hostname==='wiki.warframe.com')return '英文 WARFRAME Wiki';
+ return site.hostname;
+}
+function table(rows){
+ return rows.map(([name,percent])=>'<div class="table-row"><span>'+escapeText(name)+'</span><b>'+escapeText(percent)+'%</b></div>').join('');
+}
+function pools(map){
+ return Object.entries(map??{}).map(([stage,rows])=>
+  '<details'+(stage==='single'?' open':'')+'><summary>'+escapeText(stage==='single'?'结算奖励':stage+' 池')+'</summary>'+
+  table(rows.map(([zh,,rate])=>[zh,rate]))+'</details>').join('');
+}
+function drops(rows){
+ return table(rows.map(r=>[[r.display??r.origin,r.stage,r.quantity>1?'×'+r.quantity:'',
+  r.gate?'进入奖励池条件 '+r.gate:'',r.gate?'池内概率':''].filter(Boolean).join(' · '),r.percent]));
+}
+function sourceBlock(entry,sourceIndex){
+ const ids=new Set([...(entry.sources??[]),...(entry.details?.sources??[]),...(entry.reading?.sources??[]),
+  ...(entry.rows??[]).flatMap(r=>r.sources??[])]);
+ if(entry.details?.knownIssue?.source)ids.add(entry.details.knownIssue.source);
+ if(entry.tip?.url)ids.add(entry.tip.url);
+ const body=[...ids].map(key=>{
+  const source=sourceIndex[key];
+  return source?external(source.url,key)+(source.revision?' <small>修订 '+escapeText(source.revision)+'</small>':''):
+   external(key,sourceTitle(key));
+ });
+ return heading('来源',body.length?'<ul class="fact-list">'+body.map(line=>'<li>'+line+'</li>').join('')+'</ul>':'');
+}
+
+function foundryView(entry,foundry){
+ if(!foundry)return '';
+ if(entry.id==='frame-atlas'){
+  return heading('战甲与主蓝图','<div class="links">'+Object.keys(foundry.frames)
+   .filter(id=>byId.has(id)).sort((a,b)=>byId.get(a)[2].localeCompare(byId.get(b)[2],'en'))
+   .map(id=>link('entry',id,byId.get(id)[1])).join('')+'</div>');
+ }
+ return heading('蓝图与材料',(foundry.frames[entry.family]??[]).map(part=>{
+  const name=part.parent?part.label+'蓝图':part.label;
+  const rules=part.routes.map(k=>foundry.rules[k]);
+  const conditions=rules.map(r=>[foundry.kinds[r.kind],r.value,r.detail].filter(v=>typeof v==='string'||typeof v==='number').join(' · '));
+  return '<details'+(part.entry===entry.id?' open':'')+'><summary>'+escapeText(name)+'</summary>'+
+   (part.caution?'<p>'+escapeText(part.caution)+'</p>':'')+textList(conditions)+drops(part.drops)+
+   textList(part.materials.map(m=>m.zh+' ×'+m.quantity))+
+   '<div class="links">'+[...new Set(rules.map(r=>r.source).filter(Boolean))].map(s=>external(s,sourceTitle(s))).join('')+'</div></details>';
+ }).join(''));
+}
+function article(entry,sourceIndex,foundry){
+ const d=entry.details??{}, r=entry.reading??{};
+ const rows=(r.steps??[]).concat([...(entry.rows??[]).map(x=>[x.title,x.value]),...(d.how?[['玩法',d.how]]:[]),...(d.note?[['说明',d.note]]:[])]);
+ const facts=rows.map(([key,value])=>cell(key,value)).join('');
+ const related=(entry.links??[]).filter(key=>byId.has(key)).map(key=>link('entry',key,byId.get(key)[1])).join('');
+ const recall=(r.paths??[]).map(path=>'<h3>'+escapeText(path.zh)+'</h3>'+pools(path.pools)).join('');
+ const issues=d.knownIssue?heading('已知问题',cell(d.knownIssue.version,d.knownIssue.text)):'';
+ return '<article><div class="mast"><span class="smallcap">'+escapeText(entry.type)+'</span><button type="button" id="copy">复制链接</button></div>'+
+  '<div class="title"><h2>'+escapeText(entry.zh)+'</h2><em lang="en">'+escapeText(entry.en)+'</em></div>'+
+  '<p class="lead">'+escapeText(entry.summary)+'</p>'+issues+(facts?'<div class="lex facts">'+facts+'</div>':'')+
+  (entry.tip?heading(entry.tip.title,'<p>'+escapeText(entry.tip.text)+'</p>'):'')+
+  foundryView(entry,foundry)+heading('任务结算',pools(d.pools)+recall)+heading('获取记录',drops(r.drops??[]))+
+  (r.separateSourceRows?.length?heading('原表附注','<p>适用条件仍待查证。以下记录独立列示。</p>'+drops(r.separateSourceRows)):'')+
+  sourceBlock(entry,sourceIndex)+heading('继续阅读',related?'<div class="links">'+related+'</div>':'')+'</article>';
+}
+
+async function historyIndex(reload=false){
+ if(!historyPages){
+  const pages=await read(boot.history,reload);
+  historyPages=pages;
+  historyById=Object.entries(pages).map(([id,[title,revision,,zh]])=>[id,zh||title.replaceAll('_',' '),title,revision]);
+ }
+}
+async function openRoute(route,request,reload=false){
+ const [type,raw]=route.split('/');
+ let key;
+ try{key=decodeURIComponent(raw??'')}catch{status('无法打开这个链接','请核对链接，或按名称重新查找。');return}
+ if(type==='wiki'){
+  await historyIndex(reload);
+  if(request!==serial)return;
+  const row=historyPages[key]??Object.values(historyPages).find(row=>row[0].replaceAll('_',' ')===key);
+  if(!row){status('历史索引中未找到该标题','此索引基于固定历史快照。');return}
+  const [title,revision,target,zh]=row;
+  const page='https://wiki.warframe.com/w/'+encodeURIComponent(title)+'?oldid='+encodeURIComponent(revision);
+  const redirect=target&&historyPages[target];
+  box.innerHTML='<article><h2>'+escapeText(zh||title.replaceAll('_',' '))+'</h2><p class="lead">2026-04-09 英文历史索引</p>'+
+   heading('英文原页',external(page,'修订 '+revision)+' · WARFRAME Wiki contributors')+
+   (redirect?heading('当时重定向目标',link('wiki',target,redirect[3]||redirect[0].replaceAll('_',' '))):'')+'</article>';
+ }else if(type==='entry'){
+  const row=byId.get(key);
+  if(!row){status('未找到此词条','请核对来源版本或重新检索。');return}
+  const [part,sources]=await Promise.all([read(boot.details[row[4]],reload),read(boot.sources,reload)]);
+  const entry=part[key];
+  if(!entry||entry.id!==key)throw new Error('entry');
+  const foundry=entry.family||key==='frame-atlas'?await read(boot.foundry,reload):null;
+  if(request!==serial)return;
+  document.title=entry.zh+' · 星际战甲知识库';
+  box.innerHTML=article(entry,sources,foundry);
+ }
+ box.setAttribute('aria-busy','false');
+}
+
+function showChoices(items,kind){
+ choices=items.map(([id,zh,en])=>[kind,id,zh,en]);
+ $('total').textContent=items.length.toLocaleString('en-US');
+ list.innerHTML=choices.slice(0,40).map(([mode,id,zh,en])=>
+  '<a class="listrow" href="'+href(mode,id)+'"><span><b>'+escapeText(zh)+'</b><small>'+escapeText(en)+'</small></span></a>').join('');
+}
+async function results(query,request,reload=false,openSingle=true){
+ const n=normalize(query);
+ if(historyScope){
+  await historyIndex(reload);
+  if(request!==serial)return;
+  const exact=[], partial=[];
+  for(const row of historyById){
+   const names=[normalize(row[1]),normalize(row[2].replaceAll('_',' ')),row[0]];
+   if(names.includes(n))exact.push(row);
+   else if(names.some(s=>s.includes(n)))partial.push(row);
+  }
+  showChoices(exact.concat(partial),'wiki');
+  if(openSingle&&itemsCount()===1)location.hash=href('wiki',choices[0][1]);
+  else status(itemsCount()?'选择历史页面':'未找到标题','基于固定历史快照。');
+  return;
+ }
+ let aliases=model.aliases;
+ if(n.startsWith('/lotus/'))aliases=await read(boot.game,reload);
+ if(request!==serial)return;
+ const ids=search({index:aliases,exclusions:model.exclusions},query);
+ if(ids.status==='conflict'){
+  showChoices([],'entry');
+  status('获取条件不匹配',ids.reason);
+  if(ids.see&&byId.has(ids.see))box.querySelector('.empty').insertAdjacentHTML('beforeend',link('entry',ids.see,byId.get(ids.see)[1]));
+  return;
+ }
+ const terms=query.trim().split(/\s+/).map(normalize);
+ const matches=ids.ids.length?ids.ids.map(i=>model.titles[i]):model.titles.filter((_,i)=>
+   terms.every(term=>words[i].some(text=>text.includes(term))));
+ showChoices(matches,'entry');
+ if(openSingle&&n&&matches.length===1)location.hash=href('entry',matches[0][0]);
+ else status(n?(matches.length?'请选择词条':'没有匹配结果'):'搜索 Warframe 词条',
+  n?(matches.length?'按名称与版本选择。':'也可以切换到维基索引。'):'世界状态和奖励记录以词条标注的游戏版本为准。');
+}
+const itemsCount=()=>choices.length;
+async function activate(reload=false){
+ clearTimeout(timer);
+ const request=++serial;
+ const route=location.hash.slice(1);
+ try{
+  if(!model){
+   model=await read(boot.index,reload);
+   byId=new Map(model.titles.map(row=>[row[0],row]));
+   words=model.titles.map(row=>[row[1],row[2],row[3],row[5]].map(normalize));
+  }
+  if(request!==serial)return;
+  historyScope=route.startsWith('history/')||route.startsWith('wiki/');
+  $('scope').setAttribute('aria-pressed',String(historyScope));
+  if(route.startsWith('entry/')||route.startsWith('wiki/')){
+   status('正在载入词条');
+   await openRoute(route,request,reload);
+  }else{
+   if(route.startsWith('search/'))input.value=decodeURIComponent(route.slice(7));
+   if(route.startsWith('history/'))input.value=decodeURIComponent(route.slice(8));
+   await results(input.value,request,reload);
+  }
+ }catch{
+  if(request===serial)status('暂时无法载入资料','请重试。若问题持续，请检查当前版本的文件是否齐全。',()=>activate(true));
+ }
+}
+function submit(){
+ clearTimeout(timer);
+ const query=input.value.trim();
+ const next=query?href(historyScope?'history':'search',query):historyScope?'#history/':'#';
+ if(next!==location.hash&&(location.hash||next!=='#'))history.pushState(null,'',next);
+ activate();
+}
+function onInput(){
+ if(!model||inComposition)return;
+ clearTimeout(timer);
+ const request=++serial;
+ timer=setTimeout(async()=>{
+  try{await results(input.value,request,false,false)}
+  catch{if(request===serial)status('暂时无法载入索引','请重试检索。',submit)}
+ },25);
+}
+input.addEventListener('input',onInput);
+input.addEventListener('compositionstart',()=>{inComposition=true;clearTimeout(timer);serial++});
+input.addEventListener('compositionend',()=>{inComposition=false;onInput()});
+input.addEventListener('keydown',event=>{
+ if(event.key==='ArrowDown'&&list.querySelector('a')){event.preventDefault();list.querySelector('a').focus()}
+});
+$('form').addEventListener('submit',event=>{event.preventDefault();if(!inComposition)submit()});
+$('scope').addEventListener('click',()=>{historyScope=!historyScope;submit()});
+$('answer').addEventListener('click',async event=>{
+ if(event.target.closest('[data-retry]'))retry?.();
+ if(event.target.closest('#copy')){
+  try{await navigator.clipboard.writeText(location.href);$('state').textContent='链接已复制'}
+  catch{$('state').textContent='未能复制，可从地址栏复制当前链接。'}
+ }
+});
+function appearance(light){
+ document.body.classList.toggle('orbit',light);
+ $('theme').setAttribute('aria-pressed',String(light));
+ $('theme').textContent=light?'暗金':'浅色';
+}
+let light=new URLSearchParams(location.search).get('edition')==='orbit';
+try{light=light||localStorage.getItem('wswiki.theme.v1')==='orbit'}catch{}
+appearance(light);
+$('theme').addEventListener('click',()=>{
+ light=!light;
+ appearance(light);
+ try{localStorage.setItem('wswiki.theme.v1',light?'orbit':'classic')}catch{}
+});
+addEventListener('hashchange',()=>activate());
+addEventListener('popstate',()=>activate());
+activate();

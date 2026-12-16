@@ -52,6 +52,10 @@ node examples/query.mjs v1 "膛线"
 
 本地预览还包括独立的术语、原表和 Wiki 引用索引。运行 `python tools/wiki.py preview` 后打开 `.local/index.html`。默认暗金主题，右上角可切换浅色阅读主题。沿用 `?edition=orbit` 可直达浅色。两套主题共用[书脊标志](design/identity.html)。需要本机 HTTP 预览时运行 `python tools/serve.py`，仅在 127.0.0.1:18569 提供列入清单的文件。生成的预览包含本地数据，不作公开发布包。
 
+静态浏览候选可运行 `python tools/site_candidate.py` 重建。构建仅使用已发布的 v4 查询包和 v3 历史标题索引，按构建指纹写入独立的本机目录。用 `python -m http.server 18571 --bind 127.0.0.1 --directory <生成的目录>` 验收；目录末端包含该次构建的指纹。候选先加载检索索引，选择词条时再读取详情，切换到历史索引时才读取历史目录。浏览器校验每个数据文件的字节数和 SHA-256。公开部署与传播许可须另经项目审核。
+
+本机安装 Playwright 与 Chromium 后，可以把 `WIKI_CANDIDATE_URL` 指向上述服务地址（结尾带斜线），运行 `node tests/site-candidate.mjs` 复验按需加载、坏分片重试、前进返回和限速冷启动。性能记录及截图写入 `.local/desk-review/`。验收或准备交接时选定单个指纹目录。
+
 ## 一个查询
 
 搜「黑产 C 轮怎么打？」时，摘要直接解释首次 C 轮所需的累计组数和赏金限制，详情展示各阶段、奖励表及引用。查「Tau」会得到剧情与更新两个候选项。查「膛线」时，完整词典仍保留不同等级的同名游戏 ID。调用方需明确选择，不能取第一个模糊结果。
