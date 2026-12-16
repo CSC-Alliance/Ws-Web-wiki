@@ -451,6 +451,8 @@ class Field(unittest.TestCase):
             self.assertEqual([(r['quantity'],r['percent']) for r in rows if r['stage']=='Rotation B'],amounts)
             rewards={(r['reward'],r['percent']) for r in rows if r['stage']=='Rotation A'}
             self.assertEqual(len(rewards),13)
+            self.assertEqual({(r['stage'],r['stageLabel']) for r in rows},
+                             {('Rotation A','额外奖励'),('Rotation B','赤毒奖励')})
             self.assertIn(forma,rewards)
             self.assertNotIn('Riven Splicer',{r['reward'] for r in rows})
         self.assertIn('icebind-crested-chest',q.get('f69169dd3517217c')['links'])

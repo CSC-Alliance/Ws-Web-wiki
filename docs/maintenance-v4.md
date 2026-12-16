@@ -123,7 +123,7 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 ## 冰封羁绊
 
-[DE PC 44.1.0](https://www.warframe.com/en/patch-notes/pc/44-1-0) 和对应简中公告用于核对青春峰顶的入口、冰珠铃、通关保底及两种钥匙。投票规则按 [44.1.1](https://www.warframe.com/en/patch-notes/pc/44-1-1)。裂罅熔接器以双语 ExportResources 游戏 ID 对照，入场时不把可选支线当作保底条件。按 [DE 官方掉落表](https://www.warframe.com/droptables) 分别绑定 `The Icebind: Crested Frozen Chests` 和 `The Icebind: Frozen Chests`。每个原表入口 16 行，A 栏是额外奖励，B 栏是赤毒，保留字段和行号以供回查。保底熔接器另写在完成条件，既不并入宝箱抽取池，也不借用表内两栏添加轮次条件。裂罅转换器的中央宝箱概率直接复用同一奖励行。Palladino 与研究 Dante 的兑换价锁定商人模块，Palladino 的每周限额由 DE 42 公告确认；夜灵捕获奖励取英文 Wiki 证据。
+[DE PC 44.1.0](https://www.warframe.com/en/patch-notes/pc/44-1-0) 和对应简中公告用于核对青春峰顶的入口、冰珠铃、通关保底及两种钥匙。投票规则按 [44.1.1](https://www.warframe.com/en/patch-notes/pc/44-1-1)。裂罅熔接器以双语 ExportResources 游戏 ID 对照，入场时不把可选支线当作保底条件。按 [DE 官方掉落表](https://www.warframe.com/droptables) 分别绑定 `The Icebind: Crested Frozen Chests` 和 `The Icebind: Frozen Chests`。每个原表入口 16 行，A 栏是额外奖励，B 栏是赤毒，保留原始字段和行号以供回查，页面用「额外奖励」「赤毒奖励」显示。保底熔接器另写在完成条件，既不并入宝箱抽取池，也不借用表内两栏添加轮次条件。裂罅转换器的中央宝箱概率直接复用同一奖励行。Palladino 与研究 Dante 的兑换价锁定商人模块，Palladino 的每周限额由 DE 42 公告确认；夜灵捕获奖励取英文 Wiki 证据。
 
 ## 裂罅倾向性与弹药效率
 

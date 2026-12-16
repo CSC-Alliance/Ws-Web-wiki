@@ -76,7 +76,7 @@ function drops(rows){
  return table(rows.map(r=>{
   const chance=r.gate?.match(/^(?:Mod|Resource) Drop Chance: ([0-9]+(?:\.[0-9]+)?%)$/)?.[1];
   const gate=r.gate?(chance?'进入奖励池 '+chance:'进入奖励池条件 '+r.gate):'';
-  return [[r.display??r.origin,r.stage,r.quantity>1?'×'+r.quantity:'',gate,
+  return [[r.display??r.origin,r.stageLabel??r.stage,r.quantity>1?'×'+Number(r.quantity).toLocaleString('zh-CN'):'',gate,
    r.gate?'池内概率':''].filter(Boolean).join(' · '),r.percent];
  }));
 }

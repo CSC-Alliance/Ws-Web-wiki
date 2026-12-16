@@ -91,6 +91,7 @@ def extend(db, entries, load, register, bridge):
         require([r['reward'] for r in rows if r['stage'] == 'Rotation B'] ==
                 [f'{amount}X Kuva' for amount in amounts], origin)
         for row in rows:
+            row['stageLabel'] = '额外奖励' if row['stage'] == 'Rotation A' else '赤毒奖励'
             reward = row['reward']
             if reward in LABELS:
                 row['display'] = LABELS[reward]
