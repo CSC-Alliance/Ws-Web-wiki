@@ -142,6 +142,37 @@ class Field(unittest.TestCase):
                     self.assertIn(str(row['Prereq'])+' 级',text)
         self.assertEqual(len(checked),20)
 
+    def test_kitgun_fish_material_sources(self):
+        import json
+        notes=json.loads((ROOT/'data/kitgun-fish-sources.json').read_text('utf8'))
+        self.assertEqual(len(notes),20)
+        self.assertEqual(len({n['game'] for n in notes}),20)
+        for note in notes:
+            key=self.q.resolve(note['zh'])['ids'][0]
+            card=self.q.get(key)
+            self.assertEqual((card['game'],card['en'],card['zh']),
+                             (note['game'],note['en'],note['zh']))
+            self.assertEqual(card['reading']['steps'],note['steps'])
+            self.assertEqual(len(card['reading']['sources']),2)
+        scrubber=self.q.get(self.q.resolve('洗涤者艾脑')['ids'][0])
+        self.assertIn('洞穴',dict(scrubber['reading']['steps'])['拆解伺服鱼'])
+        self.assertIn('资源储藏箱',dict(scrubber['reading']['steps'])['其他途径'])
+        tromyzon=self.q.get(self.q.resolve('多目鳗熵离子体')['ids'][0])
+        self.assertIn('池塘鱼点',dict(tromyzon['reading']['steps'])['拆解伺服鱼'])
+        self.assertIn('剥削者圆蛛',dict(tromyzon['reading']['steps'])['其他途径'])
+
+    @unittest.skipUnless(os.getenv('FULL')=='1','local locked exports')
+    def test_kitgun_fish_source_description_fingerprints(self):
+        import json
+        from hashlib import sha256
+        notes=json.loads((ROOT/'data/kitgun-fish-sources.json').read_text('utf8'))
+        resources={key:(en,zh) for key,en,zh in paired('ExportResources')}
+        for note in notes:
+            en,zh=resources[note['game']]
+            self.assertEqual((en['name'],zh['name']),(note['en'],note['zh']))
+            self.assertEqual(sha256(en['description'].encode()).hexdigest(),note['enDescriptionSha256'])
+            self.assertEqual(sha256(zh['description'].encode()).hexdigest(),note['zhDescriptionSha256'])
+
     def test_steel_path_unlocks_separate_rewards_and_teshin_limits(self):
         q=self.q
         path=q.get(q.resolve('怎么解锁钢铁之路')['ids'][0])

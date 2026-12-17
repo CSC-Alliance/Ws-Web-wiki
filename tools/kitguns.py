@@ -222,3 +222,24 @@ def extend(entries, load, register, bridge):
             bridge(blueprint_id, ingredient['entry'])
         refined_count += 1
     require(refined_count == 20, 'Kitgun refined material coverage')
+
+    fish_notes = data('kitgun-fish-sources.json')
+    require(len(fish_notes) == 20 and len({n['game'] for n in fish_notes}) == 20,
+            'Kitgun fish sources')
+    for note in fish_notes:
+        game = note['game']
+        require(game in material_games, game)
+        en, zh = resources[game]
+        require((en['name'], zh['name']) == (note['en'], note['zh'])
+                and digest(en['description'].encode()) == note['enDescriptionSha256']
+                and digest(zh['description'].encode()) == note['zhDescriptionSha256'], game)
+        key = digest(game.encode())[:16]
+        target = entries[key]
+        require(target['game'] == game and 'reading' not in target, game)
+        require(note['steps'] and all(len(step) == 2 and all(step) for step in note['steps']), game)
+        require(note['steps'][0][0] in ('拆解伺服鱼', '切割鱼类'), game)
+        if note['steps'][0][0] == '拆解伺服鱼':
+            target['summary'] = '可在福尔图娜找操盘手拆解指定伺服鱼获得。'
+        else:
+            target['summary'] = '可在殁世幽都找女儿切割指定鱼类获得。'
+        target['reading'] = dict(sources=resource_sources, steps=note['steps'])

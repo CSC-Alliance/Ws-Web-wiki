@@ -1,0 +1,314 @@
+[
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishExaBrainItem",
+    "en": "Scrubber Exa Brain",
+    "zh": "洗涤者艾脑",
+    "enDescriptionSha256": "a9f2e9d6e734c82326d5362f1d47d26f1fcafbe07b8c53f5ece1ff6ea9f4ee00",
+    "zhDescriptionSha256": "a04a3d28d64c1b6db243ab6f38290792d029138500fa1e99fc5e2eb756d34147",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "在奥布山谷洞穴捕捉洗涤者，任何天气均可。到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的资源储藏箱也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishThermalLaserItem",
+    "en": "Kriller Thermal Laser",
+    "zh": "磷虾杀手热能激光器",
+    "enDescriptionSha256": "d8867f040d10dcb6ea01cfe973d7471b49237f34e6896b07f53289af4d7aaf6f",
+    "zhDescriptionSha256": "31df87f84bcebdf62eff8b47747e8ddca0dec49dd100cd4380632d3d55c798f0",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "温暖天气时在奥布山谷湖泊捕捉磷虾杀手，到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的资源储藏箱也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishRotobladeItem",
+    "en": "Eye-Eye Rotoblade",
+    "zh": "目－目旋翼叶片",
+    "enDescriptionSha256": "90796818f7c560421ef11d1e94e1a001af87ca2c6b758170af100067bde994c3",
+    "zhDescriptionSha256": "981cea6d57ce023778b4c6f6e18f067b407f25cbb1cb14590a70861fd8d0cce1",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "温暖天气时在奥布山谷池塘捕捉目－目，到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的资源储藏箱也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishDissipatorCoilItem",
+    "en": "Tink Dissipator Coil",
+    "zh": "修补机消散线圈",
+    "enDescriptionSha256": "d2f155fc8adfdf76261eba9ae2574a434d29b597701b97a46abd33c5612cde29",
+    "zhDescriptionSha256": "e449b8a5c8d0267b9581667bab4650f683a28d4b06b176900314c5422077b8da",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "寒冷天气时在奥布山谷池塘捕捉修补机，到福尔图娜找操盘手拆解。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/GenericFishScrapItem",
+    "en": "Scrap",
+    "zh": "废料",
+    "enDescriptionSha256": "4c35f17877ba1524cc636af4100329e835f4f2b4d44c34619cf47b86bde74410",
+    "zhDescriptionSha256": "47928ad92bab90a716f50eec5a9a750b8e8698581d4586124db639680d54ee2b",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "将奥布山谷的伺服鱼带到福尔图娜，找操盘手拆解。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishVenedoCaseItem",
+    "en": "Sapcaddy Venedo Case",
+    "zh": "液集者维内多箱",
+    "enDescriptionSha256": "845ced313441ed35da90617623d1fdef4d1a5554711cb294a247827688832661",
+    "zhDescriptionSha256": "5839df69a8b176154b257a967efec4459cbbf8bf252b0fbb8fdead6ef23e93bc",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "寒冷天气时在奥布山谷湖泊捕捉液集者，到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的资源储藏箱也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishAnoscopicSensorItem",
+    "en": "Echowinder Anoscopic Sensor",
+    "zh": "回声环绕者微孔视觉感应器",
+    "enDescriptionSha256": "baf43ff6e3142ebf21072312108dab049509d424f55693a4410b46a714e161d4",
+    "zhDescriptionSha256": "b99050c4099a8ac9fd5e87ded790831ca4e868c08ff5ae123ddb26794795e4e6",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "温暖天气时在奥布山谷湖泊捕捉回声环绕者，到福尔图娜找操盘手拆解。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishNeuralRelayItem",
+    "en": "Recaster Neural Relay",
+    "zh": "续播机神经中继器",
+    "enDescriptionSha256": "3d70f8a1a840eacaee12961456eb207b0b3f03a61b3cc6ff08fd047a593204d3",
+    "zhDescriptionSha256": "5388f7eaf05dea065d4703832191eec0d4eb5d861080994bdfbaa61a9cbc4d97",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "寒冷天气时在奥布山谷池塘鱼点捕捉续播机，到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的资源储藏箱也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishParralelBiodeItem",
+    "en": "Mirewinder Parallel Biode",
+    "zh": "污泥绕环者并联生物二极体",
+    "enDescriptionSha256": "0683db60df4b02508260757a9a1aad11c62d6acf39536d9bfb7c5dc81b9e5650",
+    "zhDescriptionSha256": "7bebaf2f02f01122376c213b0f02250815904d2415383b5b3fec35d7f4ae33c1",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "在奥布山谷洞穴捕捉污泥环绕者，任何天气均可。到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的资源储藏箱也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/CorpusFishMuonBatteryItem",
+    "en": "Brickie Muon Battery",
+    "zh": "砖瓦匠缈子电池",
+    "enDescriptionSha256": "3f64ec4626a8458e05f5aba3aee408915e7d388b5bad5255fb086be8c071698c",
+    "zhDescriptionSha256": "f4046452382d1633d062e57f83b9e24df14a62037c8f7f992f1d76849fc17c10",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "温暖天气时在奥布山谷池塘和河流捕捉砖瓦匠，到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的资源储藏箱也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/OrokinFishEntroplasmaItem",
+    "en": "Tromyzon Entroplasma",
+    "zh": "多目鳗熵离子体",
+    "enDescriptionSha256": "37766a19ebadc1477c3b59fc12af7f2b78c518d0b089b79c54d77b2c3623a125",
+    "zhDescriptionSha256": "0bdc5568a160b6357a4d7d84cadb07e7b4b38e79824da760e1a138dcdea8a9e8",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "寒冷天气时在奥布山谷池塘鱼点捕捉多目鳗，到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的剥削者圆蛛也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/SolarisFishLatheCoogulantItem",
+    "en": "Longwinder Lathe Coagulant",
+    "zh": "长型环绕者车床凝聚剂",
+    "enDescriptionSha256": "720971eecffe951cba526e6e98aad5ded51f70adee9aea83576d91b5e49fa5c2",
+    "zhDescriptionSha256": "42e375d5cabaeb4562a7573478c3d66c97083575942ce0af682ee47b1b3e45ec",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "温暖天气时在奥布山谷湖泊鱼点捕捉长型环绕者，到福尔图娜找操盘手拆解。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/OrokinFishSaganModuleItem",
+    "en": "Charamote Sagan Module",
+    "zh": "重筑虾萨根模块",
+    "enDescriptionSha256": "19a98c9e28972a5612837dd7a03b11903e17e6484282c61e56c9648fa212a811",
+    "zhDescriptionSha256": "8a462c478fd709823ff3ddf6fc7713d1bc80cea88800841e70660636803b2f8e",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "在奥布山谷洞穴鱼点捕捉重筑虾，任何天气均可。到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的剥削者圆蛛也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Solaris/FishParts/OrokinFishEcosynthAnalyzerItem",
+    "en": "Synathid Ecosynth Analyzer",
+    "zh": "海龙环境合成分析器",
+    "enDescriptionSha256": "231ebc09ea29bcf41c02d9b6324e591e75c5f692b1fc42bf88de3918cfa1d12c",
+    "zhDescriptionSha256": "496cb494b80bd0be65490ed4f8772a94706566bd2f05444929d76f4374914849",
+    "steps": [
+      [
+        "拆解伺服鱼",
+        "在奥布山谷洞穴鱼点捕捉海龙，任何天气均可。到福尔图娜找操盘手拆解。"
+      ],
+      [
+        "其他途径",
+        "奥布山谷的剥削者圆蛛也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericSharedFishPartItem",
+    "en": "Benign Infested Tumor",
+    "zh": "良性感染肿瘤",
+    "enDescriptionSha256": "b584cdfc096d0b1ce4e299be506d69ed88afcb906f34415e0712a86fb2a77d02",
+    "zhDescriptionSha256": "217c20194c3f157b9148d2ea2f1033a12a638dc34e3497304ecdac838296d07e",
+    "steps": [
+      [
+        "切割鱼类",
+        "在魔胎之境捕鱼，带到殁世幽都找女儿切割。DE 英文导出说明所有魔胎之境鱼类均可。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishEPartItem",
+    "en": "Sporulate Sac",
+    "zh": "孢子液囊",
+    "enDescriptionSha256": "604968de1fe9f8b2f5bffaa8172cc86f5f00253b44557a66fcec7b5c35fd0193",
+    "zhDescriptionSha256": "1d24817b846c2fddd23965f423879d720c5e2a888c194ac443ce9f9e2c03d41f",
+    "steps": [
+      [
+        "切割鱼类",
+        "Vome 期间在魔胎之境地表捕捉狍鸮胶蛳，到殁世幽都找女儿切割。"
+      ],
+      [
+        "其他途径",
+        "魔胎之境的安魂方尖碑和感染包囊也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosInfestedFishBPartItem",
+    "en": "Dendrite Blastoma",
+    "zh": "树状胚细胞瘤",
+    "enDescriptionSha256": "3f615a595e74676ee594cd6aea4d33d8ee9812927d1fe7c0e44563af1deeb5ab",
+    "zhDescriptionSha256": "df9dd19e2f45dd84678b34a416aaffdc7543d6bce87df68b6e036d490002388d",
+    "steps": [
+      [
+        "切割鱼类",
+        "Fass 或 Vome 期间在魔胎之境洞穴捕捉璃化脊鳎或倒刺蒂鳌，到殁世幽都找女儿切割。"
+      ],
+      [
+        "其他途径",
+        "魔胎之境的斯蒂亚感染包囊也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosOrokinFishBPartItem",
+    "en": "Spinal Core Section",
+    "zh": "脊髓核心节",
+    "enDescriptionSha256": "b7dc9a994651d062a52c8345a41a52ca19369de98402da5e00a5e04402befe38",
+    "zhDescriptionSha256": "b4bfd104fefec76f22f7bbb5fed5bb6415de71d67d2cb065c0301b18d5dd2429",
+    "steps": [
+      [
+        "切割鱼类",
+        "Fass 或 Vome 期间在魔胎之境洞穴捕捉璃化脊鳎，或在洞穴鱼点捕捉骨锥琼鲷。带到殁世幽都找女儿切割。"
+      ],
+      [
+        "其他途径",
+        "隔离库赏金和魔胎之境的智者英择谛罐也可能掉落。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericOrokinFishPartItem",
+    "en": "Tubercular Gill System",
+    "zh": "管状鳃系统",
+    "enDescriptionSha256": "af4fb4b2c2b1d7ce36baa2dc1ca5954e408b4bb4cd489ac521156a0b49ac9f57",
+    "zhDescriptionSha256": "2553f26defb1db6bddd1756ce2d60946608ef428c93a7f9d4dabe35383a86563",
+    "steps": [
+      [
+        "切割鱼类",
+        "到殁世幽都找女儿切割魔胎之境的奥斯蒂剑鱼、水肺、璃化脊鳎、独角米索鳎或韧铠灵鲷。"
+      ]
+    ]
+  },
+  {
+    "game": "/Lotus/Types/Items/Fish/Deimos/FishParts/DeimosGenericInfestedFishPartItem",
+    "en": "Ferment Bladder",
+    "zh": "发酵鱼鳔",
+    "enDescriptionSha256": "1fe4c42fe17a6dac9378c7f38eb6198c3a63e32ce1b05741ee013a4a92fee6e5",
+    "zhDescriptionSha256": "0f01dba3b29b2d13d33d23e3b33c7976b99703db066f965654839d7781e516fd",
+    "steps": [
+      [
+        "切割鱼类",
+        "到殁世幽都找女儿切割魔胎之境的奥斯蒂剑鱼、水肺、璃化脊鳎、墓沼隐龙、倒刺蒂鳌、高额异鳍、针刺长鳄或狍鸮胶蛳。"
+      ]
+    ]
+  }
+]
