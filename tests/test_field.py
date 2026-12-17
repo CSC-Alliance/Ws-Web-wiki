@@ -16,6 +16,29 @@ class Field(unittest.TestCase):
     def setUpClass(cls):
         cls.q=Query(ROOT)
 
+    def test_kitgun_parts_keep_slot_vendor_and_source_conflict(self):
+        q=self.q
+        guide=q.get('kitgun')
+        self.assertEqual(guide['reading']['assembly']['slots'],['枪膛','握把','填弹器'])
+        fortuna=q.get('kitgun-fortuna')['reading']['offers']
+        deimos=q.get('kitgun-deimos')['reading']['offers']
+        self.assertEqual((len(fortuna),len(deimos)),(28,8))
+        rows={r['en']:r for r in fortuna+deimos}
+        self.assertEqual((rows['Catchmoon']['category'],rows['Catchmoon']['price']),('枪膛',500))
+        self.assertEqual((rows['Steadyslam']['weaponSlot'],rows['Steadyslam']['rank'],
+                          rows['Steadyslam']['price']),('primary',2,2000))
+        self.assertIn('conflictingSource',rows['Brash'])
+        self.assertEqual((rows['Palmaris']['weaponSlot'],rows['Ulnaris']['weaponSlot']),
+                         ('primary','secondary'))
+        self.assertEqual((rows['Vermisplicer']['merchant'],rows['Vermisplicer']['price']),
+                         ('kitgun-deimos',500))
+        self.assertEqual(rows['Splat']['category'],'填弹器')
+        self.assertEqual(q.get(rows['Catchmoon']['item'])['attributes']['category'],'Pistols')
+        for row in fortuna+deimos:
+            item=q.get(row['item'])
+            self.assertEqual(item['reading']['exchange'],row)
+            self.assertIn(row['merchant'],item['links'])
+
     def test_steel_path_unlocks_separate_rewards_and_teshin_limits(self):
         q=self.q
         path=q.get(q.resolve('怎么解锁钢铁之路')['ids'][0])

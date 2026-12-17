@@ -529,4 +529,10 @@ def extend(book,db,load,lock,labels):
             bridge(target, note['id'])
     from honoria_old_peace import extend as extend_honoria_old_peace
     extend_honoria_old_peace(entries,load,register,bridge)
+    from kitguns import extend as extend_kitguns
+    for key, aliases in extend_kitguns(entries,load,register,bridge):
+        for alias in aliases:
+            matches = index.setdefault(normalize(alias), [])
+            if key not in matches:
+                matches.append(key)
     return issues

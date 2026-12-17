@@ -1,0 +1,116 @@
+"""Join Kitgun part identities to their documented blueprint offers."""
+from atlas import digest, paired
+from wiki import data, require
+
+WIKI = 'https://wiki.warframe.com/w/Kitgun'
+ZUUD = 'https://wiki.warframe.com/w/Rude_Zuud#Offerings'
+FATHER = 'https://wiki.warframe.com/w/Father'
+DE_PRIMARY = 'https://www.warframe.com/zh-hans/news/o-protocolo-deadlock'
+DE_INFESTED = 'https://www.warframe.com/en/patch-notes/switch/29-5-5'
+SLOTS = {'Barrel': '枪膛', 'Barrels': '枪膛', 'Clip': '填弹器', 'Clips': '填弹器',
+         'Handle': '握把', 'Handles': '握把'}
+SLOT_ORDER = ('枪膛', '握把', '填弹器')
+
+# The pinned vendor module omits three primary grips. The current vendor
+# documentation includes all four, including the existing Steadyslam row.
+PRIMARY_OFFERS = {'Brash': (1, 1000), 'Shrewd': (1, 1000),
+                  'Steadyslam': (2, 2000), 'Tremor': (2, 2000)}
+
+
+def extend(entries, load, register, bridge):
+    vendors = load('Vendors-data')['Vendors']
+    lock = data('modules.json')
+    vendor_revision = (f"https://github.com/{lock['repo']}/blob/{lock['revision']}"
+                       "/json/Module-Vendors-data.json")
+    exports = data('sources.lock.json')
+    export_sources = [exports[f'ExportWeapons_{lang}.json']['url'] for lang in ('en', 'zh')]
+    shops = {'Rude Zuud': ('kitgun-fortuna', '福尔图娜', '索拉里斯联盟', ZUUD),
+             'Father': ('kitgun-deimos', '殁世幽都', '英择谛', FATHER)}
+    offers = {key: [] for key in shops}
+    for game, en, zh in paired('ExportWeapons'):
+        path = game.split('/')
+        if 'InfKitGun' in path:
+            family = 'InfKitGun'
+            merchant = 'Father'
+        elif 'SUModularPrimarySet1' in path:
+            family = 'SUModularPrimarySet1'
+            merchant = 'Rude Zuud'
+        elif 'SUModularSecondarySet1' in path:
+            family = 'SUModularSecondarySet1'
+            merchant = 'Rude Zuud'
+        else:
+            continue
+        slot = SLOTS[path[path.index(family) + 1]]
+        key = digest(game.encode())[:16]
+        card = entries[key]
+        name, label = en['name'], zh['name']
+        require((card['game'], card['en'], card['zh']) == (game, name, label)
+                and 'reading' not in card, game)
+        shop, region, syndicate, page = shops[merchant]
+        vendor = vendors[merchant]
+        require(vendor['Currency'] == 'Standing', merchant)
+        if name in PRIMARY_OFFERS:
+            require(family == 'SUModularPrimarySet1' and slot == '握把', game)
+            rank, price = PRIMARY_OFFERS[name]
+            if name == 'Steadyslam':
+                row, = (r for r in vendor['Offerings'] if isinstance(r, dict)
+                        and r['1'] == 'Steadyslam Blueprint')
+                require((row['2'], row['3'], row['4'], row['Prereq']) ==
+                        ('Blueprint', price, 1, rank), 'Steadyslam vendor')
+            source = ZUUD
+        else:
+            row, = (r for r in vendor['Offerings'] if isinstance(r, dict)
+                    and r['1'] == name + ' Blueprint')
+            require((row['2'], row['4']) == ('Blueprint', 1), game)
+            rank, price = row['Prereq'], row['3']
+            source = vendor_revision
+        offer = dict(item=key, en=name, zh=label, category=slot, merchant=shop,
+                     location=region, currency=syndicate+'声望', price=price, rank=rank,
+                     quantity=1, product='blueprint', source=source)
+        if name in PRIMARY_OFFERS and name != 'Steadyslam':
+            offer['referenceNote'] = '现行英文 Wiki 商人货单列出该项，项目固定模块未列出这件握把。'
+            offer['conflictingSource'] = vendor_revision
+        steps = [['获取蓝图', f'前往{region}找 {merchant}。{syndicate}达到 {rank} 级后，'
+                               f'可用 {price:,} 声望购买 1 张蓝图。'],
+                 ['制作与组装', '先在铸造厂制作部件，再与另外两类已制成的部件一起组装。']]
+        if name in PRIMARY_OFFERS and name != 'Steadyslam':
+            steps.append(['资料差异', offer['referenceNote'] + '建议查看游戏内商店。'])
+        if slot == '握把':
+            primary = (family == 'SUModularPrimarySet1' or
+                       'InfPrimaryHandle' in path)
+            offer['weaponSlot'] = 'primary' if primary else 'secondary'
+            steps.insert(0, ['适用武器', '用于组装主要武器。' if primary else '用于组装次要武器。'])
+        card['summary'] = f'{label}是组合枪{slot}。在{region}找 {merchant}，使用{syndicate}声望购买蓝图。'
+        card['reading'] = dict(sources=list(dict.fromkeys([page, source, WIKI, *export_sources])),
+                               exchange=offer, steps=steps)
+        # Preserve existing exported attributes for existing API consumers.
+        offers[merchant].append(offer)
+        yield key, [label + '蓝图', name + ' Blueprint', label + '怎么获得']
+
+    require({m: len(rows) for m, rows in offers.items()} == {'Rude Zuud': 28, 'Father': 8},
+            'Kitgun blueprint stock')
+    for merchant, (shop, region, syndicate, page) in shops.items():
+        rows = sorted(offers[merchant],
+                      key=lambda r: (SLOT_ORDER.index(r['category']), r['rank'], r['en']))
+        register(shop, dict(en=merchant+' Kitgun Blueprints', zh=region+'组合枪蓝图', type='指南',
+            summary=f'在{region}找 {merchant}，用{syndicate}声望购买组合枪部件蓝图。',
+            reading=dict(offers=rows, sources=[page, vendor_revision, WIKI],
+                steps=[[category, '；'.join(f"{r['zh']} · {r['rank']} 级 · {r['price']:,} 声望"
+                                           for r in rows if r['category']==category)+'。']
+                       for category in SLOT_ORDER])), [merchant+'组合枪', region+'组合枪货单'])
+        for row in rows:
+            bridge(shop, row['item'])
+            bridge(row['item'], shop)
+    register('kitgun', dict(en='Kitgun', zh='组合枪', type='指南',
+        summary='选一件枪膛、一件握把和一件填弹器。福尔图娜及殁世幽都的部件可混搭，握把决定成品是主要还是次要武器。',
+        reading=dict(sources=[WIKI, DE_PRIMARY, DE_INFESTED, ZUUD, FATHER],
+            assembly=dict(credits=4000, slots=list(SLOT_ORDER)),
+            steps=[['买蓝图', '福尔图娜找 Rude Zuud，用索拉里斯联盟声望。殁世幽都找 Father，用英择谛声望。'],
+                   ['制作并组装', '在铸造厂制成部件，再去商人处试搭。确认三件部件，支付 4,000 现金组装。'],
+                   ['主要与次要', '看握把所属的武器栏位。枪膛决定射击方式，填弹器影响暴击、触发、弹匣或装填。'],
+                   ['镀金与段位', '成品升到 30 级后可查看商人的镀金服务。镀金会重置武器等级。段位经验按枪膛记录，同款枪膛的主要和次要版本共用进度。'],
+                   ['赋能', '镀金后的组合枪可装配 Pax 或残差系列组合枪赋能，也可使用对应武器栏位的常规赋能。']])),
+        ['Kit_gun', '怎么做组合枪', '组合枪怎么组装', '组合枪怎么镀金', '组合枪填弹器'])
+    for shop, *_ in shops.values():
+        bridge('kitgun', shop)
+        bridge(shop, 'kitgun')
