@@ -34,6 +34,7 @@ def extend(entries, load, register, bridge):
     shops = {'Rude Zuud': ('kitgun-fortuna', '福尔图娜', '索拉里斯联盟', ZUUD),
              'Father': ('kitgun-deimos', '殁世幽都', '英择谛', FATHER)}
     offers = {key: [] for key in shops}
+    material_games = set()
     for game, en, zh in paired('ExportWeapons'):
         path = game.split('/')
         if 'InfKitGun' in path:
@@ -70,6 +71,7 @@ def extend(entries, load, register, bridge):
                     (material_game, material_en['name'], material_zh['name']), material_game)
             materials.append(dict(entry=material_id, game=material_game, en=material_en['name'],
                                   zh=material_zh['name'], quantity=count))
+            material_games.add(material_game)
         shop, region, syndicate, page = shops[merchant]
         vendor = vendors[merchant]
         require(vendor['Currency'] == 'Standing', merchant)
@@ -158,3 +160,65 @@ def extend(entries, load, register, bridge):
     for shop, *_ in shops.values():
         bridge('kitgun', shop)
         bridge(shop, 'kitgun')
+
+    refiners = {'Smokefinger': ('福尔图娜', '索拉里斯联盟'),
+                'Old Man Suumbaat': ('希图斯', 'Ostron'),
+                'Otak': ('殁世幽都', '英择谛')}
+    refined_count = 0
+    for game in sorted(material_games):
+        found = recipes.get(game, [])
+        if not found:
+            continue
+        recipe, = found
+        require(not recipe['codexSecret'] and not recipe['secretIngredients']
+                and not recipe['consumeOnUse'] and recipe['num'] > 0
+                and recipe['buildTime'] % 60 == 0, 'refined material ' + game)
+        target_id = digest(game.encode())[:16]
+        target = entries[target_id]
+        matches = []
+        expected = (target['en'] + ' x' + str(recipe['num']) + ' Blueprint').casefold()
+        for merchant in refiners:
+            require(vendors[merchant]['Currency'] == 'Standing', merchant)
+            matches.extend((merchant, row) for row in vendors[merchant]['Offerings']
+                           if isinstance(row, dict) and row['1'].casefold() == expected)
+        (merchant, vendor_row), = matches
+        require((vendor_row['2'], vendor_row['4']) == ('Blueprint', 1), game)
+        region, faction = refiners[merchant]
+        blueprint_game = recipe['uniqueName']
+        blueprint_id = digest(blueprint_game.encode())[:16]
+        inputs = []
+        for part in recipe['ingredients']:
+            material_game = part['ItemType']
+            quantity = part['ItemCount']
+            require(type(quantity) is int and quantity > 0, blueprint_game)
+            material_en, material_zh = resources[material_game]
+            material_id = digest(material_game.encode())[:16]
+            material_card = entries[material_id]
+            require((material_card['game'], material_card['en'], material_card['zh']) ==
+                    (material_game, material_en['name'], material_zh['name']), material_game)
+            inputs.append(dict(entry=material_id, game=material_game, en=material_en['name'],
+                               zh=material_zh['name'], quantity=quantity))
+        source_list = [vendor_revision, *recipe_sources, *resource_sources]
+        acquisition = f"在{region}找 {merchant}，{faction}达到 {vendor_row['Prereq']} 级后，用 {vendor_row['3']:,} 声望购买可重复使用的蓝图。"
+        steps = [['获取蓝图', acquisition],
+                 ['每次制作', f"产出 {recipe['num']} 个，需 {recipe['buildPrice']:,} 现金，耗时 {recipe['buildTime'] // 60} 分钟。"],
+                 ['制作材料', '、'.join(f"{i['zh']} ×{i['quantity']:,}" for i in inputs)+'。']]
+        construction = dict(credits=recipe['buildPrice'], seconds=recipe['buildTime'],
+                            quantity=recipe['num'], reusable=True, materials=inputs)
+        require('reading' not in target, game)
+        target['summary'] = f"{target['zh']}使用可重复蓝图制作，每次产出 {recipe['num']} 个。蓝图可在{region}向 {merchant} 购买。"
+        target['reading'] = dict(sources=source_list, steps=steps,
+                                 blueprint=blueprint_id, construction=construction)
+        register(blueprint_id, dict(en=target['en']+' Blueprint', zh=target['zh']+'蓝图',
+            type='蓝图', game=blueprint_game,
+            summary=f"{target['zh']}的可重复使用蓝图。{acquisition}",
+            reading=dict(sources=source_list, steps=steps,
+                         result=dict(item=target_id, game=game, quantity=recipe['num']),
+                         construction=construction)), [])
+        bridge(target_id, blueprint_id)
+        bridge(blueprint_id, target_id)
+        for ingredient in inputs:
+            bridge(target_id, ingredient['entry'])
+            bridge(blueprint_id, ingredient['entry'])
+        refined_count += 1
+    require(refined_count == 20, 'Kitgun refined material coverage')

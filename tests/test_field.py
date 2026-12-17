@@ -79,6 +79,69 @@ class Field(unittest.TestCase):
                 count+=1
         self.assertEqual(count,36)
 
+    def test_kitgun_refined_materials_have_blueprint_and_output(self):
+        refined=set()
+        for shop in ('kitgun-fortuna','kitgun-deimos'):
+            for offer in self.q.get(shop)['reading']['offers']:
+                recipe=self.q.get(offer['blueprint'])['reading']['construction']
+                for material in recipe['materials']:
+                    entry=self.q.get(material['entry'])
+                    if 'blueprint' not in entry.get('reading',{}):
+                        continue
+                    refined.add(entry['id'])
+                    bp=self.q.get(entry['reading']['blueprint'])
+                    self.assertEqual(bp['reading']['result']['game'],entry['game'])
+                    self.assertEqual(bp['reading']['result']['item'],entry['id'])
+                    self.assertTrue(bp['reading']['construction']['reusable'])
+                    self.assertIn(bp['id'],entry['links'])
+                    for ingredient in bp['reading']['construction']['materials']:
+                        target=self.q.get(ingredient['entry'])
+                        self.assertEqual((target['game'],target['en'],target['zh']),
+                                         (ingredient['game'],ingredient['en'],ingredient['zh']))
+        self.assertEqual(len(refined),20)
+        alloy=self.q.get(self.q.resolve('铁镍合金')['ids'][0])
+        info=alloy['reading']['construction']
+        self.assertEqual((info['quantity'],info['credits'],info['seconds']),(20,1000,60))
+        self.assertEqual([(m['zh'],m['quantity']) for m in info['materials']],
+                         [('铁镍矿',20),('回收金属',500),('生物质',100)])
+
+    @unittest.skipUnless(os.getenv('FULL')=='1' and os.getenv('MODULES')=='1',
+                         'local locked exports and vendor modules')
+    def test_kitgun_refined_recipes_match_locked_sources(self):
+        from companion import load_module
+        recipes={key:en for key,en,zh in paired('ExportRecipes') if en==zh}
+        resources={key:(en['name'],zh['name']) for key,en,zh in paired('ExportResources')}
+        vendors=load_module('Vendors-data')['Vendors']
+        checked=set()
+        for shop in ('kitgun-fortuna','kitgun-deimos'):
+            for offer in self.q.get(shop)['reading']['offers']:
+                materials=self.q.get(offer['blueprint'])['reading']['construction']['materials']
+                for material in materials:
+                    entry=self.q.get(material['entry'])
+                    if 'blueprint' not in entry.get('reading',{}) or entry['id'] in checked:
+                        continue
+                    checked.add(entry['id'])
+                    bp=self.q.get(entry['reading']['blueprint'])
+                    recipe=recipes[bp['game']]
+                    actual=bp['reading']['construction']
+                    self.assertEqual((recipe['resultType'],recipe['num'],recipe['consumeOnUse'],
+                                      recipe['buildPrice'],recipe['buildTime']),
+                                     (entry['game'],actual['quantity'],False,actual['credits'],actual['seconds']))
+                    self.assertEqual([(m['game'],m['quantity'],m['en'],m['zh']) for m in actual['materials']],
+                        [(m['ItemType'],m['ItemCount'],*resources[m['ItemType']])
+                         for m in recipe['ingredients']])
+                    name=(entry['en']+' x'+str(recipe['num'])+' Blueprint').casefold()
+                    matching=[(vendor,row) for vendor in ('Smokefinger','Old Man Suumbaat','Otak')
+                              for row in vendors[vendor]['Offerings']
+                              if isinstance(row,dict) and row['1'].casefold()==name]
+                    self.assertEqual(len(matching),1)
+                    vendor,row=matching[0]
+                    text=dict(bp['reading']['steps'])['获取蓝图']
+                    self.assertIn(vendor,text)
+                    self.assertIn(f"{row['3']:,}",text)
+                    self.assertIn(str(row['Prereq'])+' 级',text)
+        self.assertEqual(len(checked),20)
+
     def test_steel_path_unlocks_separate_rewards_and_teshin_limits(self):
         q=self.q
         path=q.get(q.resolve('怎么解锁钢铁之路')['ids'][0])

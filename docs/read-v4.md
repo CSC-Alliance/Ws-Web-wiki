@@ -146,6 +146,8 @@ v4 以 DE 表为概率依据。2026-12-16 对照 Wiki 模块时，橄榄石与�
 
 查询「组合枪」可阅读组装与镀金说明。两个商人指南的 reading.offers 保留 item 指向部件条目，并以 blueprint 指向单独的蓝图条目，blueprintGame 是蓝图游戏 ID。蓝图的 reading.result 指向成品部件，construction 提供现金、制作秒数及 materials。每项材料保留 entry、game、中英文名称与 quantity，可跳转至材料条目。价格指蓝图，rank 指所属集团等级。握把的 weaponSlot 标明成品使用主要或次要武器栏位。三个旧模块缺列的主要握把附有来源差异和游戏内确认提示。
 
+组合枪所需的 20 种精炼矿石和宝石可从材料词条进入对应蓝图。reading.construction 记录每次产出 quantity、reusable、现金、耗时及原料。货单条件按固定商人模块列出，购买条件与制作材料分开。
+
 查询「佩里塔珍稀标本」或「裂刃部落声望」可找到总览。六种标本也可用 DE 中英文名及游戏 ID 单独查找。标本条目中的 `reading.standing` 为单件兑换声望，`reading.drops` 保留每条记录的原表分类、地点、轮次、进池条件、行概率和位置。原表概率为百分数文本。保留 `section` 和 `gate` 后再展示，避免把远古重击者的击杀掉落与石榴石任务结算算成同一个奖励池。
 
 「佩里塔腐蚀 Mod」「Tau 伤害 Mod」和「Tau 弱点 Mod」可查对应系列。单张 Mod 继续使用原有 ID 与等级资料，新增的 `reading.drops` 保留进池条件和池内概率。可辨认的敌人有独立 `entry`，原表列出而未定位出场的来源以 `entry: null` 表示。七张腐蚀 Mod 可使用 PC 45.0.2 前的英文名查询同一张卡。
