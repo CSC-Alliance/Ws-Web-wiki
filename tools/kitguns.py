@@ -25,6 +25,8 @@ def extend(entries, load, register, bridge):
     exports = data('sources.lock.json')
     export_sources = [exports[f'ExportWeapons_{lang}.json']['url'] for lang in ('en', 'zh')]
     recipe_sources = [exports[f'ExportRecipes_{lang}.json']['url'] for lang in ('en', 'zh')]
+    resource_sources = [exports[f'ExportResources_{lang}.json']['url'] for lang in ('en', 'zh')]
+    resources = {game: (en, zh) for game, en, zh in paired('ExportResources')}
     recipes = {}
     for recipe_game, en_recipe, zh_recipe in paired('ExportRecipes'):
         require(en_recipe == zh_recipe, 'recipe drift ' + recipe_game)
@@ -56,6 +58,18 @@ def extend(entries, load, register, bridge):
                 and recipe['num'] == 1, 'Kitgun blueprint ' + game)
         blueprint_game = recipe['uniqueName']
         blueprint_id = digest(blueprint_game.encode())[:16]
+        materials = []
+        for ingredient in recipe['ingredients']:
+            material_game = ingredient['ItemType']
+            count = ingredient['ItemCount']
+            require(type(count) is int and count > 0, blueprint_game)
+            material_en, material_zh = resources[material_game]
+            material_id = digest(material_game.encode())[:16]
+            material_card = entries[material_id]
+            require((material_card['game'], material_card['en'], material_card['zh']) ==
+                    (material_game, material_en['name'], material_zh['name']), material_game)
+            materials.append(dict(entry=material_id, game=material_game, en=material_en['name'],
+                                  zh=material_zh['name'], quantity=count))
         shop, region, syndicate, page = shops[merchant]
         vendor = vendors[merchant]
         require(vendor['Currency'] == 'Standing', merchant)
@@ -96,15 +110,23 @@ def extend(entries, load, register, bridge):
                                exchange=offer, steps=steps)
         # Preserve existing exported attributes for existing API consumers.
         offers[merchant].append(offer)
+        build_steps = steps + [
+            ['制作费用', f"{recipe['buildPrice']:,} 现金，耗时 {recipe['buildTime'] // 60} 分钟。"],
+            ['制作材料', '、'.join(f"{m['zh']} ×{m['quantity']:,}" for m in materials)+'。'],
+        ]
+        require(recipe['buildTime'] % 60 == 0, blueprint_game)
         register(blueprint_id, dict(en=name+' Blueprint', zh=label+'蓝图', type='蓝图',
             game=blueprint_game,
             summary=f'{label}的部件蓝图。在{region}找 {merchant}，使用{syndicate}声望购买。',
-            reading=dict(sources=list(dict.fromkeys([page,source,*recipe_sources])),
+            reading=dict(sources=list(dict.fromkeys([page,source,*recipe_sources,*resource_sources])),
                 exchange=offer, result=dict(item=key,game=game,quantity=recipe['num']),
-                construction=dict(credits=recipe['buildPrice'],seconds=recipe['buildTime']),
-                steps=steps)), [])
+                construction=dict(credits=recipe['buildPrice'],seconds=recipe['buildTime'],
+                                  materials=materials),
+                steps=build_steps)), [])
         bridge(key, blueprint_id)
         bridge(blueprint_id, key)
+        for material in materials:
+            bridge(blueprint_id, material['entry'])
         yield key, [label + '怎么获得']
 
     require({m: len(rows) for m, rows in offers.items()} == {'Rude Zuud': 28, 'Father': 8},

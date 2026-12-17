@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 import sqlite3
 import sys
 import unittest
@@ -7,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'examples')]
 from concordance import closed,risk,suggest
 from desk import SCHEMA
+from atlas import paired
 from unified import Query
 from watch import localized_digest
 
@@ -43,10 +45,39 @@ class Field(unittest.TestCase):
             self.assertEqual(blueprint['reading']['result']['game'],item['game'])
             self.assertEqual(blueprint['reading']['result']['item'],item['id'])
             self.assertIn(blueprint['id'],item['links'])
+            construction=blueprint['reading']['construction']
+            self.assertEqual((construction['credits'],construction['seconds']),(5000,3600))
+            self.assertEqual(len(construction['materials']),4)
+            for material in construction['materials']:
+                target=q.get(material['entry'])
+                self.assertEqual((target['game'],target['en'],target['zh']),
+                                 (material['game'],material['en'],material['zh']))
+                self.assertIn(target['id'],blueprint['links'])
         catchmoon=q.resolve('捕月蓝图')
         self.assertEqual(catchmoon['ids'],[rows['Catchmoon']['blueprint']])
         self.assertNotEqual(catchmoon['ids'][0],rows['Catchmoon']['item'])
         self.assertEqual(q.resolve('Sporelacer Blueprint')['ids'],[rows['Sporelacer']['blueprint']])
+        materials=q.get(catchmoon['ids'][0])['reading']['construction']['materials']
+        self.assertEqual([(m['zh'],m['quantity']) for m in materials],
+                         [('心肌菌孢子',15),('铁镍合金',20),('洗涤者艾脑',10),('合金板',1700)])
+
+    @unittest.skipUnless(os.getenv('FULL')=='1','local locked exports')
+    def test_kitgun_recipe_materials_match_locked_export(self):
+        recipes={key:en for key,en,zh in paired('ExportRecipes') if en==zh}
+        resources={key:(en['name'],zh['name']) for key,en,zh in paired('ExportResources')}
+        count=0
+        for shop in ('kitgun-fortuna','kitgun-deimos'):
+            for offer in self.q.get(shop)['reading']['offers']:
+                blueprint=self.q.get(offer['blueprint'])
+                recipe=recipes[blueprint['game']]
+                actual=blueprint['reading']['construction']
+                self.assertEqual((actual['credits'],actual['seconds']),
+                                 (recipe['buildPrice'],recipe['buildTime']))
+                self.assertEqual([(m['game'],m['quantity'],m['en'],m['zh']) for m in actual['materials']],
+                    [(m['ItemType'],m['ItemCount'],*resources[m['ItemType']])
+                     for m in recipe['ingredients']])
+                count+=1
+        self.assertEqual(count,36)
 
     def test_steel_path_unlocks_separate_rewards_and_teshin_limits(self):
         q=self.q
