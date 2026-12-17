@@ -38,6 +38,15 @@ class Field(unittest.TestCase):
             item=q.get(row['item'])
             self.assertEqual(item['reading']['exchange'],row)
             self.assertIn(row['merchant'],item['links'])
+            blueprint=q.get(row['blueprint'])
+            self.assertEqual((blueprint['type'],blueprint['game']),('蓝图',row['blueprintGame']))
+            self.assertEqual(blueprint['reading']['result']['game'],item['game'])
+            self.assertEqual(blueprint['reading']['result']['item'],item['id'])
+            self.assertIn(blueprint['id'],item['links'])
+        catchmoon=q.resolve('捕月蓝图')
+        self.assertEqual(catchmoon['ids'],[rows['Catchmoon']['blueprint']])
+        self.assertNotEqual(catchmoon['ids'][0],rows['Catchmoon']['item'])
+        self.assertEqual(q.resolve('Sporelacer Blueprint')['ids'],[rows['Sporelacer']['blueprint']])
 
     def test_steel_path_unlocks_separate_rewards_and_teshin_limits(self):
         q=self.q

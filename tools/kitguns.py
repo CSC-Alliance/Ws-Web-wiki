@@ -24,6 +24,11 @@ def extend(entries, load, register, bridge):
                        "/json/Module-Vendors-data.json")
     exports = data('sources.lock.json')
     export_sources = [exports[f'ExportWeapons_{lang}.json']['url'] for lang in ('en', 'zh')]
+    recipe_sources = [exports[f'ExportRecipes_{lang}.json']['url'] for lang in ('en', 'zh')]
+    recipes = {}
+    for recipe_game, en_recipe, zh_recipe in paired('ExportRecipes'):
+        require(en_recipe == zh_recipe, 'recipe drift ' + recipe_game)
+        recipes.setdefault(en_recipe['resultType'], []).append(en_recipe)
     shops = {'Rude Zuud': ('kitgun-fortuna', '福尔图娜', '索拉里斯联盟', ZUUD),
              'Father': ('kitgun-deimos', '殁世幽都', '英择谛', FATHER)}
     offers = {key: [] for key in shops}
@@ -46,6 +51,11 @@ def extend(entries, load, register, bridge):
         name, label = en['name'], zh['name']
         require((card['game'], card['en'], card['zh']) == (game, name, label)
                 and 'reading' not in card, game)
+        recipe, = recipes[game]
+        require(not recipe['codexSecret'] and not recipe['secretIngredients']
+                and recipe['num'] == 1, 'Kitgun blueprint ' + game)
+        blueprint_game = recipe['uniqueName']
+        blueprint_id = digest(blueprint_game.encode())[:16]
         shop, region, syndicate, page = shops[merchant]
         vendor = vendors[merchant]
         require(vendor['Currency'] == 'Standing', merchant)
@@ -66,7 +76,8 @@ def extend(entries, load, register, bridge):
             source = vendor_revision
         offer = dict(item=key, en=name, zh=label, category=slot, merchant=shop,
                      location=region, currency=syndicate+'声望', price=price, rank=rank,
-                     quantity=1, product='blueprint', source=source)
+                     quantity=1, product='blueprint', source=source,
+                     blueprint=blueprint_id, blueprintGame=blueprint_game)
         if name in PRIMARY_OFFERS and name != 'Steadyslam':
             offer['referenceNote'] = '现行英文 Wiki 商人货单列出该项，项目固定模块未列出这件握把。'
             offer['conflictingSource'] = vendor_revision
@@ -85,7 +96,16 @@ def extend(entries, load, register, bridge):
                                exchange=offer, steps=steps)
         # Preserve existing exported attributes for existing API consumers.
         offers[merchant].append(offer)
-        yield key, [label + '蓝图', name + ' Blueprint', label + '怎么获得']
+        register(blueprint_id, dict(en=name+' Blueprint', zh=label+'蓝图', type='蓝图',
+            game=blueprint_game,
+            summary=f'{label}的部件蓝图。在{region}找 {merchant}，使用{syndicate}声望购买。',
+            reading=dict(sources=list(dict.fromkeys([page,source,*recipe_sources])),
+                exchange=offer, result=dict(item=key,game=game,quantity=recipe['num']),
+                construction=dict(credits=recipe['buildPrice'],seconds=recipe['buildTime']),
+                steps=steps)), [])
+        bridge(key, blueprint_id)
+        bridge(blueprint_id, key)
+        yield key, [label + '怎么获得']
 
     require({m: len(rows) for m, rows in offers.items()} == {'Rude Zuud': 28, 'Father': 8},
             'Kitgun blueprint stock')
@@ -101,6 +121,8 @@ def extend(entries, load, register, bridge):
         for row in rows:
             bridge(shop, row['item'])
             bridge(row['item'], shop)
+            bridge(shop, row['blueprint'])
+            bridge(row['blueprint'], shop)
     register('kitgun', dict(en='Kitgun', zh='组合枪', type='指南',
         summary='选一件枪膛、一件握把和一件填弹器。福尔图娜及殁世幽都的部件可混搭，握把决定成品是主要还是次要武器。',
         reading=dict(sources=[WIKI, DE_PRIMARY, DE_INFESTED, ZUUD, FATHER],
