@@ -21,10 +21,29 @@ CHECKS=[
 GUARDS=[(k,re.compile(a,re.I),re.compile(b)) for k,a,b in CHECKS]
 
 
+def term_hints(en,zh,terms):
+    # A shorter label inside a correctly translated longer label is not independent
+    # evidence. Suppress it only when every occurrence is covered; a standalone
+    # occurrence remains a hint. These strings are cues, not resolved game IDs.
+    pairs=list(dict.fromkeys((source,target) for source,target in terms if source and target))
+    spans={source:[(m.start(),m.end()) for m in re.finditer(re.escape(source),en)] for source,_ in pairs}
+    flags=[]
+    for source,target in pairs:
+        if target in zh or not spans[source]:
+            continue
+        covered=[]
+        for a,b in spans[source]:
+            covered.append(any(other!=source and translated in zh and
+                               any(c<=a and b<=d for c,d in spans[other])
+                               for other,translated in pairs))
+        if not all(covered):
+            flags.append('术语候选未出现 · '+source+' → '+target)
+    return flags
+
+
 def risk(en,zh,terms=()):
     flags=[name for name,pattern,expected in GUARDS if pattern.search(en) and not expected.search(zh)]
-    flags.extend('术语候选未出现 · '+source+' → '+target for source,target in terms
-                 if source in en and target and target not in zh)
+    flags.extend(term_hints(en,zh,terms))
     flags.extend('条件缺失或表述不明 · '+label for label in missing_restrictions(en,zh))
     issue = compare(en, zh)
     if issue:

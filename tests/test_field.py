@@ -1722,6 +1722,16 @@ class Field(unittest.TestCase):
         self.assertEqual(risk('Not available for at least 10 minutes.','等待 10 分钟。'),['否定','下限'])
         self.assertIn('数字或单位',risk('Up to 50%.','最多 5%。'))
 
+    def test_nested_term_hints_do_not_hide_standalone_occurrences(self):
+        from concordance import term_hints
+        pairs=[['Ammo Stock','霰弹扩充'],['Stock','存货储备'],['Stock','存货储备']]
+        self.assertEqual(term_hints('The Ammo Stock mod.', '「霰弹扩充」Mod。',pairs),[])
+        self.assertEqual(term_hints('Ammo Stock and Stock.', '「霰弹扩充」和另一个 Mod。',pairs),
+                         ['术语候选未出现 · Stock → 存货储备'])
+        self.assertEqual(term_hints('Ammo Stock.', '另一个 Mod。',pairs),
+                         ['术语候选未出现 · Ammo Stock → 霰弹扩充',
+                          '术语候选未出现 · Stock → 存货储备'])
+
     def test_reverted(self):
         db=sqlite3.connect(':memory:')
         self.addCleanup(db.close)
