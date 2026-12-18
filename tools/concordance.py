@@ -21,12 +21,23 @@ CHECKS=[
 GUARDS=[(k,re.compile(a,re.I),re.compile(b)) for k,a,b in CHECKS]
 
 
+# DE Simplified Chinese event notice names Operation: Scarlet Spear 猩红之矛.
+# This is an evidence-backed context cue, never a replacement or an item ID.
+# https://www.warframe.com/zh-hans/news/operatsiya-aloe-kope-ru
+CONTEXT_TERMS=(('Scarlet Spear','猩红之矛'),)
+
+
 def term_hints(en,zh,terms):
     # A shorter label inside a correctly translated longer label is not independent
     # evidence. Suppress it only when every occurrence is covered; a standalone
     # occurrence remains a hint. These strings are cues, not resolved game IDs.
     pairs=list(dict.fromkeys((source,target) for source,target in terms if source and target))
-    spans={source:[(m.start(),m.end()) for m in re.finditer(re.escape(source),en)] for source,_ in pairs}
+    guards=pairs+[(source,target) for source,target in CONTEXT_TERMS if source in en and target in zh]
+    spans={source:[(m.start(),m.end()) for m in re.finditer(re.escape(source),en)] for source,_ in guards}
+    for source,target in CONTEXT_TERMS:
+        if (source,target) in guards and (source,target) not in pairs:
+            spans[source]=[(m.start(),m.end()) for m in re.finditer(
+                r'(?<![A-Za-z0-9])'+re.escape(source)+r'(?![A-Za-z0-9])',en)]
     flags=[]
     for source,target in pairs:
         if target in zh or not spans[source]:
@@ -35,7 +46,7 @@ def term_hints(en,zh,terms):
         for a,b in spans[source]:
             covered.append(any(other!=source and translated in zh and
                                any(c<=a and b<=d for c,d in spans[other])
-                               for other,translated in pairs))
+                               for other,translated in guards))
         if not all(covered):
             flags.append('术语候选未出现 · '+source+' → '+target)
     return flags

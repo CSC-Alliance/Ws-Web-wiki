@@ -1731,6 +1731,14 @@ class Field(unittest.TestCase):
         self.assertEqual(term_hints('Ammo Stock.', '另一个 Mod。',pairs),
                          ['术语候选未出现 · Ammo Stock → 霰弹扩充',
                           '术语候选未出现 · Stock → 存货储备'])
+        event=[['Spear','战矛基地']]
+        self.assertEqual(term_hints('Operation: Scarlet Spear.', '行动代号：猩红之矛。',event),[])
+        self.assertEqual(term_hints('Scarlet Spear and Spear.', '猩红之矛和另一地点。',event),
+                         ['术语候选未出现 · Spear → 战矛基地'])
+        self.assertEqual(term_hints('Scarlet Spear.', '另一个活动。',event),
+                         ['术语候选未出现 · Spear → 战矛基地'])
+        self.assertEqual(term_hints('SuperScarlet Spear.', '猩红之矛。',event),
+                         ['术语候选未出现 · Spear → 战矛基地'])
 
     def test_reverted(self):
         db=sqlite3.connect(':memory:')
