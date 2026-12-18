@@ -71,7 +71,7 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  assert.equal(oldCondition.contexts[0].rev,2655359);
  const submitCondition=async edit=>{
   await cp.fill('#edit',edit);
-  await cp.fill('#reason','固定 Wiki 修订 2655359，核对原句限定的武器范围。');
+  await cp.fill('#reason','隔离回归：核对历史原句及条件。');
   await cp.check('#confirm');
   const reply=cp.waitForResponse(r=>r.url()===url+'queue'&&r.request().method()==='POST');
   await cp.click('#approve');
@@ -96,6 +96,24 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  assert.ok((await cp.evaluate(()=>current.memory.checks)).every(x=>!x.includes('条件缺失')));
  await cp.locator('#detail').screenshot({path:'.local/desk-review/goal-111-browser-spectral-1440.png',animations:'disabled'});
  console.log('Restricted historical sentence: omission rejected, corrected translation saved and read back.');
+ for(const [query,bad,good] of [
+  ['It is not a vote and extraction occurs for individual players',
+   '每位玩家独立选择撤离或继续战斗。撤离的队员看起来会像断开了连接。',
+   '这不是投票：撤离以玩家个人为单位，而不是让整个小队强制撤离；已撤离的队员看起来会像断开了连接。'],
+  ['will not move or have any reaction to being attacked by the Scaldra',
+   '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时仍会留在那里继续演出。',
+   '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时既不会移动，也不会作出反应。']
+ ]){
+  await cp.fill('#q',query);await cp.press('#q','Enter');
+  await cp.waitForFunction(q=>page?.total===1&&current?.en.includes(q),query);
+  const reject=await submitCondition(bad);
+  assert.equal(reject.status(),422);
+  assert.ok((await reject.json()).details.length);
+  const accept=await submitCondition(good);
+  assert.equal(accept.status(),200);
+  await cp.waitForFunction(expected=>current?.status==='approved'&&!busy&&current.edit===expected,good);
+ }
+ console.log('Defense omissions rejected and complete historical sentences saved in isolated ledger.');
  await cp.close({runBeforeUnload:false});
  const fs=require('node:fs/promises');
  const folder='.local/desk-review';

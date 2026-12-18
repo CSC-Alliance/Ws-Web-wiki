@@ -182,6 +182,12 @@ class DeskTests(unittest.TestCase):
              '额外伤害会继承。','额外伤害无法继承。'),
             ('It affects hitbox radius, not dashing distance.',
              '提高命中判定范围。','提高命中判定范围，不影响虚空弹射距离。'),
+            ('It is not a vote and extraction occurs for individual players, not the group; these players will appear to disconnect.',
+             '每位玩家独立选择撤离或继续战斗。撤离的队员看起来会像断开了连接。',
+             '这不是投票：撤离以玩家个人为单位，而不是让整个小队强制撤离；已撤离的队员看起来会像断开了连接。'),
+            ('The defense target, Flare, will rock out on the center stage, and will not move or have any reaction to being attacked by the Scaldra.',
+             '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时仍会留在那里继续演出。',
+             '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时既不会移动，也不会作出反应。'),
             ('Duration can be triggered again with no cooldown.',
              '可以再次触发以刷新持续时间。',
              '可以再次触发以刷新持续时间，无冷却时间。'),
@@ -367,6 +373,28 @@ class DeskTests(unittest.TestCase):
         body['edit']='可以再次触发以刷新持续时间，无冷却时间。'
         self.assertEqual(change(db,body),dict(saved=1))
         self.assertEqual(db.execute('select edit from history').fetchone()[0],body['edit'])
+
+    def test_defense_restrictions_block_omissions_and_accept_complete_text(self):
+        cases=[
+            ('It is not a vote and extraction occurs for individual players, not the group; these players will appear to disconnect.',
+             '每位玩家独立选择撤离或继续战斗。撤离的队员看起来会像断开了连接。',
+             '这不是投票：撤离以玩家个人为单位，而不是让整个小队强制撤离；已撤离的队员看起来会像断开了连接。'),
+            ('The defense target, Flare, will rock out on the center stage, and will not move or have any reaction to being attacked by the Scaldra.',
+             '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时仍会留在那里继续演出。',
+             '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时既不会移动，也不会作出反应。')]
+        for source,bad,good in cases:
+            with self.subTest(source=source),sqlite3.connect(':memory:') as db:
+                db.row_factory=sqlite3.Row
+                db.executescript(SCHEMA+"create table jobs(stamp text,seq int,en text,places int,flags text,key text,title text);")
+                db.execute('insert into jobs values(?,?,?,?,?,?,?)',('case',0,source,1,'condition','k','Defense'))
+                body=dict(status='approved',rows=[dict(stamp='case',seq=0)],reason='隔离回归',checked=True,edit=bad)
+                db.commit()
+                with self.assertRaises(ModifierError):
+                    change(db,body)
+                self.assertEqual(db.execute('select count(*) from history').fetchone()[0],0)
+                body['edit']=good
+                self.assertEqual(change(db,body),dict(saved=1))
+                self.assertEqual(db.execute('select edit from history').fetchone()[0],good)
 
     def test_atomic(self):
         with sqlite3.connect(':memory:') as db:
