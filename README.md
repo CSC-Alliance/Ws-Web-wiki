@@ -2,6 +2,8 @@
 
 CSC-Alliance 维护的 Warframe 双语知识库试点。为中文玩家、机器人和工具作者提供可回查的简短回答和结构化依据。社区项目，与 Digital Extremes 无隶属关系。
 
+[打开知识库交互页面](site/) · [来源与复用边界](NOTICE.md)
+
 **2026-12-16 · 试点阶段**　[19 个原创中文条目](data/entries.json)覆盖战甲、武器、Mod、遗物、赋能、资源、任务、地图、剧情及公告。可直接查看[术语差异与规模](data/baseline.json)、[来源清单](data/sources.lock.json)、[引用索引](data/wiki-index.json)和[数据结构](data/schema.sql)。英文 Wiki 引用保留具体历史版本。未直接抓取 Wiki 站点，不发送邮件，尚未部署动态接口或正式站点。
 
 ## 本机翻译校订与模板关联
@@ -52,7 +54,7 @@ node examples/query.mjs v1 "膛线"
 
 本地预览还包括独立的术语、原表和 Wiki 引用索引。运行 `python tools/wiki.py preview` 后打开 `.local/index.html`。默认暗金主题，右上角可切换浅色阅读主题。沿用 `?edition=orbit` 可直达浅色。两套主题共用[书脊标志](design/identity.html)。需要本机 HTTP 预览时运行 `python tools/serve.py`，仅在 127.0.0.1:18569 提供列入清单的文件。生成的预览包含本地数据，不作公开发布包。
 
-静态浏览候选可运行 `python tools/site_candidate.py` 重建。构建仅使用已发布的 v4 查询包和 v3 历史标题索引，按构建指纹写入独立的本机目录。用 `python -m http.server 18571 --bind 127.0.0.1 --directory <生成的目录>` 验收；目录末端包含该次构建的指纹。候选先加载检索索引，选择词条时再读取详情，切换到历史索引时才读取历史目录。浏览器校验每个数据文件的字节数和 SHA-256。公开部署与传播许可须另经项目审核。
+静态浏览候选可运行 `python tools/site_candidate.py` 重建。构建仅使用已发布的 v4 查询包和 v3 历史标题索引，按构建指纹写入独立的本机目录。用 `python -m http.server 18571 --bind 127.0.0.1 --directory <生成的目录>` 验收；目录末端包含该次构建的指纹。页面先加载检索索引，选择词条时再读取详情，切换到历史索引时才读取历史目录。浏览器校验每个数据文件的字节数和 SHA-256。公开版使用相同生成器；更新公开数据或页面后运行 `python tools/site_public.py --write`，提交前运行 `python tools/site_public.py` 验证生成文件与数据一致。公开版不包含本机校订、原始全文或数据库；来源及复用边界见 NOTICE。
 
 本机安装 Playwright 与 Chromium 后，可以把 `WIKI_CANDIDATE_URL` 指向上述服务地址（结尾带斜线），运行 `node tests/site-candidate.mjs` 复验按需加载、坏分片重试、已打开页面断网后的恢复、前进返回和限速冷启动。性能记录分别保存自动化的完整步骤耗时、浏览器收到输入到候选 DOM 更新的耗时，以及双动画帧代理。后者只表示浏览器已有绘制机会。测试涵盖中英混输、组合条件冲突、部分匹配、无结果与清空。输入法事件和极快清空单列为模拟事件，实际输入法和手机真机另验。截图及报告按构建指纹写入 `.local/desk-review/site-candidate-evidence/`。
 

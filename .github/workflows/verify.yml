@@ -26,6 +26,8 @@ jobs:
           node tests/atlas.test.mjs
           node tests/reference.test.mjs
           node tests/unified.test.mjs
+      - name: Verify the Pages reader matches its public data
+        run: python3 tools/site_public.py
       - name: Verify public file boundaries
         run: |
           python3 - <<'PY'
