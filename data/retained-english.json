@@ -1,0 +1,84 @@
+{
+  "scope": "Official Simplified Chinese publications corroborate these names; fixed DE exports and WFCD are independently checked by exact game ID. This is not a client observation or a blanket classification of equal English and Chinese strings.",
+  "reviewed": "2026-12-19",
+  "sources": {
+    "mods": "https://www.warframe.com/zh-hans/news/mods-guide",
+    "requiem": "https://forums.warframe.com/topic/1497703-%E6%9B%B4%E6%96%B0-42%EF%BC%9A%E3%80%8A%E7%BB%98%E5%BD%B1%E8%80%85%E3%80%8B/",
+    "oull": "https://www.warframe.com/zh-hans/news/les-soeurs-de-parvos"
+  },
+  "locks": {
+    "ExportUpgrades_en.json": "013f2bf1a4c0db5ab02c98ae68dbc4c8e47393a1396883d7639076223a6dd683",
+    "ExportUpgrades_zh.json": "690bc5ff06252676004cf8899faa053ccc549710ddd0f0ddf91245d10d5026b5",
+    "ExportResources_en.json": "69e35bf95c14f2f2e9a5a2fb3b23604f2965925f540c9528ac066423f7653d87",
+    "ExportResources_zh.json": "1b090a123efd39a877f8e64d607ac66fefdd971d36ddd8c23f60f3a261fb7474",
+    "wfcd.json": "daf38e0ba64f257a563bc9965bb242e44596678bb23ff2a5e947bd7d5c432c57"
+  },
+  "items": [
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalOneMod",
+      "name": "Lohk",
+      "category": "ExportUpgrades",
+      "source": "requiem"
+    },
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalTwoMod",
+      "name": "Xata",
+      "category": "ExportUpgrades",
+      "source": "requiem"
+    },
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalThreeMod",
+      "name": "Jahu",
+      "category": "ExportUpgrades",
+      "source": "requiem"
+    },
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalFourMod",
+      "name": "Vome",
+      "category": "ExportUpgrades",
+      "source": "requiem"
+    },
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalFiveMod",
+      "name": "Ris",
+      "category": "ExportUpgrades",
+      "source": "requiem"
+    },
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalSixMod",
+      "name": "Fass",
+      "category": "ExportUpgrades",
+      "source": "requiem"
+    },
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalSevenMod",
+      "name": "Netra",
+      "category": "ExportUpgrades",
+      "source": "requiem"
+    },
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalEightMod",
+      "name": "Khra",
+      "category": "ExportUpgrades",
+      "source": "requiem"
+    },
+    {
+      "game": "/Lotus/Upgrades/Mods/Immortal/ImmortalWildcardMod",
+      "name": "Oull",
+      "category": "ExportUpgrades",
+      "source": "oull"
+    },
+    {
+      "game": "/Lotus/Types/Items/MiscItems/Forma",
+      "name": "Forma",
+      "category": "ExportResources",
+      "source": "mods"
+    },
+    {
+      "game": "/Lotus/Types/Items/MiscItems/FormaUmbra",
+      "name": "Umbra Forma",
+      "category": "ExportResources",
+      "source": "mods"
+    }
+  ]
+}
