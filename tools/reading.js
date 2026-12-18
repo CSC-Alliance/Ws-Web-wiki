@@ -32,7 +32,31 @@ function prizes(t){
  const stage=stages.includes(prefer)?prefer:stages[0];
  return '<div class="part prizes" data-activity="'+html(t.id)+'"><h3>'+icon('box')+'星图奖励<span>单行概率</span></h3>'+
  (stages.length>1?'<div class="pool-tabs" role="group" aria-label="选择奖励池">'+stages.map(x=>'<button data-stage="'+x+'" aria-pressed="'+(x===stage)+'">'+x+' 轮<small>'+t.pools[x].length+' 项</small></button>').join('')+'</div>':'')+
- '<div class="prize-list" aria-live="polite">'+poolItems(t,stage)+'</div><p class="note">DE PC　·　2026.12.10'+(t.blocks.length>1?'　·　相同表块仅列一次':'')+'</p></div>'
+ '<div class="prize-list" aria-live="polite">'+poolItems(t,stage)+'</div><p class="note">DE PC　·　'+dropDateStamp()+(t.blocks.length>1?'　·　相同表块仅列一次':'')+'</p></div>'
+}
+function dropDateStamp(){
+ const [day,month,year]=String(db.version||'').replace(',','').split(/\s+/);
+ const index=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(month)+1;
+ return /^\d{1,2}$/.test(day||'')&&index>0&&/^\d{4}$/.test(year||'')?
+  year+'.'+String(index).padStart(2,'0')+'.'+String(Number(day)).padStart(2,'0'):String(db.version||'DE PC');
+}
+function rotationGuide(rotation,knownSources=[]){
+ if(!rotation)return '';
+ const steps=rotation.pattern.map((stage,index)=>{
+  const point=rotation.milestones[index];
+  return '<li class="rotation-step"><span class="rotation-round">'+String(index+1).padStart(2,'0')+'</span>'+
+   '<span class="rotation-pool">'+html(stage)+'</span><span class="rotation-copy"><b>'+html(point.when)+'</b><small>'+html(point.label)+'</small></span></li>'
+ }).join('');
+ const known=new Set(knownSources);
+ const sources=rotation.sources.map(key=>{
+  const source=book.sources[key];
+  return source&&!known.has(source.url)?aLink(source.url,(sourceNames[key]||key)+(source.revision?' · '+source.revision:'')):'';
+ }).filter(Boolean).join('　');
+ return '<section class="part rotation-guide" aria-label="奖励轮次"><div class="rotation-head"><div><h3>'+icon('box')+'奖励轮次</h3><p>A-A-B-C · 每次结算对应一个奖励池</p></div><span>四次一循环</span></div>'+
+  '<ol class="rotation-track">'+steps+'</ol>'+
+  (rotation.condition?'<p class="rotation-condition">'+html(rotation.condition)+'</p>':'')+
+  '<p class="rotation-evidence">'+html(rotation.basisNote)+' '+html(rotation.cycleNote)+'</p>'+
+  (sources?'<div class="rotation-sources" aria-label="轮次依据">'+sources+'</div>':'')+'</section>';
 }
 function fieldGuide(c,t){
  if(t.type==='敌人'){
@@ -44,11 +68,12 @@ function fieldGuide(c,t){
  const map=['fornax','perita'].includes(t.id);
  let text=map?itineraries(t):t.parts?chart(t):'';
  text+='<div class="lex">'+cell(t.id==='tau-fixes'?'玩法变化':'行动要点',t.how)+cell(t.parts?'档位说明':'注意事项',t.note)+'</div>';
+ text+=rotationGuide(t.rotation,t.sources);
  text+=knownIssueNote(t);
  if(t.pools)text+=prizes(t);
  if(c.id==='meso-change')text+=['Meso_V21','Meso_V20'].map(k=>db.relics[k]?relicTable(db.relics[k]):'').join('');
  let links=c.links.filter(k=>!map||!db.topics[k]?.origin);
- text+='<div class="cite links">'+t.sources.map(s=>aLink(s,s.endsWith('droptables')?'DE 掉落表':s.endsWith('-0')?'更新 45':'热修 45.0.'+s.slice(-1))).join('')+'</div>';
+ text+='<div class="cite links">'+t.sources.map(s=>aLink(s,s.endsWith('droptables')?'DE 掉落表':s.startsWith('https://forums.warframe.com/topic/1536391-')?'DE 简中 · 热修 45.0.2':s.endsWith('-0')?'更新 45':'热修 45.0.'+s.slice(-1))).join('')+'</div>';
  if(map){
    const units=Object.values(db.topics).filter(x=>x.zone===t.zh)
    text+=fold('地区敌人 · '+units.length+' 个','<div class="links">'+units.map(u=>jump(u.id)).join('')+'</div>','map')
@@ -128,7 +153,7 @@ function relicTable(group,initial=0){
  const key=group.en==='Requiem Relic'?'DE:Requiem_Relic':group.en.replace(/ Relic$/,'').replaceAll(' ','_');
  return '<div class="part prizes" data-relic="'+html(key)+'"><h3>'+icon('box')+html(group.zh)+'<span>开启概率</span></h3>'+
  '<div class="pool-tabs" role="group" aria-label="精炼等级">'+group.grades.map(([grade],i)=>'<button aria-pressed="'+(i===initial)+'" data-grade="'+i+'">'+html(grade)+'</button>').join('')+'</div>'+
- '<div class="pool-body" aria-live="polite">'+relicGrade(group,initial)+'</div><p class="note">'+aLink(book.sources['drops.html'].url,'DE PC · 2026.12.10')+'　仅展示开启奖励，获取状态另查。</p></div>'
+ '<div class="pool-body" aria-live="polite">'+relicGrade(group,initial)+'</div><p class="note">'+aLink(book.sources['drops.html'].url,'DE PC · '+dropDateStamp())+'　仅展示开启奖励，获取状态另查。</p></div>'
 }
 function switchGrade(btn){
  const panel=btn.closest('[data-relic]'),target=panel.querySelector('.pool-body');
@@ -156,11 +181,11 @@ function skillDetails(c){
  (mods?'<div class="part"><h3>'+icon('mod')+'技能强化</h3>'+mods+'</div><div class="cite">DE 游戏导出 · '+aLink('https://github.com/420gaming420/wf-wiki-module-data/tree/'+db.modules,'WARFRAME Wiki contributors · 模块快照')+'　'+aLink('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')+'</div>':'')+refDetails(c)
 }
 function readingCard(c){
- const {sources,steps,paths,drops,separateSourceRows,eliteUnlockPoints}=c.reading;
+ const {sources,steps,paths,drops,separateSourceRows,separateSourceRowsNote,eliteUnlockPoints}=c.reading;
  const pool=norm($('q').value).match(/([abc])轮?$/i)?.[1].toUpperCase()||'B';
  const tabs=paths?'<div class="part recall"><h3>'+icon('map')+'选择回忆</h3><div class="pool-tabs" role="group" aria-label="回忆">'+paths.map((x,i)=>
  '<button aria-pressed="'+(i===0)+'" data-recall="'+x.key+'">'+html(x.zh)+'<small>'+html(x.pools.B[0][0])+'</small></button>').join('')+
- '</div><div class="pool-tabs" role="group" aria-label="结算条件">'+['B','A','C'].map((s,i)=>'<button aria-pressed="'+(pool===s)+'" data-payout="'+s+'">'+s+' 池<small>'+['每次遭遇战','每满 3 次','任务完成'][i]+'</small></button>').join('')+'</div><div aria-live="polite" class="prize-list">'+poolItems(paths[0],pool)+'</div><p class="note">DE 国际服 PC · 单行概率 · 2026.12.10</p></div>':'';
+ '</div><div class="pool-tabs" role="group" aria-label="结算条件">'+['B','A','C'].map((s,i)=>'<button aria-pressed="'+(pool===s)+'" data-payout="'+s+'">'+s+' 池<small>'+['每次遭遇战','每满 3 次','任务完成'][i]+'</small></button>').join('')+'</div><div aria-live="polite" class="prize-list">'+poolItems(paths[0],pool)+'</div><p class="note">DE 国际服 PC · 单行概率 · '+dropDateStamp()+'</p></div>':'';
  const announcements=sources.filter(u=>u.includes('/patch-notes/')||u.startsWith('https://forums.warframe.com/'));
  const references=sources.map(u=>{
   const pc=/^https:\/\/www\.warframe\.com\/en\/patch-notes\/pc\/(\d+(?:-\d+)+)$/.exec(u);
@@ -168,6 +193,7 @@ function readingCard(c){
   if(u.endsWith('/droptables'))label='DE 官方掉落表';
   else if(u.startsWith('https://wiki.warframe.com/'))label='英文 Wiki · 机制与结算';
   else if(u.endsWith('/pc/41-0-0'))label='DE 简中 · 旧日和平';
+  else if(u.startsWith('https://forums.warframe.com/topic/1536391-'))label='DE 简中 · 热修 45.0.2';
   else if(pc)label='DE PC · '+pc[1].replaceAll('-','.');
   else if(announcements.includes(u))label='DE 更新说明'+(announcements.length>1?' '+(announcements.indexOf(u)+1):'');
   return aLink(u,label)
@@ -190,8 +216,8 @@ function readingCard(c){
  ].filter(([,rows])=>rows.length).map(([label,rows])=>
   '<section class="part"><div class="origin-header"><span>'+label+'</span><span>原表概率</span></div>'+rewardRows(rows)+'</section>'
  ).join(''):'';
- const caveats=separateSourceRows?.length?'<section class="part"><div class="origin-header"><span>原表附注</span><span>原表概率</span></div>'+
-  '<p class="note">适用条件仍待查证。以下记录独立列示。</p>'+rewardRows(separateSourceRows)+'</section>':'';
+ const caveats=separateSourceRows?.length?'<section class="part"><div class="origin-header"><span>独立原表记录</span><span>原表概率</span></div>'+
+  '<p class="note">'+html(separateSourceRowsNote||'DE 原表记录独立列出，未与其他来源合并。')+'</p>'+rewardRows(separateSourceRows)+'</section>':'';
  const relic=c.type==='遗物'&&drops?.some(r=>r.section==='Relics')?db.relics[c.en.replace(/ Relic$/,'').replaceAll(' ','_')]:null;
  return tabs+(steps.length?'<div class="lex">'+steps.map(([k,v])=>cell(k,v)).join('')+'</div>':'')+verified+(relic?relicTable(relic):'')+caveats+
     '<div class="cite links">'+references+'</div>'+refDetails(c,c.links)

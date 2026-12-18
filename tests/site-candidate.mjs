@@ -91,7 +91,7 @@ try{
  assert.match(await page.locator('#answer').innerText(),/重复通关\s+.{0,20}10 份抒情桥/);
  assert.match(await page.locator('#answer').innerText(),/首次通关\s+.{0,25}Ayatan/);
  assert.equal(await page.locator('#answer details[data-pool]').count(),0);
- assert.match(await page.locator('#answer').innerText(),/原表附注.*\n[\s\S]*有罪之人 · 抒情桥 · Rotation B/);
+ assert.match(await page.locator('#answer').innerText(),/独立原表记录[\s\S]*这条 100\.00% 是 DE 表中「有罪之人」[\s\S]*有罪之人 · 抒情桥 · Rotation B/);
 
  await page.locator('#q').fill('玛丽轮换');
  await page.locator('#q').press('Enter');
@@ -120,7 +120,7 @@ try{
  assert.match(outpostRows,/愤怒主蓝图\s*14.29%/);
  assert.match(outpostRows,/额外赋能池 · 主要·压缩\s*25.00%/);
  assert.doesNotMatch(outpostRows,/Sirius & Orion 主蓝图|骄傲/);
- assert.match(await outpost.innerText(),/原表附注[\s\S]*常规蓝图池 · Sirius & Orion 主蓝图\s+14.29%/);
+ assert.match(await outpost.innerText(),/独立原表记录[\s\S]*同版 PC Update 43[\s\S]*Sirius & Orion 主蓝图\s+14.29%/);
  await page.screenshot({path:output+'/outpost-desktop.png',fullPage:true});
  await page.setViewportSize({width:390,height:844});
  await outpost.getByRole('link',{name:'猩红天赋',exact:true}).click();
@@ -288,12 +288,15 @@ try{
  assert.equal(await page.locator('#q').inputValue(),'');
  assert.match(await page.locator('#list [aria-current="page"]').innerText(),/Sirius & Orion/);
  const siriusSources=sirius.locator('.candidate-panel').filter({hasText:'逐条证据'});
- assert.equal(await siriusSources.locator('a').count(),5);
- assert.equal(await siriusSources.getByRole('link',{name:'火山石天使号主蓝图 · 首发奖励异常期间的玩家报告',exact:true}).count(),1);
- assert.match(await sirius.innerText(),/实际入库的当版结算证据/);
+ assert.equal(await siriusSources.locator('a').count(),4);
+ assert.equal(await siriusSources.getByRole('link',{name:'国际服 PC 官方掉落表 · 2026-12-16',exact:true}).count(),1);
+ assert.equal(await siriusSources.getByRole('link',{name:'DE Update 43 · 收件箱奖励与渡界之塔兑换',exact:true}).count(),1);
+ assert.equal(await siriusSources.getByRole('link',{name:'DE Hotfix 43.0.3 · 连续任务重复蓝图修复记录',exact:true}).count(),1);
+ assert.equal(await siriusSources.getByRole('link',{name:'英文 Wiki 获取条目 · 固定修订 2795770',exact:true}).count(),1);
+ assert.match(await sirius.innerText(),/DE 官方 PC 表.*14\.29%/);
  assert.match(await sirius.innerText(),/275 个翠绿天赋或 275 个猩红天赋/);
- assert.equal(await siriusSources.getByRole('link',{name:'渡界之塔双币兑换项实录',exact:true}).count(),1);
- assert.equal(await siriusSources.getByRole('link',{name:'DE 修正队员结算页缺项',exact:true}).count(),1);
+ assert.equal(await siriusSources.getByRole('link',{name:'渡界之塔双币兑换项实录',exact:true}).count(),0);
+ assert.equal(await siriusSources.getByRole('link',{name:'火山石天使号主蓝图 · 首发奖励异常期间的玩家报告',exact:true}).count(),0);
  await page.screenshot({path:output+'/sirius.png',fullPage:true});
  await page.goto(base+'#entry/0bff92f9347b6671');
  const nekros=page.locator('details[data-piece="0bff92f9347b6671"][open]');

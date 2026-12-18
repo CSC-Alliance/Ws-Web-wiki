@@ -1,18 +1,99 @@
 {
-  "fields": ["automatic_read", "local_retention", "external_translation", "public_export", "downstream", "image_link"],
+  "fields": [
+    "automatic_read",
+    "local_retention",
+    "external_translation",
+    "public_export",
+    "downstream",
+    "image_link"
+  ],
   "profiles": {
-    "export": ["locked_inputs", "local_verification", "closed", "pilot_facts", "pilot_read", "closed"],
-    "official": ["locked_inputs", "local_verification", "closed", "pilot_facts", "pilot_read", "closed"],
-    "community": ["locked_inputs", "local_verification", "closed", "comparison_only", "closed", "closed"],
-    "forum": ["closed", "reference", "closed", "citation", "pilot_read", "closed"],
-    "wiki": ["closed", "reference", "closed", "citation", "pilot_read", "closed"]
+    "export": [
+      "locked_inputs",
+      "local_verification",
+      "closed",
+      "pilot_facts",
+      "pilot_read",
+      "closed"
+    ],
+    "official": [
+      "locked_inputs",
+      "local_verification",
+      "closed",
+      "pilot_facts",
+      "pilot_read",
+      "closed"
+    ],
+    "community": [
+      "locked_inputs",
+      "local_verification",
+      "closed",
+      "comparison_only",
+      "closed",
+      "closed"
+    ],
+    "forum": [
+      "closed",
+      "reference",
+      "closed",
+      "citation",
+      "pilot_read",
+      "closed"
+    ],
+    "wiki": [
+      "closed",
+      "reference",
+      "closed",
+      "citation",
+      "pilot_read",
+      "closed"
+    ]
   },
   "assign": {
-    "export": ["Export*_en.json", "Export*_zh.json", "index_en.txt.lzma", "index_zh.txt.lzma"],
-    "official": ["drops.html", "tau.html", "pc45.html", "pc305.html"],
-    "community": ["frames.json", "weapons.json", "wfcd.json"],
-    "forum": ["de-forum"],
-    "wiki": ["wiki-racket", "loki-market"]
+    "export": [
+      "Export*_en.json",
+      "Export*_zh.json",
+      "index_en.txt.lzma",
+      "index_zh.txt.lzma"
+    ],
+    "official": [
+      "drops.html",
+      "tau.html",
+      "pc45.html",
+      "pc305.html",
+      "de-tau-hotfix-45-0-2-zh",
+      "de-droptables-pc-2026-12-10",
+      "de-droptables-pc-2026-12-16",
+      "de-pc43-sirius-orion",
+      "de-pc-hotfix-43-0-3",
+      "de-pc45-tau-brysko",
+      "de-pc45-hotfix-45-0-4",
+      "de-pc38-cyte-09"
+    ],
+    "community": [
+      "frames.json",
+      "weapons.json",
+      "wfcd.json"
+    ],
+    "forum": [
+      "de-forum"
+    ],
+    "wiki": [
+      "wiki-racket",
+      "wiki-mission-rewards",
+      "wiki-survival",
+      "wiki-missions-data",
+      "wiki-ooid",
+      "wiki-coral",
+      "wiki-basalt",
+      "wiki-perita-monitor",
+      "wiki-brysko",
+      "wiki-brysko-main",
+      "wiki-brysko-latest-monitor",
+      "wiki-cyte-09",
+      "wiki-sirius-orion",
+      "loki-market"
+    ]
   },
   "scope": "Internal boundaries for the reviewed community pilot. Not a licence grant. No mirrored originals, images, translations or vendor sublicensing."
 }

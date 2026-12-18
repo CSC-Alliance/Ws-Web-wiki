@@ -55,7 +55,7 @@ function navigation(){
  indicator();$('q').placeholder=hints[mode];$('quick').innerHTML='<span>试试</span>'+tries[mode].map(x=>'<button data-query="'+x+'">'+x+'</button>').join('');
  if(mode===3&&localLibrary)$('quick').insertAdjacentHTML('beforeend','<button id="fulltext">搜英文全文</button>');
 }
-const sourceNames={'wiki-racket':'英文 Wiki · 黑产','loki-market':'英文 Wiki · Loki','de-forum':'DE 官方论坛','drops.html':'DE 国际服 PC 掉落表','pc45.html':'DE · 更新 45','pc305.html':'DE · 更新 30.5','tau.html':'DE · Tau 简中公告'};
+const sourceNames={'wiki-racket':'英文 Wiki · 黑产','wiki-mission-rewards':'英文 Wiki · 任务奖励规则','wiki-survival':'英文 Wiki · 生存','wiki-missions-data':'英文 Wiki · 任务数据','wiki-ooid':'英文 Wiki · 卵石','wiki-coral':'英文 Wiki · 珊瑚石','wiki-basalt':'英文 Wiki · 玄武岩','loki-market':'英文 Wiki · Loki','de-forum':'DE 官方论坛','drops.html':'DE 国际服 PC 掉落表','pc45.html':'DE · 更新 45','pc305.html':'DE · 更新 30.5','tau.html':'DE · Tau 简中公告'};
 const byProduct=new Map(),uses=new Map();
 const addTo=(map,k,v)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(v)};
 for(const recipe of Object.values(db.recipes)){
@@ -90,7 +90,7 @@ function detailsFor(c){
  }
  if(data.ranks){
    const n=data.ranks.length-1;
-   s+='<div class="part"><h3>'+icon('mod')+'等级效果</h3><div class="level-panel"><div role="group" aria-label="选择 Mod 等级">'+data.ranks.map((_,i)=>'<button data-rank="'+i+'" aria-label="'+i+' 级" aria-pressed="'+(i===n)+'">'+i+'</button>').join('')+'</div><div class="effect" aria-live="polite"><small>'+html(data.compat)+'　·　'+n+' 级</small><strong>'+html(data.ranks[n])+'</strong></div></div></div>';
+   s+='<div class="part"><h3>'+icon('mod')+'等级效果</h3><div class="level-panel"><div role="group" aria-label="选择 Mod 等级">'+data.ranks.map((_,i)=>'<button data-rank="'+i+'" aria-label="'+i+' 级" aria-pressed="'+(i===n)+'">'+i+'</button>').join('')+'</div><div class="effect" aria-live="polite"><small>'+html(data.compat)+'　·　'+n+' 级</small><strong>'+html(data.ranks[n])+'</strong></div></div>'+(data.rankEvidence?'<p class="note">'+html(data.rankEvidence.note)+' '+data.rankEvidence.links.map(([label,url])=>aLink(url,label)).join('　')+'</p>':'')+'</div>';
  }
  if(data.locations){
    s+='<div class="part"><h3>'+icon('map')+'查看任务掉落</h3><div class="links">'+data.locations.map(t=>'<button class="minor" data-location="'+html(t)+'">'+html(origins[t]||t)+icon('arrow',15)+'</button>').join('')+'</div></div>';

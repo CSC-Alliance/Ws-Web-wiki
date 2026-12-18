@@ -10,6 +10,196 @@ from modifiers import compare
 
 
 class ModifierTests(unittest.TestCase):
+    def test_written_numbers_share_the_same_review_guard(self):
+        from translate import audit
+        from desk import classify
+        from revise import recover
+        from editor import check_translation
+
+        examples = [
+            ('Collect ten reactants.', '收集十个反应物。', '收集十一份反应物。'),
+            ('Collect 10 reactants.', '收集十个反应物。', '收集九个反应物。'),
+            ('Choose two of five adapters.', '从五种灵化之源中选两种。', '从五种灵化之源中选三种。'),
+        ]
+        for source, valid, invalid in examples:
+            with self.subTest(source=source):
+                self.assertIsNone(compare(source, valid))
+                self.assertEqual(check_translation(self.db, source, valid, []), [])
+                self.assertTrue(compare(source, invalid))
+                self.assertTrue(check_translation(self.db, source, invalid, []))
+                self.assertNotIn('number', audit(source, valid, []))
+                self.assertIn('number', audit(source, invalid, []))
+                self.assertNotIn('number', classify(source, valid, 'unchecked'))
+                self.assertIn('number', classify(source, invalid, 'unchecked'))
+                self.assertEqual(recover(valid, [], source), valid)
+                self.assertIsNone(recover(invalid, [], source))
+
+    def test_bilingual_quantities(self):
+        source = 'Let enemies take one or two towers and collect the ten reactants.'
+        for valid in ['占领一两座塔，收集 10 个反应物。', '收集十个反应物，允许敌人占领 1 座或 2 座塔。']:
+            self.assertIsNone(compare(source, valid))
+        for invalid in ['占领十座塔，收集一两个反应物。', '占领两座塔，收集十个反应物。',
+                        '占领一两座塔，收集九个反应物。', '占领一两座塔。', '占领一至两座塔，收集十个反应物。']:
+            self.assertIsNotNone(compare(source, invalid))
+        for en, valid, invalid in [
+                ('Collect ten reactants.', '收集十个反应物。', '收集十一份反应物。'),
+                ('Collect 10 Reactant.', '收集十个反应物。', '收集九个反应物。'),
+                ('Defend four conduits.', '守住四条导管。', '守住三条导管。'),
+                ('Destroy three Orphix.', '摧毁三台奥菲斯。', '摧毁四台奥菲斯。'),
+                ('Wait twenty-five seconds.', '等待二十五秒。', '等待二十五分钟。'),
+                ('Two waves in five minutes.', '五分钟内两波。', '两分钟内五波。'),
+                ('Collect ten crystals.', '收集10个水晶。', '收集九个水晶。'),
+                ('Three common drops, two uncommon drops and one rare drop.',
+                 '三个常见奖励、两个罕见奖励和一个稀有奖励。', '两个常见奖励、三个罕见奖励和一个稀有奖励。'),
+                ('Select two of five adapters.', '从五种灵化之源中选两种。', '从五种灵化之源中选三种。'),
+                ('There are twenty-eight points.', '共有二十八点。', '共有二十八个地点。'),
+                ('Capturing all four points generates approximately 1 capture point every 2 seconds.',
+                 '同时占领全部四个据点时，大约每 2 秒获得 1 点占领进度。',
+                 '同时占领全部三个据点时，大约每 2 秒获得 1 点占领进度。'),
+                ('Rank 2: 50 Kills (+25 per additional squad member, 125 max)',
+                 '第 2 档需要击杀 50 名敌人。小队每多一人，击杀要求 +25 名，最多需要击杀 125 名。',
+                 '第 2 档需要击杀 40 名敌人。小队每多一人，击杀要求 +25 名，最多需要击杀 125 名。'),
+                ('Combine three Amber Archon Shards.', '融合三颗普通琥珀执刑官源力石。', '融合三颗普通深红执刑官源力石。'),
+                ('Six Vanguards fighting you in groups of: one, two, one, two; and then all six Vanguards.',
+                 '六名先锋依次出场一名、两名、一名、两名，最后六名先锋出战。',
+                 '六名先锋依次出场两名、一名、一名、两名，最后六名先锋出战。'),
+                ('Gain ten percent damage.', '获得10%伤害。', '获得百分之九伤害。')]:
+            with self.subTest(en=en):
+                self.assertIsNone(compare(en, valid))
+                self.assertIsNotNone(compare(en, invalid))
+        self.assertIsNone(compare('Zariman Ten Zero missions.', '扎里曼号任务。'))
+        self.assertIsNone(compare('Gain 10% damage.', '获得百分之十伤害。'))
+        self.assertIsNone(compare('Capture a tower for 3 minutes.', '占领一座塔 3 分钟。'))
+
+    def test_english_and_chinese_ordinal_numbers(self):
+        source = 'Boosters increase by 0.25x up to 2x, occurring at the nineteenth interval.'
+        for valid in [
+                '加成每次增加 0.25 倍，最高为 2 倍，在第十九次间隔达到上限。',
+                '加成每次增加 0.25 倍，最高为 2 倍，在第 19 次间隔达到上限。',
+        ]:
+            self.assertIsNone(compare(source, valid))
+        for invalid in [
+                '加成每次增加 0.25 倍，最高为 2 倍，在第十八次间隔达到上限。',
+                '加成每次增加 0.25 倍，最高为 2 倍，在第 18 次间隔达到上限。',
+                '加成每次增加 0.25 倍，最高为 2 倍，在第 19 轮达到上限。',
+        ]:
+            with self.subTest(invalid=invalid):
+                self.assertIsNotNone(compare(source, invalid))
+        self.assertIsNone(compare('Rewards are given at the fifth wave.', '奖励在第 5 波发放。'))
+        self.assertIsNotNone(compare('Rewards are given at the fifth wave.', '奖励在第四波发放。'))
+        stack_rule = 'Any stacks applied after the 10th will replace the oldest stack.'
+        self.assertIsNone(compare(stack_rule, '\u7b2c 10 \u5c42\u4e4b\u540e\u65bd\u52a0\u7684\u65b0\u5c42\u4f1a\u66ff\u6362\u6700\u65e9\u65bd\u52a0\u7684\u4e00\u5c42\u3002'))
+        self.assertIsNotNone(compare(stack_rule, '\u7b2c 9 \u5c42\u4e4b\u540e\u65bd\u52a0\u7684\u65b0\u5c42\u4f1a\u66ff\u6362\u6700\u65e9\u65bd\u52a0\u7684\u4e00\u5c42\u3002'))
+
+    def test_tau_status_vulnerability_binds_each_quantity(self):
+        source = ('It increases Status Chance received from all other status effects by 10% per stack for up to '
+                  '10 stacks for 100% status chance vulnerability and lasts for 8 seconds, with each stack having '
+                  'its own duration.')
+        good = ('Tau 异常状态会使目标受到其他异常状态的触发几率每层提高 10%；最多叠加 10 层，'
+                '触发几率加成最高为 100%。每层持续 8 秒，各自独立计时。')
+        chinese_numbers = ('Tau 异常状态会使目标受到其他异常状态的触发几率每层提高百分之十；最多叠加十层，'
+                           '触发几率加成最高为百分之一百。每层持续八秒，各自独立计时。')
+        spelled_source = source.replace('10% per stack', 'ten percent per stack').replace(
+            'up to 10 stacks for 100%', 'up to ten stacks for one hundred percent').replace(
+                '8 seconds', 'eight seconds')
+        for original, translated in ((source, good), (source, chinese_numbers), (spelled_source, good)):
+            with self.subTest(source=original, target=translated):
+                self.assertIsNone(compare(original, translated))
+
+        swapped = ('Tau 异常状态会使目标受到其他异常状态的触发几率每层提高 100%；最多叠加 10 层，'
+                   '触发几率加成最高为 10%。每层持续 8 秒，各自独立计时。')
+        self.assertEqual(compare(source, swapped).code, 'mismatch')
+        self.assertEqual(compare(source, good.replace('最多叠加 10 层', '最多叠加 8 层')).code, 'numbers')
+        self.assertEqual(compare(source, good.replace('每层持续 8 秒', '每层持续 10 秒')).code, 'numbers')
+        unclear = good.replace('触发几率每层提高', '触发几率提高')
+        self.assertEqual(compare(source, unclear).code, 'ambiguous')
+
+        current_source = source.replace('status effects by', 'status sources by')
+        current_source = current_source.replace(' stacks for 100% status chance vulnerability', ' stacks')
+        current_good = ('Tau 异常状态会使目标受到其他异常状态的触发几率每层提高 10%；最多叠加 10 层，'
+                        '每层持续 8 秒，各自独立计时。')
+        self.assertIsNone(compare(current_source, current_good))
+        self.assertIsNotNone(compare(current_source, current_good.replace('每层提高 10%', '每层提高 100%')))
+
+    def test_tau_status_vulnerability_writer_blocks_swapped_percentages(self):
+        source = ('It increases Status Chance received from all other status effects by 10% per stack for up to '
+                  '10 stacks for 100% status chance vulnerability and lasts for 8 seconds, with each stack having '
+                  'its own duration.')
+        good = ('Tau 异常状态会使目标受到其他异常状态的触发几率每层提高 10%；最多叠加 10 层，'
+                '触发几率加成最高为 100%。每层持续 8 秒，各自独立计时。')
+        swapped = ('Tau 异常状态会使目标受到其他异常状态的触发几率每层提高 100%；最多叠加 10 层，'
+                   '触发几率加成最高为 10%。每层持续 8 秒，各自独立计时。')
+        self.db.execute("insert into jobs values ('tau-vulnerability', 0, ?, 1, 'number')", (source,))
+        self.db.commit()
+        body = dict(status='approved', reason='DE U45 数值与国际服客户端术语核对', checked=True,
+                    rows=[dict(stamp='tau-vulnerability', seq=0)])
+        with self.assertRaises(ModifierError) as error:
+            change(self.db, dict(body, edit=swapped))
+        self.assertEqual(error.exception.issue.code, 'mismatch')
+        self.assertEqual(self.db.execute("select count(*) from history where stamp='tau-vulnerability'").fetchone()[0], 0)
+        self.assertEqual(change(self.db, dict(body, edit=good)), {'saved': 1})
+        saved = self.db.execute("select status,edit from history where stamp='tau-vulnerability'").fetchone()
+        self.assertEqual(tuple(saved), ('approved', good))
+
+    def test_ordinal_forms_and_numbered_labels(self):
+        valid = [
+            ('Tier 3 missions are present on Uranus.', '\u7b2c 3 \u6863\u95f4\u8c0d\u4efb\u52a1\u5206\u5e03\u5728\u5929\u738b\u661f\u3002'),
+            ('Tier 1 Bounty has a chance to award a Voidplume Down.', '\u624e\u91cc\u66fc\u7684\u7b2c 1 \u6863\u8d4f\u91d1\u6709\u51e0\u7387\u5956\u52b1\u865a\u7a7a\u7ed2\u7fce\u3002'),
+            ('The Steel Path also adds a 6th tier Landscape Bounty.', '\u94a2\u94c1\u4e4b\u8def\u4e5f\u4e3a\u5f00\u653e\u4e16\u754c\u8d4f\u91d1\u589e\u52a0\u4e86\u7b2c 6 \u6863\u3002'),
+            ('Mastery Rank 3 is required.', '\u9700\u8981\u6bb5\u4f4d 3\u3002'),
+            ('Waves 15 and 18 give Rotation A rewards.', '\u7b2c 15 \u6ce2\u548c\u7b2c 18 \u6ce2\u4f1a\u7ed3\u7b97 A \u8f6e\u5956\u52b1\u3002'),
+            ('The fifth and final wave awards the item.', '\u7b2c 5 \u6ce2\u662f\u6700\u540e\u4e00\u6ce2\uff0c\u4f1a\u5956\u52b1\u8be5\u7269\u54c1\u3002'),
+            ('Cannot appear before the 5th Stage.', '\u7b2c 5 \u9636\u6bb5\u4e4b\u524d\u4e0d\u4f1a\u51fa\u73b0\u3002'),
+            ('Second instance of damage is dealt.', '\u4f1a\u518d\u9020\u6210\u7b2c 2 \u6b21\u4f24\u5bb3\u3002'),
+            ('For example, stage 1 is A, stage 2 is B, then stage 8, 15, 22, etc. are A.', '\u4f8b\u5982\uff0c\u7b2c 1 \u9636\u6bb5\u662f A\uff0c\u7b2c 2 \u9636\u6bb5\u662f B\uff0c\u4e4b\u540e\u7b2c 8\u300115\u300122 \u7b49\u9636\u6bb5\u662f A\u3002'),
+            ('There are three tiers, with rewards every 3rd wave.', '\u5171\u6709\u4e09\u4e2a\u6863\u4f4d\uff0c\u6bcf\u5b8c\u6210 3 \u6ce2\u4f1a\u7ed3\u7b97\u5956\u52b1\u3002'),
+        ]
+        for source, target in valid:
+            with self.subTest(source=source):
+                self.assertIsNone(compare(source, target))
+
+        invalid = [
+            ('The Steel Path adds a 6th tier.', '\u589e\u52a0\u7b2c 5 \u6863\u3002'),
+            ('Collect two waves before extracting.', '\u6536\u96c6\u7b2c 2 \u6ce2\u540e\u64a4\u79bb\u3002'),
+            ('The name originally chosen is retained.', '\u4fdd\u7559\u7b2c\u4e00\u6b21\u9009\u62e9\u7684\u540d\u5b57\u3002'),
+        ]
+        for source, target in invalid:
+            with self.subTest(source=source):
+                self.assertEqual(compare(source, target).code, 'mismatch')
+
+    def test_historical_ordinal_patterns_and_writer_guard(self):
+        valid = [
+            ('Players receive the 5th and 10th award tiers.', '\\u7b2c 5 \\u9636\\u548c\\u7b2c 10 \\u9636\\u5956\\u52b1\\u3002'),
+            ('Tiers 1 through 3 and Tiers 4 and 5 are available.', '\\u7b2c 1 \\u81f3 3 \\u6863\\u548c\\u7b2c 4\\u30015 \\u6863\\u5747\\u53ef\\u83b7\\u5f97\\u3002'),
+            ('Tier 2, 6, 7 or 8 gives the weekly reward.', '\\u6bcf\\u5468\\u5956\\u52b1\\u53ef\\u80fd\\u6765\\u81ea\\u7b2c 2\\u30016\\u30017 \\u6216 8 \\u6863\\u3002'),
+            ('Mastery Rank 11 or higher is required.', '\\u9700\\u81f3\\u5c11\\u8fbe\\u5230\\u6bb5\\u4f4d\\u81f3\\u5c11\\u4e3a 11\\u3002'),
+            ('A player with a Mastery Rank of 30 or higher has abilities unlocked at rank 3.', '\\u6bb5\\u4f4d\\u8fbe\\u5230\\u6216\\u8d85\\u8fc7 30 \\u65f6\\uff0c\\u6280\\u80fd\\u7b49\\u7ea7\\u4e3a 3\\u3002'),
+            ('Formula: (Mastery Rank  50) + 100; the additional 100 is from Mastery Rank 0 initial capacity.', '\\u516c\\u5f0f\\uff1a\\uff08\\u7cbe\\u901a\\u6bb5\\u4f4d \\u00d7 50\\uff09+ 100\\uff1b\\u989d\\u5916\\u7684 100 \\u6765\\u81ea\\u7cbe\\u901a\\u6bb5\\u4f4d 0 \\u7684\\u521d\\u59cb\\u5bb9\\u91cf\\u3002'),
+            ('Instead of starting at wave 1 and counting up until the players extract or leave, the waves start at a predetermined number and count down to 1, after which the mission ends automatically.', '\\u8be5\\u6a21\\u5f0f\\u4ece\\u9884\\u8bbe\\u6ce2\\u6570\\u5f00\\u59cb\\u5012\\u6570\\uff0c\\u6570\\u5230 1 \\u65f6\\u4efb\\u52a1\\u81ea\\u52a8\\u7ed3\\u675f\\uff1b\\u666e\\u901a\\u9632\\u5fa1\\u5219\\u4ece\\u7b2c 1 \\u6ce2\\u5f00\\u59cb\\u9012\\u589e\\uff0c\\u76f4\\u5230\\u73a9\\u5bb6\\u64a4\\u79bb\\u6216\\u79bb\\u5f00\\u3002'),
+            ('When replaying the quest, naming the newborn is skipped and Stalker will automatically speak whichever name was originally chosen.', '\\u91cd\\u73a9\\u6b64\\u4efb\\u52a1\\u65f6\\u4f1a\\u8df3\\u8fc7\\u4e3a\\u65b0\\u751f\\u513f\\u547d\\u540d\\u7684\\u6b65\\u9aa4\\uff1b\\u8ffd\\u730e\\u8005\\u4f1a\\u81ea\\u52a8\\u8bf4\\u51fa\\u6b64\\u524d\\u9009\\u5b9a\\u7684\\u540d\\u5b57\\u3002'),
+        ]
+        valid = [(source, target.encode('ascii').decode('unicode_escape')) for source, target in valid]
+        for source, target in valid:
+            with self.subTest(source=source):
+                self.assertIsNone(compare(source, target))
+        extra = '\\u4fdd\\u7559\\u7b2c\\u4e00\\u6b21\\u9009\\u62e9\\u7684\\u540d\\u5b57\\u3002'.encode('ascii').decode('unicode_escape')
+        self.assertEqual(compare('The name originally chosen is retained.', extra).code, 'mismatch')
+
+        source = 'The reward appears at the nineteenth interval and reaches 2x.'
+        good = '\\u5956\\u52b1\\u4f1a\\u5728\\u7b2c\\u5341\\u4e5d\\u6b21\\u95f4\\u9694\\u51fa\\u73b0\\uff0c\\u4e0a\\u9650\\u4e3a 2 \\u500d\\u3002'.encode('ascii').decode('unicode_escape')
+        bad = good.replace(chr(0x5341) + chr(0x4e5d), chr(0x5341) + chr(0x516b))
+        self.db.execute("insert into jobs values ('ordinal', 0, ?, 1, 'number')", (source,))
+        self.db.commit()
+        body = dict(status='approved', reason='\\u9694\\u79bb\\u5b9e\\u4f8b\\u7684\\u5e8f\\u6570\\u6821\\u9a8c', checked=True,
+                    rows=[dict(stamp='ordinal', seq=0)])
+        with self.assertRaises(ModifierError) as error:
+            change(self.db, dict(body, edit=bad))
+        self.assertEqual(error.exception.issue.code, 'mismatch')
+        self.assertEqual(self.db.execute("select count(*) from history where stamp='ordinal'").fetchone()[0], 0)
+        self.assertEqual(change(self.db, dict(body, edit=good)), {'saved': 1})
+        saved = self.db.execute("select status,edit from history where stamp='ordinal'").fetchone()
+        self.assertEqual(tuple(saved), ('approved', good))
+
     def setUp(self):
         self.db = sqlite3.connect(':memory:')
         self.addCleanup(self.db.close)
@@ -138,6 +328,46 @@ class ModifierTests(unittest.TestCase):
                 self.assertEqual(compare(source, good.replace('、'.join(sorted(wrong.split('、'), key=int)), wrong)).code, 'mismatch')
         self.assertIsNone(compare('Rotation A: 1st, 2nd; 5th, 6th; 9th, 10th; etc.',
                                   'A 轮对应第 1、2 次，第 5、6 次，第 9、10 次，依此类推。'))
+
+    def test_perita_rotation_cadence_stays_with_named_reward(self):
+        source = ('Every 3 Orders completed awards an item from Rotation A, every 1 Order completed awards an item '
+                  'from Rotation B (depending on the boss chosen), and completing the mission awards an item from Rotation C.')
+        good = ('每完成 3 次遭遇战可获得一份 A 轮奖励；每完成 1 次遭遇战可获得一份 B 轮奖励'
+                '（奖励内容取决于所选首领）；完成任务后可获得一份 C 轮奖励。')
+        self.assertIsNone(compare(source, good))
+        swapped = good.replace('3 次遭遇战可获得一份 A', '1 次遭遇战可获得一份 A')
+        swapped = swapped.replace('1 次遭遇战可获得一份 B', '3 次遭遇战可获得一份 B')
+        issue = compare(source, swapped)
+        self.assertIsNotNone(issue)
+        self.assertEqual(issue.code, 'mismatch')
+        han = good.replace('3 次', '三次').replace('1 次', '一次')
+        self.assertIsNone(compare(source, han))
+        spelled = source.replace('Every 3 Orders', 'Every three Orders').replace('every 1 Order', 'every one Order')
+        self.assertIsNone(compare(spelled, good))
+        self.assertEqual(compare(source, good.replace('奖励内容取决于所选首领', '')).code, 'ambiguous')
+        self.assertEqual(compare(source, good.replace('完成任务后可获得一份 C 轮奖励', '可获得一份 C 轮奖励')).code,
+                         'ambiguous')
+        self.assertEqual(compare(source, good.replace('获得一份 B 轮奖励', '获得 10% B 轮奖励')).code,
+                         'ambiguous')
+
+    def test_perita_rotation_swap_is_blocked_at_review_write(self):
+        source = ('Every 3 Orders completed awards an item from Rotation A, every 1 Order completed awards an item '
+                  'from Rotation B (depending on the boss chosen), and completing the mission awards an item from Rotation C.')
+        good = ('每完成 3 次遭遇战可获得一份 A 轮奖励；每完成 1 次遭遇战可获得一份 B 轮奖励'
+                '（奖励内容取决于所选首领）；完成任务后可获得一份 C 轮奖励。')
+        swapped = good.replace('3 次遭遇战可获得一份 A', '1 次遭遇战可获得一份 A')
+        swapped = swapped.replace('1 次遭遇战可获得一份 B', '3 次遭遇战可获得一份 B')
+        self.db.execute("insert into jobs values ('perita', 0, ?, 1, 'condition')", (source,))
+        self.db.commit()
+        body = dict(status='approved', reason='固定 Wiki 修订与 DE 公告核对', checked=True,
+                    rows=[dict(stamp='perita', seq=0)])
+        with self.assertRaises(ModifierError) as error:
+            change(self.db, dict(body, edit=swapped))
+        self.assertEqual(error.exception.issue.code, 'mismatch')
+        self.assertEqual(self.db.execute("select count(*) from history where stamp='perita'").fetchone()[0], 0)
+        self.assertEqual(change(self.db, dict(body, edit=good)), {'saved': 1})
+        row = self.db.execute("select status,edit from history where stamp='perita'").fetchone()
+        self.assertEqual(tuple(row), ('approved', good))
 
     def test_caller_terms(self):
         self.db.execute('create table terms(id, en, zh)')

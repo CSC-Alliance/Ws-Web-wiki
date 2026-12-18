@@ -136,7 +136,17 @@ class Review(unittest.TestCase):
         from atlas import paired
         levels = {k: (x['levelStats'], y['levelStats']) for k, x, y in paired('ExportUpgrades') if k in RANKS}
         self.assertEqual(set(levels), set(RANKS))
-        self.assertEqual(sum(len(reviewed_ranks(k, *v)) for k, v in levels.items()), 34)
+        self.assertEqual(sum(len(reviewed_ranks(k, *v)) for k, v in levels.items()), 42)
+        martial = '/Lotus/Upgrades/Mods/PvPMods/Melee/MeleeAutoTargetBonus'
+        self.assertEqual(reviewed_ranks(martial, *levels[martial]), [
+            '+5% 攻击速度 · -12.5% 能量恢复率',
+            '+10% 攻击速度 · -25% 能量恢复率',
+            '+15% 攻击速度 · -37.5% 能量恢复率',
+            '+20% 攻击速度 · -50% 能量恢复率'])
+        biting = '/Lotus/Powersuits/Frost/FrostPassiveAugmentCard'
+        self.assertEqual(reviewed_ranks(biting, *levels[biting]), [
+            f'被动强化：Frost 攻击被冻住的敌人时获得 +{v}% 暴击几率和 +{v}% 暴击伤害。'
+            for v in (130, 150, 175, 200)])
         for key, (en, zh) in levels.items():
             with self.assertRaises(ValueError):
                 reviewed_ranks(key, en, list(reversed(zh)))

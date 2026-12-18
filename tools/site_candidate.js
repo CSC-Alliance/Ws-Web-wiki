@@ -119,16 +119,34 @@ function drops(rows){
  }));
 }
 function sourceBlock(entry,sourceIndex){
- const ids=new Set([...(entry.sources??[]),...(entry.details?.sources??[]),...(entry.reading?.sources??[]),
+ const ids=new Set([...(entry.sources??[]),...(entry.details?.sources??[]),...(entry.details?.rotation?.sources??[]),...(entry.reading?.sources??[]),
   ...(entry.rows??[]).flatMap(r=>r.sources??[])]);
  if(entry.details?.knownIssue?.source)ids.add(entry.details.knownIssue.source);
  if(entry.tip?.url)ids.add(entry.tip.url);
- const body=[...ids].map(key=>{
+ const seen=new Set();
+ const body=[...ids].filter(key=>{
+  const url=sourceIndex[key]?.url??key;
+  if(seen.has(url))return false;
+  seen.add(url);return true;
+ }).map(key=>{
   const source=sourceIndex[key];
-  return source?external(source.url,key)+(source.revision?' <small>修订 '+escapeText(source.revision)+'</small>':''):
+  const wikiLabels={'wiki-mission-rewards':'英文 Wiki · 任务奖励规则','wiki-survival':'英文 Wiki · 生存','wiki-missions-data':'英文 Wiki · 任务数据','wiki-ooid':'英文 Wiki · 卵石','wiki-coral':'英文 Wiki · 珊瑚石','wiki-basalt':'英文 Wiki · 玄武岩'};
+  return source?external(source.url,wikiLabels[key]||key)+(source.revision?' <small>修订 '+escapeText(source.revision)+'</small>':''):
    external(key,sourceTitle(key));
  });
  return heading('来源',body.length?'<ul class="fact-list">'+body.map(line=>'<li>'+line+'</li>').join('')+'</ul>':'');
+}
+
+function rotationView(rotation){
+ if(!rotation)return '';
+ const steps=rotation.pattern.map((stage,index)=>{
+  const point=rotation.milestones[index];
+  return '<li class="rotation-step"><span class="rotation-round">'+String(index+1).padStart(2,'0')+'</span>'+
+   '<span class="rotation-pool">'+escapeText(stage)+'</span><span class="rotation-copy"><b>'+escapeText(point.when)+'</b><small>'+escapeText(point.label)+'</small></span></li>';
+ }).join('');
+ return '<ol class="rotation-track" aria-label="A、A、B、C 四次奖励结算">'+steps+'</ol>'+
+  (rotation.condition?'<p class="rotation-condition">'+escapeText(rotation.condition)+'</p>':'')+
+  '<p class="rotation-evidence">'+escapeText(rotation.basisNote)+' '+escapeText(rotation.cycleNote)+'</p>';
 }
 
 function foundryView(entry,foundry,params){
@@ -211,10 +229,10 @@ function article(entry,sourceIndex,foundry,params){
   '<div class="title"><h2>'+escapeText(entry.zh)+'</h2>'+(entry.en!==entry.zh?'<em lang="en">'+escapeText(entry.en)+'</em>':'')+'</div>'+
   '<p class="lead">'+escapeText(entry.summary)+'</p>'+issues+(facts?'<div class="lex facts">'+facts+'</div>':'')+
   (entry.tip?heading(entry.tip.title,'<p>'+escapeText(entry.tip.text)+'</p>'):'')+
-  foundryView(entry,foundry,params)+heading('任务结算',pools(d.pools,params.get('pool'))+recalls(entry,r.paths??[],params))+
+  foundryView(entry,foundry,params)+(d.rotation?heading('奖励轮次',rotationView(d.rotation)):'')+heading('任务结算',pools(d.pools,params.get('pool'))+recalls(entry,r.paths??[],params))+
   heading('据点赏金',bounties(d.parts??[]))+heading('获取记录',research||drops(rewards.filter(row=>row.section!=='Relics')))+
   heading('开启奖励',opening)+
-  (r.separateSourceRows?.length?heading('原表附注','<p>适用条件仍待查证。以下记录独立列示。</p>'+drops(r.separateSourceRows)):'')+
+  (r.separateSourceRows?.length?heading('独立原表记录','<p>'+escapeText(r.separateSourceRowsNote||'DE 原表记录独立列出，未与其他来源合并。')+'</p>'+drops(r.separateSourceRows)):'')+
   sourceBlock(entry,sourceIndex)+heading('继续阅读',related?'<div class="links">'+related+'</div>':'')+'</article>';
 }
 

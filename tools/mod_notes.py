@@ -52,6 +52,17 @@ SPECIAL = {
 # Reviewed local text for cases in which a missing qualifier changes the effect.
 # Keep the full two-language rank sequence pinned, including original order.
 RANKS = {
+    '/Lotus/Upgrades/Mods/PvPMods/Melee/MeleeAutoTargetBonus': (
+        '53eadd581088e451050a7c38a5dace40b0ede34a9229f32fc1ea2fef37f20d80',
+        [f'+{speed}% 攻击速度 · -{energy}% 能量恢复率' for speed, energy in
+         [(5, 12.5), (10, 25), (15, 37.5), (20, 50)]]),
+    # DE's paired public-export text understates critical damage; the Wiki's
+    # rank table and DE's 31.1 announcement agree at max rank. Fail closed if
+    # either export changes; this override is for the local reader only.
+    '/Lotus/Powersuits/Frost/FrostPassiveAugmentCard': (
+        '22b62e2a899d3f8ae4b8ac9d444e1585db32c6a34c9a1781d60ca48456279b99',
+        [f'被动强化：Frost 攻击被冻住的敌人时获得 +{bonus}% 暴击几率和 +{bonus}% 暴击伤害。'
+         for bonus in (130, 150, 175, 200)]),
     '/Lotus/Upgrades/Mods/Warframe/Beginner/AvatarTimeLimitIncreaseModBeginner': (
         '15ae2b6b53668006f7593db7756c9bbae6898affb3dc8418672dc0804ab5dca5',
         [f'入侵时间延长 {seconds} 秒。' for seconds in (0.5, 1, 1.5, 2)]),
@@ -83,6 +94,22 @@ RANKS = {
          f'击倒 {radius} 米内的其他敌人并重置过载护盾。'
          for shield, reach, impact, radius in [(500, 5, 5, 2.5), (1000, 6, 10, 3), (1500, 7, 15, 3.5),
                                                (2000, 8, 20, 4), (2500, 9, 25, 4.5), (3000, 10, 30, 5)]]),
+}
+
+RANK_EVIDENCE = {
+    '/Lotus/Upgrades/Mods/PvPMods/Melee/MeleeAutoTargetBonus': {
+        'note': '等级数值参考英文 Wiki 历史表；0–2 级能量恢复率与游戏导出不同，尚未实机复测。',
+        'links': [
+            ['英文 Wiki · 固定修订', 'https://wiki.warframe.com/w/Martial_Fury?oldid=2587865#Stats'],
+        ],
+    },
+    '/Lotus/Powersuits/Frost/FrostPassiveAugmentCard': {
+        'note': '等级数值参考英文 Wiki 历史表；满级与 DE 31.1 公告一致。',
+        'links': [
+            ['英文 Wiki · 固定修订', 'https://wiki.warframe.com/w/Biting_Frost?oldid=2729803#Stats'],
+            ['DE 31.1 公告', 'https://www.warframe.com/en/news/update-311-echoes-of-war'],
+        ],
+    },
 }
 
 

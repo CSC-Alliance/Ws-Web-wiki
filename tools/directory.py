@@ -35,7 +35,7 @@ def metrics():
 
 
 def localized(cards,db):
-    from mod_notes import RANKS,reviewed_ranks
+    from mod_notes import RANKS,RANK_EVIDENCE,reviewed_ranks
     from atlas import paired
     from ingest import clean
     import re
@@ -49,6 +49,8 @@ def localized(cards,db):
         en,zh=x.get('levelStats',[]),y.get('levelStats',[])
         if game in RANKS:
             out[game]=dict(ranks=reviewed_ranks(game,en,zh),compat=clean(y.get('compatName')))
+            if game in RANK_EVIDENCE:
+                out[game]['rankEvidence']=RANK_EVIDENCE[game]
             continue
         if not len(en)==len(zh)==x['fusionLimit']+1 or len(en)<2:
             continue

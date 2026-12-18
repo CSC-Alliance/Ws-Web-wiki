@@ -173,6 +173,60 @@ class Field(unittest.TestCase):
             self.assertEqual(sha256(en['description'].encode()).hexdigest(),note['enDescriptionSha256'])
             self.assertEqual(sha256(zh['description'].encode()).hexdigest(),note['zhDescriptionSha256'])
 
+    def test_kitgun_wild_material_sources_and_bounty_rows(self):
+        import json
+        notes=json.loads((ROOT/'data/kitgun-wild-sources.json').read_text('utf8'))
+        self.assertEqual(len(notes),12)
+        self.assertEqual(len({n['game'] for n in notes}),12)
+        self.assertEqual(sum(n['bountyRowCount'] for n in notes),75)
+        for note in notes:
+            card=self.q.get(self.q.resolve(note['zh'])['ids'][0])
+            self.assertEqual((card['game'],card['en'],card['zh']),
+                             (note['game'],note['en'],note['zh']))
+            self.assertEqual(len(card['reading']['drops']),note['bountyRowCount'])
+            self.assertTrue(all(r['section'] in ('Orb Vallis Bounty Rewards','Cambion Drift Bounty Rewards')
+                                for r in card['reading']['drops']))
+            explanations=[s for s in card['reading']['steps'] if s[0]=='赏金奖励池']
+            self.assertEqual(len(explanations),int(bool(note['bountyRowCount'])))
+            if explanations:
+                self.assertIn('不是完成阶段后依次推进',explanations[0][1])
+                self.assertIn('https://wiki.warframe.com/w/Mission_Rewards',card['reading']['sources'])
+        scintillant=self.q.get(self.q.resolve('闪烁体')['ids'][0])
+        rows=scintillant['reading']['drops']
+        self.assertEqual(len(rows),24)
+        self.assertIn(('Level 15 - 25 Cambion Drift Bounty','Rotation A · Stage 1',1,'18.42'),
+                      [(r['origin'],r['stage'],r['quantity'],r['percent']) for r in rows])
+        self.assertIn(('Level 30 - 40 Arcana Isolation Vault','Rotation C · Final Stage',3,'4.00'),
+                      [(r['origin'],r['stage'],r['quantity'],r['percent']) for r in rows])
+        self.assertIn('奥秘隔离库',next(r['display'] for r in rows if r['origin'].endswith('Arcana Isolation Vault')))
+        self.assertIn('挖掘',self.q.get(self.q.resolve('永冻晶矿')['ids'][0])['tip']['title'])
+        tepa=self.q.get(self.q.resolve('缇帕瘤')['ids'][0])['reading']
+        self.assertTrue(any('洞穴' in s[1] for s in tepa['steps']))
+        self.assertIn('https://warframe.fandom.com/wiki/Tepa_Nodule',tepa['sources'])
+        gorgaricus=self.q.get(self.q.resolve('葛嘉里菌孢子')['ids'][0])['reading']
+        self.assertTrue(any(s[0]=='资源容器' for s in gorgaricus['steps']))
+        self.assertIn('https://wiki.warframe.com/w/Gorgaricus_Spore',gorgaricus['sources'])
+
+    @unittest.skipUnless(os.getenv('FULL')=='1','local locked exports and drop table')
+    def test_kitgun_wild_sources_match_locked_input(self):
+        import json
+        from hashlib import sha256
+        from release import encode
+        notes=json.loads((ROOT/'data/kitgun-wild-sources.json').read_text('utf8'))
+        resources={key:(en,zh) for key,en,zh in paired('ExportResources')}
+        with sqlite3.connect((ROOT/'.local/wiki.sqlite').as_uri()+'?mode=ro',uri=True) as db:
+            for note in notes:
+                en,zh=resources[note['game']]
+                self.assertEqual((en['name'],zh['name']),(note['en'],note['zh']))
+                self.assertEqual(sha256(en['description'].encode()).hexdigest(),note['enDescriptionSha256'])
+                self.assertEqual(sha256(zh['description'].encode()).hexdigest(),note['zhDescriptionSha256'])
+                rows=db.execute("select section,origin,stage,gate,reward,percent,block,pos from rewards "
+                                "where (reward=? or reward glob ?) and section in (?,?) order by block,pos",
+                                (note['en'],'*X '+note['en'],'Orb Vallis Bounty Rewards',
+                                 'Cambion Drift Bounty Rewards')).fetchall()
+                self.assertEqual(len(rows),note['bountyRowCount'])
+                self.assertEqual(sha256(encode(rows)).hexdigest(),note['bountyRowsSha256'])
+
     def test_steel_path_unlocks_separate_rewards_and_teshin_limits(self):
         q=self.q
         path=q.get(q.resolve('怎么解锁钢铁之路')['ids'][0])
@@ -401,6 +455,11 @@ class Field(unittest.TestCase):
                 tentative,=card['reading']['separateSourceRows']
                 self.assertEqual(tentative['reward'],'Sirius & Orion Blueprint')
                 self.assertEqual(tentative['origin'],'Uranus/'+en+' (Skirmish)')
+                self.assertIn('14.29%',card['reading']['separateSourceRowsNote'])
+                self.assertIn('PC Update 43',card['reading']['separateSourceRowsNote'])
+                self.assertIn('主蓝图',card['reading']['separateSourceRowsNote'])
+                self.assertIn('部件掉落',card['reading']['separateSourceRowsNote'])
+                self.assertNotIn('仍须核实',' '.join(text for _,text in card['reading']['steps']))
                 arm=q.get(q.resolve(weapon)['ids'][0])
                 self.assertTrue(all(r['origin']==tentative['origin'] for r in arm['reading']['drops']))
                 token=q.get(q.resolve(resource)['ids'][0])
@@ -423,7 +482,7 @@ class Field(unittest.TestCase):
             route,=[foundry['rules'][r] for r in part['routes'] if foundry['rules'][r]['kind']=='exchange']
             self.assertIn(f'{cost} 个翠绿天赋或 {cost} 个猩红天赋',route['value'])
             self.assertIn('完成《Jade 之影：众星》后',route['value'])
-            self.assertEqual(route['source'],'https://wiki.warframe.com/w/Hunhow')
+            self.assertEqual(route['source'],'https://wiki.warframe.com/w/Sirius_%26_Orion?oldid=2795770#Acquisition')
         for key,query,skin,mechanic,other in (
             ('kuva-wytch','嗜血头环','GarudaBloodCrown','5 台控制台','scorias-angel'),
             ('scorias-angel','凯圣头环','ProtoAshCrown','7 个绿色全息目标','kuva-wytch'),
@@ -622,6 +681,24 @@ class Field(unittest.TestCase):
         self.assertRaises(ValueError,self.q.recall,'Unknown','A')
         self.assertRaises(ValueError,self.q.recall,'Vanguard','Extra')
 
+    def test_perita_rotation_schedule_is_not_aabc(self):
+        card=self.q.get('perita-rebellion')
+        self.assertEqual(card['summary'],
+            '从深溯池选择回忆。每完成 1 次遭遇战结算 B 池，每满 3 次额外结算 A 池，完成任务结算 C 池。')
+        self.assertEqual(dict(card['reading']['steps'])['奖励示例'],
+            '若完成 6 次遭遇战并通关，共结算 6 次 B 池、2 次 A 池、1 次 C 池。这里只计算任务奖励池。')
+        self.assertEqual(card['reading']['sources'],[
+            'https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0',
+            'https://www.warframe.com/droptables',
+            'https://wiki.warframe.com/w/The_Perita_Rebellion#Rewards',
+        ])
+        self.assertEqual(len(card['reading']['paths']),3)
+        for path in card['reading']['paths']:
+            with self.subTest(recall=path['key']):
+                self.assertEqual(set(path['pools']),set('ABC'))
+                self.assertEqual(len(path['pools']['B']),1)
+                self.assertEqual(path['pools']['B'][0][2],'100.00')
+
     def test_mission_entries(self):
         examples=(
             ('异化区 C 轮','mission-alchemy','第 4 个坩埚'),
@@ -670,6 +747,14 @@ class Field(unittest.TestCase):
         row,=card['reading']['separateSourceRows']
         self.assertIn('/The Guilty ',row['origin'])
         self.assertEqual((row['reward'],row['stage'],row['percent']),('Lyroic Bridge','Rotation B','100.00'))
+        self.assertIn('不代表普通回忆遭遇战',card['reading']['separateSourceRowsNote'])
+
+    def test_every_independent_official_table_row_has_an_explanation(self):
+        for key,card in self.q.book['entries'].items():
+            reading=card.get('reading') or {}
+            if reading.get('separateSourceRows'):
+                with self.subTest(key=key):
+                    self.assertTrue(reading.get('separateSourceRowsNote','').strip())
 
     def test_marie_permanent_artifacts_and_rotating_materials(self):
         q=self.q
@@ -1462,16 +1547,18 @@ class Field(unittest.TestCase):
                     self.assertEqual(q.resolve(old),q.resolve(record['en']))
                 reading=card['reading']
                 raised=record['family']!='tau-support-mods'
+                self.assertIn('drops',reading)
+                self.assertNotIn('separateSourceRows',reading)
                 if raised:
-                    self.assertNotIn('drops',reading)
-                    self.assertIn('PC 45.0.4 概率',dict(reading['steps']))
-                rows=reading['separateSourceRows' if raised else 'drops']
+                    rateNote=dict(reading['steps'])['PC 45.0.4 概率']
+                    self.assertIn('当前 PC 表',rateNote)
+                    self.assertIn('分开显示，不相加',rateNote)
+                rows=reading['drops']
                 for row in rows:
                     count+=1
-                    if raised:
-                        self.assertEqual(row['stageLabel'],'12 月 10 日原表')
                     self.assertEqual(row['section'],'Mod Drops by Source')
-                    self.assertEqual(row['gate'],'Mod Drop Chance: 3.00%')
+                    expected_gate='Mod Drop Chance: 6.00%' if record['family']=='tau-caustic-mods' else 'Mod Drop Chance: 3.00%'
+                    self.assertEqual(row['gate'],expected_gate)
                     if row['entry']:
                         enemy=q.get(row['entry'])
                         self.assertEqual(enemy['en'],row['origin'])
@@ -1479,19 +1566,25 @@ class Field(unittest.TestCase):
                     else:
                         unlocated+=1
                         self.assertIn(row['origin'],('Alliance Clotholyst','Kuva Bailiff'))
+                        if row['origin']=='Alliance Clotholyst':
+                            self.assertEqual(row['display'],'Alliance Clotholyst · 支援装备召唤')
+                            self.assertIn('Alliance Brawler Support',dict(reading['steps'])['召唤来源'])
+                            self.assertIn('不代表常规自然出场',dict(reading['steps'])['召唤来源'])
         self.assertEqual((len(mods),count,unlocated),(27,77,7))
         caustic=q.get(q.resolve('Caustic Induction')['ids'][0])
         self.assertIn('从 3% 提至 6%',dict(caustic['reading']['steps'])['PC 45.0.4 概率'])
+        self.assertIn(('Sump Captor','Mod Drop Chance: 6.00%','14.29'),
+                      {(r['origin'],r['gate'],r['percent']) for r in caustic['reading']['drops']})
         scout=q.get(q.resolve('Drowner Aerofolis')['ids'][0])
         self.assertIn('万生巢 90-BF 附近',scout['tip']['text'])
         self.assertNotIn('knownIssue',q.get('mayhem')['details'])
         for query,source,weight in [
             ('Caustic Trigger','Sump Captor','14.29'),
-            ('感知弹壳','Drowner Clotholyst','4.31'),
-            ('集中火力','Drowner Clotholyst','0.54'),
+            ('感知弹壳','Drowner Clotholyst','5.24'),
+            ('集中火力','Drowner Clotholyst','1.57'),
         ]:
             key,=q.resolve(query)['ids']
-            self.assertIn(weight,[r['percent'] for r in q.get(key)['reading']['separateSourceRows']
+            self.assertIn(weight,[r['percent'] for r in q.get(key)['reading']['drops']
                                   if r['origin']==source])
 
     def test_vendor_arcanes(self):
@@ -1517,6 +1610,30 @@ class Field(unittest.TestCase):
                       dict(self.q.get(self.q.resolve('正直·节奏')['ids'][0])['reading']['steps'])['声望兑换'])
         self.assertIn('4 级，每份 10,000 声望',
                       dict(self.q.get(self.q.resolve('魔导·封锁')['ids'][0])['reading']['steps'])['声望兑换'])
+
+    def test_virtuos_conversion_distinguishes_display_and_wiki(self):
+        for name, game, damage in (
+            ('Virtuos Surge', 'VoidToElectricDamage', '电击'),
+            ('Virtuos Forge', 'VoidToHeatDamage', '火焰'),
+            ('Virtuos Spike', 'VoidToPunctureDamage', '穿刺'),
+            ('Virtuos Trojan', 'VoidToViralDamage', '病毒'),
+        ):
+            with self.subTest(arcane=name):
+                key, = self.q.resolve(name)['ids']
+                card = self.q.get(key)
+                self.assertEqual(card['game'],
+                    '/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/' + game)
+                self.assertIn(damage, card['summary'])
+                self.assertIn('卡面显示 98%', card['summary'])
+                self.assertIn('Wiki 记载实际转换率为 96%', card['summary'])
+                detail = dict(card['reading']['steps'])['转换范围']
+                self.assertIn('单项转换率', detail)
+                self.assertIn('多种转换赋能', detail)
+                self.assertNotIn('保留 2%', detail)
+                self.assertIn('https://wiki.warframe.com/w/' + name.replace(' ', '_'),
+                              card['reading']['sources'])
+                self.assertIn('https://forums.warframe.com/topic/1212935-derelict-shift-update-2830/',
+                              card['reading']['sources'])
 
     def test_vendor_arcane_rejects_changed_price_or_id(self):
         from atlas import digest,encode
@@ -1561,6 +1678,10 @@ class Field(unittest.TestCase):
         """)
         row=dict(stamp='b',en='At least three mods.',terms='[]',alt='',zh='三张。')
         self.assertEqual(suggest(db,row)['examples'][0]['source']['rev'],17)
+        db.execute("insert into history(stamp,status,edit) values('a','approved','至少两件。')")
+        self.assertEqual(suggest(db,row)['examples'],[])
+        db.execute("insert into history(stamp,status,edit) values('a','approved','至少 3 件。')")
+        self.assertEqual(suggest(db,row)['examples'][0]['edit'],'至少 3 件。')
         db.execute("insert into history(stamp,status) values('a','open')")
         self.assertEqual(suggest(db,row)['examples'],[])
 

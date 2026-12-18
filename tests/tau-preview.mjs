@@ -6,6 +6,10 @@ import {createQuery} from '../examples/unified.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const bytes=file=>readFile(new URL('../'+file,import.meta.url));
 const api=await createQuery('',bytes);
+const snapshot=JSON.parse(await bytes('data/baseline.json'));
+const [snapshotDay,snapshotMonth,snapshotYear]=snapshot.de_date.replace(',','').split(/\s+/);
+const snapshotMonthNo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(snapshotMonth)+1;
+const dropStamp=snapshotYear+'.'+String(snapshotMonthNo).padStart(2,'0')+'.'+String(Number(snapshotDay)).padStart(2,'0');
 const base='http://127.0.0.1:18569/';
 const root=new URL('../.local/tau-review/'+api.manifest.version+'/',import.meta.url);
 await mkdir(root,{recursive:true});
@@ -31,7 +35,7 @@ async function search(p,s){
 }
 async function fits(p,key){
  const result=await p.evaluate(()=>[innerWidth,document.body.scrollWidth,
-   [...document.querySelectorAll('#answer h2,.stations button,.prize,.pool-tabs button,.hubs>div,.odds, .lex .cell,.links button,.known-issue,.origin-row')]
+   [...document.querySelectorAll('#answer h2,.stations button,.prize,.pool-tabs button,.hubs>div,.odds,.lex .cell,.links button,.known-issue,.origin-row,.rotation-track,.rotation-step')]
       .filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>x.textContent.slice(0,30))]);
  assert(result[0]>=result[1]&&!result[2].length,key+' '+JSON.stringify(result));
  checked++;
@@ -39,7 +43,19 @@ async function fits(p,key){
 try{
  const p=await visit(1440,1020,'');
  await search(p,'佩里塔顺序');
+ const perita=api.get('perita');
+ const hotfixZh='https://forums.warframe.com/topic/1536391-%E3%80%8Atau%E3%80%8B%EF%BC%9A%E7%83%AD%E4%BF%AE-4502-45021/';
+ assert.match(perita.summary,/完成橄榄石后解锁卵石/);
+ assert.match(perita.details.note,/45\.0\.2.*不是卵石的前置步骤/);
+ assert.ok(perita.details.sources.includes('https://www.warframe.com/en/patch-notes/pc/45-0-2'));
+ assert.ok(perita.details.sources.includes(hotfixZh));
+ const sourceIndex=JSON.parse(await bytes('v4/lookup.json')).sources;
+ assert.equal(sourceIndex['de-tau-hotfix-45-0-2-zh'].revision,'45.0.2 / 45.0.2.1');
+ assert.equal(sourceIndex['wiki-perita-monitor'].revision,'2833518');
  assert.equal(await p.locator('.stations button').count(),6);
+ assert.deepEqual(await p.locator('.stations button span b').allTextContents(),['橄榄石','卵石','珊瑚石','硅石','玄武岩','石榴石']);
+ assert.equal(await p.getByRole('link',{name:'DE 简中 · 热修 45.0.2'}).getAttribute('href'),hotfixZh);
+ assert.match(await p.innerText('.lex'),/前往绿洲不是卵石的前置步骤/);
  await snap(p,'perita',false);
  await p.click('[data-link="convoy"]');
  await p.locator('button[data-stage="C"]').click();
@@ -86,9 +102,12 @@ try{
  await snap(p,'meso-v21');
  await search(p,'作乱 C 轮');
  assert.equal(await p.getAttribute('[data-stage=C]','aria-pressed'),'true');
- assert.match(await p.innerText('.known-issue'),/非房主/);
+ assert.equal(await p.locator('.known-issue').count(),0,'DE 45.0.4 fixed non-host Mayhem rotation rewards');
  await snap(p,'mayhem-desktop');
  await search(p,'裂刃部落声望');
+ await p.waitForSelector('#answer h2:has-text("裂刃部落")');
+ assert.match(await p.innerText('#answer'),/99,000.*珍稀标本/s);
+ await search(p,'佩里塔珍稀标本');
  await p.waitForSelector('#answer h2:has-text("佩里塔珍稀标本")');
  assert.match(await p.innerText('#answer .lex'),/5、10 和 15/);
  await fits(p,'specimen-guide');
@@ -101,7 +120,7 @@ try{
  const m=await visit(390,844,'?edition=orbit#entry/bounties');
  await fits(m,'bounties');
  assert.equal(await m.locator('.odds tbody td').count(),12);
- assert.match(await m.innerText('.known-issue'),/未生成敌人/);
+ assert.match(await m.innerText('#answer'),/45\.0\.4.*熔城敌人生成.*不刷敌人的问题/s);
  await snap(m,'bounties');
  await search(m,'护送车队 C 轮');
  assert.match(await m.innerText('.prize-list'),/后纪 F6/);
@@ -112,12 +131,14 @@ try{
  await m.tap('#theme');
  await search(m,'作乱');
  assert.equal(await m.innerText('#answer h2'),'作乱');
- assert.match(await m.innerText('.known-issue'),/45\.0\.3.*非房主/s);
- assert.match(await m.getAttribute('.known-issue a','href'),/1534579-known-issues-tau/);
+ assert.match(await m.innerText('#answer'),new RegExp('DE PC.*'+dropStamp.replaceAll('.','\\.'),'s'));
+ assert.equal(await m.locator('.known-issue').count(),0);
+ assert.match(await m.innerText('#answer'),/45\.0\.4 修复非房主无法获得轮次奖励/s);
  await m.tap('[data-stage=C]');
  await snap(m,'mayhem-mobile');
  await search(m,'熔城任务');
- assert.match(await m.innerText('.known-issue'),/单独撤离.*全队/);
+ assert.equal(await m.locator('.known-issue').count(),0);
+ assert.match(await m.innerText('#answer'),/45\.0\.4 修复一人选择单独撤离时整队被带出/s);
  await search(m,'佩里塔');await snap(m,'perita-mobile');
  await m.locator('#answer [data-link=perita-specimens]').click();
  await m.locator('#answer button:has-text("蜚蠊疾行者")').click();
@@ -137,6 +158,7 @@ try{
  await snap(m,'caustic-item-mobile');
  await m.emulateMedia({reducedMotion:'reduce'});
  const topics=JSON.parse(await bytes('data/tau.json'));
+ const expectedRotationSources={sandstorm:4,harvest:3,convoy:3};
  const registry=JSON.parse(await bytes('data/tau-mods.json'));
  const damage=JSON.parse(await bytes('data/tau-damage.json'));
  const specimens=['拉沙利鞘翅虫','食粪饕客','蜚蠊疾行者','螳螂女皇','顶级开膛手','拉沙利胡蜂'];
@@ -152,6 +174,17 @@ try{
    await m.waitForFunction(t=>document.querySelector('#answer h2')?.textContent===t.zh,t);
    const item=api.get(t.id);
    assert.equal(await m.innerText('#answer .lead'),item.summary);
+   if(expectedRotationSources[t.id]){
+    const rotation=item.details.rotation;
+    assert.deepEqual(rotation.pattern,['A','A','B','C'],t.id+' rotation API');
+    assert.equal(await m.locator('.rotation-track .rotation-step').count(),4,t.id+' rendered milestones');
+    assert.deepEqual(await m.locator('.rotation-pool').allTextContents(),rotation.pattern,t.id+' rendered pools');
+    assert.ok((await m.innerText('.rotation-evidence')).includes(rotation.basisNote),t.id+' evidence note');
+    assert.equal(await m.locator('.rotation-sources a').count(),expectedRotationSources[t.id],t.id+' fixed Wiki references');
+    if(t.id==='harvest')assert.match(await m.innerText('.rotation-guide'),/3 次成功授粉.*没有列出每轮固定需要的授粉次数/);
+    if(t.id==='convoy')assert.match(await m.innerText('.rotation-guide'),/没有单独填写该模式的轮次字段.*通用规则/);
+    if([390,1440].includes(width))await snap(m,'rotation-'+t.id+'-'+width);
+   }
    if(t.origin){
     for(const [stage,values] of Object.entries(item.details.pools)){
      if(stage!=='single')await m.locator('[data-stage="'+stage+'"]').click();
@@ -176,11 +209,22 @@ try{
    await m.goto(base+item.path);
    await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,item.zh);
    assert.equal(await m.locator('.specs > div:has-text("最高等级") strong').innerText(),String(mod.maxRank));
-   assert.equal(await m.locator('[data-rank]').count(),mod.maxRank+1);
+   assert.equal(await m.locator('[data-rank]').count(),mod.maxRank===0?0:mod.maxRank+1,
+    mod.en+' rank controls (unranked effects stay static)');
    const rendered=await m.locator('.origin-row').evaluateAll(nodes=>
-    nodes.map(n=>[n.querySelector('span').title,n.querySelector('b').textContent]));
-   assert.deepEqual(rendered,item.reading.drops.map(r=>
-    [r.origin,'进入奖励池 '+r.gate.split(': ')[1]+'池内 '+r.percent+'%']));
+    nodes.map(n=>[n.querySelector('span').title,n.querySelector('span').textContent,n.querySelector('b').textContent]));
+    const sourceRows=item.reading.drops||[];
+    assert.ok(item.reading.drops,item.zh+' current source rows are in primary reading');
+    assert.equal(item.reading.separateSourceRows,undefined,item.zh+' no stale snapshot rows');
+    assert.equal(rendered.length,sourceRows.length,item.zh+' rendered source rows');
+    assert.deepEqual(rendered,sourceRows.map(r=>
+    [r.origin,r.display,'进入奖励池 '+r.gate.split(': ')[1]+'池内 '+r.percent+'%']));
+    assert.ok(!await m.innerText('#answer').then(text=>text.includes('12 月 10 日原表')),item.zh+' no obsolete source label');
+    if(sourceRows.some(row=>row.origin==='Alliance Clotholyst')){
+     const text=await m.innerText('#answer');
+     assert.ok(text.includes('Alliance Brawler Support'),item.zh+' Alliance summon route');
+     assert.ok(text.includes('不代表常规自然出场'),item.zh+' summon is distinct from mission spawns');
+    }
    await fits(m,item.zh);
    modCards++;modRows+=rendered.length;
   }
@@ -226,21 +270,43 @@ try{
    await search(m,name);
    await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,name);
    const {ids:[id]}=api.resolve(name);
-   const raw=api.get(id).reading.drops||[];
-   assert.equal(await m.locator('#answer .origin-row').count(),raw.length);
+   const reading=api.get(id).reading;
+   const raw=reading.drops||[],separate=reading.separateSourceRows||[];
+   assert.equal(await m.locator('#answer .origin-row').count(),raw.length+separate.length,name+' primary and separately labeled source rows');
    resourceRows+=raw.length;
    resourceViews++;
    await fits(m,id);
    if(name==='筹码'){
+    assert.equal(separate.length,6,'270,000 event bounty table rows remain separate from permanent rewards');
+    assert.equal(await m.locator('.part:has(.origin-header:has-text("独立原表记录")) .origin-row').count(),6);
+    assert.match(reading.separateSourceRowsNote,/270,000.*100%.*常驻赏金/);
+    assert.match(await m.innerText('.part:has(.origin-header:has-text("独立原表记录"))'),/6 条 270,000 筹码、100%.*不并入常驻赏金随机池/);
     assert.equal(await m.locator('.origin-header:has-text("熔城赏金")').count(),1);
     assert.match(await m.innerText('.origin-row:has-text("黑产"):has-text("C 轮")'),/× 4,000.*10\.00%/s);
-    assert.equal(await m.locator('.origin-row:has-text("270,000")').count(),0);
+    assert.equal(await m.locator('.part:has(.origin-header:has-text("熔城赏金")) .origin-row:has-text("270,000")').count(),0);
     if([390,1440].includes(width))await snap(m,'fornax-chips-'+width);
    }
    if(name==='熔城联盟 J 牌'){
     assert.equal(await m.locator('.origin-row:has-text("× 4"):has-text("15.79%")').count(),3);
     if([390,1440].includes(width))await snap(m,'fornax-jack-'+width);
    }
+  }
+  for(const id of ['8dc25a1fa585cef9','kuva-wytch','scorias-angel']){
+   const card=api.get(id);
+   await m.goto(base+card.path);
+   await m.waitForFunction(name=>document.querySelector('#answer h2')?.textContent===name,card.zh);
+   const note=m.locator('.part:has(.origin-header:has-text("独立原表记录")) .note');
+   assert.equal(await note.count(),1,id+' explicit source distinction');
+   const renderedNote=await note.innerText();
+   assert.ok(!/待查证|待核|仍须核实/.test(renderedNote),id+' no generic uncertainty copy');
+   if(id==='8dc25a1fa585cef9'){
+    assert.match(renderedNote,/Rotation B.*不代表普通回忆遭遇战/);
+   }else{
+    assert.match(renderedNote,/14\.29%.*PC Update 43.*主蓝图.*部件掉落/s);
+   }
+   assert.equal(await m.locator('.part:has(.origin-header:has-text("独立原表记录")) .origin-row').count(),1);
+   await fits(m,id);
+   if([390,1440].includes(width))await snap(m,'separate-source-'+id+'-'+width);
   }
   const activities=[
    ['熔城线报','08:00'],['终绽谜案','10 张'],['运输队的债务','10 张'],['初代缸体','9 张'],

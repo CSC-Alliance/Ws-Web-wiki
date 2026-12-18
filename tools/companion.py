@@ -45,6 +45,7 @@ def compare(rows,ref):
 
 def facts(db,labels):
     missions=load_module('DropTables-data')['Missions']
+    source_registry=data('references.json')
     topics={}
     checks={}
     for t in data('tau.json'):
@@ -52,11 +53,19 @@ def facts(db,labels):
         require(key not in topics,key)
         topics[key]=t
         t['sources']=[HOT+'0']
+        source_keys=t.pop('sourceRefs',[])
+        monitor_keys=t.pop('monitorRefs',[])
+        t['_sourceRegistryKeys']=list(dict.fromkeys([*source_keys,*monitor_keys]))
         if t.get('patch'):
             prior={'meso-change':2,'garnet':2,'tau-start':2,'mayhem':3}.get(key)
             if prior is not None and prior<t['patch']:
                 t['sources'].append(HOT+str(prior))
             t['sources'].append(HOT+str(t['patch']))
+        for source_key in source_keys:
+            require(source_key in source_registry,key+' missing source '+source_key)
+            t['sources'].append(source_registry[source_key]['url'])
+        for source_key in monitor_keys:
+            require(source_key in source_registry,key+' missing monitor '+source_key)
         if issue:=t.get('knownIssue'):
             require(issue['version'].replace('.','-') in data('patches.json')['notes'] and issue['text'] and
                     re.fullmatch(r'https://forums\.warframe\.com/topic/[0-9]+-[a-z0-9-]+/',issue['source']),key)
@@ -146,6 +155,22 @@ def generate(db):
     _,lex,recipes,_=derive(db)
     labels=lex['labels']
     topics,report=facts(db,labels)
+    references=data('references.json')
+    for topic in topics.values():
+        for source_key in topic.pop('_sourceRegistryKeys',[]):
+            catalogue['sources'][source_key]=references[source_key]
+    for topic in topics.values():
+        rotation=topic.get('rotation')
+        if not rotation:
+            continue
+        require(rotation.get('pattern')==['A','A','B','C'],topic['id']+' rotation pattern')
+        require(len(rotation.get('milestones',[]))==len(rotation['pattern']),topic['id']+' rotation milestones')
+        require(rotation.get('basis') in {'mission-explicit','general-endless-rule'},topic['id']+' rotation basis')
+        require(rotation.get('basisNote') and rotation.get('sources'),topic['id']+' rotation evidence')
+        for source in rotation['sources']:
+            require(source in references or source in catalogue['sources'],topic['id']+' missing rotation source '+source)
+            if source in references:
+                catalogue['sources'][source]=references[source]
     decorate(catalogue,topics)
     output={}
     for k,c in catalogue['entries'].items():

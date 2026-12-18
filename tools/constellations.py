@@ -103,11 +103,13 @@ def extend(db,entries,register,bridge):
             arcane['reading'].setdefault('drops',[]).append(drop(extra,r,zh+' · 额外赋能池'))
         register(key,dict(en=en,zh=zh,type='任务',
             summary=f'完成《Jade 之影：众星》后，从天王星比邻星域进入。协助{ally}击败{boss}，完成任务可获得{talent_zh}和各自奖池的奖励。',
-            reading=dict(sources=[*sources,HOTFIX],drops=drops,separateSourceRows=[main],steps=[
+            reading=dict(sources=[*sources,HOTFIX],drops=drops,separateSourceRows=[main],
+                separateSourceRowsNote=('DE 掉落表在本节点的常规蓝图池列出 Sirius & Orion 主蓝图，单行概率 '+main['percent']+
+                    '%。同版 PC Update 43 将前哨战蓝图奖励说明为战甲部件蓝图，并将主蓝图列为系列任务奖励；另确认可向 Hunhow 兑换。两种官方记录口径不同，因此此行按表单独列出，不并入已明确的部件掉落。'),steps=[
                 ['进入任务','在航道星舰星图选择该节点，或从渡界之塔对应舰坞登船。可选择普通或钢铁之路。'],
                 ['任务过程','先驾驶航道星舰进攻，登上敌方主力战舰后击败目标。'],
                 ['三笔奖励',f'完成任务固定获得{talent_zh}，常规池结算战甲或武器蓝图，额外池结算一种赋能。'],
-                ['主蓝图','可靠途径为完成系列任务或到渡界之塔兑换。DE 原表在该节点常规池列出主蓝图，更新说明只明列部件蓝图，实际结算范围仍须核实。'],
+                ['主蓝图','PC Update 43 将系列任务列为主蓝图获取途径，并确认可向 Hunhow 兑换；该说明把前哨战中的战甲蓝图写为部件蓝图。DE 掉落表另列主蓝图行，页面将两种表述分开呈现。'],
             ])), [zh+' 前哨战',en+' Skirmish'])
         item['reading']=dict(sources=sources,drops=[r for r in drops if r['reward'].startswith(weapon+' ')],
             steps=[['材料兑换',f'可在渡界之塔向秘密商人使用{talent_zh}兑换这件武器的主蓝图和部件蓝图。']])

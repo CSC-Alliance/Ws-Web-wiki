@@ -42,9 +42,27 @@ class ReadContract(unittest.TestCase):
 
     def test_release_scope(self):
         policy=release.usage()
-        self.assertEqual(len(policy),42)
+        self.assertEqual(len(policy),62)
         self.assertTrue(all(len(x)==6 for x in policy.values()))
         self.assertEqual(policy['wiki-racket']['automatic_read'],'closed')
+        self.assertEqual(policy['de-tau-hotfix-45-0-2-zh']['public_export'],'pilot_facts')
+        self.assertEqual(policy['wiki-perita-monitor']['public_export'],'citation')
+        self.assertIn('45.0.2',release.data('references.json')['wiki-perita-monitor']['usage'])
+        self.assertEqual(policy['de-droptables-pc-2026-12-10']['public_export'],'pilot_facts')
+        self.assertEqual(policy['de-droptables-pc-2026-12-16']['public_export'],'pilot_facts')
+        self.assertEqual(policy['de-pc43-sirius-orion']['public_export'],'pilot_facts')
+        self.assertEqual(policy['de-pc-hotfix-43-0-3']['public_export'],'pilot_facts')
+        self.assertEqual(policy['de-pc45-tau-brysko']['public_export'],'pilot_facts')
+        self.assertEqual(policy['de-pc45-hotfix-45-0-4']['public_export'],'pilot_facts')
+        self.assertEqual(policy['de-pc38-cyte-09']['public_export'],'pilot_facts')
+        self.assertEqual(policy['wiki-sirius-orion']['public_export'],'citation')
+        self.assertEqual(policy['wiki-brysko-latest-monitor']['public_export'],'citation')
+        self.assertEqual(policy['wiki-brysko-main']['public_export'],'citation')
+        rotation_refs={'wiki-mission-rewards','wiki-survival','wiki-missions-data','wiki-ooid','wiki-coral','wiki-basalt'}
+        self.assertTrue(rotation_refs<=policy.keys())
+        for key in rotation_refs:
+            self.assertEqual(policy[key]['public_export'],'citation')
+            self.assertEqual(policy[key]['downstream'],'pilot_read')
         policy['wiki-racket']['downstream']='closed'
         with patch.object(release,'usage',return_value=policy):
             with self.assertRaisesRegex(ValueError,'not distributable'):
@@ -106,7 +124,7 @@ class ReadContract(unittest.TestCase):
         import render
         with tempfile.TemporaryDirectory() as folder, patch.object(render,'LOCAL',Path(folder)):
             page=Path(render.render(self.db)).read_text('utf8')
-            self.assertIn('2026.12.10',page)
+            self.assertIn('2026.12.16',page)
             for key in ('__SNAPSHOT__','__CSS__','__PACK__','__APP__','__ART__','__SDK__'):
                 self.assertNotIn(key,page)
 

@@ -10,6 +10,182 @@
     ],
     "licenseReview": "Factual reference only. Article rights not cleared for translated redistribution."
   },
+  "wiki-mission-rewards": {
+    "url": "https://wiki.warframe.com/w/Mission_Rewards?oldid=2823535",
+    "history": "https://wiki.warframe.com/w/Mission_Rewards?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2823535",
+    "sections": ["Endless Missions", "Exceptions"],
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-survival": {
+    "url": "https://wiki.warframe.com/w/Survival?oldid=2833528",
+    "history": "https://wiki.warframe.com/w/Survival?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2833528",
+    "sections": ["Rewards", "Sandstorm Survival"],
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-missions-data": {
+    "url": "https://wiki.warframe.com/w/Module:Missions/data?oldid=2833077",
+    "history": "https://wiki.warframe.com/w/Module:Missions/data?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2833077",
+    "sections": ["Sandstorm Survival", "Harvest", "Convoy"],
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-ooid": {
+    "url": "https://wiki.warframe.com/w/Ooid?oldid=2830382",
+    "history": "https://wiki.warframe.com/w/Ooid?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2830382",
+    "sections": ["Mission", "Rewards"],
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-coral": {
+    "url": "https://wiki.warframe.com/w/Coral?oldid=2829467",
+    "history": "https://wiki.warframe.com/w/Coral?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2829467",
+    "sections": ["Mission", "Rewards"],
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-basalt": {
+    "url": "https://wiki.warframe.com/w/Basalt?oldid=2829465",
+    "history": "https://wiki.warframe.com/w/Basalt?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2829465",
+    "sections": ["Drop Table"],
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-perita-monitor": {
+    "url": "https://wiki.warframe.com/w/Perita?oldid=2833518",
+    "history": "https://wiki.warframe.com/w/Perita?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2833518",
+    "sections": ["Missions"],
+    "usage": "Revision-monitor and discrepancy record only. This revision places a visit to World-Seeder Oasis between Olivine and Ooid; do not use it as the current unlock authority after DE Hotfix 45.0.2.",
+    "licenseReview": "Factual monitoring reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "de-tau-hotfix-45-0-2-zh": {
+    "url": "https://forums.warframe.com/topic/1536391-%E3%80%8Atau%E3%80%8B%EF%BC%9A%E7%83%AD%E4%BF%AE-4502-45021/",
+    "credit": "Digital Extremes",
+    "revision": "45.0.2 / 45.0.2.1",
+    "language": "zh-Hans",
+    "platform": "PC",
+    "sections": ["佩里塔常规修正"],
+    "licenseReview": "Official localized patch note used as a factual reference. No prose copied."
+  },
+  "de-droptables-pc-2026-12-10": {
+    "url": "https://www.warframe.com/droptables",
+    "credit": "Digital Extremes",
+    "revision": "PC Drop Tables · Last Update: 10 December, 2026",
+    "platform": "PC",
+    "sha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+    "sections": ["Uranus/The Kuva Wytch (Skirmish)", "Uranus/Scoria's Angel (Skirmish)"],
+    "licenseReview": "Official PC drop table. The hash identifies the retrieved 10 December 2026 artifact; only factual reward rows are referenced."
+  },
+  "de-droptables-pc-2026-12-16": {
+    "url": "https://www.warframe.com/droptables",
+    "credit": "Digital Extremes",
+    "revision": "PC Drop Tables · Last Update: 16 December, 2026",
+    "platform": "PC",
+    "sha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+    "sections": ["Missions", "Tau Fornax Bounty Rewards", "Blueprint/Item Drops by Source", "Mod Drops by Source"],
+    "licenseReview": "Official PC drop table. The hash identifies the retrieved 16 December 2026 artifact; only factual reward rows are referenced."
+  },
+  "de-pc43-sirius-orion": {
+    "url": "https://www.warframe.com/en/patch-notes/pc/43-0-0",
+    "credit": "Digital Extremes",
+    "revision": "PC Update 43.0",
+    "platform": "PC",
+    "sections": ["Quest Rewards", "Uranus Proxima Drop Table Rewards", "Pontis Tower Secret Vendor"],
+    "licenseReview": "Official PC update note used for quest, mission-system and vendor facts. No prose copied."
+  },
+  "de-pc-hotfix-43-0-3": {
+    "url": "https://www.warframe.com/en/patch-notes/pc/43-0-3",
+    "credit": "Digital Extremes",
+    "revision": "PC Hotfix 43.0.3",
+    "platform": "PC",
+    "sections": ["Uranus Proxima Fixes"],
+    "licenseReview": "Official PC hotfix used only to track the launch-period repeated-blueprint issue and its attempted fix. No prose copied."
+  },
+  "de-pc45-tau-brysko": {
+    "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0",
+    "credit": "Digital Extremes",
+    "revision": "PC Update 45: Tau",
+    "platform": "PC",
+    "sections": ["How to Acquire Brysko", "Fornax Bounties", "Bounty Rewards"],
+    "licenseReview": "Official PC update used for Brysko quest, hub-specific component bounty and vendor route facts. No prose copied."
+  },
+  "de-pc45-hotfix-45-0-4": {
+    "url": "https://www.warframe.com/en/patch-notes/pc/45-0-4",
+    "credit": "Digital Extremes",
+    "revision": "Tau: Hotfix 45.0.4 · 16 December, 2026",
+    "platform": "PC",
+    "sections": ["Tau Changes", "Fornax Hub-specific Mod Drop Chances", "Fornax enemy spawn notes"],
+    "licenseReview": "Official PC hotfix used for current drop-rate changes and enemy-spawn facts. No prose copied."
+  },
+  "de-pc38-cyte-09": {
+    "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
+    "credit": "Digital Extremes",
+    "revision": "PC Update 38: Warframe: 1999",
+    "platform": "PC",
+    "sections": ["The Hex Syndicate", "Amir blueprint stock"],
+    "licenseReview": "Official PC update used for Cyte-09 quest and Amir blueprint availability facts. No prose copied."
+  },
+  "wiki-brysko": {
+    "url": "https://wiki.warframe.com/w/Brysko?oldid=2828251#Acquisition",
+    "history": "https://wiki.warframe.com/w/Brysko?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2828251",
+    "sections": ["Acquisition"],
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-brysko-main": {
+    "url": "https://wiki.warframe.com/w/Brysko/Main?oldid=2833667#Acquisition",
+    "history": "https://wiki.warframe.com/w/Brysko/Main?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "pageId": "1642408",
+    "revision": "2833667",
+    "revisionTimestamp": "2026-12-17T07:14:21Z",
+    "textBytes": 14214,
+    "sha1Base36": "2nh4uq33b3iqkqmo84efc2z3gh1ffsi",
+    "sections": ["Acquisition"],
+    "usage": "Current factual crosswalk for ordinary Fornax bounty board levels and DE PC drop-table row brackets. The parent Brysko page transcludes this subpage; no prose or images copied.",
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-brysko-latest-monitor": {
+    "url": "https://wiki.warframe.com/w/Brysko?oldid=2832396#Acquisition",
+    "history": "https://wiki.warframe.com/w/Brysko?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "pageId": "1642407",
+    "revision": "2832396",
+    "revisionTimestamp": "2026-12-15T18:54:13Z",
+    "observedTouched": "2026-12-17T07:14:23Z",
+    "sections": ["Acquisition"],
+    "monitorNote": "Read-only metadata for the parent wrapper page. Its 172-byte export contains a transclusion shell; the current Acquisition content is separately read and pinned as Brysko/Main revision 2833667. Do not treat this parent revision as the gameplay-content revision.",
+    "licenseReview": "Revision metadata only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-cyte-09": {
+    "url": "https://wiki.warframe.com/w/Cyte-09?oldid=2795749#Acquisition",
+    "history": "https://wiki.warframe.com/w/Cyte-09?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "pageId": "1586681",
+    "revision": "2795749",
+    "revisionTimestamp": "2026-07-28T22:21:15Z",
+    "observedTouched": "2026-12-16T23:08:18Z",
+    "sections": ["Acquisition"],
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-sirius-orion": {
+    "url": "https://wiki.warframe.com/w/Sirius_%26_Orion?oldid=2795770#Acquisition",
+    "history": "https://wiki.warframe.com/w/Sirius_%26_Orion?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2795770",
+    "sections": ["Acquisition"],
+    "licenseReview": "Factual reference only. The current DE PC drop table is the probability source. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
   "loki-market": {
     "url": "https://wiki.warframe.com/w/Loki#Acquisition",
     "credit": "WARFRAME Wiki contributors",

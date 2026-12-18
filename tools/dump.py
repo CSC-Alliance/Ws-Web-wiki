@@ -50,18 +50,31 @@ def records(stream):
     require(checked and seen,'no main pages')
 
 
-def run(path,source):
+def run(path,source,identity_review=None):
     require(source.strip(),'source review')
+    if identity_review is not None:
+        require(isinstance(identity_review,dict) and isinstance(identity_review.get('pages'),dict)
+                and bool(identity_review['pages']),
+                'identity review file')
+        require(all(str(pid).isdecimal() and isinstance(review,dict)
+                    for pid,review in identity_review['pages'].items()),'identity review pages')
     with path.open('rb') as f:
         signature=hashlib.file_digest(f,'sha256').hexdigest()
     dest=LOCAL/'imports'/signature/hashlib.sha256(source.encode()).hexdigest()
     dest.mkdir(parents=True,exist_ok=True)
     opener={'.gz':gzip.open,'.bz2':bz2.open}.get(path.suffix,open)
     chunks=[]
+    reviewed_page_ids=set()
     def flush(rows):
         batch=dest/('%05d.json'%len(chunks))
-        batch.write_text(json.dumps(dict(site='wiki.warframe.com',sourceReview=source,pages=rows),
-                                    ensure_ascii=False),'utf8',newline='\n')
+        payload=dict(site='wiki.warframe.com',sourceReview=source,pages=rows)
+        if identity_review:
+            ids={str(row['pageid']) for row in rows}
+            reviewed={pid:review for pid,review in identity_review['pages'].items() if pid in ids}
+            if reviewed:
+                payload['identityReview']=dict(pages=reviewed)
+                reviewed_page_ids.update(reviewed)
+        batch.write_text(json.dumps(payload,ensure_ascii=False),'utf8',newline='\n')
         chunks.append(batch)
     with opener(path,'rb') as stream:
         buf=[]
@@ -75,6 +88,8 @@ def run(path,source):
                 size=0
         if buf:
             flush(buf)
+    require(reviewed_page_ids==set(identity_review['pages']) if identity_review else not reviewed_page_ids,
+            'identity review page missing from export')
     totals={}
     for batch in chunks:
         stage(batch)
@@ -91,5 +106,7 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('path',type=Path)
     cli.add_argument('--source',required=True)
+    cli.add_argument('--identity-review',type=Path)
     a=cli.parse_args()
-    run(a.path,a.source)
+    review=json.loads(a.identity_review.read_text('utf8')) if a.identity_review else None
+    run(a.path,a.source,review)

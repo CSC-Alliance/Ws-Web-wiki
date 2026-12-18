@@ -417,12 +417,12 @@
     "exchange-81": {
       "kind": "exchange",
       "value": "完成《Jade 之影：众星》后 · 渡界之塔 Hunhow · 90 个翠绿天赋或 90 个猩红天赋",
-      "source": "https://wiki.warframe.com/w/Hunhow"
+      "source": "https://wiki.warframe.com/w/Sirius_%26_Orion?oldid=2795770#Acquisition"
     },
     "exchange-sirius-main": {
       "kind": "exchange",
       "value": "完成《Jade 之影：众星》后 · 渡界之塔 Hunhow · 275 个翠绿天赋或 275 个猩红天赋",
-      "source": "https://wiki.warframe.com/w/Hunhow"
+      "source": "https://wiki.warframe.com/w/Sirius_%26_Orion?oldid=2795770#Acquisition"
     },
     "exchange-82": {
       "kind": "exchange",
@@ -543,7 +543,7 @@
         "url": "https://www.whisperofthehouse.com/images/warframe-tau/warframe-brysko-neuroptics-bounties.webp",
         "rewards": ["1500 Endo", "10X Lastbloom Signet", "4X Fornax Alliance Jack Card", "50000X Chips", "Ayatan Ayr Sculpture", "Brysko Neuroptics Blueprint", "5X Chimeric Distillate", "65000X Chips"]
       },
-      "caution": "向终绽休息室的拉琳德接取赏金。公开面板 170–175 级的 8 项奖励与 DE 原表 55–60 级档逐项相符。公开录像已见钢铁之路 170–175、180–185、190–195、200–205 四档含这张蓝图。社区攻略给出的普通接取四档为 70–75、80–85、90–95、100–105 级，仍需同版普通面板印证。概率与等级按 DE 原表对应的最终阶段展示。",
+      "caution": "向终绽休息室的拉琳德接取赏金。英文 Wiki 获取表（Brysko/Main 修订 2833667）列普通接取等级为 70–75、80–85、90–95、100–105；DE PC 原表以 55–60、65–70、75–80、85–90 档记录最终阶段，单次概率依次为 13.16%、13.16%、13.89%、13.89%。两组等级是一一对应的不同标记，不累加各档概率。",
       "evidence": [
         {
           "label": "终绽休息室完整奖励预览 · 面板 170–175 级",
@@ -570,6 +570,14 @@
           "url": "https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s"
         },
         {
+          "label": "英文 Wiki 获取表 · 普通赏金等级与概率",
+          "url": "https://wiki.warframe.com/w/Brysko/Main?oldid=2833667#Acquisition"
+        },
+        {
+          "label": "DE PC 掉落表 · 2026-12-16 原表",
+          "url": "https://www.warframe.com/droptables"
+        },
+        {
           "label": "社区普通档位",
           "url": "https://www.gamesnews.gg/guides/warframe-brysko-how-to-get-abilities-blueprints-standing"
         }
@@ -583,7 +591,7 @@
         "url": "https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/05-warframe-brysko-mantanimax-chassis-reward.jpg",
         "rewards": ["3000 Endo", "30X Hydraulystic Fluid", "4X Fornax Alliance Ace Card", "80000X Chips", "Aya", "Brysko Chassis Blueprint", "100000X Chips"]
       },
-      "caution": "向长者锈园的 Mantanimax 接取赏金。公开面板的 7 项奖励与 DE 原表 85–90 级档逐项相符。该截图左侧未含等级。公开录像已见钢铁之路 180–185 和 200–205 级含这张蓝图。社区攻略给出的普通接取四档为 70–75、80–85、90–95、100–105 级，仍需同版普通面板印证。概率与等级按 DE 原表对应的最终阶段展示。",
+      "caution": "向长者锈园的 Mantanimax 接取赏金。英文 Wiki 获取表（Brysko/Main 修订 2833667）列普通接取等级为 70–75、80–85、90–95、100–105；DE PC 原表以 55–60、65–70、75–80、85–90 档记录最终阶段，单次概率依次为 13.16%、13.16%、13.89%、13.89%。两组等级是一一对应的不同标记，不累加各档概率。",
       "evidence": [
         {
           "label": "长者锈园机体奖励预览 · 7 项逐项核对",
@@ -602,6 +610,14 @@
           "url": "https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s"
         },
         {
+          "label": "英文 Wiki 获取表 · 普通赏金等级与概率",
+          "url": "https://wiki.warframe.com/w/Brysko/Main?oldid=2833667#Acquisition"
+        },
+        {
+          "label": "DE PC 掉落表 · 2026-12-16 原表",
+          "url": "https://www.warframe.com/droptables"
+        },
+        {
           "label": "社区普通档位",
           "url": "https://www.gamesnews.gg/guides/warframe-brysko-how-to-get-abilities-blueprints-standing"
         }
@@ -615,7 +631,7 @@
         "url": "https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/04-warframe-brysko-ikkilyst-systems-reward.jpg",
         "rewards": ["1800 Endo", "15X Universal Amniotika", "4X Fornax Alliance Queen Card", "60000X Chips", "Ayatan Piv Sculpture", "Brysko Systems Blueprint", "10X Chimeric Distillate", "75000X Chips"]
       },
-      "caution": "向万生巢 90-BF 的伊基利斯特接取赏金。公开面板的 8 项奖励与 DE 原表 65–70 级档逐项相符。该截图左侧未含等级。公开录像已见钢铁之路 190–195 和 200–205 级含这张蓝图。录像中有从万生巢 90-BF 前往长者锈园的跨据点黑产，仍按接取据点识别系统奖励。社区攻略给出的普通接取四档为 70–75、80–85、90–95、100–105 级，仍需同版普通面板印证。概率与等级按 DE 原表对应的最终阶段展示。",
+      "caution": "向万生巢 90-BF 的伊基利斯特接取赏金。英文 Wiki 获取表（Brysko/Main 修订 2833667）列普通接取等级为 70–75、80–85、90–95、100–105；DE PC 原表以 55–60、65–70、75–80、85–90 档记录最终阶段，单次概率依次为 13.16%、13.16%、13.89%、13.89%。两组等级是一一对应的不同标记，不累加各档概率；跨据点执行仍按接取据点识别组件。",
       "evidence": [
         {
           "label": "万生巢系统奖励预览 · 8 项逐项核对",
@@ -632,6 +648,14 @@
         {
           "label": "塔卡塔玛兑换面板 · 每件 20,000 声望",
           "url": "https://www.youtube.com/watch?v=7AwFtkoJ6iM&t=133s"
+        },
+        {
+          "label": "英文 Wiki 获取表 · 普通赏金等级与概率",
+          "url": "https://wiki.warframe.com/w/Brysko/Main?oldid=2833667#Acquisition"
+        },
+        {
+          "label": "DE PC 掉落表 · 2026-12-16 原表",
+          "url": "https://www.warframe.com/droptables"
         },
         {
           "label": "社区普通档位",
@@ -711,27 +735,23 @@
     "/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint": {
       "reward": "Sirius & Orion Blueprint",
       "rowsSha256": "f14cf89e0d40a0dc575b28bdcb58f64929ff317b37b5df031f2d73c281474984",
-      "caution": "主蓝图可通过系列任务或在渡界之塔兑换。DE 原表将主蓝图列在赤毒女巫号与火山石天使号的常规结算池，各 14.29%，与额外赋能池分开。英文 Wiki 的掉率引用同一张表。43 版首发的奖励重复异常期间，有玩家报告从火山石天使号拿到主蓝图。两处仍需要能对应节点及实际入库的当版结算证据。",
+      "caution": "DE 官方 PC 表（2026-12-16）将主蓝图分别列入「The Kuva Wytch」与「Scoria's Angel」常规任务结算池，各 14.29%，不属于 Extra 赋能池。系列任务完成后的收件箱奖励，以及在渡界之塔兑换，是另外两条获取路径。43.0.3 官方热修曾修复连续任务重复蓝图问题；表中概率按官方表列示，不用历史异常报告推算。",
       "evidence": [
         {
-          "label": "DE 系列任务与兑换说明",
+          "label": "国际服 PC 官方掉落表 · 2026-12-16",
+          "url": "https://www.warframe.com/droptables"
+        },
+        {
+          "label": "DE Update 43 · 收件箱奖励与渡界之塔兑换",
           "url": "https://www.warframe.com/en/patch-notes/pc/43-0-0"
         },
         {
-          "label": "英文 Wiki 前哨战奖池",
-          "url": "https://wiki.warframe.com/w/Sirius_%26_Orion#Acquisition"
+          "label": "DE Hotfix 43.0.3 · 连续任务重复蓝图修复记录",
+          "url": "https://www.warframe.com/en/patch-notes/pc/43-0-3"
         },
         {
-          "label": "火山石天使号主蓝图 · 首发奖励异常期间的玩家报告",
-          "url": "https://forums.warframe.com/topic/1510584-rewards-from-uranus-proxima-rj-missions-repeated/"
-        },
-        {
-          "label": "DE 修正队员结算页缺项",
-          "url": "https://www.warframe.com/en/patch-notes/pc/43-0-4"
-        },
-        {
-          "label": "渡界之塔双币兑换项实录",
-          "url": "https://www.youtube.com/watch?v=cGazh1M1ml4&t=654s"
+          "label": "英文 Wiki 获取条目 · 固定修订 2795770",
+          "url": "https://wiki.warframe.com/w/Sirius_%26_Orion?oldid=2795770#Acquisition"
         }
       ]
     }

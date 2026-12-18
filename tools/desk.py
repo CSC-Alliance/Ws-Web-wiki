@@ -8,7 +8,7 @@ from align import expressions
 from archive import INDEX
 from passages import STORE, digest
 from revise import VERSION, TARGET, JUNK, PAT, WORDS
-from translate import NUM, OUTPUT, VER
+from translate import OUTPUT, VER
 from wiki import LOCAL, data, require
 from modifiers import compare
 
@@ -28,7 +28,7 @@ def classify(en,zh,review):
     if JUNK.search(en) or re.match(r'^(?:[a-z]{2}(?:-[a-z]+)?:){3}',en):
         return 'markup'
     flags=set(review.split(','))-{'unchecked'}
-    if NUM.findall(en)!=NUM.findall(zh):
+    if compare(en,zh):
         flags.add('number')
     if re.search(r"\b(if|until|after|before|requires?|must|only|at least|up to|except|unless|per|instead|cannot|not|without|never)\b|n't\b",en,re.I):
         flags.add('condition')
@@ -94,7 +94,7 @@ def prepare():
             alt,game=pairs[en]
             method='de'
         elif translated:=pattern(en,names):
-            if NUM.findall(en)==NUM.findall(translated):
+            if not compare(en,translated):
                 alt,method=translated,'rule'
         if flags=='markup':
             method=''

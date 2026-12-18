@@ -7,12 +7,15 @@ import os
 import re
 import sqlite3
 from passages import STORE,digest
+from modifiers import compare
 from wiki import LOCAL,require,data
 
 MODEL=LOCAL/'mt'
 OUTPUT=LOCAL/'drafts.sqlite'
 NUM=re.compile(r'[+-]?\d+(?:[.,]\d+)*%?')
 VER='opus-en-zh-ab1bacf0-v1'
+SENTENCE_BOUNDARY=re.compile(r'(?<=[.!?])\s+(?=[A-Z])')
+UNSAFE_SENTENCE=re.compile(r'〔模板〕|[{}|<>]|https?://')
 
 
 def load_model(device):
@@ -32,7 +35,7 @@ def load_model(device):
 
 def audit(en,zh,pairs):
     reasons=[]
-    if sorted(NUM.findall(en))!=sorted(NUM.findall(zh)):
+    if compare(en,zh):
         reasons.append('number')
     if any(v not in zh for _,v in pairs):
         reasons.append('term')
@@ -45,11 +48,10 @@ def audit(en,zh,pairs):
 
 def segmentation(text):
     for line in text.splitlines():
-        if len(line)>5000 or line.count(':')>=4 or re.search(r'〔模板〕|[{}|<>]|https?://',line):
-            continue
-        for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z])',line):
+        for sentence in SENTENCE_BOUNDARY.split(line):
             sentence=sentence.strip(' •*#\t')
-            if 22<=len(sentence)<=420 and len(re.findall('[A-Za-z]+',sentence))>=5:
+            if (22<=len(sentence)<=420 and len(re.findall('[A-Za-z]+',sentence))>=5
+                and sentence.count(':')<4 and not UNSAFE_SENTENCE.search(sentence)):
                 yield sentence
 
 

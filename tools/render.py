@@ -38,6 +38,7 @@ def supplement(bundle,lex):
     if hashlib.sha256(raw).hexdigest()!=info['sha256']:
         raise ValueError('v4 integrity')
     public=json.loads(raw)
+    bundle['sources']={**bundle.get('sources',{}),**public.get('sources',{})}
     topics={k:c['details'] for k,c in public['entries'].items() if 'details' in c and not c.get('guide')}
     decorate(bundle,topics)
     for k,c in public['entries'].items():

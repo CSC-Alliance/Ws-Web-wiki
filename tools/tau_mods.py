@@ -16,9 +16,9 @@ WEAKPOINT='tau-weakpoint-mods'
 SUPPORT='tau-support-mods'
 HOTFIX4='https://www.warframe.com/en/patch-notes/pc/45-0-4'
 HOTFIX4_RATE={
-    CAUSTIC:'DE 公告将腐蚀 Mod 的掉落率从 3% 提至 6%。旧表的 3% 是进池率，新版每张 Mod 的池内权重尚未在掉落表中读到。',
-    SENSATE:'45.0.4 已提高感知系列在据点相关敌人处的掉率。各敌人的新版进池率及池内权重等 DE 掉落表更新。',
-    WEAKPOINT:'45.0.4 已提高弱点系列在据点相关敌人处的掉率。各敌人的新版进池率及池内权重等 DE 掉落表更新。',
+    CAUSTIC:'45.0.4 公告确认腐蚀 Mod 进池率从 3% 提至 6%；当前 PC 表同时列出各卡的池内权重。进池率与池内权重分开显示，不相加。',
+    SENSATE:'45.0.4 确认提高据点相关敌人的感知 Mod 获取率。当前 PC 表逐行列出 Mod 池触发率与单卡池内权重；这两个阶段分开显示，不相加。',
+    WEAKPOINT:'45.0.4 确认提高据点相关敌人的弱点 Mod 获取率。当前 PC 表逐行列出 Mod 池触发率与单卡池内权重；这两个阶段分开显示，不相加。',
 }
 FAMILIES={
     CAUSTIC:dict(zh='佩里塔腐蚀 Mod',en='Tau Caustic Mods',region='perita',
@@ -38,7 +38,7 @@ FAMILIES={
     WEAKPOINT:dict(zh='Tau 弱点 Mod',en='Tau Weak Point Mods',region='fornax',
         summary='按装备与效果选择卡片。需要敌人已可接受怜悯之击的效果，只在满足这个条件时生效。',
         steps=[
-            ['获取渠道','查看每张卡列出的敌人。原表中的 Alliance Clotholyst 与溺亡帮线轴使分别记录，前者的具体出场未核对。'],
+            ['获取渠道','逐张查看当前官方掉落表列出的敌人来源与概率。不同敌人、不同奖励池分别列示。'],
             ['弱点条件','弱点也可以位于头部以外。更新 44 起，DE 逐步把部分原有爆头条件改为弱点条件。使用配装时以每件装备当前的触发说明为准。'],
         ],
         aliases=['Tau 弱点伤害 Mod','熔城弱点 Mod','弱点系列 Mod','Tau Weakpoint Mods']),
@@ -69,7 +69,7 @@ def review(db,entries,upgrades):
         source=origins[origin]
         unit=entries.get(source) if source else None
         require(not source or unit and unit['en']==origin and unit['type']=='敌人',origin)
-        display=unit['zh'] if unit else 'Kuva Bailiff · 赤毒要塞' if origin=='Kuva Bailiff' else origin+' · 出场未核对'
+        display=unit['zh'] if unit else 'Kuva Bailiff · 赤毒要塞' if origin=='Kuva Bailiff' else 'Alliance Clotholyst · 支援装备召唤' if origin=='Alliance Clotholyst' else origin
         drops[en].append(dict(section=section,origin=origin,display=display,stage=stage,gate=gate,
                               percent=percent,block=block,pos=pos,entry=source))
 
@@ -99,9 +99,9 @@ def review(db,entries,upgrades):
             aliases.append(prior)
             steps.append(['旧英文名',prior+'，PC 45.0.2 更名。'])
         if any(r['origin']=='Alliance Clotholyst' for r in selected):
-            steps.append(['出场范围','Alliance Clotholyst 仅保留在旧原表中，45.0.4 公告只列出溺亡帮线轴使。'])
+            steps.append(['召唤来源','DE Update 45 的 Fornax Ante Challenge 5 可解锁 Alliance Brawler Support 空袭装备，在 Fornax 暂时召唤 Clotholyst 与 2 名 Soldatos。Alliance Clotholyst 的掉落行对应这条召唤来源，不代表常规自然出场。'])
         if family in HOTFIX4_RATE:
-            confirmed=list(dict.fromkeys(r['display'] for r in selected if r['entry']))
+            confirmed=list(dict.fromkeys(r['display'] for r in selected))
             steps.extend([['可掉落的敌人','、'.join(confirmed)+'。'],['PC 45.0.4 概率',HOTFIX4_RATE[family]]])
         if any(r['origin']=='Drowner Aerofolis' for r in selected):
             steps.append(['出场线索','DE 点名溺亡帮空飞翼偏好万生巢 90-BF 附近。出场率以实际任务为准。'])
@@ -110,11 +110,7 @@ def review(db,entries,upgrades):
         effects='；'.join(clean(t).rstrip('。') for t in stats[1])
         card['summary']='满级 '+effects+'。'
         card['reading']=dict(sources=sources,steps=steps)
-        if family in HOTFIX4_RATE:
-            card['reading']['separateSourceRows']=[
-                dict(r,stageLabel='12 月 10 日原表') for r in selected]
-        else:
-            card['reading']['drops']=selected
+        card['reading']['drops']=selected
         family_links[family].append(key)
         mods_with_sources.append((key,aliases,[family,*known]))
     guides=[]

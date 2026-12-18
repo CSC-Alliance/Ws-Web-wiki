@@ -1,0 +1,254 @@
+[
+  {
+    "game": "/Lotus/Types/Gameplay/Venus/Resources/FungusHeartItem",
+    "en": "Mytocardia Spore",
+    "zh": "心肌菌孢子",
+    "enDescriptionSha256": "a653666fcf66dd880050495d336eaceab6ebb67f7f023964ae05b313732d2269",
+    "zhDescriptionSha256": "92f82794c72eaf28197d863976d4f815760f6fe6540af83dcff95eeb6e7944de",
+    "summary": "在奥布山谷采集心肌菌孢子，也可查看赏金奖励。",
+    "steps": [
+      [
+        "野外采集",
+        "在奥布山谷巨大蘑菇下寻找心肌菌囊并采集。"
+      ],
+      [
+        "赏金",
+        "奥布山谷赏金部分阶段可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": "https://wiki.warframe.com/w/Mytocardia_Spore",
+    "bountyRowsSha256": "719667a4998cc79a7ca37ad8ed1562eba39d691e015a046e302538712245c088",
+    "bountyRowCount": 6
+  },
+  {
+    "game": "/Lotus/Types/Items/MiscItems/AlloyPlate",
+    "en": "Alloy Plate",
+    "zh": "合金板",
+    "enDescriptionSha256": "04f8a32a2f2cd24a893a32c7962d2ceb264db6352f70e833a6ca31794742d4fa",
+    "zhDescriptionSha256": "7b4a025f77f6f5c452132f926e8cec97e15cf5106e138d002cf0d931ebba583c",
+    "summary": "DE 资源说明列出的获取地点为金星、火卫一、谷神星、木星、冥王星和赛德娜。",
+    "steps": [
+      [
+        "区域获取",
+        "前往上述地区收集资源。具体任务和其他奖励途径另见官方掉落表。"
+      ]
+    ],
+    "wiki": null,
+    "bountyRowsSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bountyRowCount": 0
+  },
+  {
+    "game": "/Lotus/Types/Gameplay/Venus/Resources/VenusTreeItem",
+    "en": "Tepa Nodule",
+    "zh": "缇帕瘤",
+    "enDescriptionSha256": "9cbbd4a505df5613b6b5b3837202907b3944be1254c18671c97f9ccc1b1c1168",
+    "zhDescriptionSha256": "e883b50ad81f55aa031311b33ee17a62a5a6439fc8e59b689c3ea7bb161f43eb",
+    "summary": "在奥布山谷采集缇帕瘤，也可查看赏金奖励。",
+    "steps": [
+      [
+        "野外采集",
+        "在奥布山谷的洞穴中寻找成簇的缇帕植物并采集。"
+      ],
+      [
+        "赏金",
+        "奥布山谷赏金部分阶段可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": "https://warframe.fandom.com/wiki/Tepa_Nodule",
+    "bountyRowsSha256": "ae8fa4987645c046139a66e2aecfeae1d3b035f65069f040cce0a5336893c423",
+    "bountyRowCount": 9
+  },
+  {
+    "game": "/Lotus/Types/Items/MiscItems/Cryotic",
+    "en": "Cryotic",
+    "zh": "永冻晶矿",
+    "enDescriptionSha256": "cefadbc864a290b956c4930f7152fb66ea1800f6fa30641039324dbd42e4fcb5",
+    "zhDescriptionSha256": "a8e48db3fd03118dc3df3aa1b2c4f0ac975efdc207bf0190dcb0fd81e5b0bcd9",
+    "summary": "永冻晶矿可通过完成挖掘任务取得。",
+    "steps": [
+      [
+        "挖掘",
+        "完成挖掘机可获得永冻晶矿，具体基础产量见下方挖掘说明。"
+      ],
+      [
+        "赏金",
+        "奥布山谷部分赏金阶段也可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": "https://wiki.warframe.com/w/Excavation",
+    "bountyRowsSha256": "6b8d803500328c35c2bb19cc1912d989f2c990f1cb954fa8aa7dbe1d6359176c",
+    "bountyRowCount": 6
+  },
+  {
+    "game": "/Lotus/Types/Gameplay/Venus/Resources/VenusCoconutItem",
+    "en": "Gorgaricus Spore",
+    "zh": "葛嘉里菌孢子",
+    "enDescriptionSha256": "5032698068e9265168848cf19a356b0e9c8744cb5c653ab3764246001eef1884",
+    "zhDescriptionSha256": "7bb937a05ecceb766232653671a554f919b1ceb04ec543426a7a18e1462c2e14",
+    "summary": "在奥布山谷采集葛嘉里菌孢子，也可查看赏金奖励。",
+    "steps": [
+      [
+        "野外采集",
+        "寻找奥布山谷巨型蘑菇下方成熟的紫色葛嘉里菌囊，攻击后采集。"
+      ],
+      [
+        "资源容器",
+        "奥布山谷的资源容器也可能含有葛嘉里菌孢子。"
+      ],
+      [
+        "赏金",
+        "奥布山谷赏金部分阶段可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": "https://wiki.warframe.com/w/Gorgaricus_Spore",
+    "bountyRowsSha256": "fcf34502332271f0fd2c3de9a8e34fce64b50b56088b9e2bc164197954ec8f22",
+    "bountyRowCount": 6
+  },
+  {
+    "game": "/Lotus/Types/Items/MiscItems/Rubedo",
+    "en": "Rubedo",
+    "zh": "红化结晶",
+    "enDescriptionSha256": "1e655a95019831eabc03d19044d3163427a9aad0c17f5837d67721040472f455",
+    "zhDescriptionSha256": "e608d2a5212c442508d0fdbb12c47daae26650ce9c3ee7c34f965561affb8fdb",
+    "summary": "DE 资源说明列出的获取地点为地球、月球、火卫一、欧罗巴、冥王星、赛德娜和虚空。",
+    "steps": [
+      [
+        "区域获取",
+        "前往上述地区收集资源。"
+      ],
+      [
+        "赏金",
+        "奥布山谷部分赏金阶段也可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": null,
+    "bountyRowsSha256": "8b3baca33b43fcdf5a4f61509afd6106c1a494cbdf60d33517616ba6b9a14073",
+    "bountyRowCount": 3
+  },
+  {
+    "game": "/Lotus/Types/Gameplay/Venus/Resources/CoolantItem",
+    "en": "Thermal Sludge",
+    "zh": "热能软泥",
+    "enDescriptionSha256": "03906c1f382540f55e6496aaae97a45b2acae96e9cae0c2bf2da3a7046790dcd",
+    "zhDescriptionSha256": "179980dd0defb132c7d4e5bcc0817bccffab72ade8f49c303d7db06ed5c1b212",
+    "summary": "在奥布山谷寻找热能软泥容器，也可查看赏金奖励。",
+    "steps": [
+      [
+        "资源容器",
+        "在奥布山谷寻找热能软泥容器并收集。"
+      ],
+      [
+        "赏金",
+        "奥布山谷部分赏金阶段可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": "https://wiki.warframe.com/w/Thermal_Sludge",
+    "bountyRowsSha256": "0b9e31520faefff5749c80ba8e7095e67c8f50a2793505dfa6deda625ba77011",
+    "bountyRowCount": 6
+  },
+  {
+    "game": "/Lotus/Types/Items/MiscItems/Circuits",
+    "en": "Circuits",
+    "zh": "电路",
+    "enDescriptionSha256": "94978ce391e9c788d3214930b863b50c98f7e6c81ced13313c5356a7694052cd",
+    "zhDescriptionSha256": "861eebc45d8d62858dad4efacf89218f24919e86b7ea78ee4e2495b6ef2b55f8",
+    "summary": "DE 资源说明列出的获取地点为金星、谷神星和赤毒要塞。",
+    "steps": [
+      [
+        "区域获取",
+        "前往上述地区收集资源。"
+      ],
+      [
+        "赏金",
+        "奥布山谷部分赏金阶段也可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": null,
+    "bountyRowsSha256": "c937a2840b38d1f659e0e29ef96ce82d37b3f2af47dcb1c757a509a2b22fa0ae",
+    "bountyRowCount": 3
+  },
+  {
+    "game": "/Lotus/Types/Items/MiscItems/Plastids",
+    "en": "Plastids",
+    "zh": "生物质",
+    "enDescriptionSha256": "9b955cd03ca1ad2e65275fbab5c9696c3f7186e3b877c25bf45cac05dbaf772c",
+    "zhDescriptionSha256": "0f7adcba1e070c2df51ccd805a2e020e185b41aeb0056049191805e9d8c68807",
+    "summary": "DE 资源说明列出的获取地点为火卫一、土星、天王星、冥王星和死之阋神星。",
+    "steps": [
+      [
+        "区域获取",
+        "前往上述地区收集资源。"
+      ],
+      [
+        "赏金",
+        "奥布山谷部分赏金阶段也可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": null,
+    "bountyRowsSha256": "fa204b61ebdbd4a73da735c7167b8a45c5f758b31e249beda7cc42528adc5c13",
+    "bountyRowCount": 6
+  },
+  {
+    "game": "/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/InfGorgaricusSeedItem",
+    "en": "Pustulite",
+    "zh": "脓刃爪疱",
+    "enDescriptionSha256": "91aa8cae90aa15c65fe7f0bf82930c59385913c3d259e55608d7ed9de35e81d2",
+    "zhDescriptionSha256": "45f06ecff5beac54df491da91ba5288eb261b9d524ab875452b6db6067b17b61",
+    "summary": "脓刃爪疱可在魔胎之境取得，也可查看赏金奖励。",
+    "steps": [
+      [
+        "野外采集",
+        "魔胎之境的感染包囊可掉落脓刃爪疱。"
+      ],
+      [
+        "赏金",
+        "魔胎之境部分赏金阶段可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": "https://wiki.warframe.com/w/Storage_Container",
+    "bountyRowsSha256": "3f6e6fd0c512573d59c6ca4222678cecc5a5c27b9fe18864884f1b367f5c7476",
+    "bountyRowCount": 3
+  },
+  {
+    "game": "/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/InfMapricoFruitItem",
+    "en": "Ganglion",
+    "zh": "神经节囊",
+    "enDescriptionSha256": "8da6b9e4ed160b931604d7efc8eb2ddedd9fee6c9ef77b664f3ebab7cd990c84",
+    "zhDescriptionSha256": "34908112716bcf2ff9c59de12963f36eae3bbbfd2b7c0caac9b6805fc9ed8e74",
+    "summary": "神经节囊可在魔胎之境取得，也可查看赏金奖励。",
+    "steps": [
+      [
+        "野外采集",
+        "魔胎之境的感染包囊可掉落神经节囊。"
+      ],
+      [
+        "赏金",
+        "魔胎之境部分赏金阶段可获得，具体见下方原表。"
+      ]
+    ],
+    "wiki": "https://wiki.warframe.com/w/Storage_Container",
+    "bountyRowsSha256": "a6f8dd39362058217192f482b46c6cc6aa77b40eaa1ba88a4f7690b002a37881",
+    "bountyRowCount": 3
+  },
+  {
+    "game": "/Lotus/Types/Gameplay/InfestedMicroplanet/Resources/EntratiWispItem",
+    "en": "Scintillant",
+    "zh": "闪烁体",
+    "enDescriptionSha256": "7ef622505aa0108f5a863396351a89f7745e234457e04dbd99ead593fc7888b0",
+    "zhDescriptionSha256": "cbc723d68ddfd1b4efb5d1460d4b9587d430805ca89d3a0b5357431b7fee2737",
+    "summary": "闪烁体可在魔胎之境隔离库拾取，也可作为赏金奖励。",
+    "steps": [
+      [
+        "隔离库",
+        "隔离库周围可出现悬浮的闪烁体，靠近拾取。隔离库中的敌方殁世机甲也有掉落途径。"
+      ],
+      [
+        "赏金",
+        "普通魔胎赏金、隔离库赏金与奥秘隔离库赏金是不同入口，具体阶段与概率见下方原表。"
+      ]
+    ],
+    "wiki": "https://wiki.warframe.com/w/Scintillant",
+    "bountyRowsSha256": "433f9220b5c7cbb2c67549bb1dec749ad1129b486f5477f0e523da43745b6516",
+    "bountyRowCount": 24
+  }
+]

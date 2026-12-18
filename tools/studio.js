@@ -16,6 +16,11 @@ function buttons(){
 }
 async function read(args){
  const res=await fetch('/queue?'+new URLSearchParams(args));
+ if(res.headers.get('X-Desk-Validation')!=='counts-v3'){
+   const message='校订服务仍在使用旧版校验规则。请先重启服务，再重新加载。';
+   if(!dirty)$('detail').textContent=message;
+   throw Error(message)
+ }
  if(!res.ok){
    if((await res.json()).error==='audit')throw Error('请先运行 python tools/concordance.py 更新检查索引');
    throw Error('读取失败，请重新加载')
@@ -106,11 +111,11 @@ function showCorrection(result){
    ?'请核对数字、正负号和百分号。'
    :'请将每个属性和对应数值写在同一分句。若涉及多个阶段或条件，可选择「需复核」。';
  const comparison=result.details.length
-   ?'<table><thead><tr><th>属性</th><th>原文</th><th>校订稿</th></tr></thead><tbody>'+
+   ?'<table><thead><tr><th>核对项</th><th>原文</th><th>校订稿</th></tr></thead><tbody>'+
      result.details.map(([label,expected,actual])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+esc(expected)+'</td><td>'+esc(actual)+'</td></tr>').join('')+
      '</tbody></table>'
    :'<p>'+message+'</p>';
- panel.innerHTML='<strong>未保存 · '+(result.details.length?'属性与数值不符':'请核对数值')+'</strong>'+comparison;
+ panel.innerHTML='<strong>未保存 · '+(result.details.length?'数值与对应项不符':'请核对数值')+'</strong>'+comparison;
  panel.hidden=false;
  $('editState').textContent='未保存';
  $('confirm').checked=false;

@@ -26,7 +26,12 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
  const browser=await chromium.launch({executablePath:process.env.WIKI_CHROMIUM||undefined});
  try{
  const p=await browser.newPage(),url='http://127.0.0.1:'+process.argv[1]+'/';
+ await p.route('**/queue?*',async route=>route.fulfill({status:200,json:{}}));
  await p.goto(url);
+ await p.waitForFunction(()=>document.querySelector('#detail').textContent.includes('旧版校验规则'));
+ assert.equal(await p.locator('#approve').count(),0);
+ await p.unroute('**/queue?*');
+ await p.reload();
  await p.waitForSelector('#edit');
  const old=await p.evaluate(()=>current);
  assert.equal((await p.request.post(url+'queue',{data:{}})).status(),403);
@@ -121,6 +126,12 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
   if(width===1440||width===390){
    await view.click('[data-t=""]');
    for(const [title,rev,query,valid,invalid] of [
+    ['Interception',2654932,'let enemies take one or two towers',
+     '虚空裂缝任务中，可让敌人占领一两座塔以放慢进度，为收集 10 个反应物争取时间，尤其是敌人较少的单人模式。',
+     '虚空裂缝任务中，可让敌人占领十座塔以放慢进度，为收集一两个反应物争取时间，尤其是敌人较少的单人模式。'],
+    ['Void Fissure',2759896,'nineteenth interval',
+     '加成每经过一个间隔会提高 0.25 倍，至第十九次间隔达到 2 倍上限。',
+     '加成每经过一个间隔会提高 0.25 倍，至第十八次间隔达到 2 倍上限。'],
     ['Enkaus',2759059,'leave a puddle with a 8-meter radius',
      '弹丸还会留下一滩半径为 8 米的墨水，持续 10 秒，接触到墨水的敌人会被染上墨迹。',
      '弹丸还会留下一滩半径为 10 米的墨水，持续 8 秒，接触到墨水的敌人会被染上墨迹。'],
@@ -145,6 +156,14 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
     assert.equal((await state()).seq,source[2]);
     assert.equal(await view.textContent('#message'),'');
     if(title==='Enkaus')await shot('radius-rejected');
+    if(title==='Interception'){
+     await shot('counts-rejected');
+     const fewer=await submit(valid.replace('10 个','九个'));
+     assert.equal(fewer.status(),422);
+     assert.deepEqual((await fewer.json()).details,[['反应物','10','9']]);
+     assert.equal((await state()).seq,source[2]);
+    }
+    if(title==='Void Fissure')await shot('ordinal-rejected');
     if(title==='Photor')await shot('wreckage-rejected');
     const ok=await submit(valid);
     assert.equal(ok.status(),200);
@@ -154,6 +173,10 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
     }
     const result=await state();
     assert.equal(result.edit,valid);
+    if(title==='Interception'){
+     await view.waitForFunction(()=>current.status==='approved'&&!busy);
+     await shot('counts-saved');
+    }
     assert.ok(result.seq>source[2]);
     units.push({width,title,rev,before:source[2],after:result.seq,rejected:bad.status(),saved:ok.status()});
    }

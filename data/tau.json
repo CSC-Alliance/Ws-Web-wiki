@@ -57,9 +57,9 @@
     "zh": "佩里塔",
     "en": "Perita",
     "type": "地图",
-    "summary": "完成《Tau》后，按下方顺序逐个解锁佩里塔的六个节点。",
-    "how": "从星图选择 Tau，或从当地绿洲的导航进入。完成当前节点后继续下一站。",
-    "note": "钢铁之路也沿用这个节点顺序。",
+    "summary": "完成《Tau》后，佩里塔先开放橄榄石。完成橄榄石后解锁卵石；世界播种者绿洲也会开放，作为枢纽可进入佩里塔任务。",
+    "how": "六个任务节点依次为橄榄石、卵石、珊瑚石、硅石、玄武岩、石榴石。世界播种者绿洲是任务枢纽，不计入六个节点。",
+    "note": "DE 45.0.2 修复了完成橄榄石后卵石未解锁的问题。修复后的解锁条件是完成橄榄石；前往绿洲不是卵石的前置步骤。",
     "alias": [
       "佩里塔顺序",
       "佩里塔节点",
@@ -74,7 +74,9 @@
       "convoy",
       "garnet"
     ],
-    "patch": 0
+    "patch": 2,
+    "sourceRefs": ["de-tau-hotfix-45-0-2-zh"],
+    "monitorRefs": ["wiki-perita-monitor"]
   },
   {
     "id": "bounties",
@@ -397,6 +399,19 @@
     "summary": "依靠防护装置抵御沙暴。每轮结束在结算界面选择留下或撤离。",
     "how": "从敌人和箱子获取防护补给，或启用防护塔支援全队。存放拉沙利碎石会加快进度并引来可掉珍稀标本的污沼派精英。",
     "note": "沙暴会消耗生命并降低护甲。每轮结束时选择离开或继续。PC 45.0.3 已修复拾到珍稀标本却未计入目标进度的问题。",
+    "rotation": {
+      "pattern": ["A", "A", "B", "C"],
+      "milestones": [
+        {"when": "05:00", "label": "第 1 次结算"},
+        {"when": "10:00", "label": "第 2 次结算"},
+        {"when": "15:00", "label": "第 3 次结算"},
+        {"when": "20:00", "label": "第 4 次结算"}
+      ],
+      "cycleNote": "第 4 次结算后，下一轮从 A 池开始。",
+      "basis": "mission-explicit",
+      "basisNote": "Wiki 生存说明与任务数据均明确标注 A-A-B-C；DE 更新 45 说明每轮结算后可继续或撤离。",
+      "sources": ["pc45.html", "wiki-mission-rewards", "wiki-survival", "wiki-missions-data", "wiki-ooid"]
+    },
     "alias": [
       "Ooid",
       "佩里塔生存",
@@ -420,6 +435,20 @@
     "summary": "保护开花植物，取走花粉并送去授粉。成功完成三次授粉即可撤离。",
     "how": "采集期间阻止敌人进入保护范围，完成后携带花粉前往目标。",
     "note": "DE 表以 Defense 标记此节点。按授粉进度决定是否撤离。",
+    "rotation": {
+      "pattern": ["A", "A", "B", "C"],
+      "milestones": [
+        {"when": "第 1 次结算", "label": "完成轮次奖励"},
+        {"when": "第 2 次结算", "label": "完成轮次奖励"},
+        {"when": "第 3 次结算", "label": "完成轮次奖励"},
+        {"when": "第 4 次结算", "label": "完成轮次奖励"}
+      ],
+      "condition": "完成 3 次成功授粉后首次出现撤离／继续选项。之后按完成轮次结算；DE 说明没有列出每轮固定需要的授粉次数。",
+      "cycleNote": "第 4 次结算后，下一轮从 A 池开始。",
+      "basis": "mission-explicit",
+      "basisNote": "Wiki Harvest 任务页与任务数据均明确标注 A-A-B-C；DE 更新 45 说明完成轮次后可撤离或继续。",
+      "sources": ["pc45.html", "wiki-mission-rewards", "wiki-missions-data", "wiki-coral"]
+    },
     "alias": [
       "Coral",
       "佩里塔防御",
@@ -465,6 +494,19 @@
     "summary": "护送一辆运输车抵达终点就能撤离。继续任务会开始护送下一辆。",
     "how": "运输车受损会减速。击败敌人取得能量电池进行维修，燃料耗尽则到沿途寻找燃料电池。",
     "note": "留意路线上的地雷。维修与加油需要不同的补给。",
+    "rotation": {
+      "pattern": ["A", "A", "B", "C"],
+      "milestones": [
+        {"when": "送达第 1 辆 Glaive Hauler", "label": "第 1 次结算"},
+        {"when": "送达第 2 辆 Glaive Hauler", "label": "第 2 次结算"},
+        {"when": "送达第 3 辆 Glaive Hauler", "label": "第 3 次结算"},
+        {"when": "送达第 4 辆 Glaive Hauler", "label": "第 4 次结算"}
+      ],
+      "cycleNote": "第 4 次结算后，下一轮从 A 池开始。",
+      "basis": "general-endless-rule",
+      "basisNote": "Wiki 任务模块将 Convoy 标为无尽任务，但没有单独填写该模式的轮次字段；Wiki 通用规则列出 A-A-B-C 且未将 Convoy 列为例外。DE 更新 45 确认每辆运输车送达后可撤离或继续。",
+      "sources": ["pc45.html", "wiki-mission-rewards", "wiki-missions-data", "wiki-basalt"]
+    },
     "alias": [
       "Basalt",
       "车队防御",

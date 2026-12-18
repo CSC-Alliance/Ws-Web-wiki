@@ -10,6 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from wiki import ROOT, build, data, preserve_editorial
 from ingest import raw, read
 from editor import lookup, draft, inbox
+from concordance import suggest
 
 
 class Pilot(unittest.TestCase):
@@ -49,7 +50,7 @@ class Pilot(unittest.TestCase):
         self.assertEqual({row[2] for row in self.card('forma')['proof']},{'Forma Blueprint','2X Forma Blueprint'})
 
     def test_index(self):
-        self.assertEqual(self.find('select count(*) from wiki_index')[0][0],171)
+        self.assertEqual(self.find('select count(*) from wiki_index')[0][0],172)
         for row in data('entries.json'):
             self.assertTrue(row['rows'])
             self.assertTrue(row['sources'])
@@ -77,10 +78,36 @@ class Pilot(unittest.TestCase):
         db.execute("insert into terms values('sample','ABC','甲','test','test','same',null)")
         row=dict(segment='one',en='ABC does not add 15% for 3 seconds.',zh='甲在 3 秒内不增加 15%。',ids=['sample'])
         self.assertEqual(draft(db,row),[])
+        self.assertEqual(draft(db,dict(row,segment='written',en='ABC does not add fifteen percent for three seconds.',
+                                       zh='甲在三秒内不增加百分之十五。',ids=['sample'])),[])
         for i,bad in enumerate(['乙在 3 秒内不增加 15%。','甲在 3 秒内增加 15%。','甲在 3 米内不增加 15%。','甲在 3 秒内不增加 51%。']):
             self.assertTrue(draft(db,dict(row,segment=str(i),zh=bad)))
         self.assertEqual(self.find("select count(*) from translations where review_state='reviewed'"),[(0,)])
         db.rollback()
+
+    def test_mismatched_historical_numbers_are_not_reused_as_examples(self):
+        db=sqlite3.connect(':memory:')
+        db.row_factory=sqlite3.Row
+        db.executescript("""
+            attach database ':memory:' as queue;
+            create table queue.item(stamp text,title text,en text);
+            create table history(seq integer primary key,stamp text,status text,edit text,reason text);
+            create table item(stamp text,key text);
+            create table context(key text,id integer,rev integer,part integer,line integer);
+        """)
+        old=dict(stamp='approved-1',title='Example page',en='Enemies take 15% damage for 10 seconds.')
+        db.execute('insert into queue.item values(?,?,?)',tuple(old.values()))
+        db.execute("insert into history(stamp,status,edit,reason) values(?,?,?,?)",
+                   (old['stamp'],'approved','敌人承受 51% 伤害，持续 10 秒。','synthetic regression'))
+        db.execute('insert into item values(?,?)',(old['stamp'],'example-key'))
+        db.execute('insert into context values(?,?,?,?,?)',('example-key',1,1,0,1))
+        target=dict(stamp='target-1',en='Enemies take 25% damage for 10 seconds.',
+                    zh='敌人承受 25% 伤害，持续 10 秒。',alt='',terms='[]',flags='plain')
+        self.assertEqual(suggest(db,target)['examples'],[])
+        db.execute('update history set edit=? where stamp=?',
+                   ('敌人承受 15% 伤害，持续 10 秒。',old['stamp']))
+        self.assertEqual(len(suggest(db,target)['examples']),1)
+        db.close()
 
     def test_editorial_survives_rebuild(self):
         with tempfile.TemporaryDirectory() as t:

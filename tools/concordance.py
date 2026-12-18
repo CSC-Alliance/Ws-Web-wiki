@@ -89,6 +89,7 @@ INDEX=LOCAL/'desk-review'/'checks.json'
 
 def inputs():
     rules = Path(__file__).read_bytes() + Path(__file__).with_name('modifiers.py').read_bytes()
+    rules += Path(__file__).with_name('counts.py').read_bytes()
     return [hashlib.sha256(rules).hexdigest(),INBOX.stat().st_mtime_ns,INBOX.stat().st_size]
 
 

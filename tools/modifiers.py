@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 import re
 import unicodedata
+from counts import counts, WORDS, ZH
 
 
 # The first Chinese name is used in the correction prompt. Longer aliases win.
@@ -227,6 +228,63 @@ def rotation(source, target):
     return NotImplemented
 
 
+def perita_rotation(source, target):
+    """Bind Perita A/B reward cadence to its named rotation, not just its number set."""
+    number = r'\d+|[a-z]+(?:[ -][a-z]+)*'
+    match = re.fullmatch(
+        r'every\s+(?P<a>' + number + r')\s+(?:orders?|encounters?)\s+completed awards an item from rotation a,\s*'
+        r'every\s+(?P<b>' + number + r')\s+(?:orders?|encounters?)\s+completed awards an item from rotation b\s*'
+        r'\(depending on the boss chosen\), and completing the mission awards an item from rotation c\.',
+        source)
+    if not match:
+        return NotImplemented
+
+    def english_value(value):
+        value = value.replace('-', ' ')
+        return str(int(value)) if value.isdigit() else WORDS.get(value)
+
+    expected = {'a': english_value(match['a']), 'b': english_value(match['b'])}
+    if None in expected.values():
+        return Issue('ambiguous')
+
+    chinese_number = r'\d+|[零一两二三四五六七八九十百]+'
+
+    def chinese_value(value):
+        return str(int(value)) if value.isdigit() else ZH.get(value)
+
+    actual = {}
+    cadence_clauses = {}
+    b_clause = ''
+    completion_clauses = []
+    for clause in re.split(r'[;；。]', target):
+        cadence = re.search(r'每完成\s*(' + chinese_number + r')\s*次遭遇战', clause)
+        tier = re.search(r'(?<![a-z])([abc])\s*轮奖励', clause)
+        if cadence or (tier and tier[1] in 'ab'):
+            if not cadence or not tier or tier[1] not in 'ab' or tier[1] in actual:
+                return Issue('ambiguous')
+            actual[tier[1]] = chinese_value(cadence[1])
+            cadence_clauses[tier[1]] = clause
+            if tier[1] == 'b':
+                b_clause = clause
+        if re.search(r'完成任务', clause) and re.search(r'(?<![a-z])c\s*轮奖励', clause):
+            completion_clauses.append(clause)
+
+    if set(actual) != {'a', 'b'} or len(completion_clauses) != 1:
+        return Issue('ambiguous')
+    if not re.search(r'(?:取决于|根据).{0,12}首领', b_clause):
+        return Issue('ambiguous')
+    reward_clauses = [cadence_clauses['a'], cadence_clauses['b'], completion_clauses[0]]
+    if not all(re.search(r'获得\s*(?:一|1)\s*份', clause) for clause in reward_clauses):
+        return Issue('ambiguous')
+    residual = re.sub(r'每完成\s*(' + chinese_number + r')\s*次遭遇战', '', target)
+    residual = re.sub(r'获得\s*(?:一|1)\s*份', '获得', residual)
+    if re.search(r'\d|[零一两二三四五六七八九十百]', residual):
+        return Issue('ambiguous')
+    differences = [(tier.upper() + ' 轮触发次数', expected[tier], actual[tier])
+                   for tier in ('a', 'b') if expected[tier] != actual[tier]]
+    return Issue('mismatch', tuple(differences)) if differences else None
+
+
 def wreckage(source, target):
     """Bind each parenthesized percentage to its explicit English source name."""
     _, marker, tail = source.partition(' as wreckage by ')
@@ -254,14 +312,68 @@ def wreckage(source, target):
     return Issue('mismatch', tuple(differences)) if differences else None
 
 
+def tau_status_vulnerability(source, target):
+    """Bind Tau status chance, stack cap and duration to their own source roles."""
+    number = r'(?P<n>\d+|[零一两二三四五六七八九十百]+)'
+    pattern = re.compile(
+        r'it increases status chance received from all other status (?:effects|sources) by (?P<per>\d+)% per stack '
+        r'for up to (?P<stacks>\d+) stacks(?: for (?P<cap>\d+)% status chance vulnerability)? and lasts for '
+        r'(?P<duration>\d+) seconds, with each stack having its own duration\.')
+    original = pattern.fullmatch(source)
+    if not original:
+        return NotImplemented
+
+    per = re.search(r'触发几率[^。；;]{0,24}?每(?:一)?层[^。；;]{0,12}?(?:提高|增加)\s*' + number + r'\s*%', target)
+    stacks = re.search(r'最多(?:可)?叠加\s*' + number + r'\s*层', target)
+    tail_start = stacks.end() if stacks else len(target)
+    cap = None
+    if original['cap'] is not None:
+        cap = re.search(r'(?:提高|增加|提升|上限为|最高为|达到)\s*' + number + r'\s*%',
+                        target[tail_start:])
+        if cap:
+            tail_start += cap.end()
+    duration = re.search(r'每(?:一)?层[^。；;]{0,12}?(?:持续|时长(?:为)?)\s*' + number + r'\s*秒',
+                         target[tail_start:])
+    separate = re.search(r'(?:独立|分别|各自)(?:计时|计算|持续)', target[tail_start:])
+    if not (per and stacks and duration and separate) or (original['cap'] is not None and not cap):
+        return Issue('ambiguous')
+
+    def value(raw):
+        return str(int(raw)) if raw.isdigit() else ZH.get(raw)
+
+    expected = [(original['per'], '每层触发几率增幅', '%'),
+                (original['stacks'], '最大叠加层数', '层')]
+    matches = [per, stacks]
+    if original['cap'] is not None:
+        expected.append((original['cap'], '最大触发几率增幅', '%'))
+        matches.append(cap)
+    expected.append((original['duration'], '单层持续时间', '秒'))
+    matches.append(duration)
+    actual = [value(match['n']) for match in matches]
+    if any(item is None for item in actual):
+        return Issue('ambiguous')
+    differences = [(label, before + unit, after + unit)
+                   for (before, label, unit), after in zip(expected, actual) if before != after]
+    return Issue('mismatch', tuple(differences)) if differences else None
+
+
 def compare(en, zh, extra=()):
     """Flag unresolved multi-stat clauses instead of guessing at their alignment."""
     source, target = normalize(en), normalize(zh)
+    schedule = perita_rotation(source, target)
+    if schedule is not NotImplemented:
+        return schedule
+    source, target, differences = counts(source, target)
+    if differences:
+        return Issue('mismatch', differences)
     values = VALUE.findall(source)
     if Counter(values) != Counter(VALUE.findall(target)):
         return Issue('numbers')
     if not values:
         return None
+    tau = tau_status_vulnerability(source, target)
+    if tau is not NotImplemented:
+        return tau
     schedule = rotation(source, target)
     if schedule is not NotImplemented:
         return schedule

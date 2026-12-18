@@ -1,5 +1,7 @@
 """Join Kitgun part identities to their documented blueprint offers."""
+import re
 from atlas import digest, paired
+from release import encode
 from wiki import data, require
 
 WIKI = 'https://wiki.warframe.com/w/Kitgun'
@@ -17,7 +19,7 @@ PRIMARY_OFFERS = {'Brash': (1, 1000), 'Shrewd': (1, 1000),
                   'Steadyslam': (2, 2000), 'Tremor': (2, 2000)}
 
 
-def extend(entries, load, register, bridge):
+def extend(db, entries, load, register, bridge):
     vendors = load('Vendors-data')['Vendors']
     lock = data('modules.json')
     vendor_revision = (f"https://github.com/{lock['repo']}/blob/{lock['revision']}"
@@ -243,3 +245,54 @@ def extend(entries, load, register, bridge):
         else:
             target['summary'] = '可在殁世幽都找女儿切割指定鱼类获得。'
         target['reading'] = dict(sources=resource_sources, steps=note['steps'])
+
+    wild_notes = data('kitgun-wild-sources.json')
+    require(len(wild_notes) == 12 and len({n['game'] for n in wild_notes}) == 12,
+            'Kitgun wild sources')
+    stages = {'Stage 1': '第 1 阶段',
+              'Stage 2, Stage 3 of 4, and Stage 3 of 5': '第 2 阶段、四阶段或五阶段任务的第 3 阶段',
+              'Stage 4 of 5': '五阶段任务的第 4 阶段',
+              'Final Stage': '最终阶段'}
+    origins = {'Level 30 - 40 Isolation Vault': '魔胎之境 · 隔离库赏金 30–40 级',
+               'Level 30 - 40 Arcana Isolation Vault': '魔胎之境 · 奥秘隔离库赏金 30–40 级'}
+    for note in wild_notes:
+        game = note['game']
+        require(game in material_games, game)
+        en, zh = resources[game]
+        require((en['name'], zh['name']) == (note['en'], note['zh'])
+                and digest(en['description'].encode()) == note['enDescriptionSha256']
+                and digest(zh['description'].encode()) == note['zhDescriptionSha256'], game)
+        rows = db.execute("select section,origin,stage,gate,reward,percent,block,pos from rewards "
+                          "where (reward=? or reward glob ?) and section in (?,?) order by block,pos",
+                          (note['en'], '*X '+note['en'], 'Orb Vallis Bounty Rewards',
+                           'Cambion Drift Bounty Rewards')).fetchall()
+        require(len(rows) == note['bountyRowCount']
+                and digest(encode(rows)) == note['bountyRowsSha256'], game+' bounty rows')
+        drops = []
+        for section, origin, stage, gate, reward, percent, block, pos in rows:
+            match = re.fullmatch(r'(?:(\d+)X )?(.+)', reward)
+            require(match and match[2] == note['en'] and gate is None, reward)
+            stage_match = re.fullmatch(r'Rotation ([ABC]) · (.+)', stage)
+            require(stage_match and stage_match[2] in stages, stage)
+            label = origins.get(origin)
+            if label is None:
+                area = '奥布山谷' if section == 'Orb Vallis Bounty Rewards' else '魔胎之境'
+                origin_match = re.fullmatch(r'Level (\d+) - (\d+) (?:Orb Vallis|Cambion Drift) Bounty', origin)
+                require(origin_match, origin)
+                label = f'{area} · 赏金 {origin_match[1]}–{origin_match[2]} 级'
+            drops.append(dict(section=section, origin=origin, stage=stage, gate=gate,
+                              reward=reward, quantity=int(match[1] or 1), percent=percent,
+                              block=block, pos=pos, display=label,
+                              stageLabel=f"轮换 {stage_match[1]} · {stages[stage_match[2]]}"))
+        key = digest(game.encode())[:16]
+        target = entries[key]
+        require(target['game'] == game and 'reading' not in target, game)
+        sources = [*resource_sources, 'https://www.warframe.com/droptables']
+        if note['wiki']:
+            sources.append(note['wiki'])
+        target['summary'] = note['summary']
+        steps = list(note['steps'])
+        if drops:
+            sources.append('https://wiki.warframe.com/w/Mission_Rewards')
+            steps.append(['赏金奖励池', '此处 A、B、C 是随赏金周期更换的奖励池，不是完成阶段后依次推进的轮次。通常每 150 分钟更换，请以游戏内当前赏金列表为准。'])
+        target['reading'] = dict(sources=sources, steps=steps, drops=drops)

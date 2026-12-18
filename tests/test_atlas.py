@@ -71,7 +71,7 @@ class PublicAtlas(unittest.TestCase):
             inbox(db,dict(id=pid,revision=rev,title=title,status='active',site=watch.SITE,
                   sha256='1'*64,dependencies=deps,approved=True,proof='isolated test'))
         before=watch.inventory(db)
-        self.assertEqual(len(before),171)
+        self.assertEqual(len(before),172)
         self.assertTrue(all(i['state']=='historical-only' for i in before))
         event(1,2831556,'Racket',[2])
         event(2,1,'Example',[3])

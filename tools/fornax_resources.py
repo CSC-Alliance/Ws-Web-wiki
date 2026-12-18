@@ -129,7 +129,8 @@ def extend(db,entries,register,bridge):
                 ['常规获取','星图任务和赏金的原表数量分别列出。环道驾驶、三眼小丑及终绽休息室的波陶牌胜局也可获得筹码。'],
                 ['系列任务阶段','原表另外列出 270,000 筹码的单行表块。玩家流程攻略在《Tau》筹集一百万筹码期间记录了约 27 万的赏金结算。常驻赏金应看下方随机池。'],
             ]
-            notes=dict(separateSourceRows=special)
+            notes=dict(separateSourceRows=special,separateSourceRowsNote=
+                'DE 原表列有 6 条 270,000 筹码、100% 的单行记录；它们独立保留，不并入常驻赏金随机池。常驻赏金请看上方“熔城赏金”分组。')
             sources.append('https://tech.yahoo.com/gaming/articles/million-chips-tau-warframe-103622678.html')
         elif suffix=='HiveDrownedCore':
             source='熔城的秃鹫，以及熔城任务中受黑雨影响的敌人。'

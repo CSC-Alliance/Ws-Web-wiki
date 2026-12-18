@@ -54,11 +54,14 @@ def check_translation(db, en, zh, ids):
         row = db.execute('select en,zh from terms where id=?',(key,)).fetchone()
         if not row or row[0] not in en or row[1] not in zh:
             errors.append('identity:'+key)
-    def tokens(s):
-        return Counter(re.findall(r'[+-]?\d+(?:[.,]\d+)*%?|\{[^{}]+\}|https?://[^\s，。]+',
+    def protected_tokens(s):
+        return Counter(re.findall(r'\{[^{}]+\}|https?://[^\s，。]+',
                                   unicodedata.normalize('NFKC',s)))
-    if tokens(en)!=tokens(zh):
+    if protected_tokens(en)!=protected_tokens(zh):
         errors.append('numbers or placeholders')
+    number_issue=compare(en,zh)
+    if number_issue and number_issue.code=='numbers':
+        errors.append('numbers')
     errors.extend(check_attributes(db,en,zh,ids))
     if bool(re.search(r"\b(not|never|no|without|except)\b|n't\b",en,re.I)) != bool(re.search('不|无|未|除外|禁止',zh)):
         errors.append('negation')

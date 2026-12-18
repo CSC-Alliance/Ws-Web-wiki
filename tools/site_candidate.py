@@ -33,6 +33,10 @@ def build():
     position = {}
     for key, entry in book['entries'].items():
         require(entry['id'] == key and entry['path'] == '#entry/'+key, key)
+        reading = entry.get('reading') or {}
+        if reading.get('separateSourceRows'):
+            require(isinstance(reading.get('separateSourceRowsNote'), str) and
+                    reading['separateSourceRowsNote'].strip(), key+' separate source note')
         group = digest(key.encode('utf8'))[:2]
         parts.setdefault(group, {})[key] = entry
         position[key] = len(titles)

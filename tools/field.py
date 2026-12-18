@@ -301,7 +301,8 @@ def extend(book,db,load,lock,labels):
         ['首次通关','英文 Wiki 将导师 Ayatan 登陆艇饰物及称号列为首通奖励。'],
         ['奖励表口径','DE 原表列有该入口的 A、B、C 池。英文攻略按首领连战通关描述奖励，不能据原表推断普通回忆的遭遇战结算也适用。'],
     ],separateSourceRows=[dict(section='Missions',origin=guilty_origin,display='有罪之人 · 抒情桥',
-        stage='Rotation B',gate=None,percent=percent,block=block,pos=pos,reward=guilty_reward)])
+        stage='Rotation B',gate=None,percent=percent,block=block,pos=pos,reward=guilty_reward)],
+        separateSourceRowsNote='这条 100.00% 是 DE 表中「有罪之人」连战入口的 Rotation B 记录；它不代表普通回忆遭遇战的奖励。普通回忆奖励按上方对应流程单独查看。')
     bridge(GUILTY,'perita-rebellion')
     bridge('perita-rebellion',GUILTY)
     for (boss,cn,material,name,suffix),path in zip(RECALL,paths,strict=True):
@@ -530,7 +531,7 @@ def extend(book,db,load,lock,labels):
     from honoria_old_peace import extend as extend_honoria_old_peace
     extend_honoria_old_peace(entries,load,register,bridge)
     from kitguns import extend as extend_kitguns
-    for key, aliases in extend_kitguns(entries,load,register,bridge):
+    for key, aliases in extend_kitguns(db,entries,load,register,bridge):
         for alias in aliases:
             matches = index.setdefault(normalize(alias), [])
             if key not in matches:
