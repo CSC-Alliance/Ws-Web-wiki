@@ -335,8 +335,8 @@ class DeskTests(unittest.TestCase):
         self.addCleanup(db.close)
         db.row_factory=sqlite3.Row
         db.executescript(SCHEMA+"""attach ':memory:' as queue;
-            create table queue.item(stamp,title,en);
-            insert into queue.item values('old','Spectral Serration',
+            create table queue.item(stamp,title,en,terms text default '[]');
+            insert into queue.item(stamp,title,en) values('old','Spectral Serration',
             'Spectral Serration increases primary weapon damage (excluding shotguns).');
             create table context(key,id,rev,part,line);
             insert into context values('k',1,2655359,3,1);

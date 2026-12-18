@@ -21,8 +21,10 @@ CHECKS=[
 GUARDS=[(k,re.compile(a,re.I),re.compile(b)) for k,a,b in CHECKS]
 
 
-def risk(en,zh):
+def risk(en,zh,terms=()):
     flags=[name for name,pattern,expected in GUARDS if pattern.search(en) and not expected.search(zh)]
+    flags.extend('术语候选未出现 · '+source+' → '+target for source,target in terms
+                 if source in en and target and target not in zh)
     flags.extend('条件缺失或表述不明 · '+label for label in missing_restrictions(en,zh))
     issue = compare(en, zh)
     if issue:
@@ -58,7 +60,7 @@ def closed(en,terms):
 
 def candidate(row):
     pair=closed(row['en'],json.loads(row['terms']))
-    if pair and row['flags']!='markup' and not risk(row['en'],pair[1]):
+    if pair and row['flags']!='markup' and not risk(row['en'],pair[1],json.loads(row['terms'])):
         return pair
 
 
@@ -71,18 +73,18 @@ def suggest(db,row):
     """Re-evaluate decisions on each request, so reverted or stale edits cannot be reused."""
     needles=phrases(row['en'])
     hits=[]
-    for r in db.execute("""select i.stamp,i.title,i.en,h.edit,h.reason,h.seq from history h
+    for r in db.execute("""select i.stamp,i.title,i.en,i.terms,h.edit,h.reason,h.seq from history h
             join queue.item i on h.stamp=i.stamp where h.status='approved' and h.stamp!=?
             and h.seq=(select max(seq) from history where stamp=h.stamp)""",(row['stamp'],)):
         same=needles & phrases(r['en'])
-        if same and not risk(r['en'],r['edit']):
+        if same and not risk(r['en'],r['edit'],json.loads(r['terms'])):
             hits.append((len(same),dict(r)))
     hits.sort(key=lambda p:(-p[0],p[1]['stamp']))
     examples=[]
     for score,x in hits[:3]:
         c=db.execute('select id,rev,part,line from context join item using(key) where stamp=? order by id,part,line limit 1',(x['stamp'],)).fetchone()
         examples.append(dict(x,source=dict(c),shared=score))
-    return dict(examples=examples,checks=risk(row['en'],row['alt'] or row['zh']),candidate=candidate(row))
+    return dict(examples=examples,checks=risk(row['en'],row['alt'] or row['zh'],json.loads(row['terms'])),candidate=candidate(row))
 
 
 INDEX=LOCAL/'desk-review'/'checks.json'
@@ -112,7 +114,8 @@ def audit():
         report=csv.writer(f)
         report.writerow(['stamp','topic','status','priority','scope','existing','risks','proposal','method'])
         for r in db.execute('select * from jobs order by priority,title,key'):
-            flags=risk(r['en'],r['alt'] or r['zh'])
+            flags=risk(r['en'],r['edit'] if r['status']=='approved' else r['alt'] or r['zh'],
+                       json.loads(r['terms']))
             pattern=candidate(r)
             scope='priority' if r['topic'] in ('core','guide','tau') else 'other'
             totals[scope]+=1

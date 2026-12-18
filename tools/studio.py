@@ -51,7 +51,7 @@ class Editor(BaseHTTPRequestHandler):
                     if 'stamp' in result:
                         result['memory']=suggest(db,result)
                         if result['status'] == 'approved':
-                            result['memory']['checks'] = risk(result['en'], result['edit'])
+                            result['memory']['checks'] = risk(result['en'], result['edit'], json.loads(result['terms']))
         except ModifierError as e:
             return self.respond(422, dict(error='modifier', code=e.issue.code, details=e.issue.details))
         except (sqlite3.Error,ValueError,KeyError,TypeError,AttributeError) as e:

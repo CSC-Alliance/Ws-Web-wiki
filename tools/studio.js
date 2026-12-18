@@ -65,7 +65,7 @@ async function show(i,focus){
    copy('英文原句',r.en,true)+copy('离线初译',r.zh)+
    (r.previousReviews||[]).map(v=>copy('旧版候选的记录 · '+states[v.status]+' · 仅供对照', [v.edit,v.reason].filter(Boolean).join('　'))).join('')+
    (r.method?copy(r.method==='de'?'DE 简中原句匹配':r.method==='rule'?'固定句式 · 候选':'术语保护重译 · 候选',r.alt):'')+
-   '<p class="muted">'+[...new Set(JSON.parse(r.terms).map(pair=>pair.join(' · ')))].map(esc).join('　')+'</p>'+
+   '<p class="muted">术语候选仅供核对，可能是专名的一部分或存在同名歧义；请结合游戏 ID 和上下文判断。<br>'+[...new Set(JSON.parse(r.terms).map(pair=>pair.join(' · ')))].map(esc).join('　')+'</p>'+
    (r.memory.checks.length?'<p class="review-risk">'+(r.status==='approved'?'校订稿复查':'初译提示')+'　'+esc(r.memory.checks.join(' · '))+'</p>':'')+
    (r.memory.candidate?copy('同类句式 · '+esc(r.memory.candidate[0])+' · 仅供比对',r.memory.candidate[1])+(!r.edit?'<button id="usePattern" type="button">带入编辑框</button>':''):'')+
    (r.memory.examples.length?'<details class="parallel"><summary>相似校订例句　'+r.memory.examples.length+'</summary>'+

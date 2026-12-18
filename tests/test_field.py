@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import os
 import sqlite3
@@ -1727,14 +1728,22 @@ class Field(unittest.TestCase):
         db.row_factory=sqlite3.Row
         db.executescript(SCHEMA+"""
           attach ':memory:' as queue;
-          create table queue.item(stamp,title,en,key);
+          create table queue.item(stamp,title,en,key,terms text default '[]');
           create table queue.context(key,id,rev,part,line);
-          insert into queue.item values('a','Sample','At least three items.',1);
+          insert into queue.item(stamp,title,en,key) values('a','Sample','At least three items.',1);
           insert into queue.context values(1,2,17,0,3);
           insert into history(stamp,status,edit) values('a','approved','至少三件。');
         """)
         row=dict(stamp='b',en='At least three mods.',terms='[]',alt='',zh='三张。')
         self.assertEqual(suggest(db,row)['examples'][0]['source']['rev'],17)
+        # A missed term is a review signal, not an automatic judgment of correctness.
+        db.execute('update queue.item set terms=? where stamp=?',
+                   (json.dumps([['items','物品']]),'a'))
+        self.assertIn('术语候选未出现 · items → 物品',risk('At least three items.','至少三件。',[['items','物品']]))
+        self.assertEqual(suggest(db,row)['examples'],[])
+        db.execute("insert into history(stamp,status,edit) values('a','approved','至少三件物品。')")
+        self.assertEqual(len(suggest(db,row)['examples']),1)
+        db.execute("update queue.item set terms='[]' where stamp='a'")
         db.execute("insert into history(stamp,status,edit) values('a','approved','至少两件。')")
         self.assertEqual(suggest(db,row)['examples'],[])
         db.execute("insert into history(stamp,status,edit) values('a','approved','至少 3 件。')")

@@ -107,13 +107,13 @@ class Pilot(unittest.TestCase):
         db.row_factory=sqlite3.Row
         db.executescript("""
             attach database ':memory:' as queue;
-            create table queue.item(stamp text,title text,en text);
+            create table queue.item(stamp text,title text,en text,terms text default '[]');
             create table history(seq integer primary key,stamp text,status text,edit text,reason text);
             create table item(stamp text,key text);
             create table context(key text,id integer,rev integer,part integer,line integer);
         """)
         old=dict(stamp='approved-1',title='Example page',en='Enemies take 15% damage for 10 seconds.')
-        db.execute('insert into queue.item values(?,?,?)',tuple(old.values()))
+        db.execute('insert into queue.item(stamp,title,en) values(?,?,?)',tuple(old.values()))
         db.execute("insert into history(stamp,status,edit,reason) values(?,?,?,?)",
                    (old['stamp'],'approved','敌人承受 51% 伤害，持续 10 秒。','synthetic regression'))
         db.execute('insert into item values(?,?)',(old['stamp'],'example-key'))
