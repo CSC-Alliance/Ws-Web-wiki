@@ -126,13 +126,44 @@ def inputs():
     return [hashlib.sha256(rules).hexdigest(),INBOX.stat().st_mtime_ns,INBOX.stat().st_size]
 
 
-def selection(name):
+def history_fingerprint(db,limit):
+    digest=hashlib.sha256()
+    for row in db.execute('select seq,stamp,status,edit,reason,time from history where seq<=? order by seq',(limit,)):
+        digest.update(json.dumps(tuple(row),ensure_ascii=False,separators=(',',':')).encode('utf8'))
+        digest.update(b'\n')
+    return digest.hexdigest()
+
+
+def updated_selection(record,name,db):
+    # Pattern candidates depend only on the immutable inbox, not review history.
+    if name=='patterns':
+        return sorted(record[name])
+    baseline=record.get('decisionSeq')
+    if type(baseline) is not int or baseline<0:
+        raise ValueError('audit')
+    current=db.execute('select coalesce(max(seq),0) from history').fetchone()[0]
+    if current<baseline or record.get('decisionHash')!=history_fingerprint(db,baseline):
+        raise ValueError('audit')
+    selected=set(record[name])
+    if name in ('alerts','modifiers') and current>baseline:
+        for row in db.execute('select * from jobs where stamp in (select stamp from history where seq>?)',(baseline,)):
+            flags=risk(row['en'],row['edit'] if row['status']=='approved' else row['alt'] or row['zh'],
+                       json.loads(row['terms']))
+            matches=bool(flags) if name=='alerts' else any(label.startswith('属性') for label in flags)
+            if matches:
+                selected.add(row['stamp'])
+            else:
+                selected.discard(row['stamp'])
+    return sorted(selected)
+
+
+def selection(name,db):
     if name not in ('alerts','patterns','modifiers') or not INDEX.is_file():
         raise ValueError('audit')
     record=json.loads(INDEX.read_bytes())
     if record['inputs']!=inputs():
         raise ValueError('audit')
-    return json.dumps(record[name])
+    return json.dumps(updated_selection(record,name,db))
 
 
 def audit():
@@ -141,6 +172,8 @@ def audit():
     totals=Counter()
     index=dict(inputs=inputs(),alerts=[],patterns=[],modifiers=[])
     with closing(connect()) as db,(out/'language.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        index['decisionSeq']=db.execute('select coalesce(max(seq),0) from history').fetchone()[0]
+        index['decisionHash']=history_fingerprint(db,index['decisionSeq'])
         report=csv.writer(f)
         report.writerow(['stamp','topic','status','priority','scope','existing','risks','proposal','method'])
         for r in db.execute('select * from jobs order by priority,title,key'):
@@ -160,6 +193,9 @@ def audit():
                 totals[pattern[0]]+=1
             report.writerow([r['stamp'],r['topic'],r['status'],r['priority'],r['places'],r['method'],
                              '、'.join(flags),pattern[1] if pattern else '',pattern[0] if pattern else ''])
+        if (db.execute('select coalesce(max(seq),0) from history').fetchone()[0]!=index['decisionSeq'] or
+            history_fingerprint(db,index['decisionSeq'])!=index['decisionHash']):
+            raise ValueError('decisions changed while scanning')
     if index['inputs']!=inputs():
         raise ValueError('changed while scanning')
     temp=INDEX.with_suffix('.next')

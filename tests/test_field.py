@@ -1740,6 +1740,32 @@ class Field(unittest.TestCase):
         self.assertEqual(term_hints('SuperScarlet Spear.', '猩红之矛。',event),
                          ['术语候选未出现 · Spear → 战矛基地'])
 
+    def test_alert_index_tracks_appended_review_decisions(self):
+        from concordance import updated_selection,history_fingerprint
+        db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.row_factory=sqlite3.Row
+        db.executescript('''
+          create table history(seq integer primary key,stamp text,status text,edit text,reason text,time text);
+          create table jobs(stamp text,en text,zh text,alt text,status text,edit text,terms text);
+          insert into history(seq,stamp) values(3,'already-indexed');
+          insert into jobs values('fixed','At least 3 items.','至少 3 件。','','approved','至少 3 件。','[]');
+          insert into jobs values('new-risk','At least 3 items.','至少 3 件。','','approved','至少 2 件。','[]');
+        ''')
+        snapshot={'decisionSeq':3,'decisionHash':history_fingerprint(db,3),'alerts':['fixed'],'modifiers':[],'patterns':[]}
+        self.assertEqual(updated_selection(snapshot,'alerts',db),['fixed'])
+        db.executemany('insert into history(seq,stamp) values(?,?)',[(4,'fixed'),(5,'new-risk')])
+        self.assertEqual(updated_selection(snapshot,'alerts',db),['new-risk'])
+        db.execute("update jobs set status='open',edit='' where stamp='new-risk'")
+        db.execute("insert into history(seq,stamp) values(6,'new-risk')")
+        self.assertEqual(updated_selection(snapshot,'alerts',db),[])
+        db.execute("update history set stamp='changed' where seq=3")
+        with self.assertRaisesRegex(ValueError,'audit'):
+            updated_selection(snapshot,'alerts',db)
+        db.execute('delete from history')
+        with self.assertRaisesRegex(ValueError,'audit'):
+            updated_selection(snapshot,'alerts',db)
+
     def test_reverted(self):
         db=sqlite3.connect(':memory:')
         self.addCleanup(db.close)
