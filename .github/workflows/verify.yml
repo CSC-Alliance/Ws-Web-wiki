@@ -14,7 +14,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Install pinned parser for revision tests
+        run: python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/wiki-parser" mwparserfromhell==0.7.2
       - name: Validate editorial records without external inputs
+        env:
+          PYTHONPATH: ${{ runner.temp }}/wiki-parser
         run: python3 -m unittest discover -s tests -v
       - name: Read the exact published data with the JavaScript consumer
         run: |
