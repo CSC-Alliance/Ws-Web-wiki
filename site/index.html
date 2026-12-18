@@ -672,10 +672,16 @@ async function results(query,request,reload=false,openSingle=true){
   return;
  }
  const terms=query.trim().split(/\s+/).map(normalize);
- const matches=ids.ids.length?ids.ids.map(i=>model.titles[i]):model.titles.filter((_,i)=>
-   terms.every(term=>words[i].some(text=>text.includes(term))));
+ const exact=ids.ids.map(i=>model.titles[i]);
+ // Exact aliases keep their priority and automatic navigation, but must not hide
+ // distinct titles containing the query (for example Umbra Forma and Forma).
+ const exactKeys=new Set(exact.map(row=>row[0]));
+ const partial=n.startsWith('/lotus/')?[]:model.titles.filter((row,i)=>
+   !exactKeys.has(row[0])&&terms.every(term=>words[i].some(text=>text.includes(term))));
+ const matches=exact.concat(partial);
  showChoices(matches,'entry');
- if(openSingle&&n&&matches.length===1)location.hash=href('entry',matches[0][0]);
+ if(openSingle&&n&&(exact.length===1||(!exact.length&&matches.length===1)))
+  location.hash=href('entry',(exact[0]??matches[0])[0]);
  else status(n?(matches.length?'请选择词条':'没有匹配结果'):'搜索 Warframe 词条',
   n?(matches.length?'按名称与版本选择。':'也可以切换到维基索引。'):'世界状态和奖励记录以词条标注的游戏版本为准。');
 }

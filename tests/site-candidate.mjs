@@ -27,6 +27,16 @@ try{
  await page.locator('#list a').first().waitFor();
  assert.deepEqual(headers.filter(x=>x.endsWith('.json')),[pathFor(boot.index[0])]);
 
+ await page.locator('#q').fill('Forma');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'Forma',exact:true}).waitFor();
+ assert.equal(await page.locator('#list a').first().getAttribute('href'),'#entry/forma');
+ assert.ok(await page.locator('#list a').filter({hasText:'Umbra Forma'}).count());
+ await page.locator('#q').fill('Yareli 主蓝图 道场');
+ await page.locator('#q').press('Enter');
+ await page.getByRole('heading',{name:'获取条件不匹配',exact:true}).waitFor();
+ await page.goto(base);
+ await page.locator('#list a').first().waitFor();
  await page.locator('#q').fill('初代缸体');
  await page.locator('#list a').filter({hasText:'初代缸体'}).first().waitFor();
  await page.locator('#q').press('Enter');
