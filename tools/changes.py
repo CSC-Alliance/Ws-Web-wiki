@@ -41,9 +41,13 @@ def inventory(db):
     # Use exact historical titles to discover page IDs, then follow only those IDs across renames.
     pages=defaultdict(set)
     latest={}
+    recovered=set()
     for pid,rev,title,state in db.execute(
         'select page_id,rev,title,status from revisions where site=? order by page_id,rev',(SITE,)):
         pages[title.replace(' ','_')].add(pid)
+        prior=latest.get(pid)
+        if prior and prior[2] in ('removed','redirect') and state=='active':
+            recovered.add(pid)
         latest[pid]=(rev,title,state)
     deps=defaultdict(set)
     for pid,rev,dep in db.execute('select page_id,rev,dependency from dependencies where site=?',(SITE,)):
@@ -76,6 +80,7 @@ def inventory(db):
             seen.remove(pid)
             state=status if status!='active' else (
                 'renamed' if now.replace(' ','_')!=title else
+                'recovered' if pid in recovered else
                 'unversioned' if not old else 'newer' if rev>max(old) else
                 'same-revision' if rev==max(old) else 'older-input')
             row.update(state=state,pageId=pid,observedRevision=rev,observedTitle=now,

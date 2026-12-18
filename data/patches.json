@@ -1,5 +1,5 @@
 {
-  "latest": "45-0-4",
+  "latest": "45-0-5",
   "notes": {
     "34-0-0": {
       "sha256": "e5c64b3f2b536fd085a463c83522d05df76779a72a5b75b93fda9de320905c10",
@@ -56,6 +56,10 @@
     "45-0-4": {
       "sha256": "9d589bef6755b99237b0673d3d6895cd78f1fabbda33bfa0ddfef84ab5088fa0",
       "url": "https://www.warframe.com/en/patch-notes/pc/45-0-4"
+    },
+    "45-0-5": {
+      "sha256": "e949e5de8cc7ec701ca533e6310a45b6c5dc077134fc1102aa6065f5d2dcdf0b",
+      "url": "https://www.warframe.com/en/patch-notes/pc/45-0-5"
     }
   }
 }

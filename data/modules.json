@@ -4,7 +4,7 @@
     "Ability-data": "989b5860f7c61ce52be68e7eaa07d1bb9afee111",
     "Ability-data-stats": "023cfa7640cf4d251e94ccbbb7daa4b051e9a721",
     "Acquisition-data": "1d07b8c075f15e09d4b519a65acdb5c1394358f2",
-    "Arcane-data": "913c84d8fb9bcc14272237515e0d2f9c25175fd1",
+    "Arcane-data": "601900d9bd4803e8208782e944f0c105f3487fba",
     "Arcane-dev": "ee42ca03804b2957bfcfc330eceaf59fc4a2ce9e",
     "Arguments-i18n": "1a5e0ab487ab4fe175398060897a472084603f4b",
     "Avionics-data": "688c74758422cfd81f838f260287a60dd95e8bf9",
@@ -15,7 +15,7 @@
     "Baro-data-visits": "086b170eaa04dd1150beb81863a9bc01af47a8a4",
     "Blueprints-data": "079325d0d8e0552ae1ff91c67d51adfc0d2b1566",
     "Blueprints-data-dev": "6f923971633dfa57c9268b45d3991c379136c54b",
-    "Codex-data": "1c836de65abfd5dcf6e91a92b9cc53f654db888d",
+    "Codex-data": "8a1d834306e38de36693a12a884c2e003bdf8b5d",
     "Common-i18n": "76409c6f076a7aada5969516fa68be899d95606a",
     "Companions-data": "3baf5397837d6db4415f4ae81247054b6e70235f",
     "Conservation-data": "39285db7f29fde0f3600e8a4615190a2446fa7a3",
@@ -28,7 +28,7 @@
     "Cosmetics-data-emblem": "755a22c124fbe133b1cad739d4e1e424c4d8510b",
     "Cosmetics-data-emotionmodule": "ad457267aecc547b0c8b7fa60951cfc70f7cd0d8",
     "Cosmetics-data-ephemera": "e866e350241fb2818ade6076664a87fd587208ea",
-    "Cosmetics-data-face": "68bda472c98f3fa9cce1213305481d1312b2aaea",
+    "Cosmetics-data-face": "12ae4fd65c5afe8010be03c1a6b0335195b82063",
     "Cosmetics-data-facialaccessory": "2aa563914f3bccb0fe9124578a5656c31482ab7b",
     "Cosmetics-data-genemaskingkit": "4dc0311da89ed278abc3e5993078013b36c88883",
     "Cosmetics-data-holster": "4d75c0dec5a1faea9371473c3b8bb145c7594328",
@@ -38,7 +38,7 @@
     "Cosmetics-data-kdriveskin": "ac15d1089bf4ea2306c6615d544585fb293d2401",
     "Cosmetics-data-kubrowarmor": "1a856e21039cc029f2e62f155cf8986e941f4303",
     "Cosmetics-data-kubrowcollar": "abe9970d4a522c02eb91791c8d6a11279c68c877",
-    "Cosmetics-data-landingcraftlivery": "d770f15f5423a9ca99599608821cd715b3801e54",
+    "Cosmetics-data-landingcraftlivery": "45ba34f9cb85a63f84ae1686028502eb16b1000e",
     "Cosmetics-data-lotusskin": "41c1d51e75a1ec61edd40a500c06f17e51a144ca",
     "Cosmetics-data-moaskin": "9446532ae4127dd6227dfaa29d766e1161f59cba",
     "Cosmetics-data-necramechskin": "64c3d68ac2c89ca16e0ffecacdbe53ed921c244e",
@@ -58,7 +58,7 @@
     "Cosmetics-data-visageink": "1c9f52093eeda1b629f7b4ab038c0b1549c9818c",
     "Cosmetics-data-warframehelmet": "4776cfb0f04bfe9e900476870d578a88c67db44d",
     "Cosmetics-data-warframeskin": "b6d6526887555eb3c76edad186887c3514749d21",
-    "Cosmetics-data-weaponskin": "6dd8712bd582bd85fb1c0e19f86a771e4794c394",
+    "Cosmetics-data-weaponskin": "11028c6e504204aaf0e7b3287acb478a61d43b4c",
     "Cosmetics-userdata": "d35f0a4f5a944ee7814df885e70d4834a9ef7378",
     "DamageTypes-colorContrastAdjuster": "5df61933cee2e8cf8cce403fa479791de4f6df8d",
     "DamageTypes-data": "2056bcf24e08d651c2dff362c0e37613441ce2ae",
@@ -77,13 +77,13 @@
     "DropTables-JSON-Sorties": "27d65e15cfd48448398f6406bb59f291fe9c7fb1",
     "DropTables-JSON-Transient": "9ce4e9a3e372f9c0a6220bf73fb9230bcfd64523",
     "DropTables-JSON-slim": "584a53c5d69096895e8d4c018476e0ea44292670",
-    "DropTables-data": "5804b4794ed47524c1280e983b8786d51ab8299c",
+    "DropTables-data": "b834f8d92b4e0ff6e380b200a51a9d707f250336",
     "DropTables-data-dev": "6c8bea2e520d02b56e0111f9b5f3a35334b3d858",
     "Emptylord-data": "a1295ffcf9095b1300a06c11238f0289895cc35e",
     "Enemies-data": "d2406c371b3ec0f44d8d2398e810010bfdd94201",
     "Enemies-data-anarchs": "979f69df3db9902ec162bf3c76d64ceca7ba23f9",
     "Enemies-data-corpus": "ded24d129a3a4bce40fb2ba7a2ae52fc723a550c",
-    "Enemies-data-fornaxdrowners": "c7170b5e35355b2fdd45838f42e880b37fc9ad77",
+    "Enemies-data-fornaxdrowners": "0e02d9df863ea36f6d0f63483e1ebe18d95dbc17",
     "Enemies-data-grineer": "846e8006ecb6396325b09762b70e2c98930822ca",
     "Enemies-data-infestation": "c30c32d531776b5bfcbecfea1ad21a97d26e676f",
     "Enemies-data-narmer": "444cd0b90184eb12b9352c1141ae64a3823a0ac2",
@@ -98,7 +98,7 @@
     "Enemies-data-unaffiliated": "b6f1f553afc0f90d115bd0a9fe0619e6a9e34da5",
     "Enum-data": "4ab83113ad6051082ae7477de66a2a6b40b09c9b",
     "FactionScript-data": "5387911b3171734addbf3e0a6fa5cc30420e7ec3",
-    "Factions-data": "90edef0f2ba05dd835e098c41c3d49ad2d77a419",
+    "Factions-data": "e1f63beaa1bd2d4da7f39363d185f80faaf5d9cd",
     "FallbackList": "1a55d00e002ae0c9587a4e2ef6f610ef3e57febb",
     "Flaicher-Conv-data": "6a28e27421705821d2bf348af6e2bb9d7578923c",
     "Flaicher-DropTables-data": "f121637a06b4130e3a7b10d8e6f04ee9cc9d1cae",
@@ -110,7 +110,7 @@
     "FormatingTool-missions": "63efc66031e1617c7b773676d44a426c4413d6c8",
     "Glyphs-data": "7a2c9de2ab2dd05ea2d26820065d892fde7f9951",
     "GuaranteedRewards-data": "dabdc6e811288f0c01bdfcc8ab82841a3f2f2eb3",
-    "Honorias-data": "11ac56d9bdd3c353ed29066da4568a9d731f471c",
+    "Honorias-data": "5be5407cb93d66af11e31ef2871bd2c75c2e5374",
     "Icon-data": "1f4ea6e5dd90e258fadb763eba7d8544578e861d",
     "Infobox-i18n": "3a727660585d8f64b0d425e07c1743c5ad3c39e2",
     "KeyBindings-data": "8f0a1331ad6672700299dc71132841375596cf02",
@@ -146,7 +146,7 @@
     "Resources-data-dev": "b0387c23f81deff8325cad7452d673b28b55c3f1",
     "ScientiaStances-data": "4b5040f42ee64a7631d0a010014c9ae44a64dc51",
     "ScientiaStances-sharedCombosData": "02aa7ab7efc7deec9d3c6fe30fcb65bb362d6180",
-    "Sigils-data": "de839ddfd744ca347a649dad686fc6b228392750",
+    "Sigils-data": "bf6388ac1c3357437b0fd8050c23d165ba7d2ad8",
     "Stances-data": "ea601dae278f4d4d8ba5aa097d6226948c91fb21",
     "Stances-data-dev": "574cff951d94301850d8548663932124c8babbe5",
     "Stances-dev": "2cb3a20b6613a2b5d8d0cca644258f7ff0a30774",
@@ -162,9 +162,9 @@
     "Tooltips-data-Warframes": "4e0a857f864d00c80e79f4b6d5512233d96b1765",
     "Upgrades-data": "1ef2710a49289d7111f2b874328b6d5133687847",
     "Vehicles-data": "4449056141792af931a070a5500cc8101e7e8cbc",
-    "Vendors-data": "d2a91847bb7c18fc22b2dcfa43b4a35c815d0901",
-    "Version-data": "16ed41cb7683f29c2f1666f1f316d3c9871752c3",
-    "Void-data": "00de82d1d59e4258b4426848ef5224e735358296",
+    "Vendors-data": "43f58cc4deae33ca8b3c5e3078d5528c56d158c0",
+    "Version-data": "6baaf3646db2445e6153f8856a18673d62a105a3",
+    "Void-data": "589fc95575031e9bddbc8d1f4a543cf4f86c020c",
     "Void-data-dev": "0589cff2b4208ec627d2f9a3a94d2ec554bd1276",
     "Void-data-validate": "47e6de6fef9e0125659dc8426a78c33f65d32093",
     "Void-dev": "493e0d133c3cfb69e2ac879470c9293d522abe37",
@@ -191,7 +191,7 @@
     "Worldstate-data": "282404f2b9c0c05531fb8479a6680ab404323671"
   },
   "repo": "420gaming420/wf-wiki-module-data",
-  "revision": "2694404cc96cd462220600bb380f56bfeaae1bc2",
+  "revision": "4d8a016e1855d776999d695d718d51e3840d6d1f",
   "selected": {
     "Ability-data": {
       "metadata": "0301f17b514bc394a5567866993a8682e6481ed019403c942ab6c97cc7151083",
@@ -206,10 +206,10 @@
       "stamp": "2025-12-14T15:01:31Z"
     },
     "Arcane-data": {
-      "metadata": "7ad15d831bb334424dbb4307ef1f4945aad8f5cbaaf581e418509cee30247051",
+      "metadata": "8dda30c9330537ec7afdbf1c4daae57ef7a7459aa6fb76f5f73fbde5b948da38",
       "page": "Module:Arcane/data",
-      "sha256": "8d8a7f6ad5e794e9598488e9a2140ce283aa7a66f50b7ab969efa13205795198",
-      "stamp": "2026-12-12T02:11:37Z"
+      "sha256": "5f8b95ac5d9411ff5ec8f43e0bc3f085c226e8291a0c770b9b1e802706dd1042",
+      "stamp": "2026-12-16T22:42:05Z"
     },
     "Blueprints-data": {
       "metadata": "eb434f66428312933121402c181a85354727491a4a9760ddf312f541c266be89",
@@ -230,10 +230,10 @@
       "stamp": "2023-12-16T15:48:41Z"
     },
     "DropTables-data": {
-      "metadata": "677dc14683b98ba55f6794d436dd74cdd05e74f6684ac8cb44b011a6f69eeda0",
+      "metadata": "9ff7bbdcd0f3482e652782ec3ee52cc112a25b155f4cba97d608108ec01f4c85",
       "page": "Module:DropTables/data",
-      "sha256": "6457e0ae2fed008e3b0a12e173187f064a59705354faf9c087040b5038f4d86f",
-      "stamp": "2026-12-15T01:14:37Z"
+      "sha256": "4c3004315c1c0f3eead17459398cf95f84e6d73344fea101415dd5eeaabfa436",
+      "stamp": "2026-12-16T22:31:10Z"
     },
     "Enemies-data-anarchs": {
       "metadata": "2d09453696b3b9790097e3e125aeb46a7f3f648b6bafc802be2330690525caa0",
@@ -242,10 +242,10 @@
       "stamp": "2026-04-03T20:33:54Z"
     },
     "Enemies-data-fornaxdrowners": {
-      "metadata": "e0f86d3016138acd6fb296055b7eae10fbdd69e0ec484428be556086c2bb6353",
+      "metadata": "66b00cff743d758619a34133fc05519a553d775f26fe2d8283ce48d1a9f0b839",
       "page": "Module:Enemies/data/fornaxdrowners",
-      "sha256": "44442d28937f5be19eec5ae645137aaa2ac119c1badee05b03c3b98bffb1e5e7",
-      "stamp": "2026-12-15T19:47:55Z"
+      "sha256": "42a9eb2ecedddc8af4535c48bbc84fd4b412b1d2d60f765e994ff79f3aa1a3c2",
+      "stamp": "2026-12-16T11:32:11Z"
     },
     "Enemies-data-sumpdazannah": {
       "metadata": "4bd768cbc3f31e419b4f0fec8ab58010d6f5e36abc1d3abdb039e58dec8ae3b3",
@@ -254,10 +254,10 @@
       "stamp": "2026-12-14T22:07:00Z"
     },
     "Factions-data": {
-      "metadata": "86840c1b33e9ece85ae144dff3f0d3c38fcfbb53e1c493ee0ef42cc9b1aa4958",
+      "metadata": "64677b0ce913fc6e98ee7f5d164d56ff9b591220aaa6ce4cd8d8e6966510ce9f",
       "page": "Module:Factions/data",
-      "sha256": "52860bc669263d0e59749df7fc85e4b07364727701ed813eba28c12be2d86976",
-      "stamp": "2026-12-11T16:31:18Z"
+      "sha256": "cf16914df34040301ffbe44688bf8e1607735051e7dabe8cda1711a300a2633f",
+      "stamp": "2026-12-16T03:43:19Z"
     },
     "GuaranteedRewards-data": {
       "metadata": "e5604677a30328736ccd2be3c9e7f71702463713ff281bd76f83ff7fcc7d2c3c",
@@ -266,10 +266,10 @@
       "stamp": "2022-09-13T19:00:47Z"
     },
     "Honorias-data": {
-      "metadata": "da19f3bcf6806d084d5bed57e4571286ca2c395ff648514b81677f7a0acbb95a",
+      "metadata": "10b8abdc6bcb7b731116d17e3fb9ab8bb96df9286884df3116c12fe700f48bb6",
       "page": "Module:Honorias/data",
-      "sha256": "6dc8fa8513a9e29c5a4000a4773b224792ff32ad4aad97f32e80ec781f15a46e",
-      "stamp": "2026-12-13T00:26:06Z"
+      "sha256": "3d8313b45cc0e1cf286d7cd71700f7885885f392fed9a7c99335ac76100d8a3b",
+      "stamp": "2026-12-17T00:59:33Z"
     },
     "Mods-data": {
       "metadata": "01329b70c18e9fdabb7a30f011e193b78fe4778e6a4332ace60e085256743e9d",
@@ -290,22 +290,22 @@
       "stamp": "2018-04-21T20:40:45Z"
     },
     "Vendors-data": {
-      "metadata": "72c3c92ff4e25320f07ac9ab4ee8c3373bb4b3c39b4f19db1327112f8bd12c9e",
+      "metadata": "4a06609e48cb9a5d482f58d516021d059b7266e9149a4409c28a2ececfedd591",
       "page": "Module:Vendors/data",
-      "sha256": "5173c915663f73907b58d84795dbe89d6b82a565d311b80cc5838cb0618a05b3",
-      "stamp": "2026-12-15T21:12:01Z"
+      "sha256": "6f0f98cd52a5d9ed18d12bff056c9974c8b38c9ab943344ef61ba834dc034947",
+      "stamp": "2026-12-17T20:58:40Z"
     },
     "Version-data": {
-      "metadata": "c512f49f05eb732d39cc7de50ac59e8cf89bf5073e98ecb27a6d644b36160ad8",
+      "metadata": "ef8dc77cc250b37fe858ba55e2f6e3c57aace7021ccf0a7d4c5dce9a4dd4fd07",
       "page": "Module:Version/data",
-      "sha256": "059de6f95d078f3e665347b1ee920c71909f79fe361d8d4790ddbc10aa242716",
-      "stamp": "2026-12-15T21:20:32Z"
+      "sha256": "9bf7f4bead24f9932a61d641b0398a65e40b68a74d047254d865e9c83b6ebac5",
+      "stamp": "2026-12-16T22:11:02Z"
     },
     "Void-data": {
-      "metadata": "452a59c4b33953110581d8bbb673ced49796d7d66149864fa08f6bdff2f4be5d",
+      "metadata": "4b92d648d061368338f4a88b21a7a373b30c47d77c32b2afaa11bf0315abb788",
       "page": "Module:Void/data",
-      "sha256": "20de32d21de20e22d790b5510aceafea88d509d32c06629bfe2f7a1ad518e66c",
-      "stamp": "2026-12-14T20:45:37Z"
+      "sha256": "5b7e0926a25310695b1843a524d5702ac4050447cca1a9533dba874ee7d97402",
+      "stamp": "2026-12-17T22:29:05Z"
     },
     "Warframes-data": {
       "metadata": "9ec662ae751da967a3426c3024f1f0ebf77f8eacabd5f2f4464db4ceaf199cc1",

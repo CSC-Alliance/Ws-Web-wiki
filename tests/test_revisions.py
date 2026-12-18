@@ -58,6 +58,15 @@ class RevisionImportTests(unittest.TestCase):
         self.assertEqual(report['previous'],'Old title')
         self.assertEqual(changed,[])
 
+    def test_same_revision_page_move_cannot_steal_an_owned_title(self):
+        content='Stable page text.\n'
+        self.seed(7001,50,'Old title',content)
+        self.seed(7002,60,'New title','Different page body.\n')
+        report,changed=inspect_page(self.current(7001,50,'New title',content),
+                                    self.pages,self.sections,{})
+        self.assertEqual(report['status'],'title-conflict')
+        self.assertEqual(changed,[])
+
     def test_new_title_owned_by_another_page_is_rejected(self):
         self.seed(7001,50,'Old title','Page one.\n')
         self.pages.execute('insert into pages values(?,?,?,?,?,?)',

@@ -1,5 +1,7 @@
 {
   "revision": "5f787139f961eefcdcf7c412bd39d974eccd933b",
+  "snapshot_at": "2026-04-09T17:39:11Z",
+  "rows": 171466,
   "files": {
     "train-00000-of-00128.parquet": [
       "5c7ba497f070f27c0f3f26f898d07eb8e22526abe3db7505ff5088ac0890fa44",

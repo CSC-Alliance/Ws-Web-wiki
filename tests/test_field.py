@@ -1060,15 +1060,72 @@ class Field(unittest.TestCase):
                 self.assertTrue(card['tip']['url'].startswith('https://forums.warframe.com/topic/'))
                 self.assertIn(key,bulletin['links'])
         mod=q.get(q.resolve('回避恢复')['ids'][0])
-        self.assertNotIn('tip',mod)
-        self.assertIn('刷新增益',dict(mod['reading']['steps'])['PC 45.0.3 已知问题'])
+        evasive_steps=dict(mod['reading']['steps'])
+        self.assertIn('共用层数',evasive_steps['PC 45.0.5 修复'])
+        self.assertNotIn('刷新增益',' '.join(evasive_steps.values()))
+        self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-5',mod['reading']['sources'])
         self.assertIn(mod['id'],bulletin['links'])
+        self.assertIn(mod['id'],q.get('tau-hotfix-45-0-5')['links'])
         damage=q.get('tau-damage')
         self.assertIn('10 层时翻倍',damage['summary'])
         issue=dict(damage['reading']['steps'])['PC 45.0.3 已知问题']
         self.assertIn('非房主每次射击只能触发一次',issue)
         self.assertIn('tau-damage',bulletin['links'])
         self.assertNotIn('tip',q.get('tau-bind'))
+
+    def test_tau_hotfix_45_0_5_facts_and_id_mapped_names(self):
+        q=self.q
+        self.assertEqual(q.resolve('Tau热修')['ids'],['tau-hotfix-45-0-5'])
+        hotfix=q.get('tau-hotfix-45-0-5')['details']
+        self.assertIn('A/B/C 轮次条件有改动',hotfix['note'])
+        bounties=q.get('bounties')
+        self.assertIn('Drown the Drowners',bounties['details']['note'])
+        self.assertIn('tau-hotfix-45-0-5',bounties['links'])
+        for key in ('fornax-ringway','nightwalk'):
+            card=q.get(key)
+            self.assertIn('PC 45.0.5',dict(card['reading']['steps']))
+            self.assertIn('tau-hotfix-45-0-5',card['links'])
+        distillate=q.get(q.resolve('嵌合蒸馏液')['ids'][0])
+        self.assertIn('没有公布具体概率',dict(distillate['reading']['steps'])['PC 45.0.5'])
+        self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-5',distillate['reading']['sources'])
+        blueprint=q.get(q.resolve('Rain & Shine Right Gauntlet Blueprint')['ids'][0])
+        self.assertIn('15,000 降至 5,000',dict(blueprint['reading']['steps'])['PC 45.0.5 声望价格'])
+        self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-5',blueprint['reading']['sources'])
+
+    def test_tau_hotfix_45_0_5_1_temporary_bounty_objective_removal(self):
+        q=self.q
+        self.assertEqual(q.resolve('45.0.5.1')['ids'],['tau-hotfix-45-0-5-1'])
+        hotfix=q.get('tau-hotfix-45-0-5-1')
+        self.assertEqual(hotfix['en'],'Hotfix 45.0.5.1')
+        self.assertIn('击杀卓越者目标',hotfix['summary'])
+        self.assertIn('视觉效果强度滑块设为 0',hotfix['details']['how'])
+        self.assertIn('未给出目标恢复日期',hotfix['details']['note'])
+        self.assertIn('未提及 Tau A/B/C 奖励轮次条件发生变化',hotfix['details']['note'])
+        source='https://www.warframe.com/en/patch-notes/pc/45-0-5'
+        self.assertIn(source,hotfix['details']['sources'])
+        bounties=q.get('bounties')
+        self.assertIn('PC 45.0.5.1',bounties['details']['note'])
+        self.assertIn('tau-hotfix-45-0-5-1',bounties['links'])
+        self.assertIn('tau-hotfix-45-0-5-1',q.get('fornax')['links'])
+
+        expected={
+            '/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod':'腐蚀感应',
+            '/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod':'腐蚀毁灭',
+            '/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod':'腐蚀巧合',
+            '/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod':'腐蚀跨度',
+            '/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod':'腐蚀嗜血',
+            '/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventCorrosiveMeleeDamageMeleeMod':'腐蚀威厉',
+            '/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod':'腐蚀性弹鼓',
+            '/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod':'感知弹头',
+            '/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod':'感知弹壳',
+            '/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod':'感知利爪',
+            '/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingWeaponTauDamageMod':'感知刃缘',
+            '/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod':'神准射手',
+        }
+        for game,name in expected.items():
+            with self.subTest(game=game):
+                key,=q.resolve(name)['ids']
+                self.assertEqual(q.get(key)['game'],game)
 
     def test_tau_quest_chips_keep_quest_and_post_quest_bounties_distinct(self):
         q=self.q
@@ -1082,7 +1139,7 @@ class Field(unittest.TestCase):
         bounties=q.get('bounties')
         self.assertIn(key,bounties['links'])
         self.assertTrue(all(len(rows)==4 for _,_,_,rows in bounties['details']['parts']))
-        self.assertIn('45.0.4 调整了熔城敌人生成',bounties['details']['note'])
+        self.assertIn('PC 45.0.4 和 45.0.5 调整熔城敌人刷新',bounties['details']['note'])
 
     def test_fornax_bounty_hubs_and_standing_vendor(self):
         q=self.q
@@ -1157,7 +1214,7 @@ class Field(unittest.TestCase):
             self.assertEqual(level['nonWeakPoint'],
                              dict(pellets=pellets,criticalDamagePercent=150,seconds=5))
         self.assertIn('0 级 8 颗',dict(reading['steps'])['各等级触发门槛'])
-        self.assertIn('简中导出仍沿用旧效果名称',dict(reading['steps'])['双语资料差异'])
+        self.assertIn('当前锁定的国际服简中与英文导出',dict(reading['steps'])['双语资料核对'])
         self.assertEqual(len(self.q.get('garnet')['details']['pools']['single']),8)
         key,=self.q.resolve('Brysko 2 技能')['ids']
         self.assertIn('护甲重复减免',self.q.get(key)['tip']['text'])
@@ -1580,7 +1637,7 @@ class Field(unittest.TestCase):
         self.assertNotIn('knownIssue',q.get('mayhem')['details'])
         for query,source,weight in [
             ('Caustic Trigger','Sump Captor','14.29'),
-            ('感知弹壳','Drowner Clotholyst','5.24'),
+            ('感知弹头','Drowner Clotholyst','5.24'),
             ('集中火力','Drowner Clotholyst','1.57'),
         ]:
             key,=q.resolve(query)['ids']

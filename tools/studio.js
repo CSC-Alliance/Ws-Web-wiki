@@ -16,7 +16,7 @@ function buttons(){
 }
 async function read(args){
  const res=await fetch('/queue?'+new URLSearchParams(args));
- if(res.headers.get('X-Desk-Validation')!=='counts-v3'){
+ if(res.headers.get('X-Desk-Validation')!=='conditions-v4'){
    const message='校订服务仍在使用旧版校验规则。请先重启服务，再重新加载。';
    if(!dirty)$('detail').textContent=message;
    throw Error(message)
@@ -63,6 +63,7 @@ async function show(i,focus){
    '<div class="muted">'+esc(x.heading||'导言')+'　·　修订 '+x.rev+'　·　'+r.places+' 处引用</div>'+
    '<div class="tagline">'+r.flags.split(',').map(k=>'<span>'+esc(flags[k])+'</span>').join('')+'</div>'+
    copy('英文原句',r.en,true)+copy('离线初译',r.zh)+
+   (r.previousReviews||[]).map(v=>copy('旧版候选的记录 · '+states[v.status]+' · 仅供对照', [v.edit,v.reason].filter(Boolean).join('　'))).join('')+
    (r.method?copy(r.method==='de'?'DE 简中原句匹配':r.method==='rule'?'固定句式 · 候选':'术语保护重译 · 候选',r.alt):'')+
    '<p class="muted">'+[...new Set(JSON.parse(r.terms).map(pair=>pair.join(' · ')))].map(esc).join('　')+'</p>'+
    (r.memory.checks.length?'<p class="review-risk">'+(r.status==='approved'?'校订稿复查':'初译提示')+'　'+esc(r.memory.checks.join(' · '))+'</p>':'')+
@@ -110,12 +111,15 @@ function showCorrection(result){
  const message=result.code==='numbers'
    ?'请核对数字、正负号和百分号。'
    :'请将每个属性和对应数值写在同一分句。若涉及多个阶段或条件，可选择「需复核」。';
- const comparison=result.details.length
+ const condition=result.code==='condition';
+ const comparison=condition
+   ?'<p>请在译文中明确保留下列限制。原文有歧义时，可先标记为「需复核」。</p>'+result.details.map(label=>'<p>'+esc(label)+'</p>').join('')
+   :result.details.length
    ?'<table><thead><tr><th>核对项</th><th>原文</th><th>校订稿</th></tr></thead><tbody>'+
      result.details.map(([label,expected,actual])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+esc(expected)+'</td><td>'+esc(actual)+'</td></tr>').join('')+
      '</tbody></table>'
    :'<p>'+message+'</p>';
- panel.innerHTML='<strong>未保存 · '+(result.details.length?'数值与对应项不符':'请核对数值')+'</strong>'+comparison;
+ panel.innerHTML='<strong>未保存 · '+(condition?'请核对适用条件':result.details.length?'数值与对应项不符':'请核对数值')+'</strong>'+comparison;
  panel.hidden=false;
  $('editState').textContent='未保存';
  $('confirm').checked=false;

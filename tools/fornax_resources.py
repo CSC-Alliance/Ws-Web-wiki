@@ -3,6 +3,7 @@ from collections import defaultdict
 import re
 from atlas import digest,encode,paired
 from tau_weapons import DE,EVENTS,UPDATE,ZH
+from tau_arcanes import HOTFIX5
 from wiki import data,require
 
 
@@ -138,6 +139,13 @@ def extend(db,entries,register,bridge):
             steps=[['敌人掉落',source]]
             bridge(key,'unit-6d1cc4ee20f584cc')
             bridge('unit-6d1cc4ee20f584cc',key)
+        elif suffix=='ChimericDistillate':
+            item['summary']='可通过破坏熔城容器或击败熔城敌人取得。PC 45.0.5 提高了敌人掉落率，但 DE 未公布具体概率。'
+            sources.append(HOTFIX5)
+            steps=[['获取途径','可破坏熔城容器，也可击败敌人取得。'],
+                   ['PC 45.0.5','DE 提高了敌人掉落率，但没有公布具体概率或按敌人划分的数值。']]
+            bridge(key,'tau-hotfix-45-0-5')
+            bridge('tau-hotfix-45-0-5',key)
         elif selected:
             steps.append(['赏金档位','下方等级来自 DE 原表。接取时请核对任务面板及奖励预览。'])
         item['reading']=dict(sources=sources,steps=steps,drops=selected,**notes)

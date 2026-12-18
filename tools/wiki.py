@@ -22,6 +22,12 @@ def require(test, what):
         raise ValueError(what)
 
 
+def term_lookup(db, query):
+    """Search exact DE labels, stable IDs, and local-only WFCD comparison labels."""
+    return db.execute('select * from terms where en=? or zh=? or alternate=? or id=? order by id',
+                      (query,)*4).fetchall()
+
+
 def articles(db, full):
     refs = data('references.json')
     for key,x in refs.items():
@@ -145,7 +151,7 @@ def main():
             old={row['id']:row for row in lookup(db,a.arg)}
             result=match if a.command=='search' else [old.get(k,bundle['entries'][k]) for k in match['ids']]
         elif a.command=='terms':
-            result=db.execute('select * from terms where en=? or zh=? or id=? order by id',(a.arg,)*3).fetchall()
+            result=term_lookup(db,a.arg)
         elif a.command=='rewards':
             result=db.execute('select * from rewards where reward=? or origin=? order by block,pos',(a.arg,)*2).fetchall()
         elif a.command=='preview':

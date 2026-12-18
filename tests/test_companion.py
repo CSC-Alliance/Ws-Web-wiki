@@ -50,11 +50,14 @@ class Companion(unittest.TestCase):
         self.assertEqual(len(LOCK['selected']),23)
         self.assertEqual(LOCK['selected']['Honorias-data']['page'],'Module:Honorias/data')
         pc='https://www.warframe.com/en/patch-notes/pc/45-0-4'
-        for key,affected in [('fornax','单独撤离'),('mayhem','非房主'),('bounties','有时不刷敌人')]:
+        for key,affected in [('fornax','单独撤离'),('mayhem','非房主'),('bounties','调整熔城敌人刷新')]:
             topic=self.q.get(key)['details']
             self.assertNotIn('knownIssue',topic)
             self.assertIn(affected,topic['note'])
             self.assertIn(pc,topic['sources'])
+            if key=='bounties':
+                self.assertIn('https://www.warframe.com/en/patch-notes/pc/45-0-5',topic['sources'])
+                self.assertIn('tau-hotfix-45-0-5',topic['links'])
         self.assertNotIn('knownIssue',self.q.get('racket')['details'])
 
     def test_repeated_credit_value_cannot_hide_duplicates(self):
@@ -84,8 +87,8 @@ class Companion(unittest.TestCase):
         db.close()
         for name,raw in package(objects).items():
             self.assertEqual(raw,(OUT/name).read_bytes())
-        self.assertEqual(sum(v['same'] for v in deltas.values()),368)
-        self.assertEqual({k for k,v in deltas.items() if v['onlyDE']},{'olivine','engineer','convoy'})
+        self.assertEqual(sum(v['same'] for v in deltas.values()),373)
+        self.assertEqual({k for k,v in deltas.items() if v['onlyDE'] or v['onlyWiki']},set())
 
     @unittest.skipUnless(os.getenv('PASSAGES')=='1','local text')
     def test_relic_pages(self):
@@ -114,7 +117,7 @@ class Companion(unittest.TestCase):
         db=sqlite3.connect(INDEX.as_uri()+'?mode=ro',uri=True)
         book=sqlite3.connect(STORE.as_uri()+'?mode=ro',uri=True)
         self.assertEqual(book.execute('select count(distinct id),sum(length(raw)) from section').fetchone(),
-                         db.execute('select count(*),sum(length(wikitext)) from body').fetchone())
+                         db.execute('select count(*),sum(length(wikitext)) from body where length(wikitext)>0').fetchone())
         pid=1421156
         rev,date,text=db.execute('select rev,stamp,wikitext from pages join body on pages.id=body.rowid where pages.id=?',(pid,)).fetchone()
         obj=dict(pageid=pid,revid=rev,title='Disruption',ns=0,timestamp=date,content=text,sha256=digest(text))

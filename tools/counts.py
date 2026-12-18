@@ -61,7 +61,7 @@ CN_ORDINAL_LIST = re.compile(
     r'第\s*(?P<n>' + CN_NUMBER + r')\s*(?P<tail>(?:\s*(?:、|,|，|和|及|与|或)\s*(?:第\s*)?' +
     CN_NUMBER + r')+)\s*(?:等)?\s*(?P<u>次|波次|波|轮次|轮|档位|档|阶段|阶|级|天)')
 CN_ORDINAL = re.compile(
-    r'第\s*(?P<n>' + CN_NUMBER + r')\s*(?P<u>次|波次|波|轮次|轮|档位|档|阶段|阶|级|天)')
+    r'第\s*(?P<n>' + CN_NUMBER + r')\s*(?P<u>波次|次(?!机会)|波|轮次|轮|档位|档|阶段|阶|级|天)')
 CN_NUMBERED_LABEL = re.compile(
     r'(?<!\d)(?P<n>' + CN_NUMBER + r')\s*(?P<u>波次|波|轮次|轮|档位|档|阶段|阶|级|天)(?![A-Za-z0-9])')
 CN_LABEL_FIRST = re.compile(
@@ -261,7 +261,7 @@ NOUNS = (
     (r'main avenues of approach', '主要进攻路线'),
     (r'entrances?', '通往内部的入口|入口'),
     (r'different sources?', '种不同的途径'),
-    (r'xenoflora patches', r'片\s*xenoflora'),
+    (r'xenoflora patches', r'片\s*xenoflora|片\s*异星花丛'),
     *((color + ' archon shards?', '普通' + zh + '执刑官源力石|' + zh + '执刑官源力石')
       for color, zh in zip('amber azure crimson emerald topaz violet'.split(), '琥珀 蔚蓝 深红 翡翠 黄玉 紫晶'.split())),
 )

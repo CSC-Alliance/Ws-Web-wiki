@@ -132,9 +132,12 @@ class ReferenceTests(unittest.TestCase):
         archive.check_files(archive.data('archive.json'))
         db=sqlite3.connect(archive.INDEX.as_uri()+'?mode=ro',uri=True)
         self.assertEqual(db.execute('select count(*) from pages').fetchone()[0],171466)
-        self.assertEqual(db.execute('select count(*) from body').fetchone()[0],9622)
+        self.assertEqual(db.execute('select count(*) from body').fetchone()[0],9623)
         self.assertEqual(archive.compare(db,archive.INDEX)['dependents'],[])
         self.assertEqual(db.execute('pragma integrity_check').fetchone()[0],'ok')
+        self.assertIn(1614984,library.read({'q':'Arcane Fortifier'})['hits'])
+        empty=library.read({'id':1614984})
+        self.assertEqual((empty['revision'],empty['bytes'],empty['sections']),(2735999,0,[]))
         for name,raw in directory.bundle(db).items():
             self.assertEqual((ROOT/'v3'/name).read_bytes(),raw)
         self.assertEqual(library.read({'q':'""'})['hits'],[])

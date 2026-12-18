@@ -1,4 +1,6 @@
 import os
+import json
+import ast
 from pathlib import Path
 import sqlite3
 import sys
@@ -12,7 +14,7 @@ from atlas_reader import Atlas,changes
 import atlas
 import changes as watch
 from editor import inbox
-from wiki import build,data
+from wiki import build,data,term_lookup
 
 
 class PublicAtlas(unittest.TestCase):
@@ -71,7 +73,7 @@ class PublicAtlas(unittest.TestCase):
             inbox(db,dict(id=pid,revision=rev,title=title,status='active',site=watch.SITE,
                   sha256='1'*64,dependencies=deps,approved=True,proof='isolated test'))
         before=watch.inventory(db)
-        self.assertEqual(len(before),172)
+        self.assertEqual(len(before),173)
         self.assertTrue(all(i['state']=='historical-only' for i in before))
         event(1,2831556,'Racket',[2])
         event(2,1,'Example',[3])
@@ -86,6 +88,31 @@ class PublicAtlas(unittest.TestCase):
         event(1,2831557,'Racket new name',[2])
         self.assertEqual(next(r for r in watch.inventory(db) if r['title']=='Racket')['state'],'renamed')
 
+    def test_removed_redirect_and_recovery_states_are_explicit(self):
+        db=sqlite3.connect(':memory:')
+        build(db,False)
+        def event(pid,rev,status):
+            return inbox(db,dict(id=pid,revision=rev,title='Racket',status=status,site=watch.SITE,
+                  sha256='1'*64,dependencies=[],approved=True,proof='isolated transition test'))
+        def racket():
+            return next(r for r in watch.inventory(db) if r['title']=='Racket')
+        event(701,2831556,'active')
+        self.assertEqual(racket()['state'],'same-revision')
+        event(701,2831557,'redirect')
+        self.assertEqual(racket()['state'],'redirect')
+        event(701,2831558,'removed')
+        self.assertEqual(racket()['state'],'removed')
+        removed_snapshot=watch.inventory(db)
+        event(701,2831559,'active')
+        self.assertEqual(racket()['state'],'recovered')
+        self.assertEqual(watch.diff(removed_snapshot,watch.inventory(db)),['Racket'])
+        # A same-title replacement with a new page ID remains ambiguous until explicit identity review.
+        event(702,1,'active')
+        collision=racket()
+        self.assertEqual(collision['state'],'ambiguous')
+        self.assertEqual(collision['ids'],[701,702])
+        db.close()
+
     def test_failed_de_check_is_not_unchanged(self):
         def fail(job,folder):
             raise OSError()
@@ -98,7 +125,9 @@ class PublicAtlas(unittest.TestCase):
         db=sqlite3.connect(':memory:')
         build(db,True)
         cards,lex,recipes,report=atlas.derive(db)
-        atlas.verify(atlas.package(cards))
+        public=atlas.package(cards)
+        atlas.verify(public)
+        publishedNames=json.loads(public['names.json'])
         self.assertEqual(len(recipes),1891)
         self.assertEqual(len(report['missingProducts']),8)
         self.assertEqual(len(report['withoutComparison']),56)
@@ -111,6 +140,57 @@ class PublicAtlas(unittest.TestCase):
         self.assertEqual(lex['labels']['Lightning Dash'],['电光冲刺','market'])
         self.assertEqual(lex['labels']['Albumchip'],['专辑芯片','project'])
         self.assertEqual(len(lex['labels']),2900)
+        noReference=db.execute("select id,en,zh,category,alternate from terms where comparison='no-reference' order by id").fetchall()
+        self.assertEqual(len(noReference),56)
+        self.assertEqual({category:sum(row[3]==category for row in noReference)
+                          for category in sorted({row[3] for row in noReference})},
+                         {'ExportOther':46,'ExportResources':10})
+        publicNoReference=0
+        for ident,en,zh,category,alternate in noReference:
+            self.assertTrue(en and zh,ident)
+            self.assertIsNone(alternate,ident)
+            sid=atlas.digest(ident.encode())[:16]
+            if sid in publishedNames:
+                publicNoReference+=1
+                self.assertEqual(publishedNames[sid][:2],[zh,en])
+        self.assertEqual(publicNoReference,9)
+        current=Atlas(ROOT/'v2')
+        for ident,en,zh,category,alternate in noReference:
+            sid=atlas.digest(ident.encode())[:16]
+            if sid not in publishedNames:
+                continue
+            generated=cards[sid]
+            published=current.get(sid)
+            self.assertEqual(generated['game'],ident)
+            self.assertEqual(generated,published)
+            self.assertTrue(generated.get('recipes'),ident)
+            for recipe in generated['recipes']:
+                source=recipes[recipe['recipeId']]
+                self.assertEqual(source['product'],ident)
+                self.assertEqual(recipe['count'],source['count'])
+                self.assertEqual(recipe['credits'],source['credits'])
+                self.assertEqual(recipe['seconds'],source['seconds'])
+                self.assertEqual([(x['game'],x['quantity']) for x in recipe['ingredients']],
+                                 [tuple(x) for x in source['materials']])
+        self.assertEqual(len(report['differences']),17)
+        publishedDifferences=0
+        for ident,en,zh,alternate in report['differences']:
+            self.assertNotEqual(zh,alternate)
+            self.assertIn(ident,{row[0] for row in term_lookup(db,alternate)})
+            sid=atlas.digest(ident.encode())[:16]
+            if sid in publishedNames:
+                publishedDifferences+=1
+                self.assertEqual(publishedNames[sid][0],zh)
+                self.assertEqual(publishedNames[sid][1],en)
+                self.assertNotIn(alternate,publishedNames[sid][:2])
+        self.assertEqual(publishedDifferences,12)
+        englishVariants=db.execute("select id,evidence from review where reason='EN variant' order by id").fetchall()
+        self.assertEqual(len(englishVariants),5)
+        for ident,evidence in englishVariants:
+            wfcdNames=ast.literal_eval(evidence.split(' <> ',1)[0])
+            deEnglish=db.execute('select en from terms where id=?',(ident,)).fetchone()[0]
+            self.assertTrue(wfcdNames)
+            self.assertTrue(any(label.casefold()==deEnglish.casefold() for label in wfcdNames),ident)
         with tempfile.TemporaryDirectory() as temp,patch.object(atlas,'LOCAL',Path(temp)):
             atlas.local_index(db,lex,report)
             check=sqlite3.connect(Path(temp)/'atlas.sqlite')

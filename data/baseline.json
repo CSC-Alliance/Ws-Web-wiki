@@ -3,20 +3,20 @@
   "articles": 19,
   "edges": 34,
   "identities": 16,
-  "sources": 62,
+  "sources": 65,
   "citations": 82,
   "terms": 18682,
   "rewards": 45323,
   "recipes": 1913,
   "comparison": {
-    "different": 4,
+    "different": 17,
     "no-reference": 56,
-    "same": 17737,
+    "same": 17724,
     "short-label": 885
   },
   "reason": {
     "EN variant": 5,
-    "WFCD vs DE": 4,
+    "WFCD vs DE": 17,
     "non-probability header": 15
   },
   "section": {
@@ -44,6 +44,12 @@
   "ambiguous_en": 1480,
   "term_deltas": [
     [
+      "/Lotus/Types/Items/ShipDecos/Tau/CommunityFornaxDrownersPoster",
+      "The Fornax Drowners Community Display",
+      "熔城溺亡帮社区展示图",
+      "熔城溺亡党社区展示图"
+    ],
+    [
       "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
       "Arcane Excision",
       "赋能·切除",
@@ -66,6 +72,78 @@
       "Arcane Transposition",
       "赋能·转化",
       "赋能·移位"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventCorrosiveMeleeDamageMeleeMod",
+      "Caustic Severity",
+      "腐蚀威厉",
+      "腐蚀刃缘"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingWeaponTauDamageMod",
+      "Sensate Edge",
+      "感知刃缘",
+      "感知边缘"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod",
+      "Caustic Barillet",
+      "腐蚀性弹鼓",
+      "腐蚀弹链"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod",
+      "Caustic Span",
+      "腐蚀跨度",
+      "腐蚀剑风"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod",
+      "Caustic Fortuity",
+      "腐蚀巧合",
+      "腐蚀瞄具"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
+      "Crack Shot",
+      "神准射手",
+      "精准射手"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod",
+      "Caustic Induction",
+      "腐蚀感应",
+      "腐蚀扳机"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod",
+      "Sensate Rounds",
+      "感知弹头",
+      "感知弹壳"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod",
+      "Caustic Bloodlust",
+      "腐蚀嗜血",
+      "腐蚀狂怒"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod",
+      "Sensate Claws",
+      "感知利爪",
+      "感知之爪"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod",
+      "Caustic Ruinate",
+      "腐蚀毁灭",
+      "腐蚀破灭"
+    ],
+    [
+      "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod",
+      "Sensate Shell",
+      "感知弹壳",
+      "感知弹头"
     ]
   ]
 }

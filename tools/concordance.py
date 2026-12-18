@@ -8,21 +8,22 @@ from collections import Counter
 from contextlib import closing
 from desk import connect,INBOX
 from wiki import LOCAL
-from modifiers import compare
+from modifiers import compare,missing_restrictions
 
 LABS={'Tenno':'Tenno','Bio':'生物','Energy':'能源','Chem':'化学'}
 CHECKS=[
     ('否定',r"\b(?:not|never|no|without|cannot|neither|unless)\b|n't\b",'不|无|非|未|没|禁|免|无法|除非|无需|切勿|否则|以外'),
-    ('上限',r'\b(?:up to|at most|no more than)\b','最高|至多|最多|上限|不超过|高达|最大|可达|为止'),
+    ('上限',r'\b(?:(?<!stand )up to|at most|no more than)\b','最高|至多|最多|上限|不超过|高达|最大|可达|为止'),
     ('下限',r'\b(?:at least|or more|no less than)\b','至少|起|最低|以上|及更高|不低于|不少于'),
     ('例外',r'\b(?:except|excluding|other than|with the exception of)\b','除|例外|以外|不包括|不适用'),
     ('历史条件',r'\b(?:formerly|previously|originally|prior to|used to be)\b','原|曾|早期|之前|过去|最初|以前|此前|一度|先前|旧'),
-    ('时长',r'\b(?:seconds?|minutes?|hours?)\b','秒|分钟|小时|时长|分内')]
+    ('时长',r'\b(?:seconds|minutes?|hours?)\b|(?:\b(?:per|a|one|every|each)|\d)[ -]+second(?!\s+chances?\b)','秒|分钟|小时|时长|分内')]
 GUARDS=[(k,re.compile(a,re.I),re.compile(b)) for k,a,b in CHECKS]
 
 
 def risk(en,zh):
     flags=[name for name,pattern,expected in GUARDS if pattern.search(en) and not expected.search(zh)]
+    flags.extend('条件缺失或表述不明 · '+label for label in missing_restrictions(en,zh))
     issue = compare(en, zh)
     if issue:
         flags.append({'numbers': '数字或单位', 'ambiguous': '属性归属待核对',
@@ -74,7 +75,7 @@ def suggest(db,row):
             join queue.item i on h.stamp=i.stamp where h.status='approved' and h.stamp!=?
             and h.seq=(select max(seq) from history where stamp=h.stamp)""",(row['stamp'],)):
         same=needles & phrases(r['en'])
-        if same and not compare(r['en'],r['edit']):
+        if same and not risk(r['en'],r['edit']):
             hits.append((len(same),dict(r)))
     hits.sort(key=lambda p:(-p[0],p[1]['stamp']))
     examples=[]

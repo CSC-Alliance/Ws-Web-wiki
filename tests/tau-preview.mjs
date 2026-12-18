@@ -103,6 +103,17 @@ try{
  await search(p,'作乱 C 轮');
  assert.equal(await p.getAttribute('[data-stage=C]','aria-pressed'),'true');
  assert.equal(await p.locator('.known-issue').count(),0,'DE 45.0.4 fixed non-host Mayhem rotation rewards');
+ const mayhem=api.get('mayhem');
+ assert.match(mayhem.details.how,/完成该区目标后跟随指引转场/);
+ assert.match(mayhem.details.note,/没有固定计时、波次或预设轮长/);
+ assert.match(mayhem.details.note,/100,000 是开放撤离的条件，不能据此换算 A\/B\/C 轮次/);
+ for(const url of [
+  'https://www.warframe.com/en/patch-notes/pc/45-0-0',
+  'https://www.warframe.com/en/patch-notes/pc/45-0-3',
+  'https://www.warframe.com/en/patch-notes/pc/45-0-4',
+  'https://www.warframe.com/droptables'
+ ])assert.ok(mayhem.details.sources.includes(url),'Mayhem evidence '+url);
+ assert.match(await p.innerText('#answer .lex'),/100,000 是开放撤离的条件，不能据此换算 A\/B\/C 轮次/);
  await snap(p,'mayhem-desktop');
  await search(p,'裂刃部落声望');
  await p.waitForSelector('#answer h2:has-text("裂刃部落")');
@@ -152,7 +163,7 @@ try{
  assert.equal(await m.locator('.origin-row:has-text("远古重击者")').count(),0);
  await snap(m,'vespidae-mobile');
  await search(m,'Caustic Trigger');
- await m.waitForSelector('#answer h2:has-text("腐蚀扳机")');
+ await m.waitForSelector('#answer h2:has-text("腐蚀感应")');
  assert.equal(await m.getByRole('link',{name:'DE PC · 45.0.2'}).getAttribute('href'),
               'https://www.warframe.com/en/patch-notes/pc/45-0-2');
  await snap(m,'caustic-item-mobile');
@@ -174,6 +185,7 @@ try{
    await m.waitForFunction(t=>document.querySelector('#answer h2')?.textContent===t.zh,t);
    const item=api.get(t.id);
    assert.equal(await m.innerText('#answer .lead'),item.summary);
+   if(t.id==='mayhem')assert.match(await m.innerText('#answer .lex'),/100,000 是开放撤离的条件，不能据此换算 A\/B\/C 轮次/);
    if(expectedRotationSources[t.id]){
     const rotation=item.details.rotation;
     assert.deepEqual(rotation.pattern,['A','A','B','C'],t.id+' rotation API');

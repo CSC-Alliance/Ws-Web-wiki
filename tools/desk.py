@@ -7,10 +7,10 @@ from pathlib import Path
 from align import expressions
 from archive import INDEX
 from passages import STORE, digest
-from revise import VERSION, TARGET, JUNK, PAT, WORDS
+from revise import VERSION, TARGET, JUNK, PAT, WORDS, valid_candidate
 from translate import OUTPUT, VER
 from wiki import LOCAL, data, require
-from modifiers import compare
+from modifiers import compare, strike_cost, strike_suggestion, missing_restrictions, Issue
 
 INBOX=LOCAL/'inbox.sqlite'
 LOG=LOCAL/'decisions.sqlite'
@@ -39,8 +39,27 @@ def classify(en,zh,review):
     return ','.join(sorted(flags)) or 'plain'
 
 
+# Historical translation suggestions only. Changed conditions require fresh review.
+PERITA_LINES = {
+    'Commandeered Primes (excluding the Vanguard) have a chance to drop a Tektolyst Mod.':
+        '被控制的 Prime 战甲（先锋除外）有几率掉落工匠使 Mod。',
+    'Tauron Strikes must be charged in order to use.':
+        'Tauron 打击充满后才能使用。',
+    'If entering the arena with a fully charged Tauron Strike, it will not charge over time after use.':
+        '如果进入竞技场时 Tauron 打击已充满能量，施放后就不会随时间自动充能。',
+    'Fighting Hunhullus, Dactolyst and Prime Vanguards boss fights at the end of the mission will charge the Tauron Strike meter over time.':
+        '在任务末尾与英魂统使、指节使或 Prime 先锋进行头目战时，Tauron 打击会随时间逐渐充能。',
+    'Tauron strikes can easily deal high damage to Commandeered Primes, especially if their respective Tektolyst Artifacts have already been unlocked and their buffs active.':
+        'Tauron 打击很容易对被控制的 Prime 战甲造成高额伤害，尤其是在已解锁对应的工匠使文物且增益生效时。',
+}
+
+
 def pattern(en,names):
     """Translate only whole, closed sentence forms with known item identities."""
+    if en in PERITA_LINES:
+        return PERITA_LINES[en]
+    if cost:=strike_cost(en):
+        return strike_suggestion(cost)
     m=re.fullmatch(r"To equip this skin, go to the \"Arsenal\" page, then click on ([A-Za-z0-9 -]+)'s?\s+\"Appearance\" tab\.",en)
     if m and m[1] in names:
         return f'要装备此外观，请打开军械库，选择{names[m[1]]}的「外观」选项卡。'
@@ -54,6 +73,38 @@ def pattern(en,names):
     if m and m[1] in names:
         return f'「Belly of the Beast」行动期间，曾可在 Ordis 处兑换{names[m[1]]}。首期每份需 {m[2]} 个不稳定微粒，第二期需 {m[3]} 个，限购 {m[4]} 份。'
     return ''
+
+
+def review_stamp(version,ctx,en,zh,terms,flags,method,alt,game):
+    return digest(json.dumps([version,ctx,en,zh,terms,flags,method,alt,game],ensure_ascii=False))
+
+
+def previous_reviews(db,row,cache=None):
+    """Reproduce earlier candidate fingerprints without inheriting their decisions."""
+    cache=TARGET if cache is None else cache
+    if not cache.is_file():
+        return []
+    with closing(sqlite3.connect(cache.as_uri()+'?mode=ro',uri=True)) as retry:
+        alternatives={r[0] for r in retry.execute(
+            'select text from retry where key=? and text is not null',(row['key'],))}
+    alternatives.add('')
+    ctx=[tuple(r) for r in db.execute('select * from queue.context where key=? order by id,part,line',
+                                     (row['key'],))]
+    version=data('archive.json')['revision']
+    result=[]
+    # A stricter number check may add the number flag to the same initial draft.
+    flags={row['flags']}
+    if 'number' in row['flags'].split(','):
+        flags.add(','.join(x for x in row['flags'].split(',') if x!='number') or 'plain')
+    for flag,alt in ((f,a) for f in flags for a in alternatives):
+        stamp=review_stamp(version,ctx,row['en'],row['zh'],row['terms'],flag,
+                           'retry' if alt else '',alt,[])
+        if stamp==row['stamp']:
+            continue
+        prior=db.execute('select * from history where stamp=? order by seq desc limit 1',(stamp,)).fetchone()
+        if prior:
+            result.append(dict(prior))
+    return sorted(result,key=lambda r:r['seq'],reverse=True)
 
 
 def prepare():
@@ -89,18 +140,18 @@ def prepare():
         topic=('tau','core','guide','other')[priority(first)]
         flags=classify(en,zh,review)
         game=[]
-        method='retry' if alt and alt!=zh else ''
+        method='retry' if alt!=zh and valid_candidate(en,alt) else ''
         if en in pairs:
             alt,game=pairs[en]
             method='de'
         elif translated:=pattern(en,names):
-            if not compare(en,translated):
+            if not compare(en,translated) and not missing_restrictions(en,translated):
                 alt,method=translated,'rule'
         if flags=='markup':
             method=''
         if not method:
             alt=''
-        stamp=digest(json.dumps([version,ctx,en,zh,terms,flags,method,alt,game],ensure_ascii=False))
+        stamp=review_stamp(version,ctx,en,zh,terms,flags,method,alt,game)
         score=priority(first)*1000+(first[3]!=0)*100+(flags=='markup')*5000+min(first[4],99)
         db.execute('insert into item values(?,?,?,?,?,?,?,?,?,?,?,?,?)',
                    (stamp,k,first[5],topic,score,en,zh,alt,method,flags,len(ctx),terms,json.dumps(game)))
@@ -137,6 +188,7 @@ def listing(db,params):
                     before,after=record[0].split(x['en'])
                     c.update(before=before[-180:],after=after[:180])
         x['history']=[dict(r) for r in db.execute('select * from history where stamp=? order by seq desc limit 20',(x['stamp'],))]
+        x['previousReviews']=previous_reviews(db,x)
         return x
     args=[]
     sql=' from jobs where 1'
@@ -194,6 +246,9 @@ def change(db,body):
                 issue = compare(old['en'], edit)
                 if issue:
                     raise ModifierError(issue)
+                missing = missing_restrictions(old['en'], edit)
+                if missing:
+                    raise ModifierError(Issue('condition',tuple(missing)))
             db.execute('insert into history(stamp,status,edit,reason) values(?,?,?,?)',(old['stamp'],status,edit,reason))
     return dict(saved=len(rows))
 

@@ -41,11 +41,13 @@ def inspect(page,db,chapters,floors,identity_review=None):
     if rev<floor or (prior and date<datetime.fromisoformat(prior[3])):
         require(identity_review is None,'identity review cannot override an older revision')
         return dict(row,status='older'),[]
+    owner=db.execute('select id,rev,title from pages where ns=0 and title=?',(title.replace('_',' '),)).fetchone()
     if prior and prior[2]==rev:
         require(identity_review is None,'identity review cannot override the same revision')
         require(prior[4]==hashlib.sha1(raw.encode()).hexdigest(),'immutable revision mismatch')
+        if owner and owner[0]!=pid:
+            return dict(row,status='title-conflict'),[]
         return dict(row,status='same' if key(title)==key(prior[1]) else 'rename'),[]
-    owner=db.execute('select id,rev,title from pages where ns=0 and title=?',(title.replace('_',' '),)).fetchone()
     recreated=None
     if identity_review is not None:
         require(owner is not None and owner[0]!=pid,'identity review does not match a title collision')

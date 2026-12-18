@@ -21,7 +21,7 @@
     {
       "en": "Caustic Induction",
       "game": "/Lotus/Upgrades/Mods/Rifle/DualStat/CorrosiveFireRateRifleMod",
-      "zh": "腐蚀扳机",
+      "zh": "腐蚀感应",
       "slot": "Rifle",
       "maxRank": 3,
       "maxStats": "838fd7a16bee8bc480b8f6159f59e842eafacb956abfc754e96963efed33400d",
@@ -31,7 +31,7 @@
     {
       "en": "Caustic Ruinate",
       "game": "/Lotus/Upgrades/Mods/Shotgun/DualStat/CorrosiveCritDamageShotgunMod",
-      "zh": "腐蚀破灭",
+      "zh": "腐蚀毁灭",
       "slot": "Shotgun",
       "maxRank": 3,
       "maxStats": "6bb7c82a1deb06eedaeb99d452d182467a39f7d2a5f6a91457acdaf8f3f0ee12",
@@ -41,7 +41,7 @@
     {
       "en": "Caustic Fortuity",
       "game": "/Lotus/Upgrades/Mods/Pistol/DualStat/CorrosiveCritChancePistolMod",
-      "zh": "腐蚀瞄具",
+      "zh": "腐蚀巧合",
       "slot": "Pistol",
       "maxRank": 3,
       "maxStats": "38837f368745248837c47e4b0ece8e9bac0b4acfb7cf25bf376e7746edf0c028",
@@ -51,7 +51,7 @@
     {
       "en": "Caustic Span",
       "game": "/Lotus/Upgrades/Mods/Melee/DualStat/CorrosiveRangeMeleeMod",
-      "zh": "腐蚀剑风",
+      "zh": "腐蚀跨度",
       "slot": "Melee",
       "maxRank": 3,
       "maxStats": "0002129d8aad3ecdba9070dc380919dedfa2a046afbabb2bdc0b5b6a441f8f83",
@@ -61,7 +61,7 @@
     {
       "en": "Caustic Bloodlust",
       "game": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/DualStat/KubrowCorrosiveEventMeleeMod",
-      "zh": "腐蚀狂怒",
+      "zh": "腐蚀嗜血",
       "slot": "Claws",
       "maxRank": 3,
       "maxStats": "d7adc5c0b6a923bbf67989d48b0f0ab04110532d07fdf189a47b670db1da62b8",
@@ -71,7 +71,7 @@
     {
       "en": "Caustic Severity",
       "game": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingEventCorrosiveMeleeDamageMeleeMod",
-      "zh": "腐蚀刃缘",
+      "zh": "腐蚀威厉",
       "slot": "Archmelee",
       "maxRank": 3,
       "maxStats": "7d5fb53d6a72805eae0546c9bfad75dcb0f0a375a6416a25f8d9440711912a8f",
@@ -81,7 +81,7 @@
     {
       "en": "Caustic Barillet",
       "game": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingEventCorrosiveAmmoMaxRifleMod",
-      "zh": "腐蚀弹链",
+      "zh": "腐蚀性弹鼓",
       "slot": "Archgun",
       "maxRank": 3,
       "maxStats": "a04307226152ec59fa3e847cd54a9bd47eb8ee74d72d093e24ac6f69773da892",
@@ -91,7 +91,7 @@
     {
       "en": "Sensate Rounds",
       "game": "/Lotus/Upgrades/Mods/Rifle/WeaponTauDamageMod",
-      "zh": "感知弹壳",
+      "zh": "感知弹头",
       "slot": "Rifle",
       "maxRank": 5,
       "maxStats": "44067f161531d2cc635f94efd8f2fb85b262df7778ae6231ab539e595a436d8f",
@@ -100,7 +100,7 @@
     {
       "en": "Sensate Shell",
       "game": "/Lotus/Upgrades/Mods/Shotgun/WeaponTauDamageMod",
-      "zh": "感知弹头",
+      "zh": "感知弹壳",
       "slot": "Shotgun",
       "maxRank": 5,
       "maxStats": "44067f161531d2cc635f94efd8f2fb85b262df7778ae6231ab539e595a436d8f",
@@ -127,7 +127,7 @@
     {
       "en": "Sensate Claws",
       "game": "/Lotus/Upgrades/Mods/Sentinel/Kubrow/KubrowTauMod",
-      "zh": "感知之爪",
+      "zh": "感知利爪",
       "slot": "Claws",
       "maxRank": 5,
       "maxStats": "44067f161531d2cc635f94efd8f2fb85b262df7778ae6231ab539e595a436d8f",
@@ -136,7 +136,7 @@
     {
       "en": "Sensate Edge",
       "game": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingWeaponTauDamageMod",
-      "zh": "感知边缘",
+      "zh": "感知刃缘",
       "slot": "Archmelee",
       "maxRank": 5,
       "maxStats": "d5d13e8dd3bd8184922f66464fdc0e45c4db53b22e839d0011f60bdfeb862aa5",
@@ -172,7 +172,7 @@
     {
       "en": "Crack Shot",
       "game": "/Lotus/Upgrades/Mods/Pistol/WeaponPistolWeakpointDamageMod",
-      "zh": "精准射手",
+      "zh": "神准射手",
       "slot": "Pistol",
       "maxRank": 5,
       "maxStats": "07ac4d77fd7b45cdd8aba30d067ac667da830605a5d54c194b90dbbbc0e713fc",

@@ -202,6 +202,31 @@ class Issue:
     details: tuple = ()
 
 
+# Require an explicit translation only for well-defined gameplay restrictions.
+# A negation in an unrelated clause cannot stand in for the excluded object.
+RESTRICTIONS = tuple((re.compile(english, re.I), re.compile(chinese), label)
+                     for english, chinese, label in (
+    (r'\bexcluding shotguns\b',
+     r'霰弹枪(?:除外|除去|不(?:适用|包括在内|在此列|受影响))|(?:不含|不包括|不适用于|排除)霰弹枪|除霰弹枪(?:外|以外)',
+     '霰弹枪除外'),
+    (r'\bno cooldown\b', r'(?:无|没有|不设|无需|不存在|不受|不需等待)冷却|冷却时间为零', '无冷却时间'),
+    (r'\bis not inheritable\b', r'(?:无法|不可|不能|不会)(?:被)?继承', '额外伤害无法继承'),
+    (r'\bnot dashing distance\b', r'(?:不(?:会)?(?:影响|增加|改变|延长)|无关乎)(?:虚空)?(?:弹射|冲刺)距离|(?:弹射|冲刺)距离(?:不变|不受影响)', '弹射距离不变'),
+    (r'\bdoes not apply to the ability that granted the buff\b',
+     r'(?:不(?:会)?(?:作用|适用|应用)于|不影响)触发(?:该|此|这项)?增益的技能|触发(?:该|此|这项)?增益的技能(?:本身)?(?:不享受|不受|无法获得|不会获得)',
+     '触发增益的技能本身不享受该增益'),
+    (r'\bexcluding the vanguard\b',r'先锋(?:部队)?(?:除外|不包括在内)|(?:不含|不包括|排除)(?:prime)?先锋|除(?:prime)?先锋(?:部队)?(?:以外|外)', '先锋除外'),
+    (r'\bfully charged tauron strike, it will not charge over time after use\b',
+     r'(?:充满|满充能|充能已满|满能量).{0,32}(?:使用|施放|释放)后(?:就|将)?(?:不会|不再|无法).{0,8}充能',
+     '入场时已充满，使用后不会自动充能'),
+))
+
+
+def missing_restrictions(en, zh):
+    text = re.sub(r'\s+', '', normalize(zh))
+    return [label for source, target, label in RESTRICTIONS if source.search(en) and not target.search(text)]
+
+
 def rotation(source, target):
     """Keep the tier, unit and ordered milestones together in literal schedule rows."""
     row = re.fullmatch(r'rotation ([abc]): (.+); etc\.', source)
@@ -357,9 +382,134 @@ def tau_status_vulnerability(source, target):
     return Issue('mismatch', tuple(differences)) if differences else None
 
 
+STRIKE_NAMES = {'lorak':'落书', 'thara':'狂勇', 'nidri':'义决', 'cogron':'克戎', 'vexoric':'断命'}
+STRIKE_COST = (r'(?P<bridge>\d+) lyroic bridge, (?P<core>\d+) ren hypercore, '
+               r'and (?P<prime>\d+) ascaris prime')
+STRIKE_POINTS = r'(?P<points>\d{1,3}(?:,\d{3})+|\d+) points'
+STRIKE_ITEMS = (('bridge','抒情桥'), ('core','人格超核'), ('prime','蛔虫 Prime'))
+
+
+@dataclass(frozen=True)
+class StrikeCost:
+    prefix: str
+    items: dict
+    suffix: str = ''
+    consistent: bool = True
+
+
+def strike_cost(en):
+    source=normalize(en).removesuffix('.')
+    if 'lyroic bridge' not in source:
+        return None
+    def materials(match):
+        return {label:match[key] for key,label in STRIKE_ITEMS}
+    purchase=re.fullmatch('each artifact requires '+STRIKE_COST+' to purchase',source)
+    if purchase:
+        return StrikeCost('购买每件文物需要', materials(purchase))
+    usage=re.fullmatch(
+        r'(?:(?:obtaining and upgrading all (?P<count>\d+) weapons)|'
+        r'(?:excluding the (?P<each>\d+) of each resource it takes to obtain all (?P<owned>\d+) weapons, '
+        r'upgrading all (?P<upgrade>\d+) weapons to the max)) requires '+STRIKE_COST+
+        r' for a total of (?P<total>\d+) the perita rebellion resources',source)
+    if usage:
+        items=materials(usage)
+        prefix=(f"获得并升级全部 {usage['count']} 件武器" if usage['count'] else
+                f"获得全部 {usage['owned']} 件武器需每种资源各 {usage['each']} 份。"
+                f"不计这笔开销，将这 {usage['upgrade']} 件武器升至满级")
+        total=int(usage['total'])
+        return StrikeCost(prefix+f'共需 {total} 份佩里塔叛乱资源，包括',items,
+                          consistent=total==sum(map(int,items.values())) and usage['owned']==usage['upgrade'])
+    if 'tauron strike' not in source:
+        return None
+    unlock=re.fullmatch(
+        "each school's tektolyst artifacts requires "+STRIKE_COST+
+        r' to unlock their tauron strike and their ways, to a total of (?P<total>\d+) of each resource',source)
+    if unlock:
+        items=materials(unlock)
+        return StrikeCost('购买工匠使文物可解锁对应学派的 Tauron 打击及相关节点。每个学派需要',items,
+                          f"。全部学派合计每种资源各需 {unlock['total']} 份",
+                          all(int(n)*len(STRIKE_NAMES)==int(unlock['total']) for n in items.values()))
+    upgrade=re.fullmatch(
+        'a total of '+STRIKE_COST+r' is needed to max out all school tauron strike ways',source)
+    if upgrade:
+        return StrikeCost('将所有学派的 Tauron 打击节点升满，升级材料合计为',materials(upgrade))
+    for owned,pattern in (
+        (False,STRIKE_POINTS+', '+STRIKE_COST+r' to obtain and fully unlock (?P<name>[a-z]+) tauron strike'),
+        (True,r'if a player has already spent the resources to obtain (?P<name>[a-z]+) tauron strike '
+              r'a player would only need '+STRIKE_COST+', along with the same '+STRIKE_POINTS)):
+        m=re.fullmatch(pattern,source)
+        if m and m['name'] in STRIKE_NAMES:
+            title=STRIKE_NAMES[m['name']]+' Tauron 打击'
+            prefix=('若已获得'+title+'，还需' if owned else '获取并完全解锁'+title+'共需')
+            return StrikeCost(prefix,{'专精点数':m['points'],**materials(m)})
+
+
+def strike_suggestion(cost):
+    if not cost.consistent:
+        return ''
+    amounts='、'.join(n+' '+label if label=='专精点数' else label+' × '+n
+                     for label,n in cost.items.items())
+    return cost.prefix+(' ' if amounts[0].isdigit() else '')+amounts+cost.suffix+'。'
+
+
+def check_strike_cost(cost,target):
+    if not cost.consistent or re.search(r'\d\s+\d',target):
+        return Issue('ambiguous')
+    def compact(text):
+        return re.sub(r'\s+','',normalize(text))
+    text=compact(target).removesuffix('。')
+    prefix,suffix=compact(cost.prefix),compact(cost.suffix)
+    if not text.startswith(prefix) or not text.endswith(suffix):
+        return Issue('ambiguous')
+    expected={compact(label) for label in cost.items}
+    actual={}
+    for part in text.removeprefix(prefix).removesuffix(suffix).split('、'):
+        part=re.sub(r'^(抒情桥|人格超核|蛔虫prime)×([\d,]+)$',r'\2个\1',part)
+        m=re.fullmatch(r'(\d{1,3}(?:,\d{3})+|\d+)个?(抒情桥|人格超核|蛔虫prime|专精点数)',part)
+        if not m or m[2] in actual or m[2] not in expected:
+            return Issue('ambiguous')
+        actual[m[2]]=m[1].replace(',','')
+    differences=[(label,n,actual.get(compact(label),'缺失')) for label,n in cost.items.items()
+                 if actual.get(compact(label))!=n.replace(',','')]
+    return Issue('mismatch',tuple(differences)) if differences else None
+
+
+def perita_gauge(source, target):
+    """Bind Perita turret reload and enemy kill progress to their own percentages."""
+    if source.removesuffix('.') != 'each turret reloaded adds 10% to the gauge, which each enemy adds 1%':
+        return NotImplemented
+    clauses = re.split(r'[;；。]', target)
+    turret = []
+    enemy = []
+    for clause in clauses:
+        if re.search(r'炮塔', clause) and re.search(r'(?:重新装填|重装|装填)', clause):
+            match = re.search(r'(?:提高|增加|提升)\s*(\d+(?:\.\d+)?)\s*%', clause)
+            if not match or not re.search(r'(?:进度|仪表|计量)', clause):
+                return Issue('ambiguous')
+            turret.append(match[1])
+        elif re.search(r'敌人', clause) and re.search(r'(?:击杀|消灭|杀死)', clause):
+            match = re.search(r'(?:提高|增加|提升)\s*(\d+(?:\.\d+)?)\s*%', clause)
+            if not match or not re.search(r'(?:进度|仪表|计量)', clause):
+                return Issue('ambiguous')
+            enemy.append(match[1])
+    if len(turret) != 1 or len(enemy) != 1 or len(VALUE.findall(target)) != 2:
+        return Issue('ambiguous')
+    differences = []
+    if turret[0] != '10':
+        differences.append(('炮塔重装后的进度增幅', '10%', turret[0]+'%'))
+    if enemy[0] != '1':
+        differences.append(('击杀敌人后的进度增幅', '1%', enemy[0]+'%'))
+    return Issue('mismatch', tuple(differences)) if differences else None
+
+
 def compare(en, zh, extra=()):
     """Flag unresolved multi-stat clauses instead of guessing at their alignment."""
     source, target = normalize(en), normalize(zh)
+    if cost:=strike_cost(source):
+        return check_strike_cost(cost,target)
+    gauge = perita_gauge(source, target)
+    if gauge is not NotImplemented:
+        return gauge
     schedule = perita_rotation(source, target)
     if schedule is not NotImplemented:
         return schedule

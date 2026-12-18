@@ -76,6 +76,16 @@
     "sections": ["佩里塔常规修正"],
     "licenseReview": "Official localized patch note used as a factual reference. No prose copied."
   },
+  "de-pc41-perita-rotation-zh": {
+    "url": "https://www.warframe.com/zh-hans/patch-notes/pc/41-0-0",
+    "credit": "Digital Extremes",
+    "revision": "PC Update 41.0.0",
+    "platform": "PC",
+    "language": "zh-Hans",
+    "sha256": "c9bd88e17751c90465a00c9e95cf8a9d8d6f7c93f084cf6d662fe27183c59039",
+    "sections": ["佩里塔叛乱", "遭遇战奖励", "普通任务奖励"],
+    "licenseReview": "Official localized PC update used as a factual source for Perita encounter and A/B/C reward gates. No prose copied."
+  },
   "de-droptables-pc-2026-12-10": {
     "url": "https://www.warframe.com/droptables",
     "credit": "Digital Extremes",
@@ -125,6 +135,16 @@
     "platform": "PC",
     "sections": ["Tau Changes", "Fornax Hub-specific Mod Drop Chances", "Fornax enemy spawn notes"],
     "licenseReview": "Official PC hotfix used for current drop-rate changes and enemy-spawn facts. No prose copied."
+  },
+  "de-pc45-hotfix-45-0-5": {
+    "url": "https://www.warframe.com/en/patch-notes/pc/45-0-5",
+    "credit": "Digital Extremes",
+    "revision": "Tau: Hotfix 45.0.5 (page includes Hotfix 45.0.5.1; rechecked 2026-12-18 UTC)",
+    "platform": "PC",
+    "language": "en",
+    "sha256": "e949e5de8cc7ec701ca533e6310a45b6c5dc077134fc1102aa6065f5d2dcdf0b",
+    "sections": ["Tau: Hotfix 45.0.5.1", "Changes", "Fornax Spawn Changes and Fixes", "Changes", "Fixes", "Script Errors"],
+    "licenseReview": "Official PC hotfix used as a factual reference. The page exposed at the zh-Hans route still contains English body text; no localized article is claimed. No prose copied."
   },
   "de-pc38-cyte-09": {
     "url": "https://www.warframe.com/en/patch-notes/pc/38-0-0",
@@ -185,6 +205,20 @@
     "revision": "2795770",
     "sections": ["Acquisition"],
     "licenseReview": "Factual reference only. The current DE PC drop table is the probability source. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
+  "wiki-tauron-strike-latest-monitor": {
+    "url": "https://wiki.warframe.com/w/Tauron_Strike?oldid=2824207",
+    "history": "https://wiki.warframe.com/w/Tauron_Strike?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "pageId": "1604808",
+    "revision": "2824207",
+    "revisionTimestamp": "2026-11-13T19:45:36Z",
+    "observedTouched": "2026-12-17T22:05:30Z",
+    "textBytes": 10608,
+    "sha1Base36": "pwawd65chjker6t0bp0j3fdz3clrqs9",
+    "sections": ["Lead", "Mechanics", "Boosting Charge Rate", "Case-by-case", "Patch History"],
+    "monitorNote": "Revision metadata only, observed 2026-12-18. The local passage archive is still at revision 2749012; do not treat its open translation decisions as current. Page-ID tracking and a permitted, reviewed source import are needed before refreshing those passages.",
+    "licenseReview": "Metadata and factual citation only. No Wiki prose, images or translated article text copied; broader article and database redistribution rights are not cleared."
   },
   "loki-market": {
     "url": "https://wiki.warframe.com/w/Loki#Acquisition",

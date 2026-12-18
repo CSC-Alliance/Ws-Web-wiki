@@ -1,7 +1,7 @@
 """Fornax travel, activities, investigations and local Ante effects."""
 from atlas import digest,paired
 from fornax_resources import BASE as RESOURCE_BASE
-from tau_arcanes import HELAMEK_PANEL, HOTFIX4
+from tau_arcanes import HELAMEK_PANEL, HOTFIX4, HOTFIX5
 from tau_weapons import DE,UPDATE,ZH
 from wiki import data,require
 
@@ -96,12 +96,15 @@ def extend(entries,register,bridge):
     for hub,game,en,zh in book['scenes']:
         goal='首次完成以'+hub+'为终点的夜游，场景通过收件箱领取。'
         scenes.append([hub,award('nightwalk',[game,en,zh],'Captura 场景',goal)])
-    entries['nightwalk']['reading']=dict(sources=[*OFFICIAL,FIX3],scenes=scenes,steps=[
+    entries['nightwalk']['reading']=dict(sources=[*OFFICIAL,FIX3,HOTFIX5],scenes=scenes,steps=[
         ['组队与难度','夜游没有公开匹配或钢铁之路难度。想和朋友同行，可以先组队再选择目的地。'],
         ['物品到账','完成夜游后，沿途拿到的材料和波陶奖章会入库。拾取波陶牌奖章时，小队成员可以共享。'],
+        ['PC 45.0.5','修复通过夜游在据点间切换后，后续任务中的黑雨未触发的问题。'],
         ['线报进度',CASE_PERSON],
         ['首次抵达','收件箱奖励按终点区分。'+'、'.join(h+'对应'+entries[key]['zh'] for h,key in scenes)+'。'],
     ])
+    bridge('nightwalk','tau-hotfix-45-0-5')
+    bridge('tau-hotfix-45-0-5','nightwalk')
 
     suspects=[]
     for case in book['cases']:
@@ -197,11 +200,15 @@ def extend(entries,register,bridge):
         key=activity['id']
         steps=activity['steps']
         patched=any(label=='PC 45.0.4' for label,_ in steps)
+        patched5=any(label=='PC 45.0.5' for label,_ in steps)
         sources=[*OFFICIAL,FIX3]
         targets=['fornax',chips,*activity['links']]
         if patched:
             sources.append(HOTFIX4)
             targets.append('tau-hotfix-45-0-4')
+        if patched5:
+            sources.append(HOTFIX5)
+            targets.append('tau-hotfix-45-0-5')
         register(key,dict(en=activity['en'],zh=activity['zh'],type='机制',summary=activity['summary'],
             reading=dict(sources=sources,steps=steps)),activity['aliases'])
         for target in targets:

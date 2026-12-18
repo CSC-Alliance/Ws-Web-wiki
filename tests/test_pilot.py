@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from wiki import ROOT, build, data, preserve_editorial
+from wiki import ROOT, build, data, preserve_editorial, term_lookup
 from ingest import raw, read
 from editor import lookup, draft, inbox
 from concordance import suggest
@@ -34,6 +34,23 @@ class Pilot(unittest.TestCase):
         self.assertEqual(len(lookup(self.db,'Tau')),2)
         self.assertEqual(lookup(self.db,'黑产 C 轮怎么打？')[0]['id'],'racket')
 
+    def test_local_term_lookup_includes_alternate_without_collapsing_identity(self):
+        db=sqlite3.connect(':memory:')
+        self.addCleanup(db.close)
+        db.execute('''create table terms(id text,en text,zh text,category text,
+                      provenance text,comparison text,alternate text)''')
+        db.executemany('insert into terms values(?,?,?,?,?,?,?)',[
+            ('sensate-shell','Sensate Shell','感知弹壳','Mod','DE zh','different','感知弹头'),
+            ('sensate-rounds','Sensate Rounds','感知弹头','Mod','DE zh','different','感知弹壳'),
+        ])
+        matches=term_lookup(db,'感知弹壳')
+        by_id={row[0]:row for row in matches}
+        self.assertEqual(set(by_id),{'sensate-shell','sensate-rounds'})
+        self.assertEqual(by_id['sensate-shell'][2],'感知弹壳')
+        self.assertEqual(by_id['sensate-rounds'][6],'感知弹壳')
+        self.assertEqual({row[0] for row in term_lookup(db,'Sensate Shell')},{'sensate-shell'})
+        self.assertEqual({row[0] for row in term_lookup(db,'sensate-rounds')},{'sensate-rounds'})
+
     def test_racket(self):
         t=self.card('racket')['cycle']
         self.assertEqual(t['firstC'],t['groups']*(1+t['order'].index('C')))
@@ -50,7 +67,7 @@ class Pilot(unittest.TestCase):
         self.assertEqual({row[2] for row in self.card('forma')['proof']},{'Forma Blueprint','2X Forma Blueprint'})
 
     def test_index(self):
-        self.assertEqual(self.find('select count(*) from wiki_index')[0][0],172)
+        self.assertEqual(self.find('select count(*) from wiki_index')[0][0],173)
         for row in data('entries.json'):
             self.assertTrue(row['rows'])
             self.assertTrue(row['sources'])

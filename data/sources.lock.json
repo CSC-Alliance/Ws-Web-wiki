@@ -48,36 +48,36 @@
     "url": "https://content.warframe.com/PublicExport/Manifest/ExportKeys_zh.json!00_SNTQLTN5tg-gp055Yh9eCg"
   },
   "ExportRecipes_en.json": {
-    "sha256": "b729e265b215ebbaa36a910fa09d33e627f33f8cb32bdeca9cdb6542c03a4138",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_IjkQrzzS88rNZeJpH6sHrQ"
+    "sha256": "998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw"
   },
   "ExportRecipes_zh.json": {
-    "sha256": "b729e265b215ebbaa36a910fa09d33e627f33f8cb32bdeca9cdb6542c03a4138",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_zh.json!00_IjkQrzzS88rNZeJpH6sHrQ"
+    "sha256": "998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_zh.json!00_pMwi+8-0wKYeOrAXqp72qw"
   },
   "ExportRegions_en.json": {
-    "sha256": "0983a166e07f23e9a1c5a145b7b4748280bd53bdbe04cd9d17dfa8816c9d8ae1",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRegions_en.json!00_VKSo6r8CyVdZXZUwOzN6cQ"
+    "sha256": "b99bf88cc8a49f9d9317ac29495c830bc263e17f493a18d1b14cc92679248703",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRegions_en.json!00_2LMkf4rsSnFRCZ4bzuGQoA"
   },
   "ExportRegions_zh.json": {
     "sha256": "8770861dbc57a183335578ac4bfd921d38b5076688bec61f18f41c1fa8cfba89",
     "url": "https://content.warframe.com/PublicExport/Manifest/ExportRegions_zh.json!00_flHq0L0geADxHHd80t4aRQ"
   },
   "ExportRelicArcane_en.json": {
-    "sha256": "4922f6f1d4929cfb2ba30ac6e1e3563985030a79fd5d997b14ce1c8f8982ba71",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_NsUP1J2jOnWSh7lGAjUeQA"
+    "sha256": "3b7769284901587e81c120a957d2ce04b8639a5c483e0fbbae224e1695689e95",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_en.json!00_8WWOnOtqSRrycsMBE7SVqg"
   },
   "ExportRelicArcane_zh.json": {
-    "sha256": "4f564849b8445cc0e0a9b896ce3f0e8e4e5ab67c7d0b367fe1efdef3d239375b",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_zh.json!00_0qjutxyD8skAXdAlzLPoaQ"
+    "sha256": "0fdbc10561a172897bd15408cd9698de555420892b8926add6463e6085404457",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_zh.json!00_0wFKOaJY6hddWbue534Kvg"
   },
   "ExportResources_en.json": {
     "sha256": "69e35bf95c14f2f2e9a5a2fb3b23604f2965925f540c9528ac066423f7653d87",
     "url": "https://content.warframe.com/PublicExport/Manifest/ExportResources_en.json!00_caOBK2DVQxDnYmv-fT2d8Q"
   },
   "ExportResources_zh.json": {
-    "sha256": "cf566a1855fab81a289307f2abd6635c15d7d603b9756f021602cfd9b7000961",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportResources_zh.json!00_j-DEQnDK4Hw6mEkMGNHyVg"
+    "sha256": "1b090a123efd39a877f8e64d607ac66fefdd971d36ddd8c23f60f3a261fb7474",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportResources_zh.json!00_Ip3PKpG6a6w7QyXKAKRL-Q"
   },
   "ExportSentinels_en.json": {
     "sha256": "355dfa44ab3fb4dbd87c49ddee0d9d80f23489f84030711d8e2c947de1f0b7ac",
@@ -100,8 +100,8 @@
     "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_en.json!00_pPJa23Hb0rU0A6uQ9U2jGQ"
   },
   "ExportUpgrades_zh.json": {
-    "sha256": "30ffbea507102e217d1d739aa114c66069bd931b959210c1b70734358c06d463",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_zh.json!00_DMn3dFKgxyEm8u9xMyimkA"
+    "sha256": "690bc5ff06252676004cf8899faa053ccc549710ddd0f0ddf91245d10d5026b5",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportUpgrades_zh.json!00_Io944ah9n+QPB6rrjRA0BA"
   },
   "ExportWarframes_en.json": {
     "sha256": "839464ac2e42883711431e950403ffda7f8136ae297c9cb644bf39284f6b6107",
@@ -112,12 +112,12 @@
     "url": "https://content.warframe.com/PublicExport/Manifest/ExportWarframes_zh.json!00_8mdv6D0vhel3ch6CF-r+1Q"
   },
   "ExportWeapons_en.json": {
-    "sha256": "44d267631ef068de0d2dc459e1c34dc954e83a0d1442e0a764704c66653e742e",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_5BzIAsfzFhWJPJ5gYrkdnQ"
+    "sha256": "627251fdfeada5b20dcbbbbf70d17e2cef42a8ed6e523f65e3c9a3ad22e131a3",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_en.json!00_CoKzz7lQN9Nam0+DQ4MuLQ"
   },
   "ExportWeapons_zh.json": {
-    "sha256": "5650c1e5376ac62e27be2275a23ca8b0a88107b8b7b6e6aea0d1a3d74c1eef96",
-    "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_zh.json!00_6KnWSdhyzdT8MYvIu9Wabw"
+    "sha256": "b935257e425dd1c6004a49dbffcd21a8f6f2cbc3fbd919c5fec1855d0c0e93ad",
+    "url": "https://content.warframe.com/PublicExport/Manifest/ExportWeapons_zh.json!00_dhUddQNFwZ2mkOJzspo08A"
   },
   "drops.html": {
     "sha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
@@ -128,11 +128,11 @@
     "url": "https://raw.githubusercontent.com/WFCD/warframe-items/28365bd447b65f8b95d8c6f0ae157bd44cf8729d/data/json/Warframes.json"
   },
   "index_en.txt.lzma": {
-    "sha256": "5c1c5539b1772912f879441475b9ef39efab1642d190ace9cd8fb05256f67482",
+    "sha256": "d39001bf3b35482407939be1545c752da742176705dfa928d446f0bf5803f6a7",
     "url": "https://origin.warframe.com/PublicExport/index_en.txt.lzma"
   },
   "index_zh.txt.lzma": {
-    "sha256": "0fbb6589e5fc89b133c57e06a7eb65afe2d3b64f4003d0def2c589e5d90941ab",
+    "sha256": "4bb4310007f445fafda6df81d2a661bc63d4282d4c6cf6a37a2bcbab2931e15e",
     "url": "https://origin.warframe.com/PublicExport/index_zh.txt.lzma"
   },
   "pc305.html": {
@@ -140,7 +140,7 @@
     "url": "https://www.warframe.com/en/patch-notes/pc/30-5-0"
   },
   "pc45.html": {
-    "sha256": "a0d055d9c08690ecbe3014969d31642e90b3f035a88aad2da2e5c32fdd3de4b8",
+    "sha256": "47fd97e2a407008673c03718656ce65a684562b379a17775b177b96a9d01fafe",
     "url": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
   },
   "tau.html": {

@@ -12,7 +12,7 @@
     ],
     "steps": [],
     "notes": [],
-    "sha256": "87768eb74248e28bcd8dad6e7a949aa5cec1ef6d8977c144f86267dd0455e343"
+    "sha256": "5552f19656058a211707d970cf5283113d6a94885a90d2fbd555c2ebadcda3b1"
   },
   {
     "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
@@ -61,12 +61,23 @@
       ],
       [
         "版本变更",
-        "45.0.4 已替换旧的非弱点触发几率和弱点伤害效果。满级对照 PC 热修正文，0 至 4 级门槛取自新版英文游戏导出。"
+        "45.0.4 已替换旧的非弱点触发几率和弱点伤害效果。满级对照 PC 热修正文，0 至 5 级门槛取自锁定的双语游戏导出。"
+      ],
+      [
+        "双语资料核对",
+        "当前锁定的国际服简中与英文导出均列出这两项暴击效果；不同等级所需命中弹丸数一致。"
       ]
     ],
     "rankEvidence": {
       "version": "45.0.4",
-      "pellets": [8, 7, 6, 5, 4, 3],
+      "pellets": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
       "percent": 150,
       "seconds": 5,
       "exports": {
@@ -76,16 +87,16 @@
           "levelStatsSha256": "ad1a07298c2cdb041c6257a40a64f1111d111711f8ec802cf3e35e183041151b"
         },
         "zh": {
-          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_zh.json!00_tVugYnEAjRiM8q3qlErBFg",
-          "sha256": "26223e6e2484bb0b41d900f907b2615f5b5161f6735fa5dc1c32700bbda75f00",
-          "levelStatsSha256": "396524ef8b5c9359fa571ee43f0dd18356a1b4c4315a5512934817efac82263d"
+          "url": "https://content.warframe.com/PublicExport/Manifest/ExportRelicArcane_zh.json!00_0wFKOaJY6hddWbue534Kvg",
+          "sha256": "0fdbc10561a172897bd15408cd9698de555420892b8926add6463e6085404457",
+          "levelStatsSha256": "465fe66c246d524ad12e868a6052d337ada874fbb0db64fbc3c2b4720d2f13c0"
         }
       }
     },
     "notes": [
       "chipflip"
     ],
-    "sha256": "3bc0b5a04ced35ca7c528d68e7d02266b07b652de17b32bb38b8f94f1030d182"
+    "sha256": "376d82beef5e9af93d735a4a609d80529babeb7bd402fe01f7c98989379e8de3"
   },
   {
     "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
@@ -108,7 +119,7 @@
     "notes": [
       "hotfix"
     ],
-    "sha256": "297b73a4874632ceb58a79618c44790f610aaf941a2cc451ac3ce7afc06e6b60"
+    "sha256": "c27978ebb0c72ee548c0272c3ad43ce1f2475e81061037a1b4868c62399cc746"
   },
   {
     "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
@@ -122,7 +133,7 @@
     ],
     "steps": [],
     "notes": [],
-    "sha256": "3d17c67810cd95de299042ab86cb866147a2c92d5398bb98a1c191ebbafcdac1"
+    "sha256": "fef25f544bca3edbde7981943f458ece0dd5f2a132d6118307473ec4929ac7e1"
   },
   {
     "game": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",

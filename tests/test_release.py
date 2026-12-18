@@ -28,6 +28,7 @@ class ReadContract(unittest.TestCase):
     def test_exact_publication(self):
         for name,body in release.package(self.db,self.full).items():
             self.assertEqual(body,(ROOT/'v1'/name).read_bytes())
+        self.assertNotIn(b'"damagePerShot"',b''.join(release.package(self.db,self.full).values()))
         self.assertEqual(len(self.book['entries']),21)
         for a in self.book['entries'].values():
             for linked in a['links']:
@@ -42,10 +43,17 @@ class ReadContract(unittest.TestCase):
 
     def test_release_scope(self):
         policy=release.usage()
-        self.assertEqual(len(policy),62)
+        self.assertEqual(len(policy),65)
+        self.assertEqual(release.data('baseline.json')['sources'],len(policy))
         self.assertTrue(all(len(x)==6 for x in policy.values()))
         self.assertEqual(policy['wiki-racket']['automatic_read'],'closed')
         self.assertEqual(policy['de-tau-hotfix-45-0-2-zh']['public_export'],'pilot_facts')
+        perita=release.data('references.json')['de-pc41-perita-rotation-zh']
+        self.assertEqual((perita['revision'],perita['platform'],perita['language'],perita['sha256']),
+                         ('PC Update 41.0.0','PC','zh-Hans',
+                          'c9bd88e17751c90465a00c9e95cf8a9d8d6f7c93f084cf6d662fe27183c59039'))
+        self.assertEqual(perita['sections'],['佩里塔叛乱','遭遇战奖励','普通任务奖励'])
+        self.assertEqual(policy['de-pc41-perita-rotation-zh']['public_export'],'pilot_facts')
         self.assertEqual(policy['wiki-perita-monitor']['public_export'],'citation')
         self.assertIn('45.0.2',release.data('references.json')['wiki-perita-monitor']['usage'])
         self.assertEqual(policy['de-droptables-pc-2026-12-10']['public_export'],'pilot_facts')
@@ -54,10 +62,27 @@ class ReadContract(unittest.TestCase):
         self.assertEqual(policy['de-pc-hotfix-43-0-3']['public_export'],'pilot_facts')
         self.assertEqual(policy['de-pc45-tau-brysko']['public_export'],'pilot_facts')
         self.assertEqual(policy['de-pc45-hotfix-45-0-4']['public_export'],'pilot_facts')
+        hotfix5=release.data('references.json')['de-pc45-hotfix-45-0-5']
+        self.assertEqual((hotfix5['revision'],hotfix5['platform'],hotfix5['language'],hotfix5['sha256']),
+                         ('Tau: Hotfix 45.0.5 (page includes Hotfix 45.0.5.1; rechecked 2026-12-18 UTC)','PC','en',
+                          'e949e5de8cc7ec701ca533e6310a45b6c5dc077134fc1102aa6065f5d2dcdf0b'))
+        self.assertEqual(policy['de-pc45-hotfix-45-0-5']['public_export'],'pilot_facts')
+        self.assertEqual(release.data('patches.json')['latest'],'45-0-5')
         self.assertEqual(policy['de-pc38-cyte-09']['public_export'],'pilot_facts')
         self.assertEqual(policy['wiki-sirius-orion']['public_export'],'citation')
         self.assertEqual(policy['wiki-brysko-latest-monitor']['public_export'],'citation')
         self.assertEqual(policy['wiki-brysko-main']['public_export'],'citation')
+        tauron=release.data('references.json')['wiki-tauron-strike-latest-monitor']
+        self.assertEqual((tauron['pageId'],tauron['revision'],tauron['revisionTimestamp'],tauron['observedTouched'],
+                          tauron['textBytes'],tauron['sha1Base36']),
+                         ('1604808','2824207','2026-11-13T19:45:36Z','2026-12-17T22:05:30Z',
+                          10608,'pwawd65chjker6t0bp0j3fdz3clrqs9'))
+        self.assertEqual(policy['wiki-tauron-strike-latest-monitor']['automatic_read'],'closed')
+        self.assertEqual(policy['wiki-tauron-strike-latest-monitor']['external_translation'],'closed')
+        self.assertEqual(policy['wiki-tauron-strike-latest-monitor']['public_export'],'citation')
+        tauron_index=next(x for x in release.data('wiki-index.json') if x['title']=='Tauron_Strike')
+        self.assertEqual((tauron_index['url'],tauron_index['revisions']),
+                         ('https://wiki.warframe.com/w/Tauron_Strike',['2824207']))
         rotation_refs={'wiki-mission-rewards','wiki-survival','wiki-missions-data','wiki-ooid','wiki-coral','wiki-basalt'}
         self.assertTrue(rotation_refs<=policy.keys())
         for key in rotation_refs:

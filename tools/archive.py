@@ -173,6 +173,10 @@ def build_archive(lock,fetch=False):
         sha1(wikitext) is distinct from revision_sha1 or octet_length(encode(wikitext)) is distinct from text_bytes
         or wikitext is null or page_id<=0 or revision_id<=0 or title is null),max(snapshot_at) from records""").fetchone()
     require(total==unique and not fail,'bad snapshot rows')
+    if 'rows' in lock:
+        require(total==lock['rows'],'snapshot row-count drift')
+    if 'snapshot_at' in lock:
+        require(stamp==lock['snapshot_at'],'snapshot timestamp drift')
     with tempfile.TemporaryDirectory(dir=HOME) as tmp:
         path=Path(tmp)/'index.sqlite'
         db=sqlite3.connect(path)
@@ -208,7 +212,7 @@ def build_archive(lock,fetch=False):
             while chunk:=cur.fetchmany(256):
                 for pid,title,raw,ns in chunk:
                     heads,refs,deps=parse(raw)
-                    if ns==0 and raw.strip():
+                    if ns==0:
                         db.execute('insert into body(rowid,title,wikitext) values(?,?,?)',(pid,title,raw))
                         db.execute('insert into sections values(?,?)',(pid,json.dumps(heads,ensure_ascii=False)))
                     db.executemany('insert into edges values(?,?,?)',
@@ -217,6 +221,7 @@ def build_archive(lock,fetch=False):
             stats['edges']=dict(db.execute('select kind,count(*) from edges group by kind'))
             stats['indexed']=db.execute('select count(*) from body').fetchone()[0]
             stats['sections']=db.execute('select sum(json_array_length(labels)) from sections').fetchone()[0]
+            require(stats['indexed']==stats['nonRedirect'],'main-page index coverage')
             db.execute("insert into body(body) values('integrity-check')")
             require(not db.execute('pragma foreign_key_check').fetchall(),'orphan link')
             db.commit()
@@ -262,7 +267,9 @@ def poll():
             db.execute('insert into checks values(?,?,?)',(now,status,rev))
             if status=='candidate':
                 db.execute("insert or ignore into queue values(?,?,'pending')",(rev,now))
-        print(status,rev)
+        baseline=data('archive.json')
+        print(status,rev,'baseline_snapshot='+str(baseline.get('snapshot_at','unknown')),
+              'baseline_rows='+str(baseline.get('rows','unknown')))
         return rev
     finally:
         db.close()
@@ -279,6 +286,7 @@ if __name__=='__main__':
         if rev!=data('archive.json')['revision']:
             candidate=inventory(rev)
             report=build_archive(candidate,True)
+            candidate.update(snapshot_at=report['snapshot'],rows=report['rows'])
             (HOME/rev/'candidate.json').write_bytes(encode(candidate))
             with sqlite3.connect(HOME/'checks.sqlite') as status:
                 status.execute("update queue set state='built' where rev=?",(rev,))

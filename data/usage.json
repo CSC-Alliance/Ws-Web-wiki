@@ -62,12 +62,14 @@
       "pc45.html",
       "pc305.html",
       "de-tau-hotfix-45-0-2-zh",
+      "de-pc41-perita-rotation-zh",
       "de-droptables-pc-2026-12-10",
       "de-droptables-pc-2026-12-16",
       "de-pc43-sirius-orion",
       "de-pc-hotfix-43-0-3",
       "de-pc45-tau-brysko",
       "de-pc45-hotfix-45-0-4",
+      "de-pc45-hotfix-45-0-5",
       "de-pc38-cyte-09"
     ],
     "community": [
@@ -92,6 +94,7 @@
       "wiki-brysko-latest-monitor",
       "wiki-cyte-09",
       "wiki-sirius-orion",
+      "wiki-tauron-strike-latest-monitor",
       "loki-market"
     ]
   },

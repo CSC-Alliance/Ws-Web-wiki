@@ -38,9 +38,6 @@ TAU_ISSUES={
     'skill-1ddee58212a9d3bf': (
         '/Lotus/Powersuits/PaxDuviricus/Abilities/PaxTeleportAbility','Wrathful Advance',TAU_KNOWN,
         '佩里塔任务中，暴怒突进有时会把目标位置误判为受阻，导致施放失败。这是佩里塔场景相关的已知问题。'),
-    'c477f70b49517d3a': (
-        '/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod','Evasive Recovery',TAU_KNOWN,
-        'DE 确认回避恢复已生效时，执行多种不同的跑酷动作可能错误叠加层数。常规效果是刷新增益。'),
     'yareli': (
         '/Lotus/Powersuits/Yareli/Yareli','Yareli',TAU_KNOWN,
         '在 Tau 中，Yareli 的落地动作被打断时可能卡住。此问题涉及落地状态。'),
@@ -328,13 +325,23 @@ def extend(book,db,load,lock,labels):
             [game,name+'怎么获得',name+'怎么刷',name+'哪里刷'])
         for target in links:
             bridge(target,key)
-    from tau_arcanes import CHIPFLIP_PSA, HOTFIX, HOTFIX4, cards as arcane_cards
+    from tau_arcanes import CHIPFLIP_PSA, HOTFIX, HOTFIX4, HOTFIX5, cards as arcane_cards
     for game, summary in SKILL_HOTFIX.items():
         key='skill-'+digest(game.encode())[:16]
         require(entries[key]['game']==game, game)
         entries[key]['tip']=dict(title='PC 热修 45.0.3',text=summary,url=HOTFIX)
         bridge(key,'tau-fixes')
         bridge('tau-fixes',key)
+    evasive='c477f70b49517d3a'
+    require((entries[evasive]['game'],entries[evasive]['en'])==
+            ('/Lotus/Upgrades/Mods/Warframe/AvatarParkourArmorRegenMod','Evasive Recovery'),evasive)
+    evasive_reading=entries[evasive].setdefault('reading',dict(sources=[],steps=[]))
+    evasive_reading['sources']=list(dict.fromkeys([*evasive_reading['sources'],HOTFIX5]))
+    evasive_reading['steps'].append(['PC 45.0.5 修复',
+        'DE 修复了不同跑酷动作各自叠加回避恢复层数的问题。现在所有跑酷动作共用层数，恢复效果回到每秒最多 30 点生命值。'])
+    for target in ('tau-fixes','tau-hotfix-45-0-5'):
+        bridge(evasive,target)
+        bridge(target,evasive)
     toxic='skill-402c237f74d241df'
     require(entries[toxic]['game']=='/Lotus/Powersuits/Saryn/Abilities/WeaponPoisonAbility',toxic)
     entries[toxic]['tip']=dict(title='PC 热修 45.0.4',url=HOTFIX4,

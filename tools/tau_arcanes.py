@@ -5,6 +5,7 @@ from wiki import data, require
 RELEASE = 'https://www.warframe.com/en/patch-notes/pc/45-0-0'
 HOTFIX = 'https://www.warframe.com/en/patch-notes/pc/45-0-3'
 HOTFIX4 = 'https://www.warframe.com/en/patch-notes/pc/45-0-4'
+HOTFIX5 = 'https://www.warframe.com/en/patch-notes/pc/45-0-5'
 CHIPFLIP_PSA = 'https://forums.warframe.com/topic/1538614/'
 DE = 'https://www.warframe.com/droptables'
 HELAMEK_PANEL = 'https://www.youtube.com/watch?v=KymEjZkfEzA&t=56s'
@@ -69,7 +70,7 @@ def entry(note, game, revive, sources, steps):
         reading=dict(sources=sources, steps=steps))
 
 
-def chipflip_ranks(note, reading):
+def chipflip_ranks(note, reading, exported):
     facts = note['rankEvidence']
     version, thresholds = facts['version'], facts['pellets']
     bonus, duration = facts['percent'], facts['seconds']
@@ -78,10 +79,12 @@ def chipflip_ranks(note, reading):
             and thresholds == sorted(set(thresholds), reverse=True)
             and (bonus, duration) == (150, 5), note['game'] + ' rank review')
     en, zh = (facts['exports'][language] for language in ('en', 'zh'))
-    for language, spec in (('en', en), ('zh', zh)):
-        require(spec['url'].startswith('https://content.warframe.com/PublicExport/Manifest/'
-                                       + 'ExportRelicArcane_'+language+'.json!')
-                and all(len(spec[key]) == 64 for key in ('sha256','levelStatsSha256')),
+    lock=data('sources.lock.json')
+    for language, spec, record in (('en', en, exported[note['game']][0]),
+                                   ('zh', zh, exported[note['game']][1])):
+        pinned=lock['ExportRelicArcane_'+language+'.json']
+        require(spec['url']==pinned['url'] and spec['sha256']==pinned['sha256']
+                and digest(encode(record['levelStats']))==spec['levelStatsSha256'],
                 note['game'] + ' rank source')
     reading['effectRanks'] = dict(version=version, levels=[
         dict(rank=rank, weakPoint=dict(pellets=pellets, criticalChancePercent=bonus, seconds=duration),
@@ -91,7 +94,7 @@ def chipflip_ranks(note, reading):
     reading['sources'].extend((en['url'], zh['url']))
     per_rank = '、'.join(f'{rank} 级 {pellets} 颗' for rank,pellets in enumerate(thresholds))
     reading['steps'].insert(1, ['各等级触发门槛', per_rank+'。两项效果在同等级所需弹丸数相同。'])
-    reading['steps'].append(['双语资料差异', '新版简中导出仍沿用旧效果名称和 4 秒时长。这里依据 PC 热修正文和新版英文导出显示暴击效果。'])
+    reading['steps'].append(['双语资料核对', '当前锁定的国际服简中与英文导出均列出这两项暴击效果；不同等级所需命中弹丸数一致。'])
 
 
 def vendor_route(note, vendors, definitions):
@@ -195,7 +198,7 @@ def cards(db, load):
             links += ('tau-hotfix-45-0-4',)
         key, row = entry(note, game, revive, sources, steps)
         if 'chipflip' in note['notes']:
-            chipflip_ranks(note, row['reading'])
+            chipflip_ranks(note, row['reading'], exported)
         yield key, row, note['aliases'], links
     for note in data('reviewed-arcanes.json'):
         game, revive = validated(note, exported)

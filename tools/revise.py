@@ -6,15 +6,30 @@ import sqlite3
 from translate import OUTPUT,load_model,VER
 from passages import digest
 from wiki import LOCAL
-from modifiers import compare
+from modifiers import compare, missing_restrictions
 
 TARGET=LOCAL/'second.sqlite'
 # Case-sensitive labels for reviewer comparison. Discard nested terms like Vallis inside Orb Vallis.
+# DE PublicExport stable-ID mappings; source file hashes are pinned in data/sources.lock.json.
+# ExportGear /LibraryScanner = Synthesis Scanner; /Scanner = Codex Scanner.
+# ExportResources /LibraryScannerEnemyWeaknessUpgrade = Data-Parse Widget.
+# The generic "Codex" is 资料库 in the localized Codex Scanner description, while the full
+# item name "Codex Scanner" is 扫描器. Longest-first matching keeps the two meanings distinct.
+# ExportCustoms Helios Deluxe Sentinel cosmetic IDs map "Tau System" to "Tau 星系" in DE's zh export.
 WORDS={'Orokin':'奥罗金','Kuva':'赤毒','Railjack':'航道星舰','Narmer':'合一众','Eximus':'卓越者',
+       'Codex Scanner':'扫描器','Codex':'资料库','Synthesis Scanner':'结合扫描器',
+       'Data-Parse Widget':'数据解析改造器',
        'Orb Vallis':'奥布山谷','Dojo':'道场','Nightwave':'午夜电波','Plains of Eidolon':'夜灵平野',
        'Cambion Drift':'魔胎之境','The New War':'新纪之战','The Duviri Paradox':'双衍悖论',
        'The Hex':'六人组','The War Within':'内战','Parazon':'灭骸之刃','The Circuit':'无尽回廊',
-       'Warframes':'战甲','Warframe':'战甲','Tenno':'Tenno','Tau':'Tau','Perita':'佩里塔',
+       'Warframes':'战甲','Warframe':'战甲','Tenno':'Tenno','Tau Systems':'Tau Systems',
+       'Tau System':'Tau 星系','Tau':'Tau','Perita':'佩里塔',
+       'Archimedean Yonta':'哲士扬塔','Yonta':'扬塔',
+       "Zariman Ten Zero's":'扎里曼号的','Zariman Ten Zero’s':'扎里曼号的',
+       'Zariman Ten Zero':'扎里曼号',
+       'Xenoflora Decorations':'异星花装饰','Xenoflora Decoration':'异星花装饰',
+       'Xenoflora Patch':'异星花丛','Xenoflora':'异星花',
+       'xenoflora patches':'异星花丛','xenoflora patch':'异星花丛','xenoflora':'异星花',
        'The Old Peace':'旧日和平','Dark Refractory':'深溯池','Sentients':'Sentients','Sentient':'Sentient',
        'Caliban Prime':'Caliban Prime','Mag Prime':'Mag Prime',
        'Tauron Strikes':'Tauron 打击','Tauron Strike':'Tauron 打击',
@@ -121,15 +136,21 @@ def mask(en):
     return PAT.sub(replace,en),labels
 
 
+def valid_candidate(en,text):
+    return bool(text and re.search('[一-龥]',text)
+                and not RESIDUE.search(text)
+                and not re.search(r'(.{2,})\1{3}',text)
+                and not compare(en,text)
+                and not missing_restrictions(en,text))
+
+
 def recover(text,labels,en):
     for i,word in enumerate(labels,1):
         k='ZXQ'+str(831710+i)+'QXZ'
         if text.count(k)!=1 or k+'号' in text:
             return None
         text=text.replace(k,word)
-    if RESIDUE.search(text) or compare(en,text) or not re.search('[一-龥]',text) or re.search(r'(.{2,})\1{3}',text):
-        return None
-    return text
+    return text if valid_candidate(en,text) else None
 
 
 def build():
