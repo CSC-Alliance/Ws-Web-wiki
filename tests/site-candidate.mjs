@@ -32,6 +32,7 @@ try{
  await page.getByRole('heading',{name:'Forma',exact:true}).waitFor();
  assert.equal(await page.locator('#list a').first().getAttribute('href'),'#entry/forma');
  assert.ok(await page.locator('#list a').filter({hasText:'Umbra Forma'}).count());
+ assert.equal(await page.locator('#list a').filter({hasText:'Valence Formation'}).count(),0);
  await page.locator('#q').fill('Yareli 主蓝图 道场');
  await page.locator('#q').press('Enter');
  await page.getByRole('heading',{name:'获取条件不匹配',exact:true}).waitFor();

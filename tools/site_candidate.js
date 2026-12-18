@@ -346,8 +346,13 @@ async function results(query,request,reload=false,openSingle=true){
  // Exact aliases keep their priority and automatic navigation, but must not hide
  // distinct titles containing the query (for example Umbra Forma and Forma).
  const exactKeys=new Set(exact.map(row=>row[0]));
+ // Once a whole Latin name is known, avoid treating the start of another word
+ // (Forma / Formation) as the same term. Prefix search still works without an exact hit.
+ const wholeWord=exact.length&&/^[a-z0-9]+$/.test(n)?new RegExp('(^|[^a-z0-9])'+n+'([^a-z0-9]|$)'):null;
  const partial=n.startsWith('/lotus/')?[]:model.titles.filter((row,i)=>
-   !exactKeys.has(row[0])&&terms.every(term=>words[i].some(text=>text.includes(term))));
+   !exactKeys.has(row[0])&&(wholeWord?
+    [row[1],row[2],row[3],row[5]].some(value=>wholeWord.test((value??'').normalize('NFKC').toLowerCase())):
+    terms.every(term=>words[i].some(text=>text.includes(term)))));
  const matches=exact.concat(partial);
  showChoices(matches,'entry');
  if(openSingle&&n&&(exact.length===1||(!exact.length&&matches.length===1)))
