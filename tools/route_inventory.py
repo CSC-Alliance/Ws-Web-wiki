@@ -43,6 +43,14 @@ def inventory():
     for entry_id,entry in public['entries'].items():
         for source in set(source_ids(entry)):
             consumers.setdefault(source,[]).append(entry_id)
+    foundry_consumers={}
+    foundry=public.get('foundry',{})
+    for family,parts in foundry.get('frames',{}).items():
+        for part in parts:
+            for rule_id in part['routes']:
+                source=foundry['rules'][rule_id]['source']
+                foundry_consumers.setdefault(source,[]).append(
+                    dict(family=family,entry=part['entry'],rule=rule_id))
     monitor_consumers={}
     for topic in data('tau.json'):
         for source in topic.get('monitorRefs',[]):
@@ -57,6 +65,7 @@ def inventory():
             historicalPageId=pid,registeredPageId=ref.get('pageId'),
             publicConsumers=sorted(set(consumers.get(key,[])+consumers.get(ref['url'],[]))),
             monitorConsumers=sorted(monitor_consumers.get(key,[])),
+            acquisitionConsumers=foundry_consumers.get(ref['url'],[]),
             relation='outside-historical-directory' if pid is None else
                 'unversioned-reference' if ref['revision'] is None else
                 'same-revision' if str(pages[pid][1])==ref['revision'] else 'different-revision')
@@ -70,7 +79,8 @@ def inventory():
             redirectPageId=target,anchor=anchor))
     return dict(scope='fixed historical main namespace only',snapshot=manifest['snapshot'],
         version=manifest['version'],publicVersion=public_manifest['version'],latestFullSiteDenominator=None,
-        counts=dict(Counter(r['state'] for r in routes)),routes=routes,references=refs)
+        counts=dict(Counter(r['state'] for r in routes)),routes=routes,references=refs,
+        acquisitionSources=foundry_consumers)
 
 
 if __name__=='__main__':

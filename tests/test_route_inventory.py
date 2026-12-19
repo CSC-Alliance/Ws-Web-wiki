@@ -36,3 +36,8 @@ class RouteInventory(unittest.TestCase):
         self.assertEqual(report['references']['wiki-brysko-main']['registeredPageId'],'1642408')
         self.assertEqual(report['references']['wiki-perita-monitor']['monitorConsumers'],['perita'])
         self.assertEqual(sum(report['counts'].values()),28949)
+        acquisitions=report['acquisitionSources']
+        self.assertTrue(acquisitions)
+        families={row['family'] for rows in acquisitions.values() for row in rows}
+        self.assertEqual(len(families),67)
+        self.assertTrue(any(row['family']=='brysko' for rows in acquisitions.values() for row in rows))
