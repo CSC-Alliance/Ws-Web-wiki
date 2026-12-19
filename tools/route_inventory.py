@@ -80,7 +80,9 @@ def inventory():
     return dict(scope='fixed historical main namespace only',snapshot=manifest['snapshot'],
         version=manifest['version'],publicVersion=public_manifest['version'],latestFullSiteDenominator=None,
         counts=dict(Counter(r['state'] for r in routes)),routes=routes,references=refs,
-        acquisitionSources=foundry_consumers)
+        acquisitionSources=foundry_consumers,
+        familiesWithoutRuleSources=sorted(set(foundry.get('frames',{}))-
+            {row['family'] for rows in foundry_consumers.values() for row in rows}))
 
 
 if __name__=='__main__':

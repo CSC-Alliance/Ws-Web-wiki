@@ -39,5 +39,7 @@ class RouteInventory(unittest.TestCase):
         acquisitions=report['acquisitionSources']
         self.assertTrue(acquisitions)
         families={row['family'] for rows in acquisitions.values() for row in rows}
-        self.assertEqual(len(families),67)
+        self.assertEqual(len(families),65)
+        self.assertEqual(len(report['familiesWithoutRuleSources']),2)
+        self.assertFalse(families & set(report['familiesWithoutRuleSources']))
         self.assertTrue(any(row['family']=='brysko' for rows in acquisitions.values() for row in rows))
