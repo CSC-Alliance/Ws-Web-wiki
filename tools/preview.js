@@ -55,7 +55,7 @@ function navigation(){
  indicator();$('q').placeholder=hints[mode];$('quick').innerHTML='<span>试试</span>'+tries[mode].map(x=>'<button data-query="'+x+'">'+x+'</button>').join('');
  if(mode===3&&localLibrary)$('quick').insertAdjacentHTML('beforeend','<button id="fulltext">搜英文全文</button>');
 }
-const sourceNames={'wiki-racket':'英文 Wiki · 黑产','wiki-mission-rewards':'英文 Wiki · 任务奖励规则','wiki-survival':'英文 Wiki · 生存','wiki-missions-data':'英文 Wiki · 任务数据','wiki-ooid':'英文 Wiki · 卵石','wiki-coral':'英文 Wiki · 珊瑚石','wiki-basalt':'英文 Wiki · 玄武岩','loki-market':'英文 Wiki · Loki','de-forum':'DE 官方论坛','drops.html':'DE 国际服 PC 掉落表','pc45.html':'DE · 更新 45','pc305.html':'DE · 更新 30.5','tau.html':'DE · Tau 简中公告'};
+const sourceNames={'wiki-racket':'英文 Wiki · 黑产','wiki-mission-rewards':'英文 Wiki · 任务奖励规则','wiki-survival':'英文 Wiki · 生存','wiki-missions-data':'英文 Wiki · 任务数据','wiki-ooid':'英文 Wiki · 卵石','wiki-coral':'英文 Wiki · 珊瑚石','wiki-basalt':'英文 Wiki · 玄武岩','wiki-mayhem':'英文 Wiki · 作乱固定修订','loki-market':'英文 Wiki · Loki','de-forum':'DE 官方论坛','drops.html':'DE 国际服 PC 掉落表','pc45.html':'DE · 更新 45','pc305.html':'DE · 更新 30.5','tau.html':'DE · Tau 简中公告'};
 const byProduct=new Map(),uses=new Map();
 const addTo=(map,k,v)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(v)};
 for(const recipe of Object.values(db.recipes)){

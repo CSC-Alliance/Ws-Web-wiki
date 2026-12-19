@@ -58,6 +58,15 @@
     "sections": ["Drop Table"],
     "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
   },
+  "wiki-mayhem": {
+    "url": "https://wiki.warframe.com/w/Mayhem?oldid=2834582",
+    "history": "https://wiki.warframe.com/w/Mayhem?action=history",
+    "credit": "WARFRAME Wiki contributors",
+    "revision": "2834582",
+    "sections": ["Mechanics", "Rewards", "Patch History"],
+    "usage": "Pinned factual reference for the per-100,000 destruction-value reward cycle and A-A-B-C rotation. The page marks its reward table outdated; use DE's official PC table for probabilities.",
+    "licenseReview": "Factual reference only. No Wiki prose or images copied; broader article and database reuse rights are not cleared."
+  },
   "wiki-perita-monitor": {
     "url": "https://wiki.warframe.com/w/Perita?oldid=2833518",
     "history": "https://wiki.warframe.com/w/Perita?action=history",
@@ -135,6 +144,15 @@
     "platform": "PC",
     "sections": ["Tau Changes", "Fornax Hub-specific Mod Drop Chances", "Fornax enemy spawn notes"],
     "licenseReview": "Official PC hotfix used for current drop-rate changes and enemy-spawn facts. No prose copied."
+  },
+  "de-pc45-hotfix-45-0-3": {
+    "url": "https://www.warframe.com/en/patch-notes/pc/45-0-3",
+    "credit": "Digital Extremes",
+    "revision": "Tau: Hotfix 45.0.3 · 15 December, 2026",
+    "platform": "PC",
+    "sha256": "3b2e1e725133af7a00ef2fc6b521cf54355b23737a5592289c328fcbae4177ac",
+    "sections": ["Mayhem Changes & Fixes"],
+    "licenseReview": "Official PC hotfix used for the variable Mayhem rotation pace and destruction-value changes. No prose copied."
   },
   "de-pc45-hotfix-45-0-5": {
     "url": "https://www.warframe.com/en/patch-notes/pc/45-0-5",

@@ -83,6 +83,13 @@ try{
  assert.match(await racket.innerText(),/3500 内融核心/);
  assert.equal(await page.locator('details[data-pool="A"]').evaluate(x=>x.open),false);
 
+ await page.goto(base+'#entry/mayhem');
+ await page.getByRole('heading',{name:'作乱',exact:true}).waitFor();
+ assert.deepEqual(await page.locator('.rotation-pool').allTextContents(),['A','A','B','C']);
+ assert.match(await page.locator('.rotation-track').innerText(),/100,000.*200,000.*300,000.*400,000/s);
+ const mayhemWiki=page.getByRole('link',{name:'英文 Wiki · 作乱固定修订'});
+ assert.equal(await mayhemWiki.getAttribute('href'),'https://wiki.warframe.com/w/Mayhem?oldid=2834582');
+
  await page.goto(base+'#entry/bounties');
  await page.getByText('头部神经光元 · 终绽休息室',{exact:true}).waitFor();
  await page.getByText('头部神经光元 · 终绽休息室',{exact:true}).click();
@@ -336,11 +343,11 @@ try{
  await page.getByRole('button',{name:'维基索引'}).click();
  await page.locator('#q').fill('Dark Split-Sword');
  await page.locator('#q').press('Enter');
- await page.waitForFunction(()=>location.hash.startsWith('#wiki/')||!!document.querySelector('#list a[href^="#wiki/"]'));
+ await page.waitForFunction(()=>location.pathname.endsWith('/w/Dark_Split-Sword')||!!document.querySelector('#list a[href*="/w/Dark_Split-Sword?"]'));
  assert.ok(headers.includes(pathFor(boot.history[0])));
  await page.goto(base+'#wiki/1013823');
- await page.locator('#answer a[href="#wiki/7462?section=Bullet+Jump"]').waitFor();
- await page.locator('#answer a[href="#wiki/7462?section=Bullet+Jump"]').click();
+ await page.locator('#answer a[href$="/w/Maneuvers?oldid=2760507#Bullet%20Jump"]').waitFor();
+ await page.locator('#answer a[href$="/w/Maneuvers?oldid=2760507#Bullet%20Jump"]').click();
  await page.waitForFunction(()=>!!document.querySelector('#answer a[href$="#Bullet%20Jump"]'));
  assert.deepEqual(errors,[]);
  await page.close();

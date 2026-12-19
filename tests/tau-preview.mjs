@@ -105,15 +105,23 @@ try{
  assert.equal(await p.locator('.known-issue').count(),0,'DE 45.0.4 fixed non-host Mayhem rotation rewards');
  const mayhem=api.get('mayhem');
  assert.match(mayhem.details.how,/完成该区目标后跟随指引转场/);
- assert.match(mayhem.details.note,/没有固定计时、波次或预设轮长/);
- assert.match(mayhem.details.note,/100,000 是开放撤离的条件，不能据此换算 A\/B\/C 轮次/);
+ assert.match(mayhem.details.note,/轮次没有固定计时或波次/);
+ assert.deepEqual(mayhem.details.rotation.pattern,['A','A','B','C']);
+ assert.deepEqual(mayhem.details.rotation.milestones.map(x=>x.when),[
+  '累计破坏价值达到 100,000','累计破坏价值达到 200,000',
+  '累计破坏价值达到 300,000','累计破坏价值达到 400,000'
+ ]);
+ assert.match(mayhem.details.rotation.condition,/首次达到 100,000 时开放撤离.*每再累计 100,000 结算下一次奖励/);
+ assert.match(mayhem.details.note,/每 20,000 破坏价值会触发追杀小队；该进度与每 100,000 结算的奖励轮次分开/);
+ assert.match(mayhem.details.rotation.basisNote,/2834582.*100,000.*A-A-B-C/);
  for(const url of [
   'https://www.warframe.com/en/patch-notes/pc/45-0-0',
   'https://www.warframe.com/en/patch-notes/pc/45-0-3',
   'https://www.warframe.com/en/patch-notes/pc/45-0-4',
   'https://www.warframe.com/droptables'
  ])assert.ok(mayhem.details.sources.includes(url),'Mayhem evidence '+url);
- assert.match(await p.innerText('#answer .lex'),/100,000 是开放撤离的条件，不能据此换算 A\/B\/C 轮次/);
+ assert.ok(mayhem.details.rotation.sources.includes('wiki-mayhem'));
+ assert.ok(api.sources['wiki-mayhem'].url.includes('oldid=2834582'));
  await snap(p,'mayhem-desktop');
  await search(p,'裂刃部落声望');
  await p.waitForSelector('#answer h2:has-text("裂刃部落")');
@@ -131,7 +139,7 @@ try{
  const m=await visit(390,844,'?edition=orbit#entry/bounties');
  await fits(m,'bounties');
  assert.equal(await m.locator('.odds tbody td').count(),12);
- assert.match(await m.innerText('#answer'),/45\.0\.4.*熔城敌人生成.*不刷敌人的问题/s);
+ assert.match(await m.innerText('#answer'),/45\.0\.4 和 45\.0\.5 调整熔城敌人刷新/s);
  await snap(m,'bounties');
  await search(m,'护送车队 C 轮');
  assert.match(await m.innerText('.prize-list'),/后纪 F6/);
@@ -144,7 +152,7 @@ try{
  assert.equal(await m.innerText('#answer h2'),'作乱');
  assert.match(await m.innerText('#answer'),new RegExp('DE PC.*'+dropStamp.replaceAll('.','\\.'),'s'));
  assert.equal(await m.locator('.known-issue').count(),0);
- assert.match(await m.innerText('#answer'),/45\.0\.4 修复非房主无法获得轮次奖励/s);
+ assert.match(await m.innerText('#answer'),/45\.0\.4 修复非房主奖励/s);
  await m.tap('[data-stage=C]');
  await snap(m,'mayhem-mobile');
  await search(m,'熔城任务');
@@ -169,7 +177,7 @@ try{
  await snap(m,'caustic-item-mobile');
  await m.emulateMedia({reducedMotion:'reduce'});
  const topics=JSON.parse(await bytes('data/tau.json'));
- const expectedRotationSources={sandstorm:4,harvest:3,convoy:3};
+ const expectedRotationSources={sandstorm:4,harvest:3,convoy:3,mayhem:1};
  const registry=JSON.parse(await bytes('data/tau-mods.json'));
  const damage=JSON.parse(await bytes('data/tau-damage.json'));
  const specimens=['拉沙利鞘翅虫','食粪饕客','蜚蠊疾行者','螳螂女皇','顶级开膛手','拉沙利胡蜂'];
@@ -185,7 +193,11 @@ try{
    await m.waitForFunction(t=>document.querySelector('#answer h2')?.textContent===t.zh,t);
    const item=api.get(t.id);
    assert.equal(await m.innerText('#answer .lead'),item.summary);
-   if(t.id==='mayhem')assert.match(await m.innerText('#answer .lex'),/100,000 是开放撤离的条件，不能据此换算 A\/B\/C 轮次/);
+   if(t.id==='mayhem'){
+    assert.match(await m.innerText('.rotation-track'),/累计破坏价值达到 100,000.*累计破坏价值达到 200,000/s);
+    assert.match(await m.innerText('.rotation-condition'),/每再累计 100,000 结算下一次奖励/);
+    assert.match(await m.innerText('.rotation-evidence'),/2834582.*100,000.*A-A-B-C/);
+   }
    if(expectedRotationSources[t.id]){
     const rotation=item.details.rotation;
     assert.deepEqual(rotation.pattern,['A','A','B','C'],t.id+' rotation API');

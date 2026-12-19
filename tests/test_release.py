@@ -43,7 +43,7 @@ class ReadContract(unittest.TestCase):
 
     def test_release_scope(self):
         policy=release.usage()
-        self.assertEqual(len(policy),65)
+        self.assertEqual(len(policy),67)
         self.assertEqual(release.data('baseline.json')['sources'],len(policy))
         self.assertTrue(all(len(x)==6 for x in policy.values()))
         self.assertEqual(policy['wiki-racket']['automatic_read'],'closed')
@@ -62,6 +62,12 @@ class ReadContract(unittest.TestCase):
         self.assertEqual(policy['de-pc-hotfix-43-0-3']['public_export'],'pilot_facts')
         self.assertEqual(policy['de-pc45-tau-brysko']['public_export'],'pilot_facts')
         self.assertEqual(policy['de-pc45-hotfix-45-0-4']['public_export'],'pilot_facts')
+        hotfix3=release.data('references.json')['de-pc45-hotfix-45-0-3']
+        self.assertEqual((hotfix3['revision'],hotfix3['platform'],hotfix3['sha256']),
+                         ('Tau: Hotfix 45.0.3 · 15 December, 2026','PC',
+                          '3b2e1e725133af7a00ef2fc6b521cf54355b23737a5592289c328fcbae4177ac'))
+        self.assertEqual(hotfix3['sections'],['Mayhem Changes & Fixes'])
+        self.assertEqual(policy['de-pc45-hotfix-45-0-3']['public_export'],'pilot_facts')
         hotfix5=release.data('references.json')['de-pc45-hotfix-45-0-5']
         self.assertEqual((hotfix5['revision'],hotfix5['platform'],hotfix5['language'],hotfix5['sha256']),
                          ('Tau: Hotfix 45.0.5 (page includes Hotfix 45.0.5.1; rechecked 2026-12-18 UTC)','PC','en',
@@ -83,11 +89,15 @@ class ReadContract(unittest.TestCase):
         tauron_index=next(x for x in release.data('wiki-index.json') if x['title']=='Tauron_Strike')
         self.assertEqual((tauron_index['url'],tauron_index['revisions']),
                          ('https://wiki.warframe.com/w/Tauron_Strike',['2824207']))
-        rotation_refs={'wiki-mission-rewards','wiki-survival','wiki-missions-data','wiki-ooid','wiki-coral','wiki-basalt'}
+        rotation_refs={'wiki-mission-rewards','wiki-survival','wiki-missions-data','wiki-ooid','wiki-coral','wiki-basalt','wiki-mayhem'}
         self.assertTrue(rotation_refs<=policy.keys())
         for key in rotation_refs:
             self.assertEqual(policy[key]['public_export'],'citation')
             self.assertEqual(policy[key]['downstream'],'pilot_read')
+        mayhem=release.data('references.json')['wiki-mayhem']
+        self.assertEqual((mayhem['revision'],mayhem['url']),
+                         ('2834582','https://wiki.warframe.com/w/Mayhem?oldid=2834582'))
+        self.assertEqual(mayhem['sections'],['Mechanics','Rewards','Patch History'])
         policy['wiki-racket']['downstream']='closed'
         with patch.object(release,'usage',return_value=policy):
             with self.assertRaisesRegex(ValueError,'not distributable'):

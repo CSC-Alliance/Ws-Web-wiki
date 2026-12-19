@@ -160,7 +160,7 @@ function sourceBlock(entry,sourceIndex){
   seen.add(url);return true;
  }).map(key=>{
   const source=sourceIndex[key];
-  const wikiLabels={'wiki-mission-rewards':'英文 Wiki · 任务奖励规则','wiki-survival':'英文 Wiki · 生存','wiki-missions-data':'英文 Wiki · 任务数据','wiki-ooid':'英文 Wiki · 卵石','wiki-coral':'英文 Wiki · 珊瑚石','wiki-basalt':'英文 Wiki · 玄武岩'};
+  const wikiLabels={'wiki-mission-rewards':'英文 Wiki · 任务奖励规则','wiki-survival':'英文 Wiki · 生存','wiki-missions-data':'英文 Wiki · 任务数据','wiki-ooid':'英文 Wiki · 卵石','wiki-coral':'英文 Wiki · 珊瑚石','wiki-basalt':'英文 Wiki · 玄武岩','wiki-mayhem':'英文 Wiki · 作乱固定修订'};
   return source?external(source.url,wikiLabels[key]||key)+(source.revision?' <small>修订 '+escapeText(source.revision)+'</small>':''):
    external(key,sourceTitle(key));
  });
