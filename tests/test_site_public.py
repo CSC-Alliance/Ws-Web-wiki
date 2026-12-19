@@ -12,13 +12,15 @@ import site_public
 class PublicDeepRoutes(unittest.TestCase):
     def test_pages_fallback_is_integrity_bound_reader(self):
         output=site_public.files()
-        self.assertEqual(output['404.html'],output['index.html'])
-        html=output['404.html'].decode('utf8')
+        self.assertNotIn('404.html',output)
+        fallback=site_public.fallback_bytes(output)
+        self.assertTrue(fallback.startswith(site_public.FALLBACK_MARKER))
+        self.assertEqual(fallback[len(site_public.FALLBACK_MARKER):],output['index.html'])
+        html=fallback.decode('utf8')
         self.assertIn("function routeFromLocation()",html)
         self.assertIn("type==='wiki-path'",html)
         self.assertIn("fetch(appBase()+path",html)
         manifest=json.loads(output['public-manifest.json'])
-        self.assertIn('404.html',manifest['files'])
         self.assertIn('index.html',manifest['files'])
 
     def test_historical_titles_have_unique_lossless_url_keys(self):
