@@ -260,7 +260,7 @@ async function openRoute(route,request,reload=false){
   const fragment=params.get('section')??anchor;
   const page='https://wiki.warframe.com/w/'+encodeURIComponent(title).replaceAll('%2F','/')+'?oldid='+encodeURIComponent(revision);
   const redirect=target&&historyPages[target];
-  box.innerHTML='<article><h2>'+escapeText(zh||title.replaceAll('_',' '))+'</h2><p class="lead">2026-04-09 英文历史索引</p>'+
+  box.innerHTML='<article><h2>'+escapeText(zh||title.replaceAll('_',' '))+'</h2><p class="lead">'+escapeText(boot.historySnapshot.slice(0,10))+' UTC 英文历史索引</p>'+
    heading('英文原页',external(page+(fragment?'#'+encodeURIComponent(fragment):''),'修订 '+revision)+' · WARFRAME Wiki contributors')+
    (redirect?heading('当时重定向目标',link('wiki',target,redirect[3]||redirect[0].replaceAll('_',' '),anchor?{section:anchor}:undefined)):
      target===0?heading('重定向说明','<p>固定历史索引中没有解析到目标。</p>'):'')+'</article>';

@@ -25,6 +25,8 @@ try{
  page.on('request',r=>headers.push(new URL(r.url()).pathname));
  await page.goto(base);
  await page.locator('#list a').first().waitFor();
+ assert.equal(await page.locator('.dataset-note time').first().getAttribute('datetime'),boot.dropSnapshot);
+ assert.equal(await page.locator('.dataset-note time').last().getAttribute('datetime'),boot.historySnapshot.slice(0,10));
  assert.deepEqual(headers.filter(x=>x.endsWith('.json')),[pathFor(boot.index[0])]);
 
  await page.locator('#q').fill('Forma');
@@ -66,6 +68,8 @@ try{
  await page.goForward();
  await page.getByRole('heading',{name:'黑产',exact:true}).waitFor();
 
+ await page.goto(base+'#wiki/1421156');
+ await page.getByText(boot.historySnapshot.slice(0,10)+' UTC 英文历史索引',{exact:true}).waitFor();
  await page.goto(base+'#entry/racket?pool=C');
  const racket=page.locator('details[data-pool="C"]');
  await racket.waitFor();

@@ -1,4 +1,5 @@
 from collections import Counter
+from datetime import datetime
 import json
 from pathlib import Path
 import sys
@@ -7,13 +8,27 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from atlas import digest
-from site_candidate import build
+from site_candidate import build, history_snapshot
 
 
 class SiteCandidate(unittest.TestCase):
+    def test_history_date_must_belong_to_pinned_manifest(self):
+        v4=json.loads((ROOT/'v4/manifest.json').read_bytes())
+        v3=json.loads((ROOT/'v3/manifest.json').read_bytes())
+        pages=(ROOT/'v3/pages.json').read_bytes()
+        self.assertEqual(history_snapshot(v4,v3,pages).isoformat().replace('+00:00','Z'),v3['snapshot'])
+        v3['snapshot']='2099-01-01T00:00:00Z'
+        with self.assertRaisesRegex(ValueError,'v3 manifest'):
+            history_snapshot(v4,v3,pages)
+
     def test_public_projection_can_roundtrip(self):
         html, files, meta = build()
         self.assertLess(len(html), 200 * 1024)
+        history = json.loads((ROOT/'v3/manifest.json').read_bytes())
+        self.assertEqual(meta['historySnapshot'].replace('+00:00','Z'), history['snapshot'])
+        drops = datetime.strptime(meta['drops'],'%d %B, %Y').date().isoformat()
+        self.assertIn(('datetime="'+drops+'"').encode(),html)
+        self.assertIn(('datetime="'+history['snapshot'][:10]+'"').encode(),html)
         source = json.loads((ROOT/'v4/lookup.json').read_bytes())
         descriptors = [
             meta[k] for k in ('index', 'game', 'history', 'sources', 'foundry')
