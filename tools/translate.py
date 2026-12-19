@@ -47,12 +47,43 @@ def audit(en,zh,pairs):
 
 
 def segmentation(text):
-    for line in text.splitlines():
-        for sentence in SENTENCE_BOUNDARY.split(line):
-            sentence=sentence.strip(' •*#\t')
-            if (22<=len(sentence)<=420 and len(re.findall('[A-Za-z]+',sentence))>=5
+    def accepts(sentence):
+        sentence=sentence.strip(' •*#\t')
+        if not (22<=len(sentence)<=420 and len(re.findall('[A-Za-z]+',sentence))>=5
                 and sentence.count(':')<4 and not UNSAFE_SENTENCE.search(sentence)):
-                yield sentence
+            return None
+        return sentence
+
+    def complete(sentence):
+        return bool(re.search(r'[.!?][\"\'’”»)\]]*\s*$',sentence.strip()))
+
+    for line in text.splitlines():
+        if line.strip().startswith('〔表格行〕'):
+            # Cell joins are preserved for context, but are not prose sentences.
+            # Table cells need their own row/column aware review pass.
+            continue
+        fragments=line.split('〔模板〕')
+        for index,fragment in enumerate(fragments):
+            sentences=SENTENCE_BOUNDARY.split(fragment)
+            if len(fragments)==1:
+                candidates=sentences
+            elif index==0:
+                # A complete sentence before an unresolved template is safe to
+                # retain; the marker must not suppress the preceding prose.
+                candidates=sentences[:-1]
+                if sentences and complete(sentences[-1]):
+                    candidates.append(sentences[-1])
+            else:
+                # The first fragment after an unresolved template may depend on
+                # its missing value. Resume only after the next clear sentence
+                # boundary, while retaining later complete sentences.
+                candidates=sentences[1:-1] if len(sentences)>1 else []
+                if len(sentences)>1 and complete(sentences[-1]):
+                    candidates.append(sentences[-1])
+            for sentence in candidates:
+                accepted=accepts(sentence)
+                if accepted:
+                    yield accepted
 
 
 def prepare(db,src):
