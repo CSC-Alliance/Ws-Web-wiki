@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>星际战甲知识库 · WFSpeed</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22%23ebc184%22%3E%0A%20%20%3Cpath%20d%3D%22M8%200L9.5%203L8%206L6.5%203ZM0%203L2.5%204L4%2010L6.8%2011.5L4%205L6.3%206L8%2010L9.7%206L12%205L9.2%2011.5L12%2010L13.5%204L16%203L14%2011.5L8%2015L2%2011.5Z%22/%3E%0A%3C/svg%3E%0A">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#101115;--panel:#191a20;--ink:#f5eee1;--prose:#dfdcd6;--dim:#aba9aa;--accent:#ebc184;--accent-hi:#f6d49e;--hair:#343338;--soft:#262428;--tint:#eeaf5b12;--focus:#9fded9;--ease:cubic-bezier(.21,.77,.24,1)}
+.orbit{color-scheme:light;--paper:#efece3;--panel:#fffdf7;--ink:#192e31;--prose:#304044;--dim:#526363;--accent:#155e5c;--accent-hi:#124949;--hair:#dbd9ce;--soft:#f3f1e9;--tint:#1564590e;--focus:#0b776d}
+[hidden]{display:none!important}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.7 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;transition:background .2s var(--ease),color .2s,border-color .2s,transform .17s var(--ease)}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center}button:active{transform:scale(.97)}a{color:var(--accent);text-decoration:none}a:hover{color:var(--accent-hi);text-decoration:underline}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}svg{display:block;flex:none}button,summary,a{-webkit-tap-highlight-color:transparent}::selection{background:#edc893;color:#17191b}
+.inner{width:min(1220px,90%);margin:auto}
+header{border-bottom:1px solid var(--hair);background:var(--paper);position:relative;z-index:4}
+header .inner,#brand,nav,.heading,.tools,.mast,.eyebrow,#quick,form,footer,.smallcap,.links,.listrow,.cell{display:flex;align-items:center}
+header .inner{height:76px;gap:clamp(26px,5vw,80px);position:relative}
+#brand{font:600 24px/1.15 Georgia,serif;gap:10px;color:var(--ink);letter-spacing:-.65px;white-space:nowrap;text-decoration:none}#brand i{color:var(--accent);font-weight:400} .mark{color:var(--accent)}.mark svg{width:47px;height:47px}.mark svg{fill:currentColor}
+nav{height:100%;gap:clamp(16px,3vw,43px);position:relative}
+nav button{height:100%;font-size:15px;color:var(--dim);gap:8px;white-space:nowrap;font-weight:550}
+nav button:is(:hover,[aria-current]){color:var(--accent-hi)}
+nav i{position:absolute;height:2px;bottom:0;background:var(--accent);transition:width .21s var(--ease),transform .21s var(--ease)}
+nav i:before{content:'';position:absolute;left:calc(50% - 3px);width:6px;height:6px;top:-2px;background:inherit;transform:rotate(45deg)}
+#snapshot{gap:10px;margin-left:auto;font-size:13px;color:var(--prose);min-height:44px}.light{width:6px;height:6px;background:#8fc7af;box-shadow:0 0 0 4px #8fc7af13;border-radius:50%}.orbit .light{background:#197465}#snapshot[aria-expanded=true] svg{transform:rotate(180deg)}
+#meta{position:absolute;right:0;top:68px;font-size:14px;padding:16px 20px;border:1px solid var(--hair);background:var(--panel);border-radius:10px;box-shadow:0 15px 32px #0003}
+.sky{position:relative;isolation:isolate;overflow:hidden;background:#14171c;color:#fff0d8;border-bottom:1px solid #8f67394a}
+.scene,.sky:after{position:absolute;inset:0;z-index:-1;pointer-events:none}.scene{left:auto;width:min(100%,1570px);right:max(0px,(100vw - 1570px)/2)}.scene>svg{width:100%;height:100%}
+.sky:after{content:"";background:linear-gradient(90deg,#14171c 0%,#14171cdb 28%,transparent 61%),linear-gradient(0deg,#0e1017ab,transparent 25%)}.orbit .scene{filter:hue-rotate(141deg) saturate(.56)}.orbit .sky{background:#0c2628}.orbit .sky:after{background:linear-gradient(90deg,#102b2d 0%,#102b2dd6 30%,transparent 70%)}.orbit .sky h1{font-family:'STSong','SimSun',serif}
+.sky .inner{padding:36px 0 34px}.eyebrow,.smallcap{gap:12px;font-size:12px;font-weight:600;letter-spacing:.19em;color:#edc78d}.eyebrow i{width:32px;height:1px;background:#e4ba79;position:relative;margin-left:4px}.eyebrow i:before{content:"";width:7px;height:7px;transform:rotate(45deg);position:absolute;left:-3px;top:-3px;background:inherit}
+h1{font-size:clamp(38px,3.5vw,52px);line-height:1.4;letter-spacing:.04em;margin:7px 0 20px;font-weight:650}
+form{width:min(565px,53%);border:1px solid #b09362aa;border-radius:9px;background:#101116e8;box-shadow:0 8px 25px #0002;height:56px;padding:5px;gap:8px;color:#feeace;transition:border-color .18s,box-shadow .2s}
+form:focus-within{border-color:#ecc181;box-shadow:0 0 0 3px #ffc4731a}
+#lens{margin:0 4px 0 11px;color:#d3b383}
+input{width:100%;min-width:0;flex:1;outline:none!important;padding:0;border:0;background:none;color:#fdf4e7;font-size:16px}
+input::placeholder{color:#b8b5b1}
+input::-webkit-search-cancel-button{display:none}#clear{width:38px;height:44px;color:#d2c9bc}
+.go{width:82px;height:44px;border-radius:5px;font-weight:650;color:#261c12;background:linear-gradient(110deg,#e7bb7c,#ffdfaa);font-size:15px}.go:hover{filter:brightness(1.08)}
+#quick{gap:19px;margin-top:11px;font-size:14px;color:#d2c7b9;flex-wrap:wrap}
+#quick button{min-height:31px;position:relative}#quick button:hover{color:#ffcf8e}#quick span{color:#aaa4a1;font-size:13px}
+main.inner{display:grid;grid-template-columns:282px minmax(0,1fr);gap:36px;align-items:start;padding:34px 0 64px;min-height:580px}
+aside{min-width:0;position:sticky;top:14px}
+.heading,.mast,.cell,footer{justify-content:space-between}.heading{padding:6px 6px 16px 4px;border-bottom:1px solid var(--hair);margin-bottom:10px}
+h2{font-weight:600;font-size:18px}#total{font:15px Georgia;color:var(--dim)}
+#list{max-height:min(730px,calc(100dvh - 100px));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--hair) transparent;padding:1px 7px 6px 0}
+.listrow{width:100%;min-height:61px;padding:10px 13px;text-align:left;gap:14px;justify-content:flex-start;border:1px solid transparent;border-radius:7px;position:relative;color:var(--dim);outline-offset:-2px;margin-bottom:3px}
+.listrow>span{min-width:0;flex:1}.listrow b{display:block;line-height:1.55;font-weight:550;color:var(--prose);overflow-wrap:anywhere}.listrow small{display:block;margin-top:3px;font-size:13px;line-height:1.43;overflow-wrap:anywhere}
+.listrow>svg:first-child{color:var(--dim)}
+.listrow[aria-current]{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 27%,transparent)}.listrow[aria-current] b,.listrow[aria-current] svg{color:var(--accent-hi)}
+.listrow:hover{background:var(--soft)}
+.listrow:after{content:"";width:2px;height:24px;position:absolute;left:0;background:var(--accent);transform:scaleY(0);transition:transform .18s var(--ease)}
+.listrow[aria-current]:after{transform:scaleY(1)}
+#more{width:100%;min-height:44px;color:var(--accent)}
+#right{min-width:0}#answer{outline:none}
+article,.empty{background:var(--panel);border-radius:14px;border:1px solid var(--hair);padding:30px 36px 36px;overflow-wrap:anywhere;position:relative}
+article:before{content:'';height:2px;width:46px;position:absolute;top:-1px;left:36px;background:var(--accent)}
+.mast{gap:10px;margin-bottom:5px}.smallcap{color:var(--accent);font-size:14px;gap:9px;letter-spacing:.05em}
+.tools{gap:8px}.tools button,.minor{border:1px solid var(--hair);color:var(--prose);border-radius:7px;gap:8px;min-height:42px;font-size:14px;padding:0 14px}
+.tools button:hover,.minor:hover{border-color:var(--accent);color:var(--accent)}
+.title{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 16px;margin-bottom:13px}
+.title h2{font-size:clamp(30px,3vw,40px);line-height:1.32;letter-spacing:.005em;max-width:100%}.title em{font:italic 22px/1.4 Georgia;color:var(--dim)}
+.lead{line-height:1.88;color:var(--prose);font-size:18px;max-width:43em;text-wrap:balance}
+.lead strong,.cell b{color:var(--accent-hi);font-weight:600}
+.timeline{margin:25px 0 29px;background:linear-gradient(105deg,var(--soft),var(--tint));border:1px solid var(--hair);border-radius:10px;padding:19px 23px 20px}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:9px;color:var(--dim);font-size:13px}
+.caption b{font-size:16px;color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:19px 0 2px}
+.step{position:relative;text-align:center;isolation:isolate}
+.step:after,.step:before{content:"";position:absolute;top:24px;background:linear-gradient(to right,#9a856466,#b4905d);height:1px;width:50%;z-index:-1}.step:after{right:0}.step:before{left:0;transform:rotate(180deg)}
+.step:last-child:after,.step:first-child:before{display:none}
+.step i{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 8px;color:var(--accent);background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 50%,var(--hair));border-radius:50%;font:23px Georgia;position:relative}
+
+.step:last-child i{color:var(--panel);background:var(--accent);border:0;box-shadow:0 0 0 4px var(--soft),0 0 0 5px var(--accent)}
+.step:last-child{color:var(--accent);font-weight:600}.step span{font-size:15px}.step small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+h3,summary{font-size:18px;font-weight:600}.part{margin-top:29px}
+h3{display:flex;align-items:center;gap:10px;margin-bottom:7px}h3 svg,.minor svg{color:var(--accent)}
+.cell{padding:16px 0;gap:20px;border-bottom:1px solid var(--hair);color:var(--prose);line-height:1.75}.cell>span{flex:1;min-width:0}.cell small,.note,.empty p,.sub{font-size:14px;color:var(--dim)}.cell small{display:block;margin-top:4px}.cell>b{font-weight:550;font-size:15px;min-width:90px;max-width:37%}.cell:last-child{border:0}
+.lex{margin-top:16px}.lex .cell{align-items:baseline}.lex span{text-align:left}
+summary{cursor:pointer;display:flex;align-items:center;gap:12px;list-style:none;min-height:59px}
+summary svg:first-child{color:var(--accent)}summary svg:last-child{margin-left:auto;transition:transform .2s}
+details[open] summary svg:last-child{transform:rotate(-180deg)}summary::-webkit-details-marker{display:none}
+details{border-top:1px solid var(--hair);margin-top:16px}details+details{margin-top:0}.fold{padding-bottom:18px}
+.links{gap:10px;flex-wrap:wrap;margin-top:14px}.minor{min-height:44px}.links button{max-width:100%;text-align:left}
+.cite{padding:12px 0;color:var(--dim);font-size:14px}.cite a{display:inline-flex;align-items:center;gap:6px;font-size:15px}.cite p{margin-top:3px}
+#state{position:fixed;left:50%;bottom:40px;translate:-50% 0;max-width:90vw;background:var(--ink);color:var(--paper);border-radius:8px;box-shadow:0 7px 30px #0003;z-index:5;font-weight:600}#state:not(:empty){padding:10px 18px}
+.empty{min-height:236px;display:flex;flex-direction:column;gap:14px;align-items:start;justify-content:center}
+footer{gap:18px;border-top:1px solid var(--hair);color:var(--dim);font-size:13px;padding:24px 0 32px}
+@media(min-width:1571px){.scene{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 92%,transparent)}}
+@media(max-width:1080px){
+.inner{width:92%}header .inner{gap:30px}nav{gap:24px}nav svg{display:none}main.inner{grid-template-columns:242px minmax(0,1fr);gap:23px}article,.empty{padding:23px 25px}.lead{font-size:17px}.scene{width:110%;right:-5%}.sky .inner{padding:32px 0}.listrow{gap:10px;padding:9px}.title em{font-size:20px}}
+@media(max-width:840px){
+header .inner{height:auto;flex-wrap:wrap;gap:0;padding-top:9px}nav{order:3;width:100%;justify-content:space-between;height:49px;gap:0}nav button{font-size:14px}nav svg{display:block}.mark svg{width:37px;height:37px}#brand{font-size:21px}#meta{top:55px}
+main.inner{display:block;padding:21px 0 50px}aside{position:static;margin-bottom:15px}
+#list{display:flex;max-height:none;padding:3px 1px 6px;gap:8px;scrollbar-width:none}
+.listrow{width:auto;flex:none;min-height:44px;gap:6px;padding:7px 13px;background:var(--panel);border-color:var(--hair);margin:0;border-radius:8px}
+.listrow svg,.listrow small,.listrow:after,.heading{display:none}.listrow b{font-size:14px;white-space:nowrap}.listrow>span{max-width:63vw;overflow:hidden;text-overflow:ellipsis}.listrow b{overflow:hidden;text-overflow:ellipsis}
+#more{flex:none;width:100px}#quick{gap:14px;font-size:13px}h1{font-size:34px}form{width:65%}.scene{width:125%;right:-7%}
+aside.choosing .heading{display:flex}.choosing #list{display:block;max-height:min(52dvh,450px);overflow:auto}.choosing .listrow{width:100%;margin:0 0 6px;min-height:55px;gap:13px}
+.choosing .listrow b{white-space:normal}.choosing .listrow svg,.choosing .listrow small{display:block}.choosing .listrow>span{max-width:none}
+}
+@media(max-width:580px){
+.inner{width:calc(100% - 34px)}nav svg{display:none}
+.sky .inner{padding:26px 0 13px}.sky:after,.orbit .sky:after{background:linear-gradient(90deg,#14171cf0,transparent 74%),linear-gradient(0deg,#121417 4%,transparent 76%)}.orbit .sky:after{background:linear-gradient(90deg,#122c2cea,transparent 74%),linear-gradient(0deg,#10292a,transparent 78%)}
+.scene{width:155%;height:84%;right:-19%;top:-4%}.scene svg{width:100%;height:100%}
+.eyebrow{font-size:10px;letter-spacing:.15em;gap:8px}.eyebrow i{width:19px}
+h1{font-size:clamp(25px,7vw,35px);margin:7px 0 25px}
+form{width:100%;height:51px;gap:4px}.go{width:62px;height:40px}#lens{margin:0 6px}.go,#quick{font-size:14px}#quick{gap:15px;margin-top:4px;overflow:auto;flex-wrap:nowrap;scrollbar-width:none}#quick>*{flex:none}#quick button{min-height:38px}
+main.inner{padding-top:13px}aside{margin:0 0 9px}
+article,.empty{padding:15px 17px 24px;border-radius:11px}article:before{left:18px;width:33px}.mast{margin-bottom:6px}.tools button{font-size:13px;min-height:40px;padding:0 9px;gap:6px}.tools svg{width:15px}.smallcap{font-size:13px}.title h2{font-size:28px}.title{gap:4px 11px;margin-bottom:11px}.title em{font-size:19px}.lead{font-size:16px;line-height:1.8}
+.timeline{padding:14px 10px 12px;margin:17px 0 23px}.steps{margin-top:15px}.step i{width:37px;height:37px;font-size:20px}.step:before,.step:after{top:18px}.step span{font-size:14px}.step small{font-size:11px}.caption{font-size:12px;padding:0 3px}.caption b{font-size:14px}
+h3,summary{font-size:17px}.part{margin-top:21px}.cell{gap:15px;line-height:1.75;padding:14px 0;font-size:15px}.lex .cell{display:block}.cell>b{min-width:0} .lex .cell b{display:block;max-width:100%;margin-bottom:4px}footer{display:block!important}footer span{display:block}#state{font-size:14px;width:max-content}
+}
+@media(max-width:360px){.inner{width:calc(100% - 26px)}#brand{font-size:19px;gap:6px}#snapshot{font-size:12px}#quick{gap:12px}.tools button{padding:0 7px}.caption{flex-wrap:wrap;gap:2px}.step small{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.manual{border:1px solid var(--hair);border-radius:6px;padding:8px;color:var(--ink);margin-bottom:12px}
+.rank{display:none}.together{white-space:nowrap}
+@media(min-width:1081px){.sky .inner{padding:40px 0 36px}.sky{min-height:300px}.scene{height:calc(100% + 24px)}}
+@media(orientation:landscape) and (max-height:480px) and (min-width:530px){
+ header .inner{padding:0;gap:17px;height:48px;flex-wrap:nowrap}
+ #brand span+span,.eyebrow,nav svg{display:none}
+ nav{order:0;height:100%;flex:1;gap:6px;width:auto;justify-content:space-around}
+ nav button{font-size:13px}#snapshot{white-space:nowrap;font-size:12px;gap:6px}
+ .sky,.sky .inner{min-height:0}.sky .inner{display:flex;align-items:center;gap:18px;padding:9px 0}
+ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .scene{height:100%;top:0;right:0;width:100%;opacity:.52}
+ form{height:48px;width:54%;padding:3px}input{font-size:15px}.go{height:40px;width:60px}
+ #quick{margin:0;flex:1;overflow:auto;scrollbar-width:none;flex-wrap:nowrap;font-size:13px;gap:16px;white-space:nowrap;color:#fff6ea}
+ #quick span{display:none}#quick button{min-height:44px;flex:none}
+ main.inner{padding-top:9px}aside{margin-bottom:3px}article{padding-top:9px}.title h2{font-size:24px}
+ .title{margin-bottom:5px}.lead{font-size:15px;line-height:1.7}.mast{margin-bottom:0}
+}
+@media(max-width:840px){aside:not(.choosing) #list{mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);padding-right:24px}}
+@media(max-width:840px){aside:not(.choosing) .rank{display:inline}}
+@media(max-width:840px){aside[data-range=drop]:not(.choosing) .listrow small{display:block;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}aside[data-range=drop]:not(.choosing) .listrow{padding:8px 13px}}
+.lead strong{white-space:nowrap}.tools{flex-shrink:0}
+@media(max-width:840px){.listrow[aria-current]{scroll-margin-inline:10px}.sky:after{background:linear-gradient(90deg,#12161cf0,transparent 83%),linear-gradient(0deg,#121417 4%,transparent 74%)}}
+@media(max-width:580px){#quick button{min-height:44px}.tools button{min-height:44px}.lead{text-wrap:pretty}.caption{padding-bottom:3px}.go{height:44px}form{height:54px}.sky .inner{padding-bottom:7px}}
+
+.controls{margin-left:auto;display:flex;align-items:center;gap:16px;white-space:nowrap}
+#theme{min-height:44px;min-width:44px;gap:8px;font-size:14px;font-weight:550;color:var(--accent-hi);position:relative;isolation:isolate;padding:0 13px}
+#theme:before{content:"";position:absolute;inset:4px 0;z-index:-1;border:1px solid var(--hair);background:var(--tint);border-radius:20px;transition:border-color .2s}
+#theme:hover:before{border-color:var(--accent)}
+#theme svg{transition:transform .3s var(--ease)}
+#theme:hover svg{transform:rotate(18deg)}
+body,header,article,.empty,aside,details{transition:background-color .22s var(--ease),border-color .22s,color .16s}
+.specs{margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr));gap:1px;background:var(--hair);border-radius:9px;border:1px solid var(--hair);overflow:hidden}
+.specs div{display:grid;gap:5px;padding:15px 17px;background:var(--panel)}
+.specs small,.recipe small{color:var(--dim);font-size:13px}
+.specs strong{color:var(--accent-hi);font-weight:600;line-height:1.4}
+.recipe{margin-top:16px;border-top:1px solid var(--hair)}
+.recipe p{display:flex;gap:6px 16px;flex-wrap:wrap;margin:14px 0;font-variant-numeric:tabular-nums}
+.recipe p span{display:flex;align-items:baseline;gap:8px;font-size:16px;color:var(--prose)}
+.materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.materials button{border:1px solid var(--hair);border-radius:7px;padding:10px 14px;min-height:50px;justify-content:space-between;gap:12px;font-size:15px;text-align:left;background:var(--tint);line-height:1.55}
+.materials button:hover{border-color:var(--accent);transform:translateY(-1px)}
+.materials button b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent-hi)}
+.materials span,.cite,.note,.lex span,.title h2{overflow-wrap:anywhere}
+article a[href]{display:inline-flex;gap:6px;align-items:center;max-width:100%;overflow-wrap:anywhere}
+article>a{min-height:44px}
+.reward-row{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:19px 22px;align-items:center;gap:14px;margin:24px 0 18px;border-radius:9px;border:1px solid var(--hair);background:var(--tint)}
+.reward-row small{display:block;font-size:14px;color:var(--dim);font-weight:400;margin-bottom:4px}
+.reward-row strong{font-size:19px;overflow-wrap:anywhere;line-height:1.55}
+.reward-row b{text-align:right;font-size:25px;color:var(--accent-hi);font-variant-numeric:tabular-nums;line-height:1.4}
+@media(max-width:580px){.reward-row{padding:14px 15px;gap:10px}.reward-row strong{font-size:16px}.reward-row b{font-size:20px}.reward-row small{font-size:12px}}
+@media(max-width:1160px){header .inner{column-gap:26px}.controls{gap:12px}#theme span{display:none}}
+@media(max-width:840px){header .inner{column-gap:0}.controls{gap:10px}}
+@media(max-width:580px){.materials{grid-template-columns:1fr}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div{padding:11px 13px}#theme{padding:0}.controls{gap:6px}}
+@media(max-width:389px){#snapshot{gap:6px;font-size:12px}#snapshot .light{display:none}.controls{gap:4px}#brand{font-size:19px;gap:6px}}
+@media(max-width:344px){#brand{font-size:17px}.mark svg{width:31px;height:31px}#snapshot{gap:4px}}
+@media(orientation:landscape) and (max-height:480px) and (min-width:530px){header .inner{column-gap:10px}#theme{padding:0}.controls{gap:4px}}
+
+.rotation-track{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:13px 0;padding:0}
+.rotation-step{display:grid;grid-template-columns:24px 34px minmax(0,1fr);align-items:center;gap:8px;min-width:0;padding:10px;border:1px solid var(--hair);border-radius:8px;background:linear-gradient(120deg,var(--tint),transparent 88%)}
+.rotation-round{align-self:start;padding-top:2px;color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}
+.rotation-pool{width:33px;height:33px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--accent) 48%,var(--hair));border-radius:50%;color:var(--accent-hi);font:600 17px/1 system-ui,sans-serif;background:var(--tint)}
+.rotation-copy{display:grid;gap:3px;min-width:0}.rotation-copy b,.rotation-copy small{display:block;overflow-wrap:anywhere}
+.rotation-copy b{color:var(--ink);font-size:13px;line-height:1.35;font-weight:600}.rotation-copy small{color:var(--dim);font-size:12px;line-height:1.35}
+.rotation-condition,.rotation-evidence{margin:8px 0 0;color:var(--prose);font-size:13px;line-height:1.7;overflow-wrap:anywhere}.rotation-evidence{color:var(--dim)}
+.candidate-panel:has(.rotation-track){background:linear-gradient(125deg,var(--tint),transparent 76%);border-color:color-mix(in srgb,var(--accent) 36%,var(--hair))}
+@media(max-width:900px){.rotation-track{grid-template-columns:repeat(2,minmax(0,1fr))}.rotation-step{grid-template-columns:21px 32px minmax(0,1fr);gap:7px;padding:9px}.rotation-pool{width:31px;height:31px}.rotation-copy{grid-column:1/-1;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){.rotation-step{grid-template-columns:19px 29px minmax(0,1fr);gap:6px;padding:8px}.rotation-pool{width:28px;height:28px}.rotation-copy b{font-size:12px}}
+
+.matrix{margin:24px 0 10px;border:1px solid var(--hair);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+.matrix table{width:100%;border-collapse:collapse;table-layout:fixed}
+.matrix caption{text-align:left;padding:13px 18px;color:var(--accent-hi);font-weight:600;background:var(--tint)}
+.matrix th,.matrix td{height:46px;width:20%;padding:0;text-align:center;vertical-align:middle;border-top:1px solid var(--hair)}
+.matrix th{font-size:14px;font-weight:500;color:var(--dim)}
+.matrix td{font:600 18px/1 Georgia,serif}.tier-C{color:var(--accent-hi);background:var(--tint)}.tier-A{color:var(--dim)}
+.links.chapter a{padding:5px 11px;border:1px solid var(--hair);border-radius:6px;font-size:14px;min-height:38px}
+.links.chapter a:hover{background:var(--tint);text-decoration:none;border-color:var(--accent)}
+#reading pre{font:16px/1.8 Georgia,serif;color:var(--prose);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.passages:not(:empty){max-height:60vh;overflow:auto;padding:18px;background:var(--paper);border-radius:7px;margin-bottom:12px}
+#quick #fulltext{color:#ffdb9f;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:580px){.matrix th,.matrix td{height:39px}.matrix th{font-size:13px}.matrix caption{font-size:15px}.matrix td{font-size:16px}}
+
+.values{margin-top:12px}.values strong{font-size:21px;font-variant-numeric:tabular-nums}
+.ability{padding:14px 0;border-top:1px solid var(--hair)}.ability h4{margin:0 0 6px;color:var(--accent-hi)}.ability p{color:var(--prose);margin-bottom:12px;line-height:1.9}
+.level-panel{margin-top:15px;border:1px solid var(--hair);background:var(--tint);border-radius:10px;padding:18px}
+.level-panel [role=group]{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:5px}
+.level-panel button{height:44px;font-size:16px;font-weight:600;border-radius:6px;font-variant-numeric:tabular-nums;border:1px solid var(--hair);background:var(--panel)}
+.level-panel button:hover{border-color:var(--accent)}
+.level-panel button[aria-pressed=true]{color:var(--paper);background:var(--accent-hi);border-color:var(--accent-hi)}
+.effect{margin-top:18px;display:grid;gap:4px;overflow-wrap:anywhere}
+.effect small{color:var(--dim)}.effect strong{font-size:19px;color:var(--accent-hi);white-space:pre-line}
+@media(max-width:580px){.level-panel{padding:13px}.level-panel [role=group]{grid-template-columns:repeat(auto-fit,minmax(39px,1fr))}.effect strong{font-size:17px}}
+
+#shell #list{max-height:70vh;overflow:auto}#shell #list a{text-decoration:none;color:inherit}
+#shell .listrow{padding-inline:13px}#shell .listrow span{min-width:0;overflow-wrap:anywhere}
+#shell .mast{justify-content:space-between;gap:14px}#shell .facts{margin-top:22px}
+#shell header .inner{gap:2rem}#shell header button{white-space:nowrap;color:var(--accent)}
+#shell .fact-list{padding-inline-start:1.4rem}#shell .fact-list li{margin:.3rem 0}
+#shell .candidate-panel{margin-top:26px}#shell #answer [data-retry]{color:var(--accent);min-height:44px}
+#shell #answer .links a{margin-inline-end:12px;overflow-wrap:anywhere}
+#shell #answer .links a[aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:5px}
+#shell #answer .table-row span{min-width:0;overflow-wrap:anywhere}
+#shell .table-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;border-bottom:1px solid var(--hair);padding:10px 0}
+#shell .table-row b{color:var(--accent);text-align:right;white-space:nowrap}
+#shell .dataset-note{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin-top:18px;color:#c8bca9;font-size:13px;line-height:1.6}
+#shell .dataset-note strong{font-weight:650;color:#e5bd83;letter-spacing:.04em}
+#shell .dataset-note span{white-space:nowrap}
+#shell .dataset-note a{color:#e5bd83;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:840px){#shell #list{max-height:38vh}#shell header .inner{gap:1rem}}
+</style>
+</head>
+<body id="shell">
+<header><div class="inner">
+<a id="brand" href="#" aria-label="知识库首页"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="#ebc184" aria-hidden="true">
+  <path d="M48 3C49 14 52 18 60 21C52 24 49 28 48 39C47 28 44 24 36 21C44 18 47 14 48 3Z"/>
+  <path d="M6 23L18 28L28 62L42 69L27 34L39 39L48 60L57 39L69 34L54 69L68 62L78 28L90 23L77 69L48 84L19 69Z"/>
+  <path d="M19 14L32 20L39 33L24 26ZM77 14L64 20L57 33L72 26Z" opacity=".86"/>
+  <path d="M14 72L45 88L48 93L23 82ZM82 72L51 88L48 93L73 82Z" opacity=".78"/>
+</svg>
+</span><span>WFSpeed <i>Wiki</i></span></a>
+<nav aria-label="资料范围"><button type="button" id="scope" aria-pressed="false">维基索引</button></nav>
+<div class="controls"><button type="button" id="theme" aria-pressed="false">浅色</button></div>
+</div></header>
+<div class="sky"><div class="scene"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<radialGradient id="haze" cx="72%" cy="68%" r="57%"><stop stop-color="#fff2bc"/><stop offset=".12" stop-color="#eeb776"/><stop offset=".29" stop-color="#996044"/><stop offset=".53" stop-color="#413239"/><stop offset=".8" stop-color="#1e202b"/><stop offset="1" stop-color="#14171c"/></radialGradient>
+<linearGradient id="eclipse" x1="1" y1="0" x2=".23" y2="1"><stop stop-color="#0d111b"/><stop offset=".48" stop-color="#342a31"/><stop offset=".88" stop-color="#985d40"/><stop offset="1" stop-color="#efac60"/></linearGradient>
+<linearGradient id="tower" x2="0" y2="1"><stop stop-color="#13121b"/><stop offset="1" stop-color="#594139"/></linearGradient>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#ffc58a" stop-opacity="0"/><stop offset=".58" stop-color="#ffd293" stop-opacity=".78"/><stop offset="1" stop-color="#ffb675" stop-opacity="0"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+<path id="star" d="M0 -9Q1 -1 7 0Q1 1 0 9Q-1 1 -7 0Q-1 -1 0 -9" fill="#fff3cf"/>
+<path id="spire" d="M-11 0L-8 -26 -6 -27 -4 -86 -2 -64 0 -118 3 -46 5 -76 8 -23 11 -20 15 0Z"/>
+<clipPath id="disk"><circle cx="861" cy="148" r="98"/></clipPath>
+</defs>
+<path fill="url(#haze)" d="M0 0H1200V350H0Z"/>
+<g fill="#fddca5"><circle cx="0" cy="111" r="0.3" opacity="0.29"/><circle cx="441" cy="108" r="0.9" opacity="0.70"/><circle cx="863" cy="62" r="1.0" opacity="0.64"/><circle cx="438" cy="218" r="0.3" opacity="0.32"/><circle cx="306" cy="98" r="1.0" opacity="0.79"/><circle cx="956" cy="32" r="0.8" opacity="0.21"/><circle cx="277" cy="7" r="0.5" opacity="0.39"/><circle cx="854" cy="217" r="1.0" opacity="0.51"/><circle cx="1151" cy="158" r="1.1" opacity="0.71"/><circle cx="72" cy="25" r="0.7" opacity="0.80"/><circle cx="97" cy="1" r="0.4" opacity="0.89"/><circle cx="163" cy="32" r="0.3" opacity="0.50"/><circle cx="653" cy="196" r="0.9" opacity="0.35"/><circle cx="663" cy="150" r="0.7" opacity="0.55"/><circle cx="877" cy="37" r="1.0" opacity="0.52"/><circle cx="678" cy="170" r="0.6" opacity="0.32"/><circle cx="286" cy="35" r="0.4" opacity="0.31"/><circle cx="27" cy="45" r="0.7" opacity="0.85"/><circle cx="952" cy="19" r="0.4" opacity="0.54"/><circle cx="763" cy="192" r="0.6" opacity="0.86"/><circle cx="222" cy="32" r="1.0" opacity="0.36"/><circle cx="588" cy="198" r="1.1" opacity="0.44"/><circle cx="1162" cy="145" r="0.5" opacity="0.53"/><circle cx="9" cy="57" r="0.9" opacity="0.35"/><circle cx="586" cy="217" r="0.6" opacity="0.69"/><circle cx="751" cy="151" r="0.6" opacity="0.30"/><circle cx="914" cy="131" r="0.9" opacity="0.84"/><circle cx="556" cy="93" r="0.7" opacity="0.67"/><circle cx="733" cy="173" r="0.8" opacity="0.93"/><circle cx="128" cy="28" r="0.9" opacity="0.51"/><circle cx="223" cy="146" r="0.4" opacity="0.64"/><circle cx="638" cy="103" r="0.7" opacity="0.69"/><circle cx="373" cy="22" r="0.7" opacity="0.31"/><circle cx="682" cy="188" r="1.1" opacity="0.26"/><circle cx="582" cy="92" r="0.7" opacity="0.33"/><circle cx="763" cy="103" r="0.9" opacity="0.51"/><circle cx="58" cy="67" r="0.4" opacity="0.33"/><circle cx="445" cy="190" r="0.7" opacity="0.77"/><circle cx="220" cy="86" r="0.4" opacity="0.83"/><circle cx="267" cy="27" r="0.6" opacity="0.76"/><circle cx="152" cy="35" r="0.4" opacity="0.62"/><circle cx="740" cy="88" r="0.5" opacity="0.25"/><circle cx="8" cy="87" r="0.7" opacity="0.54"/><circle cx="304" cy="55" r="0.3" opacity="0.80"/><circle cx="509" cy="157" r="0.8" opacity="0.89"/><circle cx="1107" cy="175" r="0.4" opacity="0.26"/><circle cx="172" cy="60" r="0.9" opacity="0.79"/><circle cx="308" cy="15" r="1.0" opacity="0.81"/><circle cx="266" cy="135" r="0.3" opacity="0.44"/><circle cx="273" cy="14" r="0.3" opacity="0.19"/><circle cx="326" cy="5" r="0.5" opacity="0.48"/><circle cx="626" cy="110" r="0.8" opacity="0.42"/><circle cx="1074" cy="134" r="1.0" opacity="0.90"/><circle cx="98" cy="134" r="0.7" opacity="0.77"/><circle cx="769" cy="61" r="0.5" opacity="0.25"/><circle cx="604" cy="207" r="0.6" opacity="0.72"/><circle cx="798" cy="195" r="0.3" opacity="0.84"/><circle cx="449" cy="55" r="0.6" opacity="0.73"/><circle cx="6" cy="210" r="0.8" opacity="0.48"/><circle cx="342" cy="95" r="1.1" opacity="0.43"/><circle cx="294" cy="14" r="0.8" opacity="0.91"/><circle cx="976" cy="12" r="1.1" opacity="0.75"/><circle cx="1125" cy="29" r="0.3" opacity="0.22"/><circle cx="97" cy="103" r="0.4" opacity="0.79"/><circle cx="1082" cy="178" r="0.9" opacity="0.69"/><circle cx="490" cy="53" r="0.6" opacity="0.67"/><circle cx="657" cy="199" r="0.4" opacity="0.31"/><circle cx="744" cy="36" r="0.5" opacity="0.19"/><circle cx="265" cy="77" r="0.7" opacity="0.32"/><circle cx="337" cy="153" r="0.3" opacity="0.24"/><circle cx="67" cy="145" r="1.1" opacity="0.21"/><circle cx="1093" cy="162" r="0.9" opacity="0.70"/><circle cx="309" cy="18" r="0.5" opacity="0.92"/><circle cx="374" cy="148" r="0.5" opacity="0.77"/><circle cx="607" cy="40" r="0.8" opacity="0.41"/><circle cx="823" cy="206" r="0.4" opacity="0.26"/><circle cx="260" cy="22" r="1.1" opacity="0.31"/><circle cx="1068" cy="156" r="0.7" opacity="0.92"/><circle cx="687" cy="115" r="0.9" opacity="0.23"/><circle cx="184" cy="48" r="0.8" opacity="0.20"/><circle cx="427" cy="166" r="0.4" opacity="0.19"/><circle cx="856" cy="28" r="0.9" opacity="0.57"/><circle cx="636" cy="125" r="0.9" opacity="0.26"/><circle cx="482" cy="106" r="0.4" opacity="0.26"/><circle cx="1103" cy="103" r="0.3" opacity="0.54"/><circle cx="350" cy="122" r="0.5" opacity="0.58"/><circle cx="100" cy="191" r="0.5" opacity="0.62"/><circle cx="394" cy="55" r="0.7" opacity="0.70"/><circle cx="1085" cy="117" r="0.5" opacity="0.61"/><circle cx="234" cy="134" r="1.0" opacity="0.78"/><circle cx="319" cy="191" r="0.8" opacity="0.67"/><circle cx="155" cy="71" r="0.4" opacity="0.40"/><circle cx="76" cy="23" r="0.7" opacity="0.91"/><circle cx="689" cy="58" r="0.4" opacity="0.40"/><circle cx="415" cy="199" r="0.4" opacity="0.82"/><circle cx="620" cy="147" r="1.1" opacity="0.91"/><circle cx="908" cy="54" r="0.5" opacity="0.60"/><circle cx="354" cy="109" r="0.8" opacity="0.60"/><circle cx="1051" cy="81" r="0.6" opacity="0.59"/><circle cx="972" cy="2" r="0.5" opacity="0.41"/><circle cx="1186" cy="164" r="0.8" opacity="0.50"/><circle cx="844" cy="219" r="0.7" opacity="0.33"/><circle cx="129" cy="152" r="0.7" opacity="0.87"/><circle cx="833" cy="50" r="0.8" opacity="0.29"/><circle cx="31" cy="30" r="0.5" opacity="0.88"/><circle cx="1061" cy="52" r="0.3" opacity="0.66"/><circle cx="539" cy="127" r="0.5" opacity="0.57"/><circle cx="781" cy="209" r="1.0" opacity="0.84"/><circle cx="331" cy="56" r="1.0" opacity="0.25"/><circle cx="963" cy="151" r="0.7" opacity="0.86"/><circle cx="1010" cy="27" r="0.9" opacity="0.61"/><circle cx="34" cy="221" r="0.7" opacity="0.73"/><circle cx="30" cy="1" r="0.8" opacity="0.31"/><circle cx="615" cy="85" r="0.6" opacity="0.76"/><circle cx="638" cy="171" r="0.6" opacity="0.32"/><circle cx="412" cy="40" r="1.1" opacity="0.45"/><circle cx="728" cy="169" r="0.3" opacity="0.88"/><circle cx="773" cy="212" r="0.7" opacity="0.31"/><circle cx="415" cy="6" r="0.4" opacity="0.64"/><circle cx="843" cy="41" r="0.6" opacity="0.68"/><circle cx="56" cy="108" r="0.9" opacity="0.62"/><circle cx="206" cy="193" r="0.5" opacity="0.37"/><circle cx="600" cy="188" r="0.7" opacity="0.71"/><circle cx="358" cy="192" r="0.4" opacity="0.23"/><circle cx="171" cy="142" r="0.3" opacity="0.33"/><circle cx="176" cy="39" r="1.0" opacity="0.42"/><circle cx="265" cy="103" r="0.6" opacity="0.26"/><circle cx="858" cy="165" r="0.4" opacity="0.26"/><circle cx="717" cy="89" r="0.4" opacity="0.20"/><circle cx="998" cy="33" r="0.5" opacity="0.23"/><circle cx="207" cy="133" r="0.3" opacity="0.72"/><circle cx="286" cy="157" r="0.8" opacity="0.75"/><circle cx="501" cy="82" r="0.9" opacity="0.76"/><circle cx="280" cy="126" r="1.1" opacity="0.58"/><circle cx="10" cy="13" r="0.3" opacity="0.27"/><circle cx="611" cy="223" r="1.1" opacity="0.19"/><circle cx="194" cy="146" r="0.8" opacity="0.84"/><circle cx="836" cy="49" r="0.9" opacity="0.85"/><circle cx="211" cy="69" r="0.7" opacity="0.66"/><circle cx="902" cy="211" r="1.0" opacity="0.71"/><circle cx="883" cy="6" r="1.1" opacity="0.57"/><circle cx="1179" cy="75" r="0.9" opacity="0.23"/><circle cx="147" cy="51" r="1.0" opacity="0.60"/><circle cx="34" cy="184" r="0.8" opacity="0.33"/><circle cx="328" cy="75" r="0.3" opacity="0.32"/><circle cx="202" cy="199" r="0.5" opacity="0.67"/><circle cx="1101" cy="144" r="0.6" opacity="0.87"/><circle cx="907" cy="121" r="0.8" opacity="0.79"/><circle cx="804" cy="11" r="0.3" opacity="0.60"/><circle cx="488" cy="174" r="0.9" opacity="0.19"/><circle cx="701" cy="81" r="0.9" opacity="0.72"/><circle cx="622" cy="135" r="1.1" opacity="0.61"/><circle cx="792" cy="16" r="1.0" opacity="0.38"/><circle cx="232" cy="207" r="0.8" opacity="0.61"/><circle cx="524" cy="58" r="1.0" opacity="0.75"/><circle cx="105" cy="158" r="0.6" opacity="0.89"/><circle cx="1025" cy="180" r="1.1" opacity="0.72"/><circle cx="1085" cy="176" r="0.5" opacity="0.62"/><circle cx="654" cy="0" r="0.5" opacity="0.27"/><circle cx="576" cy="100" r="0.9" opacity="0.52"/><circle cx="1035" cy="101" r="0.9" opacity="0.27"/><circle cx="448" cy="107" r="1.0" opacity="0.67"/><circle cx="90" cy="197" r="1.0" opacity="0.82"/><circle cx="409" cy="131" r="0.5" opacity="0.56"/><circle cx="684" cy="62" r="0.3" opacity="0.81"/><circle cx="556" cy="100" r="0.3" opacity="0.79"/><circle cx="359" cy="212" r="0.5" opacity="0.72"/><circle cx="934" cy="4" r="0.7" opacity="0.66"/><circle cx="799" cy="90" r="0.7" opacity="0.56"/><circle cx="473" cy="102" r="0.9" opacity="0.49"/><circle cx="742" cy="169" r="1.1" opacity="0.58"/><circle cx="1008" cy="85" r="0.6" opacity="0.40"/><circle cx="310" cy="135" r="1.1" opacity="0.33"/><circle cx="766" cy="166" r="0.8" opacity="0.40"/><circle cx="981" cy="4" r="0.7" opacity="0.39"/><circle cx="974" cy="16" r="0.5" opacity="0.62"/><circle cx="679" cy="34" r="0.8" opacity="0.65"/><circle cx="825" cy="180" r="1.1" opacity="0.75"/><circle cx="331" cy="224" r="1.1" opacity="0.26"/><circle cx="995" cy="102" r="0.3" opacity="0.80"/><circle cx="371" cy="1" r="0.5" opacity="0.74"/><circle cx="68" cy="163" r="0.5" opacity="0.74"/><circle cx="417" cy="111" r="0.7" opacity="0.76"/><circle cx="618" cy="217" r="0.4" opacity="0.36"/><circle cx="576" cy="94" r="0.8" opacity="0.22"/><circle cx="757" cy="102" r="1.0" opacity="0.79"/><circle cx="75" cy="28" r="0.4" opacity="0.38"/><circle cx="397" cy="30" r="0.5" opacity="0.44"/><circle cx="834" cy="213" r="1.0" opacity="0.40"/><circle cx="1066" cy="1" r="0.9" opacity="0.21"/><circle cx="1055" cy="31" r="0.8" opacity="0.70"/><circle cx="182" cy="144" r="1.1" opacity="0.32"/><circle cx="354" cy="191" r="0.4" opacity="0.68"/><circle cx="793" cy="121" r="0.7" opacity="0.58"/><circle cx="339" cy="7" r="1.1" opacity="0.84"/></g>
+<g stroke="#e6c091" fill="none" stroke-width=".65">
+<circle cx="861" cy="148" r="137" opacity=".45"/><circle cx="861" cy="148" r="144" opacity=".6" stroke-dasharray="1 5"/><circle cx="861" cy="148" r="184" opacity=".34"/>
+<ellipse cx="861" cy="148" rx="420" ry="77" transform="rotate(-19 861 148)" opacity=".48"/>
+<path d="M504 78 593 128 681 94 765 178M1013 102 1099 55 1160 103" opacity=".26"/>
+</g>
+<circle cx="861" cy="148" r="99" stroke="#ffcc7b" fill="none" stroke-width="6" filter="url(#glow)" opacity=".55"/>
+<circle cx="861" cy="148" r="98" fill="url(#eclipse)" stroke="#ffc97e" stroke-width="1.4"/>
+<g clip-path="url(#disk)" opacity=".55" fill="none">
+<path d="M767 117 A97 97 0 0 1 929 77" stroke="#ffe5ad" stroke-width="4"/>
+<circle cx="880" cy="134" r="105" stroke="#edb471" opacity=".45"/>
+<path d="M757 182Q881 148 957 73 M756 192Q886 149 973 71M782 226Q883 206 982 112" stroke="#b38968" stroke-width=".6"/>
+</g>
+<g fill="none" stroke="#ffd59a"><path d="M430 306Q893 224 1200 8" opacity=".58" stroke-width=".75"/><path d="M460 292Q888 213 1200 5" opacity=".2" stroke-width="3"/><path d="M861 7v281M701 148h320" stroke-width=".65" opacity=".38"/></g>
+<use href="#star" transform="translate(593 128) scale(.53)"/><use href="#star" transform="translate(681 94) scale(.85)"/><use href="#star" transform="translate(861 50) scale(1.2)"/><use href="#star" transform="translate(1099 55) scale(.8)"/><use href="#star" transform="translate(984 136) scale(1.4)"/>
+<g fill="#35242c" stroke="#9a7056"><circle cx="678" cy="156" r="14"/><circle cx="1055" cy="83" r="6"/></g>
+<path d="M664 154a14 14 0 0 0 25 10q-16 8-25-10" fill="#ebae72"/>
+<g fill="#f7c788" opacity=".32"><path d="m537 184 204 -7 -74 6 85 1 -138 6zM902 174l227-34 -66 15 75-7 -70 14zM522 216l152-13 -50 10 133-8z"/></g>
+<path d="M0 350 0 99 4 98 8 100 12 104 16 109 20 112 24 111 28 109 32 110 36 107 40 110 44 110 48 111 52 109 56 112 60 113 64 121 68 126 72 129 76 134 80 138 84 142 88 138 92 143 96 145 100 145 104 142 108 141 112 146 116 146 120 149 124 142 128 144 132 140 136 138 140 143 144 142 148 148 152 144 156 142 160 145 164 144 168 146 172 145 176 144 180 149 184 150 188 149 192 144 196 142 200 138 204 142 208 138 212 134 216 131 220 135 224 136 228 137 232 142 236 139 240 146 244 145 248 143 252 142 256 144 260 147 264 146 268 148 272 152 276 154 280 155 284 154 288 156 292 151 296 150 300 147 304 148 308 151 312 156 316 158 320 157 324 158 328 159 332 162 336 165 340 170 344 173 348 173 352 176 356 181 360 181 364 179 368 178 372 175 376 176 380 181 384 178 388 180 392 184 396 192 400 195 404 193 408 195 412 196 416 195 420 200 424 203 428 207 432 204 436 204 440 198 444 195 448 195 452 192 456 190 460 193 464 194 468 193 472 192 476 191 480 189 484 186 488 190 492 190 496 193 500 190 504 194 508 199 512 195 516 192 520 190 524 190 528 192 532 190 536 190 540 184 544 186 548 187 552 184 556 184 560 191 564 189 568 193 572 201 576 199 580 207 584 209 588 208 592 214 596 213 600 215 604 211 608 210 612 215 616 220 620 215 624 215 628 214 632 220 636 218 640 221 644 222 648 225 652 224 656 233 660 238 664 238 668 238 672 238 676 240 680 236 684 237 688 241 692 244 696 238 700 242 704 239 708 244 712 244 716 240 720 241 724 246 728 250 732 249 736 245 740 247 744 252 748 247 752 247 756 243 760 240 764 243 768 246 772 238 776 239 780 240 784 238 788 238 792 238 796 238 800 242 804 240 808 244 812 243 816 244 820 241 824 241 828 246 832 244 836 247 840 249 844 250 848 252 852 255 856 257 860 253 864 251 868 243 872 246 876 249 880 249 884 244 888 242 892 241 896 246 900 246 904 247 908 252 912 252 916 254 920 258 924 255 928 252 932 254 936 248 940 249 944 243 948 245 952 249 956 252 960 253 964 255 968 249 972 252 976 248 980 252 984 256 988 254 992 252 996 256 1000 250 1004 244 1008 240 1012 235 1016 236 1020 238 1024 238 1028 233 1032 233 1036 229 1040 222 1044 224 1048 221 1052 222 1056 221 1060 221 1064 226 1068 228 1072 223 1076 218 1080 214 1084 217 1088 218 1092 213 1096 209 1100 207 1104 208 1108 207 1112 204 1116 203 1120 204 1124 200 1128 194 1132 197 1136 197 1140 202 1144 198 1148 203 1152 203 1156 200 1160 205 1164 201 1168 200 1172 199 1176 203 1180 197 1184 198 1188 202 1192 200 1196 198 1200 196L1200 350Z" fill="#97654b"/>
+<g fill="#684838" opacity=".64"><use href="#spire" transform="translate(662 263) scale(0.37 0.54)"/><use href="#spire" transform="translate(850 263) scale(0.47 0.76)"/><use href="#spire" transform="translate(706 263) scale(0.14 0.75)"/><use href="#spire" transform="translate(942 263) scale(0.35 0.63)"/><use href="#spire" transform="translate(773 263) scale(0.15 0.51)"/><use href="#spire" transform="translate(665 263) scale(0.30 0.73)"/><use href="#spire" transform="translate(1044 263) scale(0.32 0.30)"/><use href="#spire" transform="translate(830 263) scale(0.16 0.27)"/><use href="#spire" transform="translate(959 263) scale(0.27 0.31)"/><use href="#spire" transform="translate(1066 263) scale(0.39 0.75)"/><use href="#spire" transform="translate(824 263) scale(0.21 0.26)"/><use href="#spire" transform="translate(731 263) scale(0.38 0.71)"/><use href="#spire" transform="translate(1085 263) scale(0.15 0.32)"/><use href="#spire" transform="translate(866 263) scale(0.19 0.59)"/><use href="#spire" transform="translate(740 263) scale(0.16 0.60)"/><use href="#spire" transform="translate(1037 263) scale(0.44 0.52)"/><use href="#spire" transform="translate(718 263) scale(0.41 0.39)"/><use href="#spire" transform="translate(986 263) scale(0.23 0.50)"/><use href="#spire" transform="translate(697 263) scale(0.40 0.24)"/><use href="#spire" transform="translate(935 263) scale(0.31 0.23)"/><use href="#spire" transform="translate(794 263) scale(0.37 0.66)"/><use href="#spire" transform="translate(769 263) scale(0.43 0.23)"/><use href="#spire" transform="translate(707 263) scale(0.39 0.45)"/><use href="#spire" transform="translate(924 263) scale(0.27 0.24)"/><use href="#spire" transform="translate(826 263) scale(0.33 0.60)"/><use href="#spire" transform="translate(940 263) scale(0.15 0.55)"/><use href="#spire" transform="translate(919 263) scale(0.22 0.29)"/><use href="#spire" transform="translate(707 263) scale(0.33 0.57)"/><use href="#spire" transform="translate(1016 263) scale(0.16 0.72)"/><use href="#spire" transform="translate(676 263) scale(0.26 0.60)"/><use href="#spire" transform="translate(850 263) scale(0.46 0.36)"/><use href="#spire" transform="translate(815 263) scale(0.43 0.61)"/><use href="#spire" transform="translate(1068 263) scale(0.36 0.32)"/><use href="#spire" transform="translate(787 263) scale(0.33 0.73)"/><use href="#spire" transform="translate(736 263) scale(0.32 0.65)"/><use href="#spire" transform="translate(674 263) scale(0.18 0.72)"/><use href="#spire" transform="translate(821 263) scale(0.22 0.76)"/><use href="#spire" transform="translate(936 263) scale(0.37 0.60)"/><use href="#spire" transform="translate(1031 263) scale(0.17 0.67)"/><use href="#spire" transform="translate(918 263) scale(0.28 0.38)"/><use href="#spire" transform="translate(675 263) scale(0.36 0.75)"/><use href="#spire" transform="translate(989 263) scale(0.18 0.41)"/><use href="#spire" transform="translate(682 263) scale(0.21 0.39)"/><use href="#spire" transform="translate(909 263) scale(0.41 0.31)"/><use href="#spire" transform="translate(896 263) scale(0.27 0.36)"/><use href="#spire" transform="translate(902 263) scale(0.33 0.70)"/><use href="#spire" transform="translate(926 263) scale(0.36 0.76)"/><use href="#spire" transform="translate(694 263) scale(0.31 0.42)"/><use href="#spire" transform="translate(735 263) scale(0.23 0.37)"/><use href="#spire" transform="translate(859 263) scale(0.47 0.36)"/><use href="#spire" transform="translate(982 263) scale(0.44 0.53)"/><use href="#spire" transform="translate(774 263) scale(0.38 0.64)"/><use href="#spire" transform="translate(868 263) scale(0.22 0.68)"/><use href="#spire" transform="translate(926 263) scale(0.45 0.49)"/><use href="#spire" transform="translate(1044 263) scale(0.33 0.69)"/><use href="#spire" transform="translate(828 263) scale(0.45 0.53)"/><use href="#spire" transform="translate(892 263) scale(0.35 0.59)"/><use href="#spire" transform="translate(985 263) scale(0.15 0.76)"/><use href="#spire" transform="translate(673 263) scale(0.20 0.39)"/><use href="#spire" transform="translate(813 263) scale(0.29 0.70)"/><use href="#spire" transform="translate(910 263) scale(0.33 0.52)"/><use href="#spire" transform="translate(875 263) scale(0.36 0.24)"/></g>
+<g fill="url(#tower)">
+<path d="M787 273 800 236 820 230 826 203 833 212 848 186 850 161 861 143 870 165 874 190 888 218 902 201 906 226 930 238 939 276Z"/>
+<use href="#spire" transform="translate(861 221) scale(1.1 1.23)"/>
+<use href="#spire" transform="translate(839 229) scale(.53 .85)"/>
+<use href="#spire" transform="translate(882 229) scale(.5 .9)"/>
+<use href="#spire" transform="translate(819 241) scale(.36 .58)"/>
+<use href="#spire" transform="translate(907 245) scale(.37 .71)"/>
+<path d="M788 224Q831 236 857 137Q840 216 796 238ZM936 221Q888 235 867 137Q884 219 931 239Z"/>
+</g>
+<g stroke="#e9b77b" fill="none" stroke-width="1" opacity=".96"><path d="M860 99v107m-5-51-2 31m14-27 2 32M840 173v33m41-40v38M864 238l-4-41-3 40M834 223l25-22 28 20"/></g>
+<use href="#star" x="861" y="150"/>
+<path fill="url(#mist)" opacity=".81" d="M160 208h1040v88H160Z"/>
+<path d="M0 350 0 177 4 169 8 168 12 167 16 166 20 171 24 167 28 165 32 170 36 168 40 168 44 174 48 173 52 170 56 173 60 169 64 171 68 165 72 163 76 162 80 154 84 152 88 145 92 147 96 140 100 141 104 138 108 144 112 150 116 156 120 153 124 154 128 155 132 163 136 169 140 172 144 166 148 164 152 162 156 158 160 161 164 164 168 167 172 172 176 176 180 174 184 181 188 182 192 184 196 187 200 198 204 201 208 206 212 213 216 214 220 218 224 220 228 219 232 219 236 220 240 217 244 211 248 215 252 210 256 212 260 208 264 213 268 220 272 218 276 226 280 232 284 231 288 231 292 235 296 239 300 236 304 235 308 228 312 221 316 221 320 222 324 218 328 210 332 205 336 203 340 200 344 201 348 203 352 199 356 199 360 203 364 203 368 208 372 209 376 214 380 210 384 213 388 209 392 207 396 200 400 196 404 197 408 194 412 194 416 193 420 190 424 190 428 195 432 198 436 206 440 209 444 210 448 216 452 222 456 226 460 227 464 237 468 243 472 242 476 238 480 237 484 243 488 246 492 244 496 244 500 240 504 239 508 248 512 248 516 253 520 254 524 261 528 268 532 275 536 274 540 279 544 277 548 276 552 278 556 277 560 274 564 277 568 271 572 267 576 263 580 258 584 262 588 265 592 264 596 260 600 261 604 262 608 261 612 259 616 259 620 260 624 258 628 259 632 259 636 258 640 257 644 251 648 247 652 245 656 241 660 238 664 234 668 236 672 235 676 239 680 243 684 247 688 254 692 255 696 255 700 259 704 267 708 272 712 276 716 272 720 272 724 270 728 269 732 263 736 260 740 265 744 269 748 269 752 270 756 271 760 275 764 285 768 295 772 303 776 309 780 309 784 314 788 314 792 312 796 313 800 312 804 317 808 319 812 313 816 310 820 313 824 316 828 310 832 309 836 307 840 316 844 322 848 320 852 317 856 322 860 320 864 323 868 324 872 319 876 316 880 317 884 314 888 311 892 304 896 302 900 293 904 285 908 283 912 277 916 277 920 275 924 271 928 268 932 275 936 270 940 273 944 271 948 270 952 269 956 271 960 270 964 266 968 260 972 254 976 252 980 246 984 251 988 248 992 247 996 243 1000 247 1004 251 1008 250 1012 255 1016 263 1020 264 1024 268 1028 277 1032 278 1036 276 1040 280 1044 279 1048 281 1052 282 1056 280 1060 280 1064 277 1068 280 1072 281 1076 274 1080 273 1084 273 1088 277 1092 277 1096 284 1100 284 1104 286 1108 291 1112 290 1116 289 1120 293 1124 294 1128 288 1132 279 1136 275 1140 272 1144 269 1148 263 1152 260 1156 256 1160 256 1164 252 1168 248 1172 250 1176 246 1180 244 1184 247 1188 251 1192 251 1196 244 1200 241L1200 350Z" fill="#4b3231"/>
+<path d="M709 255q100 15 188 7t176-23l-10 11q-186 31-356 12" fill="#39262b"/>
+<path d="M774 258l5 61 7-58m139 0 3 65 6-65m66-6 6 63 3-63" fill="#39262b"/>
+<path d="M0 350 0 180 4 184 8 184 12 185 16 186 20 190 24 191 28 190 32 188 36 184 40 182 44 179 48 178 52 178 56 183 60 180 64 183 68 180 72 183 76 179 80 174 84 178 88 178 92 181 96 181 100 187 104 194 108 195 112 204 116 208 120 209 124 207 128 208 132 214 136 210 140 213 144 214 148 213 152 218 156 214 160 212 164 220 168 225 172 225 176 228 180 227 184 234 188 240 192 244 196 241 200 242 204 247 208 248 212 252 216 249 220 248 224 243 228 240 232 243 236 238 240 241 244 235 248 233 252 236 256 235 260 240 264 242 268 240 272 240 276 241 280 242 284 242 288 240 292 241 296 235 300 234 304 231 308 229 312 229 316 225 320 224 324 221 328 217 332 215 336 221 340 227 344 228 348 228 352 229 356 236 360 240 364 244 368 245 372 246 376 241 380 237 384 238 388 236 392 238 396 237 400 240 404 238 408 237 412 237 416 238 420 249 424 255 428 263 432 263 436 264 440 272 444 277 448 281 452 279 456 282 460 281 464 287 468 282 472 283 476 286 480 289 484 282 488 284 492 289 496 285 500 290 504 290 508 289 512 296 516 297 520 300 524 303 528 301 532 305 536 307 540 302 544 294 548 291 552 292 556 294 560 293 564 284 568 286 572 280 576 276 580 275 584 281 588 280 592 283 596 279 600 286 604 286 608 283 612 281 616 284 620 283 624 286 628 287 632 284 636 285 640 279 644 277 648 272 652 272 656 276 660 275 664 282 668 287 672 286 676 289 680 295 684 298 688 304 692 303 696 304 700 312 704 314 708 316 712 310 716 314 720 318 724 317 728 315 732 314 736 311 740 312 744 314 748 321 752 330 756 330 760 330 764 331 768 335 772 339 776 341 780 343 784 349 788 342 792 342 796 338 800 337 804 340 808 335 812 330 816 336 820 338 824 339 828 339 832 337 836 342 840 344 844 340 848 340 852 339 856 339 860 342 864 338 868 330 872 325 876 322 880 322 884 318 888 309 892 307 896 303 900 298 904 301 908 298 912 300 916 299 920 307 924 313 928 314 932 312 936 317 940 314 944 316 948 311 952 310 956 308 960 305 964 299 968 303 972 307 976 308 980 307 984 310 988 307 992 312 996 317 1000 319 1004 315 1008 322 1012 327 1016 324 1020 326 1024 328 1028 327 1032 324 1036 322 1040 326 1044 323 1048 325 1052 324 1056 317 1060 318 1064 319 1068 314 1072 317 1076 314 1080 312 1084 313 1088 314 1092 312 1096 317 1100 320 1104 317 1108 313 1112 306 1116 308 1120 299 1124 299 1128 294 1132 293 1136 287 1140 283 1144 275 1148 271 1152 269 1156 265 1160 266 1164 264 1168 267 1172 268 1176 274 1180 274 1184 269 1188 271 1192 273 1196 272 1200 263L1200 350Z" fill="#241e24"/>
+<path d="M969 351 1008 283 1044 269 1060 250 1074 245 1086 197 1102 218 1123 209 1158 162 1184 156 1200 128V351Z" fill="#12151c"/>
+<g fill="#191822"><use href="#spire" transform="translate(1090 234) scale(1.2 1.1)"/><use href="#spire" transform="translate(1114 223) scale(.65 .62)"/><use href="#spire" transform="translate(1149 202) scale(.53 .59)"/></g>
+<path d="m1047 268 12-15 16-6 9-37m5-37v30m-1 10v8m62-58v17" stroke="#efb977" stroke-width="1.4" fill="none"/>
+<path d="M0 0H1200V350H0Z" filter="url(#grain)" opacity=".095"/>
+</svg>
+</div><div class="inner">
+<p class="eyebrow"><i></i> WARFRAME ARCHIVE</p>
+<h1>星际战甲知识库</h1>
+<form id="form" role="search">
+<input type="search" id="q" autocomplete="off" aria-label="搜索词条" aria-controls="list" placeholder="搜索词条、物品或问题">
+<button class="go">搜索</button>
+</form>
+<div id="quick"><a href="#entry/racket?pool=C">黑产 C 轮</a><a href="#entry/informer">熔城线报</a><a href="#entry/frame-atlas">战甲图册</a></div>
+<div class="dataset-note" role="note" aria-label="数据基线"><strong>数据基线</strong><span>DE PC 掉落表 <time datetime="2026-12-16">2026-12-16</time></span><span>英文历史索引 <time datetime="2026-04-09">2026-04-09 UTC</time></span><a href="../NOTICE.html">来源与范围</a></div>
+</div></div>
+<main class="inner">
+<aside aria-label="检索结果"><div class="heading"><h2>检索结果</h2><span id="total" aria-live="polite"></span></div><div id="list"></div></aside>
+<div id="right"><div id="answer" tabindex="-1" aria-busy="true"><div class="empty"><h2>正在载入索引</h2></div></div><div id="state" role="status"></div></div>
+</main>
+<footer class="inner"><span>WFSpeed Wiki　·　CSC Alliance</span><span>社区资料试点 · 非官方 · <a href="../NOTICE.html">来源与许可</a></span></footer>
+<script>
+const boot={"version":"v4-d6c663fd47047731","drops":"16 December, 2026","dropSnapshot":"2026-12-16","historySnapshot":"2026-04-09T17:39:11+00:00","count":5156,"index":["search.5e911b6b62c92b72.json",861795,"5e911b6b62c92b72c5713a98d5f5e369cb744c138002706c7d2ccf77aaf072c0"],"game":["game-ids.0224519ad1379fba.json",309447,"0224519ad1379fba3e5b485c19e075eaffd8fb4a11067b76c0b72860b6c8ffe0"],"history":["wiki-history.ef81c8c91449d0f9.json",1500288,"ef81c8c91449d0f9d5c2c83fe89171eb7675b64cef9f9a9fe06d58f0132913ab"],"sources":["sources.217467d320da53ef.json",8182,"217467d320da53ef34a035c04478fc3b8981f0a606c4706842ff0b03280e8b07"],"foundry":["foundry.58a5141004e3baa2.json",509172,"58a5141004e3baa23ae4786f3d1d02db9dccf39e5acc9446dfe2e5d44a0c1698"],"details":{"6f":["entry-6f.8e2665fc402473ce.json",14867,"8e2665fc402473ced12e36d57dfccc53ebf854c88141a027fe0528e405cb9f93"],"fc":["entry-fc.36d487f1fa19f40d.json",18228,"36d487f1fa19f40dbca792a6ece45e0b0a9bf44b5e08f769990d923e0c41beb6"],"25":["entry-25.7926cecaec015db1.json",9494,"7926cecaec015db1be6530d6f2875cb956b2fbe2999229299c60c00008ca2f0f"],"d4":["entry-d4.984a10678748dd4d.json",10281,"984a10678748dd4d90029eca150906df83b43771a3be9e81ca3e6d2a4b9ae256"],"c3":["entry-c3.652beb8e0cc9d92e.json",15401,"652beb8e0cc9d92eff788de2ec7826658f1f96f3f43e88b795d4919ada9ff3da"],"69":["entry-69.ee23e8d8637adb08.json",8002,"ee23e8d8637adb08cf9f58c8685da124d770dd37eadbe7994d04fcb0b50eb089"],"6d":["entry-6d.6461e314aedd73f2.json",11963,"6461e314aedd73f22f61498ce57ff44cd754ef876e51904af8c577241acb3773"],"c2":["entry-c2.60d5fb35b835c545.json",9510,"60d5fb35b835c545b524ca68f969135749609777b6e10095448ce492379b73f6"],"5f":["entry-5f.81cfa103b0c74b01.json",6767,"81cfa103b0c74b01ec54151dd670aff4ba679dd916968c2f695e8bfd080b8512"],"39":["entry-39.933beee7ba0e8703.json",12266,"933beee7ba0e8703745a1e12b683894943497e5aeb22300bcbc8e0e035731749"],"d7":["entry-d7.7d99444fe03d8132.json",15433,"7d99444fe03d81324dce885a5586c3ee44f6e724524f5689055618e03eddff24"],"9e":["entry-9e.8960fdf72c9d72a7.json",13896,"8960fdf72c9d72a788b1893319a5d606b35604f495c1b9d14bea68602178c06f"],"8d":["entry-8d.d0de021471cbdb3a.json",8316,"d0de021471cbdb3ab6f1e637fd39ee6bdc6feb0b62066ccd2ff92282b13f2d88"],"a6":["entry-a6.58d3873ae9c6537b.json",10108,"58d3873ae9c6537b4e43c62022193fc8fea05c542d5058402f4ed45ea02734c6"],"3d":["entry-3d.bf4ca0fe532a76af.json",7830,"bf4ca0fe532a76afb4f2fb6cf618e23ce2476cf2b75aaf4931988bafdf0822d3"],"15":["entry-15.deb73b643b9cb8da.json",14292,"deb73b643b9cb8da39a5378e60c4e3069f7ac281a91ab79e3f2b2e15065bcfcd"],"6c":["entry-6c.94146d4d408ec91c.json",7781,"94146d4d408ec91c25a18058fa3953442cf3dd0782166d0d96988a516e1b8d9f"],"a5":["entry-a5.8a2e2fe9d2fb57ce.json",10675,"8a2e2fe9d2fb57ceda6a40c25bfbe957534f237583d04c98c9d0beb6d5d13759"],"8f":["entry-8f.bca0145887cb5031.json",15750,"bca0145887cb5031239a730e4c61ffc3c53148df5346269d30ab840f8b406fb7"],"7c":["entry-7c.06257ae3e119f64c.json",9632,"06257ae3e119f64ca4d6cdd82c4aefe63b0fde225d99be6e5cc9c5a2156257cb"],"06":["entry-06.082aab291120239f.json",13074,"082aab291120239f2f157283d7a8f263e3200d582b53b2caf34b4f8b82c22b7c"],"e0":["entry-e0.1be750d1f6b2eb9b.json",25101,"1be750d1f6b2eb9be12af61c87f58adaf74f1f0b884e22032a729147e3b163f4"],"bb":["entry-bb.e31dd21c1a83f408.json",15803,"e31dd21c1a83f408d0645a3e1e17df72b78b62b6f440001c9cc30124721f2603"],"b6":["entry-b6.11ca973474a611a0.json",46150,"11ca973474a611a09efe0c424345c0459edf1641ae3e2f64168b92dd6b5092ba"],"c9":["entry-c9.1ecf0ea22d3cad71.json",8082,"1ecf0ea22d3cad71002be491b28e54775e2df106a63fa00948ab732d58f82c80"],"d5":["entry-d5.0ef4cd306f2337e9.json",10461,"0ef4cd306f2337e9e29047d9f5116d84dcf607524d86d27684cf016988b5cf33"],"c7":["entry-c7.b1309196fc39fa22.json",16421,"b1309196fc39fa2219d58fbe719c71793f22664e4180dce2a589275e1369a288"],"46":["entry-46.2532a5d1c5ac8352.json",5501,"2532a5d1c5ac83522514c0a03923752704666d2debe007cbaa568c20af3364d0"],"97":["entry-97.c909411f886e2abe.json",12297,"c909411f886e2abebded448d800b07479482deffd84a735c2cf74c4f784d2562"],"2f":["entry-2f.5b8ed1e03c160288.json",10689,"5b8ed1e03c160288888bc9b51aa1426c9db2cb0324910f170aa6acc7a638e272"],"e6":["entry-e6.bc3a5735e6421715.json",20613,"bc3a5735e642171568a2dff79f3714a695e93a89542bd10c9401ef210d3563a6"],"1d":["entry-1d.458f0c2c1853cd20.json",11655,"458f0c2c1853cd205f7297fabd134c8cfb17a33f4a3f2d010a855e97a1c5a6c6"],"91":["entry-91.8999167bf41902e7.json",9934,"8999167bf41902e76f4d9f0c833d5d230d5d2efb45f8f22f2f66656b6509adf4"],"75":["entry-75.bc882ac79817266d.json",9026,"bc882ac79817266d4cdb0588def5ee2b0beddc48d5af74e846a5d4dd956aec41"],"e7":["entry-e7.206dbfd6cf60b221.json",10231,"206dbfd6cf60b221f9d049d7df46892caa6fb1974ed0c6e568a35ef3bbcd0e19"],"a4":["entry-a4.8fbd23770580363a.json",18140,"8fbd23770580363a4a502fbc5bddb78a311147dab354e69b0efb46c4ddc76381"],"ed":["entry-ed.a818b2841325db43.json",11236,"a818b2841325db4340be5bde37073e29fe8cbb0cc2aa6e0e9433479094fe0c14"],"00":["entry-00.f12096f7e952b1f8.json",32011,"f12096f7e952b1f8783d3bf070b5ced6bae7d0e472456008b75c733cd9df7fb7"],"04":["entry-04.540a08d34daa3c1a.json",16147,"540a08d34daa3c1a154c7099f88e13ca41c4a2f27b43104a1acdf4e799ee6c0a"],"fa":["entry-fa.27b7cc11211a9a87.json",8633,"27b7cc11211a9a8703cf8f812de70e9e9a71ad247b4a233d78f9f052bf04d245"],"c8":["entry-c8.a52ecddb3d02a111.json",12059,"a52ecddb3d02a11183c2d54a442b0a62450ef5d48a03656ab5b7de12fbc8f8f6"],"6e":["entry-6e.4b51db76abea6a59.json",10069,"4b51db76abea6a5954126784839772a51f9864f5dbe3eb4acfde930636239bea"],"b5":["entry-b5.df334716e7428613.json",15450,"df334716e7428613320850ee2e152492e2c4517fc3e2df6991b37a26658c1af0"],"ef":["entry-ef.5d495ffc5138dafc.json",9006,"5d495ffc5138dafc9bd0ec7dc724482d5c268eeace6ddff511b5501dc8ba623e"],"51":["entry-51.16b99767a56be214.json",9196,"16b99767a56be2146b35c58308237a60b1e1d273a187991741f9c9544922757e"],"80":["entry-80.63b1e0744562b215.json",26541,"63b1e0744562b2158bf2cc8459244e002ea30275aa50361afa97b5b66dfac2f8"],"19":["entry-19.105b09647b91e234.json",15246,"105b09647b91e234da48da143e78ead7b22280143e539284e8204aa8eb8a2e10"],"64":["entry-64.9a271b3d7a72c8fa.json",14173,"9a271b3d7a72c8fa21649c960455b7898a4df4c6f9144959a65a900ae90bdd5b"],"ec":["entry-ec.93e6499cd7b7cc8b.json",10448,"93e6499cd7b7cc8b547d2656bf3df43676d29b84dc2980ce13975a726b82b5b7"],"ad":["entry-ad.821b730e2ef3e762.json",13456,"821b730e2ef3e7621938e54558fb918ee24e8d652e9c550655f7b8f636e777d5"],"4d":["entry-4d.709bf357377cffd0.json",13788,"709bf357377cffd056af204c049a0380bd38b9a100947f1e2261b20af85e1c1b"],"7f":["entry-7f.9e26ec2805f04cba.json",10832,"9e26ec2805f04cba3e7ca17122107f5714576b229624a8cbd975b632487d0644"],"a1":["entry-a1.ac9916d275756414.json",12230,"ac9916d2757564146c79dbcd3dc1c78be43dfef1410c82213d47c6c8266f722f"],"67":["entry-67.a164e0ec16056ec0.json",8967,"a164e0ec16056ec099d31c2af92da77c93b110555e46ac85ad50b20d8221eeb6"],"50":["entry-50.c525fd4eb42e9121.json",20733,"c525fd4eb42e9121af4c261459513bcd1b9b23f96162a63b69ee45b59e6e11d9"],"03":["entry-03.eb631c17892e07bd.json",19984,"eb631c17892e07bdd26a160286bbb20ab1adbade240f406043dbc5d5ad8ca07e"],"16":["entry-16.743c26ea7a8e94e7.json",17841,"743c26ea7a8e94e7af48e88dea5877581794341a6fc897aa17a305792828c9dd"],"d8":["entry-d8.e73ee59648cda0c8.json",6873,"e73ee59648cda0c8bd78e25ca9272f08cb4323b6ad1a2ee291a589b63a547687"],"96":["entry-96.15c35419697e594c.json",6424,"15c35419697e594c438320e8209f15530d5c7a0339376952280870e3c1a4361d"],"26":["entry-26.fabc1729c084bb93.json",7677,"fabc1729c084bb93d627d2607fc90f39649daa7a0b9c2ae71042cf505a2368da"],"8e":["entry-8e.9f5fbdceb834d087.json",16303,"9f5fbdceb834d0871f9e30d7c2fb16aa252c38e2e3a47b58748f0b1039cd71ed"],"2c":["entry-2c.f46e2dd9dfcee91e.json",16149,"f46e2dd9dfcee91e0571e50a3222ab560e5baa1846efb8c366338349b8e7605e"],"20":["entry-20.301f7e6697b37ba5.json",13355,"301f7e6697b37ba50295e564b0cc0cef84142362655695439a7cef5567d8198b"],"d0":["entry-d0.6338387c51c8013b.json",17970,"6338387c51c8013bb698c43e1a0bee164652e812f69c95d81b6ff9547a01d46e"],"1a":["entry-1a.f9027a9a4a751b5a.json",9849,"f9027a9a4a751b5a4755a69de8c30c347a30b6b9a849609ff32f01cea28075d9"],"49":["entry-49.ec37b4defda06e63.json",8315,"ec37b4defda06e6399bed031192fbf02335b43d68b4b5868dc82ebe0d805918d"],"2b":["entry-2b.860f11faef10c5b4.json",9986,"860f11faef10c5b4bb0db37fe5b5674df120e902084d1cf88912b3354a6d9ba7"],"b4":["entry-b4.1c7ef1f64f0c5794.json",13299,"1c7ef1f64f0c5794d11696787071e67b194ad1fbf16e1c76f50e9bdf1bfb11ac"],"33":["entry-33.90f98f8218305f5c.json",21456,"90f98f8218305f5c26f167598f5efc67a093f62c26530d0e321c1255914b40fb"],"fb":["entry-fb.eb902967a20f3d34.json",17717,"eb902967a20f3d34074ee632b8d4abe63a5d9058e2a380e049dea7cd2ad5a02c"],"72":["entry-72.af2149dbed3b42db.json",11818,"af2149dbed3b42db32d6cd3ac7cfc0f9fb00ca18df9d7fdde296d32364ab7678"],"c6":["entry-c6.2f0378f6a3928d66.json",10748,"2f0378f6a3928d66a65caf2788f3e80bc2c7a75780355addf335f2240497d126"],"17":["entry-17.d62387da72ffbbaf.json",24353,"d62387da72ffbbaf47425d2cf8951db6d61059740d123f745f6eec5ece0a59d1"],"88":["entry-88.9cb68ce2c51be375.json",15501,"9cb68ce2c51be375ffdb11e81319f1ea0e72288f581c226618144a6e4896437e"],"2d":["entry-2d.89909ec407867a9f.json",16565,"89909ec407867a9fe92de22d409d461525eca316b6692b34b1e7e23273f34959"],"a7":["entry-a7.67e93ef030319fc5.json",12926,"67e93ef030319fc50a50ab47ac045fb1255a82e15d0c57597cb7888edcc7baa4"],"5b":["entry-5b.e9f2421068646ce6.json",8984,"e9f2421068646ce6d277fa85d7ea984645c483abda543bfd15743ab03dc0bde9"],"18":["entry-18.3a5943be3a68977c.json",12950,"3a5943be3a68977c7005780eab2d162775c040e71aa7a42e0443c11d4d8d5f03"],"99":["entry-99.aea7d0071e22929c.json",11408,"aea7d0071e22929cf91fd48cc2bd4bba55f3fa0f484563d239f5e419d0a2abc6"],"44":["entry-44.8ffb2c3d609088f0.json",5630,"8ffb2c3d609088f02b08219741bbb10a877f37b46c2cad87e5e337a9dd208d4d"],"2a":["entry-2a.0b48084a5d01b9f6.json",10355,"0b48084a5d01b9f6929062a80cb1c314805885eba2e11b1532808c4a06f33e34"],"eb":["entry-eb.1fc5e37f96938a03.json",7893,"1fc5e37f96938a03014e77f5747b8737d8804847ba9ba74849f27d1ef1a1bb12"],"4c":["entry-4c.ffed723612c7d59d.json",13933,"ffed723612c7d59d16601d9068577f4f09c03bc0ea412b3e0a9db042eb5e4a26"],"55":["entry-55.416f11c27a55f565.json",6388,"416f11c27a55f56523010c68ea38166533d42bda32a741beadd9bcac63ad98fa"],"de":["entry-de.a1d368adee247ab0.json",15861,"a1d368adee247ab02629a198c64cbb6b90837dcb55c6fe81ceb6bcd45ad7fa3e"],"31":["entry-31.968d48e183928a13.json",12542,"968d48e183928a139f91343e1889720627775cb1f58647cb4d2eecf00ed6b95e"],"7e":["entry-7e.3a313a2752e777b4.json",13551,"3a313a2752e777b4c3c622de2bc8d47261c82206f9dfdf990febe11ba8da9161"],"b9":["entry-b9.b614999b2a9f25cd.json",7191,"b614999b2a9f25cd7540709bb102ba68073f96f8858ca7516ac520d82821e37b"],"27":["entry-27.9ffb9a59cd74522e.json",19347,"9ffb9a59cd74522ec97cb40405c730a160b29c5f58ccdc1bd8bff8ba6f7e8bfa"],"0d":["entry-0d.150cbb4995f362f3.json",8915,"150cbb4995f362f3b3bda1987c75a80f75a70f110f918af354721f8a228c88f8"],"02":["entry-02.d33896882eb67c10.json",10269,"d33896882eb67c10d97a708db29f877888254d5523168433c141815717a1747a"],"f3":["entry-f3.a3de852a604c8e2e.json",10692,"a3de852a604c8e2e95cb695b37709c30bf8cb29c55f30e1c4c29e95915cdd4d4"],"fd":["entry-fd.76897576b1199557.json",13291,"76897576b11995576244d5a7ef1fafb9b01cd5d40e9b283c3481a2dce7cb20f2"],"14":["entry-14.6087ce8cfba0a4ed.json",13459,"6087ce8cfba0a4edd7a36500f7d7982c20205cd36cc1531323f98bd315116998"],"ea":["entry-ea.3913cdb2ad4f7cbe.json",10392,"3913cdb2ad4f7cbe86ca6c4a2924c2df8e7b3c7e33b3612e69e6d296049678b4"],"9a":["entry-9a.84e0653d3ab0f3be.json",11063,"84e0653d3ab0f3bec0199f4350e4299a6c446584491fd4b2136d5ce2ee8c3d7c"],"5e":["entry-5e.36198475ef5c25bc.json",13614,"36198475ef5c25bca1f63254c0ea6d3db0936bf1803ff3a071320cb25cf309b3"],"9f":["entry-9f.c5cd78baadd700ef.json",9269,"c5cd78baadd700ef5fbc654aa478d7743e86cb99b0a8ed79d80644c9f0d1081d"],"29":["entry-29.40f74efc51431b76.json",11893,"40f74efc51431b76bdfe375a4f3d72645a028232eaad3b4f2df6999f726134f6"],"f4":["entry-f4.e7a7796a2aa1346d.json",10985,"e7a7796a2aa1346daaa2462b15ca599c15bef0d9cd5933f1297863f2682f50e4"],"b7":["entry-b7.95dee9dee47d4776.json",16845,"95dee9dee47d47764e4aef9faa136f72508caff06f9acdc3973ead03a928d404"],"f7":["entry-f7.657607b6ae01c84c.json",13557,"657607b6ae01c84cbf4c9b5ddb59a1bfa7b4341aae7fe4823bc0f379f321ea1d"],"f8":["entry-f8.73b4aa58c294d481.json",22881,"73b4aa58c294d4813829ee40993c81e8af8b53abc2257e68d39d8b71747a2ca6"],"a0":["entry-a0.0ebe602e17632741.json",22033,"0ebe602e176327413a00e7e3bbe04ba81d9065f708bc3f47e94dc9955dda6b38"],"01":["entry-01.7d3192d9ca78a62a.json",8865,"7d3192d9ca78a62a4d4cd7b6873d5f8d8c19498a59ae3dfcc290e6b8ada40311"],"82":["entry-82.2740a6ad19d8ea6a.json",15279,"2740a6ad19d8ea6a4978d3d62ecfa63fb6cfaf73ba938d7a9c05d068fe491664"],"13":["entry-13.19bd6ac4de4e881e.json",11297,"19bd6ac4de4e881e6e0797b929850e7548fdcfc10f10a7d370f2f990d2107c26"],"73":["entry-73.83316b5e52489c14.json",9160,"83316b5e52489c144030123a94e033f511dc9013f79310cb318af25a314f0133"],"35":["entry-35.822e5eaea7bf90c8.json",9238,"822e5eaea7bf90c8ddc83c5b3d41265730fdad7cd04ff76550d796435fa3ba0c"],"66":["entry-66.5406f297f99d3c66.json",8287,"5406f297f99d3c662ae9586c47c1c68b9d11dac089e30ec6b5be0ccda1ab887a"],"cb":["entry-cb.75a33774edfca096.json",10422,"75a33774edfca0969401eaa4e223967999dee31a5a2eb8eae009caadb0a6e060"],"9b":["entry-9b.884429248405d9c4.json",8430,"884429248405d9c43a774875b3cc0a04c7fd6c6dac30b2e9966918cb8daddfe8"],"d1":["entry-d1.1fa5992a8fbe5580.json",9956,"1fa5992a8fbe5580c1a542c864c41f738bf8355551422dfd4564f3b8880964fe"],"e1":["entry-e1.3d3e4dba02200c0a.json",12534,"3d3e4dba02200c0a34b58563ccad162bb9735ee2b04e528fe835ee28bbceed61"],"09":["entry-09.51396cad1034217d.json",7138,"51396cad1034217d8b0172d87d41a71cac8ba4d75815a0ee94324e29d16a8cb7"],"87":["entry-87.ff84758cbafda873.json",10620,"ff84758cbafda8734be236226f39d2a8f04da42a78fc97e3568c53be71e53543"],"37":["entry-37.4b303b0882a11803.json",10258,"4b303b0882a11803227a21c861543cacc632b94bd8eaa5a160ed24503fa3e69f"],"4b":["entry-4b.72bab3608537598b.json",16636,"72bab3608537598bcc913cec099155c67fb751d42376ec45bf211708c7856643"],"da":["entry-da.bbb52dc260338e62.json",13897,"bbb52dc260338e62ffed74c96685a29f2b46a0ab898f3c0aa904f9c8acf51102"],"93":["entry-93.d04ddb79fc1364d7.json",13990,"d04ddb79fc1364d7cce4239cc40818436fc5816e0d030cc271bb38b3f633978a"],"a8":["entry-a8.3c1eb4eb57e4ff9a.json",8525,"3c1eb4eb57e4ff9a25da2c535bd1ef9bbcb8e278fbee634db04fc1a31e27545c"],"dc":["entry-dc.c2eb569d1495cdde.json",16810,"c2eb569d1495cddee86bbfe114eceeb2639b3a1f1a51218b359d99e7b8bec3fa"],"c1":["entry-c1.c534f43ef88b33cb.json",12010,"c534f43ef88b33cb8457064748d533a38a41bcd424e79bcf8d5c1dd88fa908cf"],"42":["entry-42.af33132d496f7c69.json",9809,"af33132d496f7c698d08b3e2f06fa73ceb9ef2a3c7021df3638b4c1e490d666f"],"ab":["entry-ab.eac7326d8d37e1f2.json",14818,"eac7326d8d37e1f207376beeb1c7ea8edf41ce674667e0528dd41251c6af560d"],"65":["entry-65.9767857718fcd03a.json",9664,"9767857718fcd03a33ffd91f11ef29435832a2714bc99146d002686a36d319f0"],"b3":["entry-b3.ecde6176d1a95627.json",11568,"ecde6176d1a956273c71d1aae6ae68431f3535e8143b9d137ed32e0b24c2746a"],"b0":["entry-b0.a9fc2af6c81f3e21.json",13638,"a9fc2af6c81f3e211e4e6fcad2e85023411d8ac7a991e0b84b7fd977188eb8c1"],"0a":["entry-0a.099e17fb65dc33cb.json",9348,"099e17fb65dc33cb795933f9d1b3cb9012f1a048ddc06898b9103660c21a6a98"],"df":["entry-df.94e02bdbe251d20d.json",16555,"94e02bdbe251d20d5cf3ee079a5d8284db025c6345ddfa33930e1ad90c793268"],"a2":["entry-a2.12fa54da17faeefe.json",10172,"12fa54da17faeefe16311516a90c22114b51317418e57e45da457265604948ff"],"23":["entry-23.1c0d0fedeb43c52e.json",33259,"1c0d0fedeb43c52e36354a5c53aaa30876d1fdc894e119a88a1f78d2865564f3"],"cc":["entry-cc.aec83d3e00c1cb0e.json",9520,"aec83d3e00c1cb0e048841035e8e8949bc0caa6cad1f58fccaa5e3ea971987fe"],"7a":["entry-7a.e2fef63a73187ea3.json",15595,"e2fef63a73187ea3e2efbd401e825e4467601f6ffed5430b9d75d7feaf41fba1"],"0f":["entry-0f.40f3e959694d575a.json",13748,"40f3e959694d575ad9ac48f85d2128150c1d8799559b524dc66800042c6fcdf4"],"4a":["entry-4a.1192c03057d81abb.json",9483,"1192c03057d81abb56b35c5c21e87ddb9a2807bf766014bf8713548f05e4ad2c"],"52":["entry-52.51bd2cd3547cb1ce.json",12105,"51bd2cd3547cb1ce416f676ef791a7e68cd1a1df6fa22733a75f14328ae644f2"],"0b":["entry-0b.a726a024d6d9d46b.json",15851,"a726a024d6d9d46baba0ac36a2363b1157d83abee08b479857fd7eff2adf38f7"],"e3":["entry-e3.638ca52ad6be727b.json",14716,"638ca52ad6be727b77d916c1b70408e2a7402b61415732ddca6732b33eab8773"],"89":["entry-89.437052d7f3fffe79.json",11343,"437052d7f3fffe795dc7fce6d293e5c9c9792188a56c56cbab61965ab5e90da6"],"74":["entry-74.d309dd4c35941899.json",12745,"d309dd4c35941899b90e29be50ce57c1cbd921b5c9b713a57e91948daee7d021"],"48":["entry-48.1ccd81643242e177.json",10838,"1ccd81643242e177b0b794ba18434115a95d88af4937bf3aedd66139248b5f09"],"1b":["entry-1b.c97e196b8558fb38.json",13689,"c97e196b8558fb383e5a25d237c3198abce44ecdb194d0362864fc5cdf22793e"],"f1":["entry-f1.f5b7067993f865f2.json",17601,"f5b7067993f865f20edf432eaf489d11484eb55d5146f52df4c53a8e295ac5c9"],"32":["entry-32.1f2a5a3da80f66eb.json",11717,"1f2a5a3da80f66eb75ded89074b532990b2c55da57fbd10955f9de121ff94a64"],"5c":["entry-5c.88c72e6538402ff6.json",8163,"88c72e6538402ff6216bb12834e6771b79d085ecc6bb742b4a99fc4d0f99697b"],"1e":["entry-1e.062ededa25f7b2a1.json",11882,"062ededa25f7b2a1679d2a859349aaacb9fe964e0b11333ff89de53b5f0e62a1"],"10":["entry-10.466466b6df807964.json",14563,"466466b6df807964a75c3c23c5d8092902fd6e2fa9ab922e2d4b7eb536d70d90"],"3b":["entry-3b.d6967427e71e4f7f.json",20202,"d6967427e71e4f7fb29eb8dc75a80e7940bff55b6018b760e8433c1b43c0e2bd"],"ca":["entry-ca.923376f5a61b0e78.json",9261,"923376f5a61b0e7837b2639ea7cde83c8027f18743c520638fa5678098324052"],"b1":["entry-b1.b5a57e2bb04ed63a.json",20966,"b5a57e2bb04ed63aa4536c497376c27c169abd90bbab1caf63b3b4e4e94654cd"],"f0":["entry-f0.589e809ab864e357.json",8151,"589e809ab864e3577d6fd03d1d9a2566a69751e9000dfc8ea723b2a494f6835c"],"4f":["entry-4f.3a489fd99ef0603c.json",20510,"3a489fd99ef0603cd147c0d54af5f071587f1788341a5634b0ee72ebcde2a85a"],"af":["entry-af.f2f3e4be9ed0abb8.json",36053,"f2f3e4be9ed0abb85be689736e4a72c55aaa255e900c0b33175e0197f3cd757c"],"95":["entry-95.09f74065eec14a83.json",13714,"09f74065eec14a839b7a05a06e4ba5aa2f1de9a9a92cf563147a067029b7bb26"],"cd":["entry-cd.e85cbbc32101b10a.json",8396,"e85cbbc32101b10a3f4fd0c642e5db6ddc1d1fae2ad7b8192f0e09f52e96d5e6"],"ff":["entry-ff.68b4e3ee43ea2343.json",18260,"68b4e3ee43ea234385e5f476e7b9770c0b78bbb95d762e04adb789be7645c074"],"41":["entry-41.6d8c87a5c92ba375.json",8031,"6d8c87a5c92ba3757d9161563ef80ca273cf3045e88256a42695e1a5bb0e6e4d"],"0c":["entry-0c.f2fe11576d93ec3a.json",12750,"f2fe11576d93ec3aa961c2649c5c2fa50dbac584ad8a3badcd6486d8dce3039d"],"28":["entry-28.0bc9bf2d5adf5986.json",11909,"0bc9bf2d5adf598664ec14bf8c9d34b14823b97c1b05de6ff3dcd129f0a6f5f2"],"d3":["entry-d3.47c95a33efff2408.json",16063,"47c95a33efff24089e88ab9a7acd8d431b67686ad221e5037fcc60b4bcc2ebf4"],"e5":["entry-e5.ccd7576b9968e2df.json",12136,"ccd7576b9968e2df675017cef6621bd6c9711f9869f02663abb731c2e2a8e801"],"62":["entry-62.3f378839b7d335b4.json",14647,"3f378839b7d335b4a5ea0b387a26d5439f6e19fab9c875a33882cede2c33b5cf"],"36":["entry-36.f158daea3e50519f.json",17649,"f158daea3e50519fe4fa977cb89771f91e6de9649abf648ee1c30279abf3a3b7"],"4e":["entry-4e.30d87dc78b053f63.json",9901,"30d87dc78b053f6358a8b6939f075c1f4d15396fd59a468330da2c7e4f5b5a38"],"dd":["entry-dd.985964fb55e02bf8.json",9321,"985964fb55e02bf8ee48f4a026a08e83fea1be1c4e76d1620c58f3ed73698607"],"b2":["entry-b2.7e37b209475b4b36.json",11525,"7e37b209475b4b36d2c977357e893344b14844e71f9e6743bb08e7a8d301d997"],"9c":["entry-9c.66aae9cba522cb3a.json",8298,"66aae9cba522cb3a9be8b78b5d0b32701e4f6dce9205661c1d3389b52669b02c"],"d6":["entry-d6.13a2e02051dd5800.json",23846,"13a2e02051dd5800802b6141625b9dc3ffb49cdcaa16f9e668469ca3c16a0b0e"],"81":["entry-81.97ba3dd4d6aa171f.json",8316,"97ba3dd4d6aa171f3bdde8761dc41ebd3d3fb209e82bd3fec54a915ec8ac84f5"],"ae":["entry-ae.757ccf8d34c8f8ee.json",15026,"757ccf8d34c8f8eee59edfff6ab2fec1691cba7e21b2f6f0641dafdd0b5f2a39"],"e8":["entry-e8.b253dc53797db0a3.json",18945,"b253dc53797db0a34cd3d971dcbfb7196e49f8b086480f0bb7f5db9f48f23051"],"bc":["entry-bc.b85f7b370ad5f05a.json",9960,"b85f7b370ad5f05a3740fcc50dbc466f2b19a91f026290ed2821c254c6484a21"],"b8":["entry-b8.0980dc85705420b2.json",13059,"0980dc85705420b23297f49a10c63f90312f5988957fba219dc5c605ba805bdb"],"53":["entry-53.95fe6ea4ca0a8eba.json",10075,"95fe6ea4ca0a8eba63d27464958e9dd9f3763fb3520f842eda92386f578cbc88"],"43":["entry-43.e0be3ec3e25514e4.json",12430,"e0be3ec3e25514e40b7a02afa34d6885779ea3db45e2d8872d669329f6583f7e"],"60":["entry-60.511726a0ea9da13e.json",11664,"511726a0ea9da13ea625c9e7f3221c20140e2ecfe5baad136d4f2819e711747c"],"40":["entry-40.dd51d67d226624d9.json",6038,"dd51d67d226624d9f19b95a350cc88d8218ee7edb6c73f06742012580a4efbd0"],"98":["entry-98.232bb40ff2dc965f.json",14826,"232bb40ff2dc965f9e3b7e606559aa4aeaaf903b0a78e18a38aa909a4fd31cdd"],"1f":["entry-1f.066f2deaf12e4725.json",39914,"066f2deaf12e47253ad10f1518b73dd9e98866a907efecfac05fbafa95b3be87"],"3f":["entry-3f.cd52ef3ce57a69c7.json",6246,"cd52ef3ce57a69c7733ec024cfcd956f20a7ab29e52d7df5f8278d34ceb0c2d6"],"cf":["entry-cf.b36b9a20da958e1a.json",8087,"b36b9a20da958e1ac9f698a4e22485e6d4d0831cd525eab768a65434a3ab2180"],"59":["entry-59.ed715ad15745c007.json",11096,"ed715ad15745c007223b5e17cfbf1c36b31514579f0ccf30c61852b48c060fde"],"8b":["entry-8b.9d091ca3871e366a.json",9078,"9d091ca3871e366ad35dde0f27c18cc48b023587d02ae65d44375cd9759adf68"],"68":["entry-68.f5657a5dc2da4603.json",8082,"f5657a5dc2da46031d6bc8f5cd8d71ec00219822b0e4f251c78c844fcb1070e5"],"79":["entry-79.2459c40a3fa696c8.json",8044,"2459c40a3fa696c8a92f78f99c16c81523d127935aea64cc7634f03be455a4a8"],"7b":["entry-7b.9dfd2ae9f76ccfb8.json",16583,"9dfd2ae9f76ccfb8c363cd08b7ec6c0c7ac2076801d3f08d0449be5a5c2ff1b6"],"57":["entry-57.b8e24ebcd4e816d7.json",10123,"b8e24ebcd4e816d7843be6663f9ef6f36067989500a303a8f6feacf1bdd7dbf5"],"e9":["entry-e9.5ea7d6fcd4d211d6.json",14992,"5ea7d6fcd4d211d6dbb4170bbfe0059648591ccef4a635eaf62e7c47cc09a500"],"34":["entry-34.71b657d6613abbf5.json",11348,"71b657d6613abbf51d6d897a03cfb094b134e1da6ffdef87577a461ccc323772"],"8a":["entry-8a.2f5ecd12c413f292.json",20388,"2f5ecd12c413f2924ffad6da98639fd715b8c6e4b0e6640609694a4a8a8fdd2e"],"07":["entry-07.af1efc5ef2b01602.json",11371,"af1efc5ef2b016020ee33ab8262fb3ec0ccc0a7844708bc48ad10cbc9c5bdc51"],"e2":["entry-e2.3bc51b5cc6ed3a5d.json",16860,"3bc51b5cc6ed3a5dc804dcfb1b8e5e0728a670ca929434854b01aa295287d631"],"61":["entry-61.7249916502a97109.json",13823,"7249916502a97109b809db061f099d436ef38d22e11a1fc715c4171f8ca4c892"],"c5":["entry-c5.55938acc777cbe41.json",7663,"55938acc777cbe41e0e24918af75544fed4eaf0bdba55d3ccc9f376adfdb97bd"],"83":["entry-83.412391acdfbec2db.json",12233,"412391acdfbec2db91beeac9bc2eecbf49ff63a2193d75f443b91f533d1c7c25"],"5a":["entry-5a.b57d76407264efd3.json",9302,"b57d76407264efd3276423ded4a75c9e4cac0044c7dd232d7adbf1e2bd9a4cf1"],"db":["entry-db.fc6c5a8443e56e3e.json",14001,"fc6c5a8443e56e3e73b4355e167e774b438ad2f73ebb558d1e79e23ba757af75"],"24":["entry-24.56a5086d55344122.json",12723,"56a5086d553441222fb995943f70b2808744f891725c67fb20e98a7479ea6611"],"63":["entry-63.759f890a9d311b93.json",7390,"759f890a9d311b93be9f9c3dda6a63c79dac7ee4fe45b83922c066bd8edb1e3c"],"fe":["entry-fe.bef35e3a8ff89298.json",10487,"bef35e3a8ff89298bbfc4a59f510a02118cb246a296dbde77aabe80f11812ace"],"bd":["entry-bd.93d61888ad5518ef.json",5710,"93d61888ad5518ef0712d1c9b06881c89fa023881af9f7d58801c317f635b82b"],"86":["entry-86.12d13412b1f48345.json",24334,"12d13412b1f48345603f4f807ae75cdad6a933d49b78a40a50c6f5b32977c909"],"f6":["entry-f6.2ed4728f655262a5.json",13125,"2ed4728f655262a564a11a73f18be2c178a8a705b5e44bbbf4eb01bc7014419b"],"21":["entry-21.37034d506c95eeae.json",7717,"37034d506c95eeaea851c6e6ca43ab1a008fdbcbc8dfcc2281547df3b14466f1"],"a3":["entry-a3.983e165c69fa696a.json",8332,"983e165c69fa696a200b850bd1b9c84cee30e3b8007d54b893f92622b400939a"],"08":["entry-08.f46e4eef3c31348a.json",12803,"f46e4eef3c31348aea152229276031ae018f3d1c6a570f5aaed7ac7f0a9b88ce"],"2e":["entry-2e.2c42217675952b11.json",13636,"2c42217675952b110848ede2d95bc1b0245170a083eaf637ebd94a9af4e737cb"],"8c":["entry-8c.f3ed0b243eb39993.json",5721,"f3ed0b243eb399937e8bbb918d47b14609f03b63e4ea9985eca36e88d8a44724"],"05":["entry-05.529eab742099249c.json",10740,"529eab742099249c234256d9d5f2eb520b6e3eefb1ef3881bc16412ec5293dfb"],"c0":["entry-c0.7b807e1272057d82.json",8699,"7b807e1272057d8294323af1999c7b4bf864c23e477f65b62643e180b5399382"],"d9":["entry-d9.04870674905123f8.json",8220,"04870674905123f858d2879a2a394dc4601e1bcb3b09276322ed9d547435ff6a"],"0e":["entry-0e.fb21761619dacbe2.json",9819,"fb21761619dacbe279aeb2b938c55ab815f8397e98cfbe1baa386b6845d12856"],"3c":["entry-3c.8bd433c3d9698d2f.json",10508,"8bd433c3d9698d2f7d74cd3ee40fc759350b4c485374163ebb52c728558ac80c"],"12":["entry-12.eeeafdf3b52b877d.json",22344,"eeeafdf3b52b877d410aee6836fbaa51f35c0dd1b07852ec42cc25ea00bfa85d"],"f9":["entry-f9.e326af312b93f185.json",8720,"e326af312b93f185bb12fa382fc980adcb20a38c7e19d7dd0e99f49b95883420"],"56":["entry-56.9dc102cd56dd4d5d.json",20548,"9dc102cd56dd4d5dfb992b4f86b3f7be498184ceec5733098fc3b71858910b8d"],"d2":["entry-d2.9f110b00fea357d8.json",22563,"9f110b00fea357d8dab62943d0c373c7b2ffa9650f0035bf22bad66e3989aabb"],"ac":["entry-ac.40ebe6d6421d0035.json",11515,"40ebe6d6421d003549acbf81543937507304c6af1265ac1f8240df2d0f615169"],"f5":["entry-f5.8f95013023ad3dd7.json",11009,"8f95013023ad3dd7fab945d7617c6dbb8e393e42e1e21fbe82f7a70b25f064e7"],"94":["entry-94.21e8003894eeeab3.json",10426,"21e8003894eeeab38a5a75de8f14e11693f21b5e321ff4a51acb2982f20bccba"],"58":["entry-58.d6bd518292cf1c82.json",15670,"d6bd518292cf1c82d083847a807132a453a53b6a95e836d3ef308aa2e4737b4d"],"92":["entry-92.3c2e81656ec3054e.json",12392,"3c2e81656ec3054ed8830cb34de4cc8bc1c8b738af6da909f3bc54b9c98c3861"],"1c":["entry-1c.8d243fe077439fd5.json",10404,"8d243fe077439fd5b179f879d8ff5b57a4aa1f215d10ed8cc5bcdef3b6690283"],"aa":["entry-aa.05315676c46cfb3b.json",6088,"05315676c46cfb3b23c4ffb281807d574af58836ee44901f908796dd47377afb"],"5d":["entry-5d.59c31696778bc217.json",10578,"59c31696778bc217baff264d354efee40d5ea952a31bfab46897307cf4cbc26e"],"84":["entry-84.0d33e5646c199f61.json",10162,"0d33e5646c199f616a4e9fcb286adbee407355221f503de9c23acdfb51a9be1b"],"11":["entry-11.0d70850bc57ad661.json",8344,"0d70850bc57ad661827d259692df47be3a504e9f0ad4dcf367e8b7d7dee9a7ed"],"71":["entry-71.b982dca08cd47161.json",20078,"b982dca08cd471614b04b0fd7c27a4984b64d748965c3ffad19978bacacc7345"],"f2":["entry-f2.a481422474457eb6.json",10672,"a481422474457eb64c973f2b365058b1841170c0535a1c1db7d1e91903a4a4c9"],"90":["entry-90.e9d8d04ddb402536.json",10285,"e9d8d04ddb4025361cd4bc0524edcd3c55bf101bc59af25d9a7f7746f485e54d"],"77":["entry-77.dd4815d1ef409a61.json",11711,"dd4815d1ef409a61c31886c7c11cb542c0ca01936f2cbf48ae0003fb65a65361"],"3e":["entry-3e.16f4ef71ce8f613f.json",9507,"16f4ef71ce8f613f9a72cfa7572d83ab39cc8608b525957ab07afaca265c53ca"],"45":["entry-45.5dcdd6241dfa07df.json",15462,"5dcdd6241dfa07dfbaf880dfc333b4a0da81d84134047ca9856f5a43e43a4e39"],"85":["entry-85.9afd903b1a6bd193.json",7284,"9afd903b1a6bd193bccff2fdbfe7a76d3d8a4f4889a3c24f381317fe84f6d04c"],"a9":["entry-a9.6efbe11a0c210a07.json",11215,"6efbe11a0c210a071274bbd331dbba67461d6a6239fe979dcc056260b6e5cec8"],"6b":["entry-6b.f92e6fe205251b2c.json",10101,"f92e6fe205251b2cc86de019aad38e71872737101e97e0ce0ba45b414a57e488"],"70":["entry-70.5c86bf443488e7ff.json",27104,"5c86bf443488e7ff174bcbcf7d3fe07be18970599f23036c58a61bb6daf2126b"],"ce":["entry-ce.779c4a65fa419b9d.json",11522,"779c4a65fa419b9d8abaf3b08665999692cd98e173e44e12b26dde6aa702f9cf"],"bf":["entry-bf.047f60cd3f78094e.json",6615,"047f60cd3f78094e822acb33b457f930b22b8baffbacabd24bae54e2524adea3"],"be":["entry-be.ab1b6a2cdc629ffb.json",5325,"ab1b6a2cdc629ffb7b6600e7ac437b610f1732acce90d6466d1123a8c9e2fcae"],"76":["entry-76.c794bbe9c410ed1d.json",6914,"c794bbe9c410ed1d5e85f16e82f4b8ff142885961a4cdafac87c81af99a117ae"],"30":["entry-30.22eec0f2e8cdfa70.json",17539,"22eec0f2e8cdfa70a77995b8cb25590e57f2d1daa48387679e9010cf8843b892"],"54":["entry-54.359adb7824664897.json",10186,"359adb7824664897afea355bb893265cd0eb8be5fa6ccfea2197bbdd1a808ac3"],"22":["entry-22.b7df77fc8139016f.json",6094,"b7df77fc8139016fc93fb732b3304c176f1be27dd601793e765c86973b2a9c84"],"7d":["entry-7d.74ccb176f6152c28.json",8454,"74ccb176f6152c2817976889d4f25eb008c63c2dbfd7db6690556c2bdc7d9ace"],"e4":["entry-e4.1a4985e51dacd9b8.json",22570,"1a4985e51dacd9b829fc57656bccac83f2f4d4d3e6d6b2346e8515098678d46c"],"78":["entry-78.84d7e046be0a9808.json",9529,"84d7e046be0a98080c16cffd3a88993fe7980b33b0e0c640f9730ef787466c1a"],"47":["entry-47.dac9474e7eaeb223.json",7604,"dac9474e7eaeb2237b12a9be99b64dbdc15f29b5b2868c9367fb659928326f07"],"ee":["entry-ee.419187237a22e208.json",29611,"419187237a22e2081da6d1cb0c68743b09ea4c4d092c43571c78f988fc55d0c4"],"c4":["entry-c4.df88b978897691b9.json",12450,"df88b978897691b9d70b0ab706666072f5200397cacc12eb3c7334b198d8b747"],"ba":["entry-ba.725dce401e42aafe.json",12016,"725dce401e42aafe63e7e4bc4d0aca86d9766806a7e9f6ffc59713968ffbcf62"],"38":["entry-38.49e2c954745fc3a4.json",10618,"49e2c954745fc3a44209864b6a0a1d967a4525b185d2993d5083687bbd5549a7"],"9d":["entry-9d.c452366e45b450f8.json",14135,"c452366e45b450f808a2807873d869d04fc24a302a5dd001dc1b4b7f60c25923"],"6a":["entry-6a.e570bce006eb8897.json",7157,"e570bce006eb88971b805196a72de22ca6c0d6c388b7beb0a682fe9a72f3b838"],"3a":["entry-3a.e27a3c8067f091d2.json",6470,"e27a3c8067f091d28a56c17bf7156fb30cdaf32c6869181c1bb25783d55394f1"]}};
+function normalize(s){
+  return s.normalize("NFKC").toLowerCase().replace(/\s+/gu,"").replace(/\?+$/,"");
+}
+function search(book,term){
+  const q=normalize(term);
+  if(Object.hasOwn(book.exclusions,q)){
+    const [see,reason]=book.exclusions[q];
+    return {status:"conflict",ids:[],reason,see};
+  }
+  const ids=Object.hasOwn(book.index,q)?book.index[q]:[];
+  return {status:ids.length===1?"match":ids.length?"choose":"missing",ids};
+}
+
+function foundryRuleText(rule,short=false){
+ const value=rule.value;
+ const condition=({
+  market:()=>value.toLocaleString('zh-CN')+' 现金',
+  quest:()=>'《'+value+'》',
+  circuit:()=>'当周可选时 · 第 '+value+' 阶',
+  dojo:()=>value+(short?'':value==='Dagath 的空阁'?' · 在祭台复制':' · 研究完成后复制'),
+  replacement:()=>'完成任务后 · '+value,
+  mission:()=>'欧罗巴 · '+value+' · 需对应定位器',
+ })[rule.kind];
+ return (condition?condition():String(value))+(rule.rank?' · 集团 '+rule.rank+' 级':'');
+}
+
+const $=id=>document.getElementById(id);
+const box=$('answer'), input=$('q'), list=$('list');
+const escapeText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loaded=new Map();
+const utf8=new TextDecoder('utf-8',{fatal:true});
+let model, words, historyPages, byId, historyById, historyByTitle, historyScope=false, choices=[], shown=40, serial=0, inComposition=false, timer;
+let retry;
+
+function appBase(){
+ const pathname=location.pathname;
+ const marker=pathname.indexOf('/w/');
+ if(marker>=0)return pathname.slice(0,marker+1);
+ const directory=pathname.replace(/index\.html$/,'');
+ return directory.endsWith('/')?directory:directory.slice(0,directory.lastIndexOf('/')+1);
+}
+function wikiTitlePath(title){
+ return title.replaceAll(' ','_').split('/').map(part=>encodeURIComponent(part).replace(/%3A/gi,':')).join('/');
+}
+function routeFromLocation(){
+ const hash=location.hash.slice(1);
+ if(/^(?:entry|search|history|wiki)\//.test(hash)){
+  if(!hash.startsWith('wiki/')&&location.pathname.includes('/w/'))history.replaceState(history.state,'',appBase()+location.hash);
+  return hash;
+ }
+ const marker=location.pathname.indexOf('/w/');
+ if(marker<0)return hash;
+ let title;
+ try{title=location.pathname.slice(marker+3).split('/').map(decodeURIComponent).join('/')}catch{return 'wiki-path/%';}
+ let section='';
+ try{section=decodeURIComponent(hash)}catch{section=hash}
+ return 'wiki-path/'+encodeURIComponent(title)+(section?'?section='+encodeURIComponent(section):'');
+}
+
+async function read(spec,reload=false){
+ const [path,bytes,sha]=spec;
+ if(loaded.has(path))return loaded.get(path);
+ const reading=(async()=>{
+  const response=await fetch(appBase()+path,{credentials:'omit',cache:reload?'reload':'default',signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const raw=await response.arrayBuffer();
+  if(raw.byteLength!==bytes)throw new Error('length');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),n=>n.toString(16).padStart(2,'0')).join('');
+  if(hash!==sha)throw new Error('integrity');
+  return JSON.parse(utf8.decode(raw));
+ })();
+ loaded.set(path,reading);
+ try{return await reading}catch(error){loaded.delete(path);throw error}
+}
+
+function status(title,body='',again){
+ retry=again;
+ box.setAttribute('aria-busy',String(!body));
+ box.innerHTML='<div class="empty"><h2>'+escapeText(title)+'</h2><p>'+escapeText(body)+'</p>'+
+  (again?'<button data-retry>重试</button>':'')+'</div>';
+}
+function href(kind,key,params){
+ if(kind==='wiki'&&historyPages?.[key]){
+  const [title,revision,,,defaultAnchor]=historyPages[key];
+  const section=new URLSearchParams(params).get('section')||defaultAnchor;
+  return appBase()+'w/'+wikiTitlePath(title)+'?oldid='+encodeURIComponent(revision)+(section?'#'+encodeURIComponent(section):'');
+ }
+ const options=new URLSearchParams(params).toString();
+ return '#'+kind+'/'+encodeURIComponent(key)+(options?'?'+options:'');
+}
+function link(kind,key,label,params,current=false){
+ return '<a href="'+escapeText(href(kind,key,params))+'"'+(current?' aria-current="page"':'')+'>'+escapeText(label)+'</a>';
+}
+function heading(title,body){return body?'<section class="candidate-panel"><h3>'+escapeText(title)+'</h3>'+body+'</section>':''}
+function cell(name,value){
+ return '<div class="cell"><b>'+escapeText(name)+'</b><span>'+escapeText(value)+'</span></div>';
+}
+function textList(items){
+ return '<ul class="fact-list">'+items.map(item=>'<li>'+escapeText(item)+'</li>').join('')+'</ul>';
+}
+function external(url,label=url){
+ if(typeof url!=='string'||!url.startsWith('https://'))return escapeText(label);
+ return '<a href="'+escapeText(url)+'" target="_blank" rel="noopener noreferrer">'+escapeText(label)+'</a>';
+}
+const eventSources={
+ '/zh-hans/news/dog-days-2026':'DE · 三伏天 2026',
+ '/en/news/kanikuly-2024':'DE · 三伏天击杀与助攻奖励',
+ '/topic/1518944/':'DE · 三伏天 2026 档期与警报',
+ '/topic/1465469/':'DE · 三伏天 2025 价格调整',
+ '/zh-hans/news/operatsiya-aloe-kope-ru':'DE · 猩红之矛简中公告',
+ '/topic/1181437-scarlet-spear-1-week-later-top-items/':'DE · 猩红之矛延长日期',
+ '/zh-hans/news/operacao-veneno-orphixiano':'DE · 奥影之毒简中公告',
+ '/en/news/operation-orphix-venom':'DE · 奥影之毒 PC 档期',
+ '/zh-hans/news/operation-gargoyles-cry':'DE · 合成兽像的悲鸣简中公告',
+ '/topic/1375452-operation-gargoyles-cry-has-concluded/':'DE · 合成兽像的悲鸣玩法',
+ '/topic/1375452-operation-gargoyles-cry-has-concluded/page/7/':'DE · 任务结束与商店关闭',
+ '/topic/1405885/':'DE · 兽之腹首期延期',
+ '/en/news/operation-belly-of-the-beast':'DE · 兽之腹 2025',
+ '/zh-hans/news/torna-loperazione-belly-of-the-beast':'DE · 兽之腹 2026',
+ '/zh-hans/news/devstream-193':'DE · 安魂遗物改版（简中）',
+ '/zh-hans/news/lich-sistemi-nedir':'DE · 玄骸与安魂遗物（简中）',
+};
+function sourceTitle(url){
+ if(typeof url!=='string'||!url.startsWith('https://'))return url;
+ const site=new URL(url);
+ if((site.hostname==='www.warframe.com'||site.hostname==='forums.warframe.com')&&eventSources[site.pathname]){
+  return eventSources[site.pathname];
+ }
+ if(site.hostname==='progametalk.com'&&site.pathname==='/warframes/operation-gargoyles-cry-event/')return '同期攻略 · 兽像货单';
+ if(site.hostname==='warplantool.com'&&site.pathname==='/activities/belly-of-the-beast')return 'Warplan · 兽之腹 2026 货单';
+ if(site.hostname==='www.reddit.com'&&site.pathname.startsWith('/r/Warframe/comments/1ijasjj/'))return '社区存档 · 兽之腹复刻调价';
+ if(site.hostname==='github.com'&&site.pathname.startsWith('/420gaming420/wf-wiki-module-data/blob/')&&site.pathname.endsWith('/json/Module-Vendors-data.json'))return '英文 Wiki · 锁定商人模块';
+ if(site.hostname==='github.com'&&site.pathname.startsWith('/420gaming420/wf-wiki-module-data/blob/')&&site.pathname.endsWith('/json/Module-Honorias-data.json'))return '英文 Wiki · 锁定称号模块';
+ const patch=site.pathname.match(/\/patch-notes\/pc\/(\d+(?:-\d+)+)$/);
+ if(site.hostname==='www.warframe.com'&&patch){
+  const locale={'zh-hans':'简中',en:'英文'}[site.pathname.split('/')[1]];
+  return 'DE PC '+patch[1].replaceAll('-','.')+(locale?' · '+locale:'');
+ }
+ if(site.hostname==='forums.warframe.com')return 'DE 论坛公告';
+ if(site.hostname==='www.warframe.com'&&site.pathname==='/droptables')return 'DE 官方掉落表';
+ if(site.hostname==='www.youtube.com'&&site.pathname==='/watch')return '公开游戏实录';
+ const exportName=site.pathname.match(/\/Export(Resources|Recipes|Customs|RelicArcane)_(en|zh)\.json!/);
+ if(site.hostname==='content.warframe.com'&&exportName){
+  const kinds={Resources:'物品',Recipes:'配方',Customs:'外观',RelicArcane:'遗物与赋能'};
+  return 'DE '+kinds[exportName[1]]+'导出 · '+(exportName[2]==='zh'?'简中':'英文');
+ }
+ if(site.hostname==='wiki.warframe.com'){
+  const title={'/w/Marie':'玛丽的轮换商店','/w/Tektolyst_Artifact':'工匠使文物',
+   '/w/The_Perita_Rebellion':'佩里塔叛乱','/w/The_Guilty':'有罪之人','/w/Dog_Days':'三伏天货单',
+   '/w/Redeemer_Abysso_Skin':'救赎者深渊外观','/w/Redeemer_Pyrus_Skin':'救赎者烈焰外观',
+   '/w/Operation%3A_Gargoyle%27s_Cry':'兽像货单','/w/Operation%3A_Belly_of_the_Beast':'兽之腹历次档期',
+   '/w/Arcane_Healing':'赋能·复原物品页','/w/Arcane_Resistance':'赋能·抗毒物品页',
+   '/w/Kuva_Siphon':'赤毒虹吸器与洪潮','/w/Void_Relic':'安魂裂缝与遗物规则',
+   '/w/Requiem_Eterna':'安魂永恒遗物','/w/Palladino':'Palladino 商店',
+   '/w/Requiem_Ultimatum':'安魂通牒','/w/The_Steel_Path':'钢铁之路指南',
+   '/w/Steel_Essence':'钢铁精华与 Teshin 货单','/w/Honoria':'荣誉称号'}[site.pathname];
+  return title?'英文 Wiki · '+title:'英文 WARFRAME Wiki';
+ }
+ return site.hostname;
+}
+function table(rows){
+ return rows.map(([name,percent])=>'<div class="table-row"><span>'+escapeText(name)+'</span><b>'+escapeText(percent)+'%</b></div>').join('');
+}
+function pools(map,selected){
+ return Object.entries(map??{}).map(([stage,rows])=>
+  '<details data-pool="'+escapeText(stage)+'"'+(stage===selected||stage==='single'?' open':'')+'><summary>'+escapeText(stage==='single'?'结算奖励':stage+' 池')+'</summary>'+
+  table(rows.map(([zh,,rate])=>[zh,rate]))+'</details>').join('');
+}
+function drops(rows){
+ return table(rows.map(r=>{
+  const chance=r.gate?.match(/^(?:Mod|Resource|Additional Item) Drop Chance: ([0-9]+(?:\.[0-9]+)?%)$/)?.[1];
+  const gate=r.gate?(chance?'进入奖励池 '+chance:'进入奖励池条件 '+r.gate):'';
+  return [[r.display??r.origin,r.stageLabel??r.stage,r.quantity>1?'×'+Number(r.quantity).toLocaleString('zh-CN'):'',gate,
+   r.gate?'池内概率':''].filter(Boolean).join(' · '),r.percent];
+ }));
+}
+function sourceBlock(entry,sourceIndex){
+ const ids=new Set([...(entry.sources??[]),...(entry.details?.sources??[]),...(entry.details?.rotation?.sources??[]),...(entry.reading?.sources??[]),
+  ...(entry.rows??[]).flatMap(r=>r.sources??[])]);
+ if(entry.details?.knownIssue?.source)ids.add(entry.details.knownIssue.source);
+ if(entry.tip?.url)ids.add(entry.tip.url);
+ const seen=new Set();
+ const body=[...ids].filter(key=>{
+  const url=sourceIndex[key]?.url??key;
+  if(seen.has(url))return false;
+  seen.add(url);return true;
+ }).map(key=>{
+  const source=sourceIndex[key];
+  const wikiLabels={'wiki-mission-rewards':'英文 Wiki · 任务奖励规则','wiki-survival':'英文 Wiki · 生存','wiki-missions-data':'英文 Wiki · 任务数据','wiki-ooid':'英文 Wiki · 卵石','wiki-coral':'英文 Wiki · 珊瑚石','wiki-basalt':'英文 Wiki · 玄武岩'};
+  return source?external(source.url,wikiLabels[key]||key)+(source.revision?' <small>修订 '+escapeText(source.revision)+'</small>':''):
+   external(key,sourceTitle(key));
+ });
+ return heading('来源',body.length?'<ul class="fact-list">'+body.map(line=>'<li>'+line+'</li>').join('')+'</ul>':'');
+}
+
+function rotationView(rotation){
+ if(!rotation)return '';
+ const steps=rotation.pattern.map((stage,index)=>{
+  const point=rotation.milestones[index];
+  return '<li class="rotation-step"><span class="rotation-round">'+String(index+1).padStart(2,'0')+'</span>'+
+   '<span class="rotation-pool">'+escapeText(stage)+'</span><span class="rotation-copy"><b>'+escapeText(point.when)+'</b><small>'+escapeText(point.label)+'</small></span></li>';
+ }).join('');
+ return '<ol class="rotation-track" aria-label="A、A、B、C 四次奖励结算">'+steps+'</ol>'+
+  (rotation.condition?'<p class="rotation-condition">'+escapeText(rotation.condition)+'</p>':'')+
+  '<p class="rotation-evidence">'+escapeText(rotation.basisNote)+' '+escapeText(rotation.cycleNote)+'</p>';
+}
+
+function foundryView(entry,foundry,params){
+ if(!foundry)return '';
+ if(entry.id==='frame-atlas'){
+  const requested=params.get('filter');
+  const filter=Object.hasOwn(foundry.filters,requested)?requested:'all';
+  const filtered=Object.keys(foundry.frames)
+   .filter(id=>byId.has(id)&&(filter==='all'||foundry.plans[id].filters.includes(filter)))
+   .sort((a,b)=>byId.get(a)[2].localeCompare(byId.get(b)[2],'en'));
+  const links=foundry.order.map(k=>link('entry',entry.id,foundry.filters[k],{filter:k},k===filter));
+  return heading('战甲与主蓝图','<div class="links" aria-label="获取方式">'+links.join('')+
+   '</div><p class="note">'+filtered.length+' 套 · 按英文名排列</p><div class="links">'+
+   filtered.map(id=>link('entry',id,byId.get(id)[1])).join('')+'</div>');
+ }
+ const owner=entry.family;
+ const parts=foundry.frames[owner]??[];
+ const plan=foundry.plans[owner];
+ const requested=params.get('piece')??(entry.id!==owner?entry.id:'overview');
+ const piece=requested==='bill'||parts.some(p=>p.entry===requested)?requested:'overview';
+ const picker=[['overview','整套'],...parts.map(p=>[p.entry,p.label]),['bill','全部用料']];
+ const buttons='<div class="links" aria-label="蓝图与用料">'+
+  picker.map(([id,label])=>link('entry',owner,label,{piece:id},piece===id)).join('')+'</div>';
+ if(piece==='bill'){
+  return heading('蓝图与材料',buttons+cell('整套制作费用',plan.credits.toLocaleString('zh-CN')+' 现金')+
+   '<p class="note">含主蓝图和各部件的制作费，未计入蓝图购买及加速。</p>'+
+   textList(plan.materials.map(m=>m.zh+' ×'+m.quantity)));
+ }
+ return heading('蓝图与材料',buttons+parts.map(part=>{
+  const name=part.parent?part.label+'蓝图':part.label;
+  const rules=part.routes.map(k=>foundry.rules[k]);
+  const original=part.drops.filter(row=>!row.archive);
+  const past=part.drops.filter(row=>row.archive);
+  const conditions=rules.map(r=>cell(foundry.kinds[r.kind],foundryRuleText(r))+
+   '<div class="links">'+external(r.source,sourceTitle(r.source))+'</div>');
+  return '<details data-piece="'+escapeText(part.entry)+'"'+(piece===part.entry?' open':'')+'><summary>'+escapeText(name)+'</summary>'+
+   '<p lang="en">'+escapeText(part.reward)+'</p>'+
+   (part.caution?'<p class="caution">'+escapeText(part.caution)+'</p>':'')+conditions.join('')+
+   (part.evidence?.length?heading('逐条证据','<div class="links">'+part.evidence.map(e=>external(e.url,e.label)).join('')+'</div>'):'')+
+   (original.length?heading('掉落原表',drops(original)): '')+
+   (past.length?'<details data-archive><summary>历史及活动记录</summary><p class="note">开放状态以游戏内入口为准。</p>'+drops(past)+'</details>':'')+
+   cell('制作费及用时',part.credits.toLocaleString('zh-CN')+' 现金 · '+(part.seconds/3600)+' 小时')+
+   textList(part.materials.map(m=>m.zh+' ×'+m.quantity))+'</details>';
+ }).join(''));
+}
+function bounties(rows){
+ return rows.map(([part,hub,en,tiers])=>'<details><summary>'+escapeText(part+' · '+hub)+'</summary>'+
+  '<p lang="en">'+escapeText(en)+'</p><p class="note">最终阶段 · 原表等级。接取等级请以游戏内面板为准。</p>'+
+  table(tiers.map(([level,rate,block,pos])=>[level+' 级 · DE '+block+' 块 '+pos+' 行',rate]))+'</details>').join('');
+}
+function recalls(entry,paths,params){
+ if(!paths.length)return '';
+ const expected=params.get('recall');
+ const active=paths.find(path=>path.key===expected)??paths[0];
+ const stage=params.get('pool');
+ const tabs=paths.map(path=>link('entry',entry.id,path.zh,{recall:path.key,pool:stage??'B'},path===active));
+ return '<div class="links" aria-label="选择回忆">'+tabs.join('')+'</div>'+
+  '<p class="note">DE 原表入口 '+escapeText(active.origin)+'</p>'+pools(active.pools,stage??'B');
+}
+function article(entry,sourceIndex,foundry,params){
+ const d=entry.details??{}, r=entry.reading??{};
+ const rows=(r.steps??[]).concat([...(entry.rows??[]).map(x=>[x.title,x.value]),...(d.how?[['玩法',d.how]]:[]),...(d.note?[['说明',d.note]]:[])]);
+ const facts=rows.map(([key,value])=>cell(key,value)).join('');
+ const related=(entry.links??[]).filter(key=>byId.has(key)).map(key=>link('entry',key,byId.get(key)[1])).join('');
+ const issues=d.knownIssue?heading('已知问题',cell(d.knownIssue.version,d.knownIssue.text)):'';
+ const rewards=r.drops??[];
+ const relicRows=rewards.filter(row=>row.section==='Relics');
+ const researchRows=r.eliteUnlockPoints?rewards:[];
+ const research=[...new Set(researchRows.map(row=>row.stageLabel))].map((label,index)=>{
+  const rows=researchRows.filter(row=>row.stageLabel===label);
+  return '<details'+(index===0?' open':'')+'><summary>'+escapeText(label+' · '+rows[0].researchPoints.join('／')+' 点')+
+   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+
+   '<path d="m6 9 6 6 6-6"/></svg></summary>'+drops(rows.map(({stageLabel,...row})=>row))+'</details>';
+ }).join('');
+ const opening=[...new Set(relicRows.map(row=>row.stageLabel))].map((label,index)=>
+  '<details'+(index===0?' open':'')+'><summary>'+escapeText(label)+'</summary>'+
+  drops(relicRows.filter(row=>row.stageLabel===label).map(({stageLabel,...row})=>row))+'</details>'
+ ).join('');
+ return '<article><div class="mast"><span class="smallcap">'+escapeText(entry.type)+'</span><button type="button" id="copy">复制链接</button></div>'+
+  '<div class="title"><h2>'+escapeText(entry.zh)+'</h2>'+(entry.en!==entry.zh?'<em lang="en">'+escapeText(entry.en)+'</em>':'')+'</div>'+
+  '<p class="lead">'+escapeText(entry.summary)+'</p>'+issues+(facts?'<div class="lex facts">'+facts+'</div>':'')+
+  (entry.tip?heading(entry.tip.title,'<p>'+escapeText(entry.tip.text)+'</p>'):'')+
+  foundryView(entry,foundry,params)+(d.rotation?heading('奖励轮次',rotationView(d.rotation)):'')+heading('任务结算',pools(d.pools,params.get('pool'))+recalls(entry,r.paths??[],params))+
+  heading('据点赏金',bounties(d.parts??[]))+heading('获取记录',research||drops(rewards.filter(row=>row.section!=='Relics')))+
+  heading('开启奖励',opening)+
+  (r.separateSourceRows?.length?heading('独立原表记录','<p>'+escapeText(r.separateSourceRowsNote||'DE 原表记录独立列出，未与其他来源合并。')+'</p>'+drops(r.separateSourceRows)):'')+
+  sourceBlock(entry,sourceIndex)+heading('继续阅读',related?'<div class="links">'+related+'</div>':'')+'</article>';
+}
+
+async function historyIndex(reload=false){
+ if(!historyPages){
+  const pages=await read(boot.history,reload);
+  historyPages=pages;
+  historyById=Object.entries(pages).map(([id,[title,revision,,zh]])=>[id,zh||title.replaceAll('_',' '),title,revision]);
+  const counts=new Map();
+  for(const [id,[title]] of Object.entries(pages))counts.set(title,(counts.get(title)||0)+1);
+  historyByTitle=new Map(Object.entries(pages).filter(([,row])=>counts.get(row[0])===1).map(([id,row])=>[row[0],id]));
+ }
+}
+async function openRoute(route,request,reload=false){
+ const [path,options]=route.split('?',[2]);
+ const params=new URLSearchParams(options);
+ const [type,raw]=path.split('/');
+ let key;
+ try{key=decodeURIComponent(raw??'')}catch{status('无法打开这个链接','请核对链接，或按名称重新查找。');return}
+ if(type==='wiki'||type==='wiki-path'){
+  await historyIndex(reload);
+  if(request!==serial)return;
+  const sourceTitle=key.replaceAll(' ','_');
+  const firstLetterTitle=sourceTitle?sourceTitle[0].toUpperCase()+sourceTitle.slice(1):sourceTitle;
+  const id=type==='wiki-path'?(historyByTitle.get(sourceTitle)||historyByTitle.get(firstLetterTitle)):
+   (Object.hasOwn(historyPages,key)?key:historyById.find(row=>row[2].replaceAll('_',' ')===key)?.[0]);
+  const row=historyPages[id];
+  if(!row){status('历史索引中未找到该标题','此索引基于固定历史快照。');return}
+  const [title,revision,target,zh,anchor]=row;
+  const requestedRevision=type==='wiki-path'?new URLSearchParams(location.search).get('oldid'):params.get('oldid');
+  if(requestedRevision&&requestedRevision!==String(revision)){
+   status('此修订未收录','当前公开历史索引只包含修订 '+revision+'。');return;
+  }
+  const canonical=href('wiki',id,params);
+  if(new URL(canonical,location.href).href!==location.href)history.replaceState(history.state,'',canonical);
+  selectResult('wiki',[id,zh||title.replaceAll('_',' '),title]);
+  const fragment=params.get('section')??anchor;
+  const page='https://wiki.warframe.com/w/'+encodeURIComponent(title).replaceAll('%2F','/')+'?oldid='+encodeURIComponent(revision);
+  document.title=(zh||title.replaceAll('_',' '))+' · 星际战甲知识库';
+  const redirect=target&&historyPages[target];
+  box.innerHTML='<article><h2>'+escapeText(zh||title.replaceAll('_',' '))+'</h2><p class="lead">'+escapeText(boot.historySnapshot.slice(0,10))+' UTC 英文历史索引</p>'+
+   heading('英文原页',external(page+(fragment?'#'+encodeURIComponent(fragment):''),'修订 '+revision)+' · WARFRAME Wiki contributors')+
+   (redirect?heading('当时重定向目标',link('wiki',target,redirect[3]||redirect[0].replaceAll('_',' '),anchor?{section:anchor}:undefined)):
+     target===0?heading('重定向说明','<p>固定历史索引中没有解析到目标。</p>'):'')+'</article>';
+ }else if(type==='entry'){
+  const row=byId.get(key);
+  if(!row){status('未找到此词条','请核对来源版本或重新检索。');return}
+  const [part,sources]=await Promise.all([read(boot.details[row[4]],reload),read(boot.sources,reload)]);
+  const entry=part[key];
+  if(!entry||entry.id!==key)throw new Error('entry');
+  const foundry=entry.family||key==='frame-atlas'?await read(boot.foundry,reload):null;
+  if(request!==serial)return;
+  selectResult('entry',row);
+  if(foundry&&entry.family===key&&!params.has('piece')){
+   const requested=foundry.targets[normalize(input.value)];
+   if(requested==='bill'||foundry.frames[key].some(piece=>piece.entry===requested)){
+    params.set('piece',requested);
+    history.replaceState(history.state,'',href('entry',key,Object.fromEntries(params)));
+   }
+  }
+  document.title=entry.zh+' · 星际战甲知识库';
+  box.innerHTML=article(entry,sources,foundry,params);
+ }
+ box.setAttribute('aria-busy','false');
+}
+
+function showChoices(items,kind){
+ choices=items.map(([id,zh,en])=>[kind,id,zh,en]);
+ shown=40;
+ $('total').textContent=items.length.toLocaleString('en-US');
+ paintChoices();
+}
+function selectResult(mode,row){
+ const [id]=row;
+ if(!choices.some(choice=>choice[0]===mode&&choice[1]===id)){
+  input.value='';
+  showChoices([row],mode);
+ }
+ const target=new URL(href(mode,id),location.href).href;
+ for(const result of list.querySelectorAll('a')){
+  if(result.href===target)result.setAttribute('aria-current','page');
+  else result.removeAttribute('aria-current');
+ }
+}
+function paintChoices(){
+ list.innerHTML=choices.slice(0,shown).map(([mode,id,zh,en])=>
+  '<a class="listrow" href="'+escapeText(href(mode,id))+'"><span><b>'+escapeText(zh)+'</b>'+(en&&en!==zh?'<small>'+escapeText(en)+'</small>':'')+'</span></a>').join('')+
+  (choices.length>shown?'<button type="button" id="more">更多结果</button>':'');
+}
+async function results(query,request,reload=false,openSingle=true){
+ const n=normalize(query);
+ if(historyScope){
+  await historyIndex(reload);
+  if(request!==serial)return;
+  const exact=[], partial=[];
+  for(const row of historyById){
+   const names=[normalize(row[1]),normalize(row[2].replaceAll('_',' ')),row[0]];
+   if(names.includes(n))exact.push(row);
+   else if(names.some(s=>s.includes(n)))partial.push(row);
+  }
+  showChoices(exact.concat(partial),'wiki');
+  if(openSingle&&itemsCount()===1)location.assign(href('wiki',choices[0][1]));
+  else status(itemsCount()?'选择历史页面':'未找到标题','基于固定历史快照。');
+  return;
+ }
+ let aliases=model.aliases;
+ if(n.startsWith('id:')){
+  const entry=byId.get(n.slice(3));
+  showChoices(entry?[entry]:[],'entry');
+  if(entry&&openSingle)location.hash=href('entry',entry[0]);
+  else status(entry?'请选择词条':'未找到此词条','按词条 ID 查找。');
+  return;
+ }
+ if(n.startsWith('/lotus/'))aliases=await read(boot.game,reload);
+ if(request!==serial)return;
+ const ids=search({index:aliases,exclusions:model.exclusions},query);
+ if(ids.status==='conflict'){
+  showChoices([],'entry');
+  status('获取条件不匹配',ids.reason);
+  if(ids.see&&byId.has(ids.see))box.querySelector('.empty').insertAdjacentHTML('beforeend',link('entry',ids.see,byId.get(ids.see)[1]));
+  return;
+ }
+ const terms=query.trim().split(/\s+/).map(normalize);
+ const exact=ids.ids.map(i=>model.titles[i]);
+ // Exact aliases keep their priority and automatic navigation, but must not hide
+ // distinct titles containing the query (for example Umbra Forma and Forma).
+ const exactKeys=new Set(exact.map(row=>row[0]));
+ // Once a whole Latin name is known, avoid treating the start of another word
+ // (Forma / Formation) as the same term. Prefix search still works without an exact hit.
+ const wholeWord=exact.length&&/^[a-z0-9]+$/.test(n)?new RegExp('(^|[^a-z0-9])'+n+'([^a-z0-9]|$)'):null;
+ const partial=n.startsWith('/lotus/')?[]:model.titles.filter((row,i)=>
+   !exactKeys.has(row[0])&&(wholeWord?
+    [row[1],row[2],row[3],row[5]].some(value=>wholeWord.test((value??'').normalize('NFKC').toLowerCase())):
+    terms.every(term=>words[i].some(text=>text.includes(term)))));
+ const matches=exact.concat(partial);
+ showChoices(matches,'entry');
+ if(openSingle&&n&&(exact.length===1||(!exact.length&&matches.length===1)))
+  location.hash=href('entry',(exact[0]??matches[0])[0]);
+ else status(n?(matches.length?'请选择词条':'没有匹配结果'):'搜索 Warframe 词条',
+  n?(matches.length?'按名称与版本选择。':'也可以切换到维基索引。'):'世界状态和奖励记录以词条标注的游戏版本为准。');
+}
+const itemsCount=()=>choices.length;
+async function activate(reload=false){
+ clearTimeout(timer);
+ const request=++serial;
+ const route=routeFromLocation();
+ try{
+  historyScope=route.startsWith('history/')||route.startsWith('wiki/')||route.startsWith('wiki-path/');
+  $('scope').setAttribute('aria-pressed',String(historyScope));
+  if(!historyScope&&!model){
+   model=await read(boot.index,reload);
+   byId=new Map(model.titles.map(row=>[row[0],row]));
+   words=model.titles.map(row=>[row[1],row[2],row[3],row[5]].map(normalize));
+  }
+  if(request!==serial)return;
+  if(route.startsWith('entry/')||route.startsWith('wiki/')||route.startsWith('wiki-path/')){
+   status('正在载入词条');
+   await openRoute(route,request,reload);
+  }else{
+   if(route.startsWith('search/'))input.value=decodeURIComponent(route.slice(7));
+   if(route.startsWith('history/'))input.value=decodeURIComponent(route.slice(8));
+   await results(input.value,request,reload);
+  }
+ }catch{
+  if(request===serial)status('暂时无法载入资料','请重试。若问题持续，请检查当前版本的文件是否齐全。',()=>activate(true));
+ }
+}
+function submit(){
+ clearTimeout(timer);
+ let query=input.value.trim();
+ if(/^wiki:/i.test(query)){historyScope=true;query=query.slice(5)}
+ const next=query?href(historyScope?'history':'search',query):historyScope?'#history/':'#';
+ if(next!==location.hash&&(location.hash||next!=='#'))history.pushState(null,'',next);
+ activate();
+}
+function onInput(){
+ if(!model||inComposition)return;
+ clearTimeout(timer);
+ const request=++serial;
+ const preview=async()=>{
+  try{await results(input.value,request,false,false)}
+  catch{if(request===serial)status('暂时无法载入索引','请重试检索。',submit)}
+ };
+ const key=normalize(input.value);
+ if(!historyScope&&(Object.hasOwn(model.aliases,key)||Object.hasOwn(model.exclusions,key)))preview();
+ else timer=setTimeout(preview,25);
+}
+input.addEventListener('input',onInput);
+input.addEventListener('compositionstart',()=>{inComposition=true;clearTimeout(timer);serial++});
+input.addEventListener('compositionend',()=>{inComposition=false;onInput()});
+input.addEventListener('keydown',event=>{
+ if(event.key==='ArrowDown'&&list.querySelector('a')){event.preventDefault();list.querySelector('a').focus()}
+});
+$('form').addEventListener('submit',event=>{event.preventDefault();if(!inComposition)submit()});
+$('scope').addEventListener('click',()=>{historyScope=!historyScope;submit()});
+list.addEventListener('click',event=>{
+ if(!event.target.closest('#more'))return;
+ const old=shown;
+ shown+=40;
+ paintChoices();
+ list.querySelectorAll('a')[old]?.focus({preventScroll:true});
+});
+$('answer').addEventListener('click',async event=>{
+ if(event.target.closest('[data-retry]'))retry?.();
+ if(event.target.closest('#copy')){
+  try{await navigator.clipboard.writeText(location.href);$('state').textContent='链接已复制'}
+  catch{$('state').textContent='未能复制，可从地址栏复制当前链接。'}
+ }
+});
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const anchor=event.target.closest('a[href]');
+ if(!anchor||anchor.target||anchor.hasAttribute('download'))return;
+ const target=new URL(anchor.href,location.href);
+ if(target.origin!==location.origin||!target.pathname.startsWith(appBase()+'w/'))return;
+ event.preventDefault();
+ history.pushState(null,'',target.pathname+target.search+target.hash);
+ activate();
+});
+function appearance(light){
+ document.body.classList.toggle('orbit',light);
+ $('theme').setAttribute('aria-pressed',String(light));
+ $('theme').textContent=light?'暗金':'浅色';
+}
+let light=new URLSearchParams(location.search).get('edition')==='orbit';
+try{light=light||localStorage.getItem('wswiki.theme.v1')==='orbit'}catch{}
+appearance(light);
+$('theme').addEventListener('click',()=>{
+ light=!light;
+ appearance(light);
+ try{localStorage.setItem('wswiki.theme.v1',light?'orbit':'classic')}catch{}
+});
+addEventListener('hashchange',()=>activate());
+addEventListener('popstate',()=>activate());
+ $('brand').href=appBase();
+ for(const anchor of document.querySelectorAll('#quick a[href^="#"]'))anchor.href=appBase()+anchor.getAttribute('href');
+ for(const anchor of document.querySelectorAll('a[href="../NOTICE.html"]'))anchor.href=appBase()+'../NOTICE.md';
+activate();
+
+</script>
+</body></html>

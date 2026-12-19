@@ -338,14 +338,39 @@ const box=$('answer'), input=$('q'), list=$('list');
 const escapeText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const loaded=new Map();
 const utf8=new TextDecoder('utf-8',{fatal:true});
-let model, words, historyPages, byId, historyById, historyScope=false, choices=[], shown=40, serial=0, inComposition=false, timer;
+let model, words, historyPages, byId, historyById, historyByTitle, historyScope=false, choices=[], shown=40, serial=0, inComposition=false, timer;
 let retry;
+
+function appBase(){
+ const pathname=location.pathname;
+ const marker=pathname.indexOf('/w/');
+ if(marker>=0)return pathname.slice(0,marker+1);
+ const directory=pathname.replace(/index\.html$/,'');
+ return directory.endsWith('/')?directory:directory.slice(0,directory.lastIndexOf('/')+1);
+}
+function wikiTitlePath(title){
+ return title.replaceAll(' ','_').split('/').map(part=>encodeURIComponent(part).replace(/%3A/gi,':')).join('/');
+}
+function routeFromLocation(){
+ const hash=location.hash.slice(1);
+ if(/^(?:entry|search|history|wiki)\//.test(hash)){
+  if(!hash.startsWith('wiki/')&&location.pathname.includes('/w/'))history.replaceState(history.state,'',appBase()+location.hash);
+  return hash;
+ }
+ const marker=location.pathname.indexOf('/w/');
+ if(marker<0)return hash;
+ let title;
+ try{title=location.pathname.slice(marker+3).split('/').map(decodeURIComponent).join('/')}catch{return 'wiki-path/%';}
+ let section='';
+ try{section=decodeURIComponent(hash)}catch{section=hash}
+ return 'wiki-path/'+encodeURIComponent(title)+(section?'?section='+encodeURIComponent(section):'');
+}
 
 async function read(spec,reload=false){
  const [path,bytes,sha]=spec;
  if(loaded.has(path))return loaded.get(path);
  const reading=(async()=>{
-  const response=await fetch('./'+path,{credentials:'omit',cache:reload?'reload':'default',signal:AbortSignal.timeout(12000)});
+  const response=await fetch(appBase()+path,{credentials:'omit',cache:reload?'reload':'default',signal:AbortSignal.timeout(12000)});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const raw=await response.arrayBuffer();
   if(raw.byteLength!==bytes)throw new Error('length');
@@ -364,6 +389,11 @@ function status(title,body='',again){
   (again?'<button data-retry>重试</button>':'')+'</div>';
 }
 function href(kind,key,params){
+ if(kind==='wiki'&&historyPages?.[key]){
+  const [title,revision,,,defaultAnchor]=historyPages[key];
+  const section=new URLSearchParams(params).get('section')||defaultAnchor;
+  return appBase()+'w/'+wikiTitlePath(title)+'?oldid='+encodeURIComponent(revision)+(section?'#'+encodeURIComponent(section):'');
+ }
  const options=new URLSearchParams(params).toString();
  return '#'+kind+'/'+encodeURIComponent(key)+(options?'?'+options:'');
 }
@@ -576,6 +606,9 @@ async function historyIndex(reload=false){
   const pages=await read(boot.history,reload);
   historyPages=pages;
   historyById=Object.entries(pages).map(([id,[title,revision,,zh]])=>[id,zh||title.replaceAll('_',' '),title,revision]);
+  const counts=new Map();
+  for(const [id,[title]] of Object.entries(pages))counts.set(title,(counts.get(title)||0)+1);
+  historyByTitle=new Map(Object.entries(pages).filter(([,row])=>counts.get(row[0])===1).map(([id,row])=>[row[0],id]));
  }
 }
 async function openRoute(route,request,reload=false){
@@ -584,16 +617,26 @@ async function openRoute(route,request,reload=false){
  const [type,raw]=path.split('/');
  let key;
  try{key=decodeURIComponent(raw??'')}catch{status('无法打开这个链接','请核对链接，或按名称重新查找。');return}
- if(type==='wiki'){
+ if(type==='wiki'||type==='wiki-path'){
   await historyIndex(reload);
   if(request!==serial)return;
-  const id=Object.hasOwn(historyPages,key)?key:historyById.find(row=>row[2].replaceAll('_',' ')===key)?.[0];
+  const sourceTitle=key.replaceAll(' ','_');
+  const firstLetterTitle=sourceTitle?sourceTitle[0].toUpperCase()+sourceTitle.slice(1):sourceTitle;
+  const id=type==='wiki-path'?(historyByTitle.get(sourceTitle)||historyByTitle.get(firstLetterTitle)):
+   (Object.hasOwn(historyPages,key)?key:historyById.find(row=>row[2].replaceAll('_',' ')===key)?.[0]);
   const row=historyPages[id];
   if(!row){status('历史索引中未找到该标题','此索引基于固定历史快照。');return}
   const [title,revision,target,zh,anchor]=row;
+  const requestedRevision=type==='wiki-path'?new URLSearchParams(location.search).get('oldid'):params.get('oldid');
+  if(requestedRevision&&requestedRevision!==String(revision)){
+   status('此修订未收录','当前公开历史索引只包含修订 '+revision+'。');return;
+  }
+  const canonical=href('wiki',id,params);
+  if(new URL(canonical,location.href).href!==location.href)history.replaceState(history.state,'',canonical);
   selectResult('wiki',[id,zh||title.replaceAll('_',' '),title]);
   const fragment=params.get('section')??anchor;
   const page='https://wiki.warframe.com/w/'+encodeURIComponent(title).replaceAll('%2F','/')+'?oldid='+encodeURIComponent(revision);
+  document.title=(zh||title.replaceAll('_',' '))+' · 星际战甲知识库';
   const redirect=target&&historyPages[target];
   box.innerHTML='<article><h2>'+escapeText(zh||title.replaceAll('_',' '))+'</h2><p class="lead">'+escapeText(boot.historySnapshot.slice(0,10))+' UTC 英文历史索引</p>'+
    heading('英文原页',external(page+(fragment?'#'+encodeURIComponent(fragment):''),'修订 '+revision)+' · WARFRAME Wiki contributors')+
@@ -633,8 +676,9 @@ function selectResult(mode,row){
   input.value='';
   showChoices([row],mode);
  }
+ const target=new URL(href(mode,id),location.href).href;
  for(const result of list.querySelectorAll('a')){
-  if(result.hash===href(mode,id))result.setAttribute('aria-current','page');
+  if(result.href===target)result.setAttribute('aria-current','page');
   else result.removeAttribute('aria-current');
  }
 }
@@ -655,7 +699,7 @@ async function results(query,request,reload=false,openSingle=true){
    else if(names.some(s=>s.includes(n)))partial.push(row);
   }
   showChoices(exact.concat(partial),'wiki');
-  if(openSingle&&itemsCount()===1)location.hash=href('wiki',choices[0][1]);
+  if(openSingle&&itemsCount()===1)location.assign(href('wiki',choices[0][1]));
   else status(itemsCount()?'选择历史页面':'未找到标题','基于固定历史快照。');
   return;
  }
@@ -699,17 +743,17 @@ const itemsCount=()=>choices.length;
 async function activate(reload=false){
  clearTimeout(timer);
  const request=++serial;
- const route=location.hash.slice(1);
+ const route=routeFromLocation();
  try{
-  if(!model){
+  historyScope=route.startsWith('history/')||route.startsWith('wiki/')||route.startsWith('wiki-path/');
+  $('scope').setAttribute('aria-pressed',String(historyScope));
+  if(!historyScope&&!model){
    model=await read(boot.index,reload);
    byId=new Map(model.titles.map(row=>[row[0],row]));
    words=model.titles.map(row=>[row[1],row[2],row[3],row[5]].map(normalize));
   }
   if(request!==serial)return;
-  historyScope=route.startsWith('history/')||route.startsWith('wiki/');
-  $('scope').setAttribute('aria-pressed',String(historyScope));
-  if(route.startsWith('entry/')||route.startsWith('wiki/')){
+  if(route.startsWith('entry/')||route.startsWith('wiki/')||route.startsWith('wiki-path/')){
    status('正在载入词条');
    await openRoute(route,request,reload);
   }else{
@@ -763,6 +807,16 @@ $('answer').addEventListener('click',async event=>{
   catch{$('state').textContent='未能复制，可从地址栏复制当前链接。'}
  }
 });
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const anchor=event.target.closest('a[href]');
+ if(!anchor||anchor.target||anchor.hasAttribute('download'))return;
+ const target=new URL(anchor.href,location.href);
+ if(target.origin!==location.origin||!target.pathname.startsWith(appBase()+'w/'))return;
+ event.preventDefault();
+ history.pushState(null,'',target.pathname+target.search+target.hash);
+ activate();
+});
 function appearance(light){
  document.body.classList.toggle('orbit',light);
  $('theme').setAttribute('aria-pressed',String(light));
@@ -778,6 +832,9 @@ $('theme').addEventListener('click',()=>{
 });
 addEventListener('hashchange',()=>activate());
 addEventListener('popstate',()=>activate());
+ $('brand').href=appBase();
+ for(const anchor of document.querySelectorAll('#quick a[href^="#"]'))anchor.href=appBase()+anchor.getAttribute('href');
+ for(const anchor of document.querySelectorAll('a[href="../NOTICE.html"]'))anchor.href=appBase()+'../NOTICE.md';
 activate();
 
 </script>

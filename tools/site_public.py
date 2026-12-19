@@ -13,7 +13,7 @@ MANIFEST = 'public-manifest.json'
 
 def files():
     html, assets, boot = build()
-    output = {'index.html': html, **assets}
+    output = {'index.html': html, '404.html': html, **assets}
     manifest = dict(schema=1, version=boot['version'],
                     files={name: digest(raw) for name, raw in sorted(output.items())})
     return {**output, MANIFEST: encode(manifest) + b'\n'}
