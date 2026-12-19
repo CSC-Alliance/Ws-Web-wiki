@@ -13,6 +13,8 @@ def title_path(title):
 def source_ids(value):
     if isinstance(value,dict):
         for key,item in value.items():
+            if key=='source' and isinstance(item,str):
+                yield item
             if key=='sources' and isinstance(item,list):
                 yield from (x for x in item if isinstance(x,str))
             else:
@@ -41,6 +43,10 @@ def inventory():
     for entry_id,entry in public['entries'].items():
         for source in set(source_ids(entry)):
             consumers.setdefault(source,[]).append(entry_id)
+    monitor_consumers={}
+    for topic in data('tau.json'):
+        for source in topic.get('monitorRefs',[]):
+            monitor_consumers.setdefault(source,[]).append(topic['id'])
     for key,ref in data('references.json').items():
         url=urlsplit(ref['url'])
         if url.hostname!='wiki.warframe.com' or not url.path.startswith('/w/'):
@@ -49,7 +55,8 @@ def inventory():
         pid=titles.get(title)
         refs[key]=dict(title=title,path=title_path(title),revision=ref['revision'],
             historicalPageId=pid,registeredPageId=ref.get('pageId'),
-            publicConsumers=sorted(consumers.get(key,[])),
+            publicConsumers=sorted(set(consumers.get(key,[])+consumers.get(ref['url'],[]))),
+            monitorConsumers=sorted(monitor_consumers.get(key,[])),
             relation='outside-historical-directory' if pid is None else
                 'unversioned-reference' if ref['revision'] is None else
                 'same-revision' if str(pages[pid][1])==ref['revision'] else 'different-revision')

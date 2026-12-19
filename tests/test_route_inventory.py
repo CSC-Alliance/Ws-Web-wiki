@@ -4,10 +4,14 @@ from pathlib import Path
 from urllib.parse import unquote
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from route_inventory import inventory,title_path
+from route_inventory import inventory,title_path,source_ids
 
 
 class RouteInventory(unittest.TestCase):
+    def test_source_shapes_preserve_exact_revision_urls(self):
+        url='https://wiki.warframe.com/w/Example?oldid=123#Acquisition'
+        self.assertEqual(set(source_ids({'rules':[{'source':url}],
+            'details':{'rotation':{'sources':['wiki-example']}}})),{url,'wiki-example'})
     def test_title_roundtrip(self):
         for title in ['Module:Missions/data','A/B & C','100% Test','中文标题','A#B?C']:
             path=title_path(title)
@@ -30,4 +34,5 @@ class RouteInventory(unittest.TestCase):
         self.assertIn('mayhem',mayhem['publicConsumers'])
         self.assertEqual(report['references']['loki-market']['relation'],'unversioned-reference')
         self.assertEqual(report['references']['wiki-brysko-main']['registeredPageId'],'1642408')
+        self.assertEqual(report['references']['wiki-perita-monitor']['monitorConsumers'],['perita'])
         self.assertEqual(sum(report['counts'].values()),28949)
