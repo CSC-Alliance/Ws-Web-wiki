@@ -50,7 +50,7 @@ ATTRIBUTES = (
     ("range", "范围"),
     ("affinity range", "经验共享范围"),
     ("radius", "半径"),
-    ("delay", "延迟"),
+    ("delay", "延迟", "间隔"),
     ("cooldown", "冷却时间", "冷却"),
     ("punch through", "穿透"),
     ("projectile speed", "弹道速度", "投射物速度"),

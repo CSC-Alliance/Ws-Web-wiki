@@ -18,6 +18,9 @@ class ModifierTests(unittest.TestCase):
                     '轨道轰炸在约 2 米延迟后命中，作用半径为 7 秒。',
                     '轨道轰炸在约 2 秒后命中，作用范围为 7 米。']:
             self.assertIsNotNone(compare(source,bad))
+        repeat='There is a 1.5 second delay before the same enemy can generate additional Motes.'
+        self.assertIsNone(compare(repeat,'同一名敌人再次产生虚空微粒，至少要间隔 1.5 秒。'))
+        self.assertIsNotNone(compare(repeat,'同一名敌人再次产生虚空微粒，至少要间隔 5.1 秒。'))
 
     def test_distinct_acquisition_sources_keep_count_binding(self):
         source='Adramalium can be acquired from two different sources:'
