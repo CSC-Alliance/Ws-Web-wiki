@@ -93,7 +93,7 @@ Wiki 工作区仍以 `main` / `origin/main`=`03b770f82645dd24202f8b3badc8211fbe5
 
 重跑 D01–D03 关键反例：D01 把黑产 C 轮与跨地点赏金的 4.67% / 4.70% 对调时，独立字段绑定在 `stock.summary` 拒绝构建；固定来源完整构建继续校验正确的两条原始记录。D02 把后纪 A22 的 `2X Forma Blueprint` 数量改成 1 时，在 `forma.axi` 拒绝；相关回归仍区分 ×2 项与单张 Forma，保留各自来源槽位。D03 的属性/数值比较允许正确配对与调整语序，拒绝数值分配到错误属性；保存层错误输入不写入历史，正确输入能保存。定向 `test_bindings` 5 项、`test_modifiers` 19 项通过。
 
-刷新既有只读 watcher：`snapshot`、`modules`、`publicExport`、`patches`、`zh` 五项均为 `unchanged`；WFCD 模块提交仍为 `4d8a016e1855d776999d695d718d51e3840d6d1f`，DE 热修目录路由仍为 `45-0-5`。4 条旧 PublicExport 候选已被较新的锁定索引覆盖；4 条旧模块候选为当前锁定提交的祖先或重复观测，23 个选定模块通过 `signals.py check`。以上仅为队列分流，不代表批准游戏事实。14 项队列现为 10 项 acknowledged、4 项 open（均为公告候选）。归档仍指向 `2026-04-09T17:39:11Z`、171,466 行旧快照；不能据此宣称 Wiki 全文与当前同步。
+刷新既有只读 watcher：`snapshot`、`modules`、`publicExport`、`patches`、`zh` 五项均为 `unchanged`；`420gaming420/wf-wiki-module-data` 模块镜像提交仍为 `4d8a016e1855d776999d695d718d51e3840d6d1f`（该镜像不是 WFCD/warframe-items），DE 热修目录路由仍为 `45-0-5`。4 条旧 PublicExport 候选已被较新的锁定索引覆盖；4 条旧模块候选为当前锁定提交的祖先或重复观测，23 个选定模块通过 `signals.py check`。以上仅为队列分流，不代表批准游戏事实。14 项队列现为 10 项 acknowledged、4 项 open（均为公告候选）。归档仍指向 `2026-04-09T17:39:11Z`、171,466 行旧快照；不能据此宣称 Wiki 全文与当前同步。
 
 默认离线套件 199 项通过、20 项按条件跳过；完整输入 Atlas 7 项通过。审计 `.local/desk-review/goal-136-source-refresh-core-regressions.json`，SHA-256 `dec1c37ba27ba109a43ac33038381a968890e4e82d35369218abf82bc7cc12f3`。来源观察和候选分流只写本机 `.local`。四条公告候选的旧观测只记录受影响版本及状态，缺少当时可复现的完整前后差异，继续保留 open。工作区仍在 `main` / `origin/main`=`03b770f82645dd24202f8b3badc8211fbe58b412` 原位开发，未暂存、提交、推送或部署。
 
