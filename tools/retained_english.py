@@ -5,11 +5,23 @@ from collect import ROOT, LOCAL, digest
 from ingest import names, clean
 
 
+def index_published(entries):
+    published = {}
+    for entry in entries:
+        game = entry.get('game')
+        if not game:
+            continue
+        if game in published:
+            raise ValueError('duplicate published game ID: '+game)
+        published[game] = entry
+    return published
+
+
 def verify(local=False):
     registry = json.loads((ROOT/'data/retained-english.json').read_text(encoding='utf-8'))
     lock = json.loads((ROOT/'data/sources.lock.json').read_text(encoding='utf-8'))
     entries = json.loads((ROOT/'v4/lookup.json').read_text(encoding='utf-8'))['entries'].values()
-    published = {x['game']: x for x in entries if x.get('game')}
+    published = index_published(entries)
     ids = set()
     for filename, sha in registry['locks'].items():
         if lock[filename]['sha256'] != sha:
