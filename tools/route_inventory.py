@@ -13,7 +13,7 @@ def title_path(title):
 def source_ids(value):
     if isinstance(value,dict):
         for key,item in value.items():
-            if key=='source' and isinstance(item,str):
+            if key in ('source','url') and isinstance(item,str):
                 yield item
             if key=='sources' and isinstance(item,list):
                 yield from (x for x in item if isinstance(x,str))
@@ -47,6 +47,9 @@ def inventory():
     foundry=public.get('foundry',{})
     for family,parts in foundry.get('frames',{}).items():
         for part in parts:
+            for source in set(source_ids(part)):
+                foundry_consumers.setdefault(source,[]).append(
+                    dict(family=family,entry=part['entry'],evidence=True))
             for rule_id in part['routes']:
                 source=foundry['rules'][rule_id]['source']
                 foundry_consumers.setdefault(source,[]).append(

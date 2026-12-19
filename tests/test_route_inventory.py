@@ -35,6 +35,7 @@ class RouteInventory(unittest.TestCase):
         self.assertEqual(report['references']['loki-market']['relation'],'unversioned-reference')
         self.assertEqual(report['references']['wiki-brysko-main']['registeredPageId'],'1642408')
         self.assertEqual(report['references']['wiki-perita-monitor']['monitorConsumers'],['perita'])
+        self.assertTrue(report['references']['wiki-brysko-main']['acquisitionConsumers'])
         self.assertEqual(sum(report['counts'].values()),28949)
         acquisitions=report['acquisitionSources']
         self.assertTrue(acquisitions)
