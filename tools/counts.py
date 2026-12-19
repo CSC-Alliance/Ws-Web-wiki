@@ -260,7 +260,7 @@ NOUNS = (
     (r'duviri nodes?', '节点'),
     (r'main avenues of approach', '主要进攻路线'),
     (r'entrances?', '通往内部的入口|入口'),
-    (r'different sources?', '种不同的途径'),
+    (r'different sources?', '种不同的途径|种不同途径|种不同的来源|种不同来源|种来源|种途径'),
     (r'xenoflora patches', r'片\s*xenoflora|片\s*异星花丛'),
     *((color + ' archon shards?', '普通' + zh + '执刑官源力石|' + zh + '执刑官源力石')
       for color, zh in zip('amber azure crimson emerald topaz violet'.split(), '琥珀 蔚蓝 深红 翡翠 黄玉 紫晶'.split())),

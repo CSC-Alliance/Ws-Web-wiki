@@ -10,6 +10,13 @@ from modifiers import compare
 
 
 class ModifierTests(unittest.TestCase):
+    def test_distinct_acquisition_sources_keep_count_binding(self):
+        source='Adramalium can be acquired from two different sources:'
+        for text in ['两种不同来源','两种来源','2 种不同的途径']:
+            self.assertIsNone(compare(source,'阿德拉玛金属可通过'+text+'获得：'))
+        for text in ['三种不同来源','2 个部件','一种来源']:
+            self.assertIsNotNone(compare(source,'阿德拉玛金属可通过'+text+'获得：'))
+
     def test_historical_shield_cast_example_preserves_each_transition(self):
         source = ('For example, with an ability that removes 50% shields, the first cast '
                   'will bring shields down from 100% to 50%, and the second cast will '
