@@ -10,6 +10,15 @@ from modifiers import compare
 
 
 class ModifierTests(unittest.TestCase):
+    def test_delay_and_radius_are_bound_independently(self):
+        source='Orbital Strike hits after a ~2s delay and has a 7m radius.'
+        good='轨道轰炸在约 2 秒延迟后命中，作用半径为 7 米。'
+        self.assertIsNone(compare(source,good))
+        for bad in ['轨道轰炸在约 7 秒延迟后命中，作用半径为 2 米。',
+                    '轨道轰炸在约 2 米延迟后命中，作用半径为 7 秒。',
+                    '轨道轰炸在约 2 秒后命中，作用范围为 7 米。']:
+            self.assertIsNotNone(compare(source,bad))
+
     def test_distinct_acquisition_sources_keep_count_binding(self):
         source='Adramalium can be acquired from two different sources:'
         for text in ['两种不同来源','两种来源','2 种不同的途径']:
