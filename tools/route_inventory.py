@@ -10,6 +10,18 @@ def title_path(title):
     return '/w/'+'/'.join(quote(part, safe=':') for part in title.replace(' ', '_').split('/'))
 
 
+def source_ids(value):
+    if isinstance(value,dict):
+        for key,item in value.items():
+            if key=='sources' and isinstance(item,list):
+                yield from (x for x in item if isinstance(x,str))
+            else:
+                yield from source_ids(item)
+    elif isinstance(value,list):
+        for item in value:
+            yield from source_ids(item)
+
+
 def inventory():
     raw=(ROOT/'v3/pages.json').read_bytes()
     manifest=json.loads((ROOT/'v3/manifest.json').read_bytes())
@@ -20,6 +32,15 @@ def inventory():
     if len(titles)!=len(pages):
         raise ValueError('duplicate historical title')
     refs={}
+    public_raw=(ROOT/'v4/lookup.json').read_bytes()
+    public_manifest=json.loads((ROOT/'v4/manifest.json').read_bytes())
+    if digest(public_raw)!=public_manifest['sha256']:
+        raise ValueError('public lookup integrity')
+    public=json.loads(public_raw)
+    consumers={}
+    for entry_id,entry in public['entries'].items():
+        for source in set(source_ids(entry)):
+            consumers.setdefault(source,[]).append(entry_id)
     for key,ref in data('references.json').items():
         url=urlsplit(ref['url'])
         if url.hostname!='wiki.warframe.com' or not url.path.startswith('/w/'):
@@ -27,8 +48,10 @@ def inventory():
         title=unquote(url.path[3:]).replace(' ','_')
         pid=titles.get(title)
         refs[key]=dict(title=title,path=title_path(title),revision=ref['revision'],
-            historicalPageId=pid,
+            historicalPageId=pid,registeredPageId=ref.get('pageId'),
+            publicConsumers=sorted(consumers.get(key,[])),
             relation='outside-historical-directory' if pid is None else
+                'unversioned-reference' if ref['revision'] is None else
                 'same-revision' if str(pages[pid][1])==ref['revision'] else 'different-revision')
     routes=[]
     for pid,(title,revision,target,label,anchor) in pages.items():
@@ -39,7 +62,7 @@ def inventory():
                 'unresolved-redirect' if target==0 else 'redirect',
             redirectPageId=target,anchor=anchor))
     return dict(scope='fixed historical main namespace only',snapshot=manifest['snapshot'],
-        version=manifest['version'],latestFullSiteDenominator=None,
+        version=manifest['version'],publicVersion=public_manifest['version'],latestFullSiteDenominator=None,
         counts=dict(Counter(r['state'] for r in routes)),routes=routes,references=refs)
 
 

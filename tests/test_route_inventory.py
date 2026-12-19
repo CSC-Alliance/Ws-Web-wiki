@@ -27,4 +27,7 @@ class RouteInventory(unittest.TestCase):
         mayhem=report['references']['wiki-mayhem']
         self.assertEqual(mayhem['revision'],'2834582')
         self.assertNotEqual(mayhem['relation'],'same-revision')
+        self.assertIn('mayhem',mayhem['publicConsumers'])
+        self.assertEqual(report['references']['loki-market']['relation'],'unversioned-reference')
+        self.assertEqual(report['references']['wiki-brysko-main']['registeredPageId'],'1642408')
         self.assertEqual(sum(report['counts'].values()),28949)
