@@ -29,7 +29,9 @@ def inspect(db,source,terms,ranks):
             if name in ('段位条件','接收条件'):
                 old=int(re.search('[0-9]+',row['en'])[0])
                 now=ranks.get(c['title'],set())
-                if now!={old}:
+                if not now:
+                    notes.append([c['title'],'current mastery reference unavailable',old])
+                elif now!={old}:
                     notes.append([c['title'],'historical requirement vs DE masteryReq',old,sorted(now)])
             evidence.append([c['id'],c['rev'],c['part'],c['line'],c['signature']])
         if len(evidence)!=row['places']:
