@@ -44,11 +44,12 @@ def parse(row):
         # Keep raw syntax intact separately. Read only explicit, simple labels in prose.
         raw_block=str(block)
         tables=sum(t.tag=="table" for t in block.ifilter_tags())
-        rendered=[]
-        for n in block.nodes:
+        def render_nodes(nodes):
+          rendered=[]
+          for n in nodes:
             if isinstance(n,mw.nodes.Template):
                 kind=str(n.name).strip().lower()
-                if kind in ['e','m','w','warframe','weapon','resource','mod','faction','ability','relic','arcane','quote'] and n.has(1):
+                if kind in ['d','e','m','w','warframe','weapon','resource','mod','faction','ability','relic','arcane','quote'] and n.has(1):
                     arg=str(n.get(1).value).strip()
                     rendered.append(arg if len(arg)<700 and '{' not in arg else '〔模板〕')
                 else:
@@ -57,9 +58,12 @@ def parse(row):
                 continue
             elif isinstance(n,mw.nodes.Tag) and str(n.tag).lower() in ('script','style','table','gallery','ref','references'):
                 continue
+            elif isinstance(n,mw.nodes.Tag) and n.contents is not None:
+                rendered.append(render_nodes(n.contents.nodes))
             else:
                 rendered.append(str(n))
-        plain=mw.parse("".join(rendered)).strip_code(keep_template_params=False,collapse=True)
+          return ''.join(rendered)
+        plain=mw.parse(render_nodes(block.nodes)).strip_code(keep_template_params=False,collapse=True)
         if header and plain.strip().startswith(header):
             plain=plain.strip()[len(header):]
         plain='\n'.join(s.strip() for s in plain.splitlines() if s.strip() not in ('','〔模板〕'))

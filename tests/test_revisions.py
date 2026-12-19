@@ -10,6 +10,16 @@ from revisions import compare_sections,inspect as inspect_page
 
 
 class RevisionImportTests(unittest.TestCase):
+    def test_damage_label_survives_nested_formatting(self):
+        raw="'''{{D|Tau}} Damage''' is special. <span>{{D|Void}}</span> {{Unknown|secret}}"
+        result=parse((1,2,'Example',raw))
+        section=result[3][0]
+        self.assertEqual(section[2],raw)
+        self.assertIn('Tau Damage is special.',section[3])
+        self.assertIn('Void',section[3])
+        self.assertIn('〔模板〕',section[3])
+        self.assertNotIn('secret',section[3])
+
     def setUp(self):
         self.pages=sqlite3.connect(':memory:')
         self.pages.execute('create table pages(id integer,ns integer,title text,rev integer,stamp text,digest text)')
