@@ -52,10 +52,14 @@ class Pilot(unittest.TestCase):
         self.assertEqual({row[0] for row in term_lookup(db,'sensate-rounds')},{'sensate-rounds'})
 
     def test_racket(self):
-        t=self.card('racket')['cycle']
+        card=self.card('racket')
+        t=card['cycle']
+        self.assertEqual(t,dict(groups=2,order=['A','A','B','C'],firstC=8,task='Fornax/Racket (Racket)'))
         self.assertEqual(t['firstC'],t['groups']*(1+t['order'].index('C')))
-        self.assertEqual(t['firstC'],8)
-        self.assertEqual(len(self.card('racket')['proof']),15)
+        self.assertEqual(card['rows'][0]['sources'],['wiki-racket'])
+        self.assertEqual(card['rows'][1]['sources'],['pc45.html'])
+        self.assertEqual(card['rows'][2]['sources'],['wiki-racket','drops.html'])
+        self.assertEqual(len(card['proof']),15)
         r=self.card('stock')['proof']
         self.assertEqual([(x[1],x[3]) for x in r if x[0]==t['task']],[('Rotation C','4.67')])
         self.assertEqual([(x[1],x[3]) for x in r if x[0].startswith('Event:') and x[0].endswith('(Racket)')],[('','4.70')])
