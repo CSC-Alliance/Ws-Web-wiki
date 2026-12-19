@@ -71,6 +71,29 @@ class ModifierTests(unittest.TestCase):
         self.assertIsNone(compare('Gain 10% damage.', '获得百分之十伤害。'))
         self.assertIsNone(compare('Capture a tower for 3 minutes.', '占领一座塔 3 分钟。'))
 
+    def test_enemy_shield_recovery_delay_keeps_object_limit_and_dependency(self):
+        source='Enemy shields take a maximum of 3 seconds to begin regenerating, depending on depleted amount.'
+        good='敌人护盾最多需要 3 秒开始恢复，具体取决于护盾的损失量。'
+        self.assertIsNone(compare(source,good))
+        for bad in ['玩家护盾最多需要 3 秒开始恢复，具体取决于护盾的损失量。',
+                    '敌人护盾最多需要 3 秒开始恢复。',
+                    '敌人护盾需要 3 秒开始恢复，具体取决于护盾的损失量。',
+                    '敌人护盾最多需要 4 秒开始恢复，具体取决于护盾的损失量。']:
+            with self.subTest(bad=bad):
+                self.assertIsNotNone(compare(source,bad))
+
+    def test_enemy_shield_recovery_save_blocks_missing_condition(self):
+        source='Enemy shields take a maximum of 3 seconds to begin regenerating, depending on depleted amount.'
+        self.db.execute("insert into jobs values ('enemy-shield-delay',0,?,1,'number')",(source,))
+        self.db.commit()
+        body=dict(status='approved',reason='隔离回归',checked=True,rows=[dict(stamp='enemy-shield-delay',seq=0)])
+        with self.assertRaises(ModifierError):
+            change(self.db,dict(body,edit='敌人护盾最多需要 3 秒开始恢复。'))
+        self.assertEqual(self.db.execute('select count(*) from history').fetchone()[0],0)
+        good='敌人护盾最多需要 3 秒开始恢复，具体取决于护盾的损失量。'
+        self.assertEqual(change(self.db,dict(body,edit=good)),{'saved':1})
+        self.assertEqual(self.db.execute('select edit from history').fetchone()[0],good)
+
     def test_english_and_chinese_ordinal_numbers(self):
         source = 'Boosters increase by 0.25x up to 2x, occurring at the nineteenth interval.'
         for valid in [

@@ -509,6 +509,17 @@ def perita_gauge(source, target):
     return Issue('mismatch', tuple(differences)) if differences else None
 
 
+def enemy_shield_recovery(source, target):
+    # This historical sentence has one timeout attached to an enemy shield,
+    # not a shield-value modifier. Require the object, maximum and dependency.
+    if source.removesuffix('.') != 'enemy shields take a maximum of 3 seconds to begin regenerating, depending on depleted amount':
+        return NotImplemented
+    text=re.sub(r'\s+', '', target)
+    if re.fullmatch(r'敌(?:人|方)护盾(?:最多需要|最多等待)3秒(?:开始)?恢复[，,]具体取决于护盾(?:的)?(?:损失量|耗损量)[。.]?',text):
+        return None
+    return Issue('ambiguous')
+
+
 def compare(en, zh, extra=()):
     """Flag unresolved multi-stat clauses instead of guessing at their alignment."""
     source, target = normalize(en), normalize(zh)
@@ -528,6 +539,9 @@ def compare(en, zh, extra=()):
         return Issue('numbers')
     if not values:
         return None
+    shield = enemy_shield_recovery(source, target)
+    if shield is not NotImplemented:
+        return shield
     tau = tau_status_vulnerability(source, target)
     if tau is not NotImplemented:
         return tau

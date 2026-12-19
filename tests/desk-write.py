@@ -102,18 +102,22 @@ const {chromium}=require('playwright'), assert=require('node:assert/strict');
    '这不是投票：撤离以玩家个人为单位，而不是让整个小队强制撤离；已撤离的队员看起来会像断开了连接。'],
   ['will not move or have any reaction to being attacked by the Scaldra',
    '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时仍会留在那里继续演出。',
-   '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时既不会移动，也不会作出反应。']
+   '防御目标弗莱尔在舞台中央演奏，受到炽蛇军攻击时既不会移动，也不会作出反应。'],
+  ['Enemy shields take a maximum of 3 seconds to begin regenerating',
+   '敌人护盾最多需要 3 秒开始恢复。',
+   '敌人护盾最多需要 3 秒开始恢复，具体取决于护盾的损失量。']
  ]){
   await cp.fill('#q',query);await cp.press('#q','Enter');
   await cp.waitForFunction(q=>page?.total===1&&current?.en.includes(q),query);
   const reject=await submitCondition(bad);
   assert.equal(reject.status(),422);
-  assert.ok((await reject.json()).details.length);
+  const rejection=await reject.json();
+  assert.ok(rejection.error==='modifier');
   const accept=await submitCondition(good);
   assert.equal(accept.status(),200);
   await cp.waitForFunction(expected=>current?.status==='approved'&&!busy&&current.edit===expected,good);
  }
- console.log('Defense omissions rejected and complete historical sentences saved in isolated ledger.');
+ console.log('Defense and enemy shield omissions rejected and complete sentences saved in isolated ledger.');
  await cp.close({runBeforeUnload:false});
  const fs=require('node:fs/promises');
  const folder='.local/desk-review';

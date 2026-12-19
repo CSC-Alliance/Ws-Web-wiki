@@ -18,7 +18,7 @@ class Editor(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header('Content-Type',mime+'; charset=utf-8')
         self.send_header('Cache-Control','no-store')
-        self.send_header('X-Desk-Validation','conditions-v5')
+        self.send_header('X-Desk-Validation','conditions-v6')
         self.send_header('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Cross-Origin-Resource-Policy','same-origin')

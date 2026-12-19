@@ -16,7 +16,7 @@ function buttons(){
 }
 async function read(args){
  const res=await fetch('/queue?'+new URLSearchParams(args));
- if(res.headers.get('X-Desk-Validation')!=='conditions-v5'){
+ if(res.headers.get('X-Desk-Validation')!=='conditions-v6'){
    const message='校订服务仍在使用旧版校验规则。请先重启服务，再重新加载。';
    if(!dirty)$('detail').textContent=message;
    throw Error(message)
