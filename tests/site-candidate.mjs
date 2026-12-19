@@ -25,9 +25,15 @@ try{
  page.on('request',r=>headers.push(new URL(r.url()).pathname));
  await page.goto(base);
  await page.locator('#list a').first().waitFor();
+ assert.deepEqual(headers.filter(x=>x.endsWith('.json')),[pathFor(boot.index[0])]);
+ await page.getByRole('link',{name:'黑产 C 轮',exact:true}).click();
+ await page.getByRole('heading',{name:'黑产',exact:true}).waitFor();
+ assert.equal(await page.locator('details[data-pool="C"]').evaluate(x=>x.open),true);
+ await page.goBack();
+ await page.reload();
+ await page.locator('#list a').first().waitFor();
  assert.equal(await page.locator('.dataset-note time').first().getAttribute('datetime'),boot.dropSnapshot);
  assert.equal(await page.locator('.dataset-note time').last().getAttribute('datetime'),boot.historySnapshot.slice(0,10));
- assert.deepEqual(headers.filter(x=>x.endsWith('.json')),[pathFor(boot.index[0])]);
 
  await page.locator('#q').fill('Forma');
  await page.locator('#q').press('Enter');
