@@ -120,10 +120,13 @@ class Foundry(unittest.TestCase):
                     self.assertIn('70–75、80–85、90–95、100–105',piece['caution'])
                     self.assertIn('55–60、65–70、75–80、85–90',piece['caution'])
                     self.assertIn('13.16%、13.16%、13.89%、13.89%',piece['caution'])
-                    self.assertIn('不累加各档概率',piece['caution'])
+                    self.assertIn('两来源的等级标签分开呈现',piece['caution'])
+                    self.assertIn('不推断逐档对应',piece['caution'])
+                    self.assertIn('概率也不跨档相加',piece['caution'])
+                    self.assertNotIn('一一对应',piece['caution'])
                     self.assertEqual([d['percent'] for d in drops],['13.16','13.16','13.89','13.89'])
                 if reward=='Brysko Neuroptics Blueprint':
-                    self.assertIn('普通接取',piece['caution'])
+                    self.assertIn('英文 Wiki 获取表',piece['caution'])
                     self.assertTrue(any(ref['url']=='https://www.warframe.com/droptables' for ref in piece['evidence']))
                     self.assertEqual({ref['label'] for ref in piece['evidence'] if 'VTFg8j4ZENs' in ref['url']},
                                      {'170–175 级奖励预览实录','200–205 级奖励预览实录'})

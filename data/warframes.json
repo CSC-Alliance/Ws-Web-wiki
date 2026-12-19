@@ -543,7 +543,7 @@
         "url": "https://www.whisperofthehouse.com/images/warframe-tau/warframe-brysko-neuroptics-bounties.webp",
         "rewards": ["1500 Endo", "10X Lastbloom Signet", "4X Fornax Alliance Jack Card", "50000X Chips", "Ayatan Ayr Sculpture", "Brysko Neuroptics Blueprint", "5X Chimeric Distillate", "65000X Chips"]
       },
-      "caution": "向终绽休息室的拉琳德接取赏金。英文 Wiki 获取表（Brysko/Main 修订 2833667）列普通接取等级为 70–75、80–85、90–95、100–105；DE PC 原表以 55–60、65–70、75–80、85–90 档记录最终阶段，单次概率依次为 13.16%、13.16%、13.89%、13.89%。两组等级是一一对应的不同标记，不累加各档概率。",
+      "caution": "向终绽休息室的拉琳德接取。DE PC 掉落表（2026-12-16）在“Tau Fornax Bounty Rewards”区块的最终阶段行标为 55–60、65–70、75–80、85–90，单次概率依次为 13.16%、13.16%、13.89%、13.89%。英文 Wiki 获取表（Brysko/Main 修订 2833667）另列 70–75、80–85、90–95、100–105；两来源的等级标签分开呈现，不推断逐档对应，概率也不跨档相加。",
       "evidence": [
         {
           "label": "终绽休息室完整奖励预览 · 面板 170–175 级",
@@ -591,7 +591,7 @@
         "url": "https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/05-warframe-brysko-mantanimax-chassis-reward.jpg",
         "rewards": ["3000 Endo", "30X Hydraulystic Fluid", "4X Fornax Alliance Ace Card", "80000X Chips", "Aya", "Brysko Chassis Blueprint", "100000X Chips"]
       },
-      "caution": "向长者锈园的 Mantanimax 接取赏金。英文 Wiki 获取表（Brysko/Main 修订 2833667）列普通接取等级为 70–75、80–85、90–95、100–105；DE PC 原表以 55–60、65–70、75–80、85–90 档记录最终阶段，单次概率依次为 13.16%、13.16%、13.89%、13.89%。两组等级是一一对应的不同标记，不累加各档概率。",
+      "caution": "向长者锈园的 Mantanimax 接取。DE PC 掉落表（2026-12-16）在“Tau Fornax Bounty Rewards”区块的最终阶段行标为 55–60、65–70、75–80、85–90，单次概率依次为 13.16%、13.16%、13.89%、13.89%。英文 Wiki 获取表（Brysko/Main 修订 2833667）另列 70–75、80–85、90–95、100–105；两来源的等级标签分开呈现，不推断逐档对应，概率也不跨档相加。",
       "evidence": [
         {
           "label": "长者锈园机体奖励预览 · 7 项逐项核对",
@@ -631,7 +631,7 @@
         "url": "https://media.itemlevel.net/wp-content/uploads/2026/12/10124235/04-warframe-brysko-ikkilyst-systems-reward.jpg",
         "rewards": ["1800 Endo", "15X Universal Amniotika", "4X Fornax Alliance Queen Card", "60000X Chips", "Ayatan Piv Sculpture", "Brysko Systems Blueprint", "10X Chimeric Distillate", "75000X Chips"]
       },
-      "caution": "向万生巢 90-BF 的伊基利斯特接取赏金。英文 Wiki 获取表（Brysko/Main 修订 2833667）列普通接取等级为 70–75、80–85、90–95、100–105；DE PC 原表以 55–60、65–70、75–80、85–90 档记录最终阶段，单次概率依次为 13.16%、13.16%、13.89%、13.89%。两组等级是一一对应的不同标记，不累加各档概率；跨据点执行仍按接取据点识别组件。",
+      "caution": "向万生巢 90-BF 的伊基利斯特接取。DE PC 掉落表（2026-12-16）在“Tau Fornax Bounty Rewards”区块的最终阶段行标为 55–60、65–70、75–80、85–90，单次概率依次为 13.16%、13.16%、13.89%、13.89%。英文 Wiki 获取表（Brysko/Main 修订 2833667）另列 70–75、80–85、90–95、100–105；两来源的等级标签分开呈现，不推断逐档对应，概率也不跨档相加。跨据点执行仍按接取据点识别组件。",
       "evidence": [
         {
           "label": "万生巢系统奖励预览 · 8 项逐项核对",
