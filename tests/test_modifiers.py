@@ -10,6 +10,26 @@ from modifiers import compare
 
 
 class ModifierTests(unittest.TestCase):
+    def test_historical_shield_cast_example_preserves_each_transition(self):
+        source = ('For example, with an ability that removes 50% shields, the first cast '
+                  'will bring shields down from 100% to 50%, and the second cast will '
+                  'bring the 50% down to 25%.')
+        good = '例如，某个技能会削减 50% 的护盾；第一次施放将护盾从 100% 降至 50%，第二次施放则将剩余的 50% 降至 25%。'
+        bad = '例如，某个技能会削减 50% 的护盾；第二次施放将护盾从 100% 降至 50%，第一次施放则将剩余的 50% 降至 25%。'
+        self.assertIsNone(compare(source, good))
+        swapped = compare(source, bad)
+        self.assertEqual(swapped.code, 'mismatch')
+        self.assertEqual(swapped.details[0][0], '施放次序与护盾数值')
+        self.assertEqual(compare(source, good.replace('25%', '50%')).code, 'mismatch')
+        self.db.execute("insert into jobs values ('shield-casts', 0, ?, 1, 'number')", (source,))
+        self.db.commit()
+        body = dict(status='approved', reason='核对护盾削减次序', checked=True,
+                    rows=[dict(stamp='shield-casts', seq=0)])
+        with self.assertRaises(ModifierError):
+            change(self.db, dict(body, edit=bad))
+        self.assertEqual(self.db.execute("select count(*) from history where stamp='shield-casts'").fetchone()[0], 0)
+        self.assertEqual(change(self.db, dict(body, edit=good)), {'saved': 1})
+
     def test_written_numbers_share_the_same_review_guard(self):
         from translate import audit
         from desk import classify

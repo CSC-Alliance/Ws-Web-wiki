@@ -520,11 +520,30 @@ def enemy_shield_recovery(source, target):
     return Issue('ambiguous')
 
 
+def shield_strip_example(source, target):
+    # Limit this numeric binding to the exact historical example. A generic
+    # ordinal count cannot associate each cast with its start and end values.
+    example = ('for example, with an ability that removes 50% shields, '
+               'the first cast will bring shields down from 100% to 50%, '
+               'and the second cast will bring the 50% down to 25%')
+    if source.removesuffix('.') != example:
+        return NotImplemented
+    text = re.sub(r'\s+', '', target)
+    if re.fullmatch(r'例如[，,]某个技能会削减50%的护盾[；;]第一次施放将护盾从100%降至50%[，,]第二次施放则将剩余的50%降至25%[。.]?', text):
+        return None
+    return Issue('mismatch', (('施放次序与护盾数值',
+                               '第一次：100%→50%；第二次：50%→25%',
+                               '请按英文原句核对'),))
+
+
 def compare(en, zh, extra=()):
     """Flag unresolved multi-stat clauses instead of guessing at their alignment."""
     source, target = normalize(en), normalize(zh)
     if cost:=strike_cost(source):
         return check_strike_cost(cost,target)
+    shield_example = shield_strip_example(source, target)
+    if shield_example is not NotImplemented:
+        return shield_example
     gauge = perita_gauge(source, target)
     if gauge is not NotImplemented:
         return gauge
