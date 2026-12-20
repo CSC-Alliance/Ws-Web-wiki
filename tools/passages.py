@@ -9,6 +9,7 @@ from archive import INDEX
 from wiki import LOCAL, DB, data, require
 
 STORE=LOCAL/'passages.sqlite'
+PARSE_VERSION='mwparser-nested-table-grid-v1'
 sys.path.insert(0,str(LOCAL/'lingua'))
 
 

@@ -6,7 +6,7 @@ from contextlib import closing
 from pathlib import Path
 from align import expressions
 from archive import INDEX
-from passages import STORE, digest
+from passages import STORE, PARSE_VERSION, digest
 from revise import VERSION, TARGET, JUNK, PAT, WORDS, valid_candidate
 from translate import OUTPUT, VER
 from wiki import LOCAL, data, require
@@ -76,7 +76,7 @@ def pattern(en,names):
 
 
 def review_stamp(version,ctx,en,zh,terms,flags,method,alt,game):
-    return digest(json.dumps([version,ctx,en,zh,terms,flags,method,alt,game],ensure_ascii=False))
+    return digest(json.dumps([version,PARSE_VERSION,ctx,en,zh,terms,flags,method,alt,game],ensure_ascii=False))
 
 
 def previous_reviews(db,row,cache=None):

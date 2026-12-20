@@ -117,6 +117,8 @@ class Companion(unittest.TestCase):
         db=sqlite3.connect(INDEX.as_uri()+'?mode=ro',uri=True)
         book=sqlite3.connect(STORE.as_uri()+'?mode=ro',uri=True)
         self.assertEqual(book.execute('select count(distinct id),sum(length(raw)) from section').fetchone(),
+                         db.execute('select count(*),sum(length(wikitext)) from body').fetchone())
+        self.assertEqual(book.execute('select count(distinct id),sum(length(raw)) from section where length(raw)>0').fetchone(),
                          db.execute('select count(*),sum(length(wikitext)) from body where length(wikitext)>0').fetchone())
         pid=1421156
         rev,date,text=db.execute('select rev,stamp,wikitext from pages join body on pages.id=body.rowid where pages.id=?',(pid,)).fetchone()

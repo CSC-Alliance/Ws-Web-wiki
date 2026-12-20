@@ -2,6 +2,7 @@ import io
 import sqlite3
 import sys
 import unittest
+from unittest.mock import patch
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -274,6 +275,15 @@ class DeskTests(unittest.TestCase):
             db.execute('update queue.context set rev=3')
             self.assertFalse(desk.previous_reviews(db,row,cache))
             self.assertEqual(db.execute('select count(*) from history').fetchone()[0],1)
+
+    def test_review_stamp_changes_when_parser_revision_changes(self):
+        args=(desk.data('archive.json')['revision'],[('k',1,2,3,4)],
+              'Source sentence.','来源句。','','plain','','',[])
+        with patch.object(desk,'PARSE_VERSION','previous-parser'):
+            previous=desk.review_stamp(*args)
+        with patch.object(desk,'PARSE_VERSION','current-parser'):
+            current=desk.review_stamp(*args)
+        self.assertNotEqual(previous,current)
 
     def test_tauron_resource_binding(self):
         en=('5,005,000 points, 198 Lyroic Bridge, 159 Ren Hypercore, and 166 Ascaris Prime '
