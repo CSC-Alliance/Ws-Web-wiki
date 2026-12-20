@@ -1,13 +1,13 @@
 # Ws-Web-wiki 开发交接
 
-检查点：2026-12-20（北京时间，Roc 本机）。本文件用于换机接续；每次重要里程碑后更新此处，并按项目协议更新 Total-memory 的唯一项目卡。新机器必须重新检查现场，不能把下列数字当成实时结果。
+检查点：2026-12-20（北京时间，Roc 本机）。本文件用于换机接续；每次重要里程碑后更新此处，仅在 WS 范围、跨项目合同或长期限制变化时同步 Total-memory 的对应决定。新机器必须重新检查现场，不能把下列数字当成实时结果。
 
 ## 先读什么
 
-1. 读取工作目录实际生效的 AGENTS.md、Total-memory 的 registry/projects.json、current-projects/Ws-Web-wiki.md、MEMORY-PROTOCOL.md 和相关维护规则。若规则与项目卡不同，核对用户最新指示及实际仓库，记录差异。不要修改全局规则以迁就本文件。
-2. 读 README.md、NOTICE.md、docs/maintenance.md、docs/maintenance-v4.md、公开接口与源锁文件。项目卡记录完整 v1.0 计划；本交接不替代该合同。
-3. 在 Ws-Web-wiki 根目录执行 `git status --short --branch`、`git diff`、`git diff --cached`、`git log -5 --oneline`、`git remote -v`，检查其他会话和未跟踪文件。保留已有修改、手工校订及备份，不执行 reset、clean、强推或覆盖数据库。查证远端 main 与本机各自的 SHA。
-4. GitHub 仓库为 CSC-Alliance/Ws-Web-wiki，直接在既有 main 开发，不另建分支。提交及常规推送只用 AdminRoc 身份，先核对认证账号、作者和提交者、暂存全集，推送后读回远端、Actions、Pages 和实际页面。不要提交 .local、凭据、正文快照或草稿。其他仓库和部署权限不随之扩大。
+1. 按实际生效的 AGENTS.md 从 Total-memory 的 registry/projects.json 确认范围。优先从本交接接手，按需查项目卡对应章节、协议及维护规则。若规则与项目卡不同，核对用户最新指示及实际仓库，记录差异。不要修改全局规则以迁就本文件。
+2. 先看下文「下一步优先顺序」和「未完成及禁止误报」。按任务查 README.md、NOTICE.md、docs/maintenance.md、docs/maintenance-v4.md、公开接口与源锁文件的相关章节。项目卡记录完整 v1.0 计划；本交接不替代该合同。
+3. 在 Ws-Web-wiki 根目录执行 `git status --short --branch`、`git diff`、`git diff --cached`、`git log -5 --oneline`，检查其他会话和未跟踪文件。保留已有修改、手工校订及备份，不执行 reset、clean、强推或覆盖数据库。查证远端 main 与本机各自的 SHA。
+4. GitHub 仓库为 CSC-Alliance/Ws-Web-wiki，直接在既有 main 开发，不另建分支。在本次授权范围内提交及常规推送，只用 AdminRoc 身份，先核对认证账号、作者和提交者、暂存全集，推送后读回远端、Actions、Pages 和实际页面。不要提交 .local、凭据、正文快照或草稿。其他仓库和部署权限不随之扩大。
 
 ## 目标和边界
 
