@@ -1,10 +1,18 @@
 # Ws-Web-wiki
 
+[开发接手](docs/HANDOFF.md) · [重建路线](docs/ROADMAP.md) · [项目生命周期](docs/LIFECYCLE.md) · [工程进度](project/state.json)
+
+The existing reader and v1–v4 contracts remain in place during the source rebuild.
+
 **Bilingual Warframe knowledge engineering · Revision-addressable evidence · Static query distribution**
 
 [Static reader source](site/index.html) · [v4 protocol](docs/read-v4.md) · [Release manifest](v4/manifest.json) · [Attribution and reuse](NOTICE.md)
 
 Maintained by **CSC-Alliance**, Ws-Web-wiki is an independent community knowledge base for Simplified Chinese Warframe players, bot developers, and data consumers. It combines independently authored Chinese explanations with English source locators, game-object identifiers, and version-scoped evidence. The publication model separates editorial assertions, structured game facts, and historical source records so that downstream consumers can inspect each layer at the revision that produced it.
+
+## Developer handoff
+
+在仓库根目录执行 `python -B -X utf8 tools/project.py handoff`，一次检查工程记录并定位当前阶段、证据、阻塞和下一步。 初次接手请读 [项目规则](AGENTS.md) 和 [接手验收](docs/ACCEPTANCE.md)。
 
 ## System architecture
 

@@ -1,4 +1,6 @@
-# 资料检查、英文正文与翻译审核
+# 资料检查、英文正文与翻译审核（历史专题与旧版操作）
+
+开发顺序只查 [当前交接](HANDOFF.md)。本页保留历史证据和旧版操作，旧命令可能写库或启动服务，不作为接手指令。
 
 ## 版本分开维护
 
@@ -27,8 +29,6 @@ watch 用检查历史与去重候选列表分别保存观测和变化。unavaila
 
 本批 `collect.py --refresh` 核验 39/39 个候选输入。v1 发布生成与验证、v2 Atlas 生成与验证、v3 目录生成与验证、v4 companion 生成与验证均通过；版本为 v1 21 条、v2 `v2-02c879a72d7ace07` 4,338 条、v3 `v3-c681a09198ae342f` 28,949 个标题、v4 `v4-17c44b82e2164d41` 5,156 条。`FULL=1 ARCHIVE=1 PASSAGES=1 MODULES=1` 下 Python 197 项中 196 项通过，1 项缺可选 Mod 元数据固定快照而跳过；Reader、Atlas、Reference、Unified 四组 Node 检查均通过。本批更新了热修来源断言与修订指纹预期；归档章节数改与非空正文页面比对（Arcane Fortifier 正文为 0 字节），同时核对正文总字节一致。
 
-Edge 实际回环页刷新后，`http://127.0.0.1:18569/#entry/tau-hotfix-45-0-5-1` 显示新条目、两条 DE 依据、关联熔城页面和 5,156 条目录计数。浏览器可访问树读取成功；CDP 截图连续超时，故本批未取得视觉截图或移动端实测。旧页面保存在 `.local/desk-review/stage-129-preview-before.html`。审计详见 `.local/desk-review/goal-129-official-refresh-review.json`。队列 14 条中仅最新 2 条完成来源复核并记为 acknowledged；12 条旧候选继续保持 open。工作树有此前未提交内容，本批未暂存、提交、推送或部署。
-
 ## Wiki 修订发现与授权边界复核（阶段 130，2026-12-19 北京时间）
 
 使用 Edge 普通浏览器只读访问 [Wiki RecentChanges JSON API](https://wiki.warframe.com/api.php?action=query&list=recentchanges&rcprop=title%7Cids%7Ctimestamp%7Cflags&rclimit=5&format=json&formatversion=2)，实际返回页面标题、page ID、revision ID、old revision ID、rcid、时间和 continuation 字段。样例包含 Settings/Accessibility（page 1557561、revision 2834676，2026-12-18 20:40:30 UTC）、Kinspeak、Bounty、Drowner Raknolyst 等记录。这证明浏览器中的小页读取和分页令牌可用；本样例只有 5 条，不是全站清单、完整首次回填或内容快照。
@@ -39,9 +39,7 @@ Edge 实际回环页刷新后，`http://127.0.0.1:18569/#entry/tau-hotfix-45-0-5
 
 直接复查 [Wiki Licensing](https://wiki.warframe.com/w/WARFRAME_Wiki:Licensing)：页面把用户贡献文字描述为除另有说明外采用 CC BY-SA，同时页脚声明站点内容为 CC BY-NC-SA 3.0 且可能受补充条款约束；媒体部分又列有 DE 获许可素材、合理使用图片、节目内容及社区媒体等不同来源。不能把这些说明压成一项覆盖全文、翻译和图片直链的统一授权。本项目继续把监测、内部留存、翻译、分发和图片复用分别核验；在权利边界明确前不采集或发布 Wiki 全文、不自动翻译。
 
-可复核记录见 `.local/desk-review/goal-130-wiki-increment-review.json`。本阶段只补维护证据，没有写入 Wiki 正文或游戏事实，也未启动任务。下一步先寻找无需绕过 Cloudflare、可稳定复现的获准机器读取通道；并行核对 Wiki 许可条款在不同内容类别的适用范围，再决定是否能接入既有 watcher。未经实际脚本访问、断点续读、变更去重及失败恢复验收，不启用 Actions 或每日两次监控。
-
-顺带只读复查本地更新队列：14 项中 12 项仍为 open、2 项 acknowledged、0 项 deferred。本阶段未调整任何队列状态。
+本阶段只补维护证据，没有写入 Wiki 正文或游戏事实，也未启动任务。
 
 ## Tau System 现行修订与术语依据（阶段 131，2026-12-19 北京时间）
 
@@ -50,8 +48,6 @@ Edge 实际回环页刷新后，`http://127.0.0.1:18569/#entry/tau-hotfix-45-0-5
 术语 `Tau System`→`Tau 星系` 依据锁定的 DE 国际服 PC `ExportCustoms_en.json` 与 `ExportCustoms_zh.json`：四个 Helios Deluxe Sentinel 外观稳定 ID 的描述逐一对应英语短语与简中原文。`Tau` 单独保留；未有证据支持的复数 `Tau Systems` 也保留英文。此映射只解决术语写法，不判定 Tau 的天体分类。相应中英导出 SHA-256 分别为 `aeed91081f58180dcbd5124783365639488cd48ad86ad48f08de49792e0379d4` 与 `5f323cb46592d583df12b0cfbe7c672043b4de184d87888f0fb8fca27a569348`，来源地址和四个稳定 ID 见本机审计记录。
 
 在术语表增加单数映射和反例回归；当前修订器版本为 `bc20b79089543ca89afe1a64ee0b4c739d83bb9644a92fa1c23140dc426f6f86`。校订台 22 项检查通过；默认仓库离线套件 198 项通过、20 项按现有条件跳过；没有生成或写入候选数据库、Inbox、决定账本或公开条目。历史决定序号 3839–3842 在当前 Inbox 中均无对应行，仅作为历史留存。本批不复制/翻译 Wiki 正文；Wiki 正文翻译授权仍关闭，全文许可与机器增量读取问题仍未解决。审计 `.local/desk-review/goal-131-live-tau-terms-review.json`，SHA-256 `a17bd16c20fd632acc4ff3b288abef8fee918dfb7ffb3418f7b4fa2379d9304b`。
-
-本批基于 `main` / `origin/main` 同步基线 `03b770f82645dd24202f8b3badc8211fbe58b412`；此前 62 项本地差异继续保留，未暂存、提交、推送、部署或启动服务。下一步继续从稳定 ID 的 DE/WFCD 中英来源审校高风险术语和完整上下文；仅在来源和语义均能复核时扩展，不运行批量重译。
 
 ## DE 与 WFCD 简中名称差异复核（阶段 132，2026-12-19 北京时间）
 
@@ -63,15 +59,11 @@ Edge 实际回环页刷新后，`http://127.0.0.1:18569/#entry/tau-hotfix-45-0-5
 
 修正维护规则中过时的“4 项简中差异”描述；当前完整锁定基线为 17 项，另有 5 项英文名差异待按 ID 复核。本机 14 项校订台回归中 10 项通过、4 项按现有锁定输入条件跳过；`FULL=1` 的 Atlas 构建/身份/公开范围回归 7 项全过，检查逐项验证 17 个差异及 12/5 公共收录分界；默认离线测试 199 项通过、20 项按条件跳过。审计 `.local/desk-review/goal-132-wfcd-de-term-differences.json`，SHA-256 `c96d2d89f521eed9c9c6db11dc2c3c12cd37726dd19278c01bc6fda5a47a270a`。
 
-本批来源哈希复核覆盖 10 份 DE/WFCD 输入；保留 `main` / `origin/main` 同步基线 `03b770f82645dd24202f8b3badc8211fbe58b412` 与此前 62 项本地差异，未暂存、提交、推送或部署。下一步检查其余英文名差异和无 WFCD 对照记录，仍以稳定 ID 和已锁来源逐项判断。
-
 ## 英文显示名差异复核（阶段 133，2026-12-19 北京时间）
 
 核对固定 DE `ExportWeapons_en/zh` 与 WFCD commit `28365bd447b65f8b95d8c6f0ae157bd44cf8729d` 的 `frames.json`、`weapons.json`，四份输入 SHA 均与来源锁吻合。当前 5 条 `EN variant` 候选分别为 AX-52、EFV-5 Jupiter、MK1-Paris、MK1-Strun、MK1-Braton；逐项按稳定 game ID 对照后，WFCD 与 DE 英文名只有大小写差别，五项简中对照也都来自同一 DE ID。没有发现身份错配或英文内容差异。公开 v2 继续使用 DE 英文与简中名称，未加 WFCD 英文别名。
 
 `tests/test_atlas.py` 的完整输入构建现在断言：5 条差异均能在 WFCD 英名集合中以 casefold 匹配对应 DE 英名；`FULL=1` Atlas 检查 7 项通过，默认仓库测试 199 项通过、20 项按条件跳过。审计 `.local/desk-review/goal-133-english-name-variants.json`，SHA-256 `3055050f1fdcdcddd903e47af41e141c7eedf9798f6e7ddf66dfd2497c7baf1a`。
-
-本阶段没有改公开名称、搜索合同或 WFCD 对照策略。Wiki main / origin/main 仍为 `03b770f82645dd24202f8b3badc8211fbe58b412`；此前本地差异继续保留，未暂存、提交、推送或部署。下一步检查 56 个没有 WFCD 对照的稳定 ID，分开判断是否有 DE 官方中英配对、是否在 v2 公开范围内，以及哪些确实需要补充证据。
 
 ## 无 WFCD 对照身份的 DE 双语覆盖复核（阶段 134，2026-12-19 北京时间）
 
@@ -79,15 +71,11 @@ Edge 实际回环页刷新后，`http://127.0.0.1:18569/#entry/tau-hotfix-45-0-5
 
 这里的“无 WFCD 对照”只表示锁定 WFCD 资料没有相应比较行，不代表缺中文、身份待核或获取信息已确认。此批只核验名称身份和当前公开收录边界，不增加获取途径或正文说明，不改变 public v2、搜索别名、数据合同或 WFCD 使用范围。`FULL=1` Atlas 回归 7 项通过，逐项断言 56 个 DE 双语身份、类别总数、9/47 的收录分界及公开名称一致；默认离线套件 199 项通过、20 项按现有条件跳过。审计 `.local/desk-review/goal-134-de-bilingual-no-wfcd-review.json`，SHA-256 `3d490a49d5d8829ea936130729a01a14d5c91a81cf14aa0540851895750e6df5`。
 
-Wiki 工作区仍以 `main` / `origin/main`=`03b770f82645dd24202f8b3badc8211fbe58b412` 为基线；此前 62 项本地差异均保留，本批未暂存、提交、推送或部署。下一步继续从锁定 DE/WFCD 身份数据中挑选有明确公开用途的高频名称与字段校验；获取事实和 Wiki 正文仍需各自的直接证据与权利依据，不能从名称对照扩推。
-
 ## 无 WFCD 对照的公开卡配方复现（阶段 135，2026-12-19 北京时间）
 
 对阶段 134 中已进入 v2 的 9 个 DE-only 双语身份再做一次完整构建：6 个 Equinox 白昼/黑夜组件、3 个 Chroma 信标组件。使用锁定 DE `ExportResources_en/zh` 名称与 `ExportRecipes_en/zh` 配方图，在内存中重建条目，并逐卡与当前 v2 比较名称、摘要、事实、配方和材料明细。9 张卡均完全一致，共 9 条配方结果；逐项核对配方结果稳定 ID、材料稳定 ID、数量、产量、现金和制作秒数均匹配。没有写入公开包或本地生成数据库，也没有新增获取渠道说明。
 
 `FULL=1` Atlas 全量检查 7 项通过；新增断言要求这 9 张卡与 DE 锁定配方图及当前 v2 逐项一致。审计 `.local/desk-review/goal-135-de-only-public-recipe-parity.json`，SHA-256 `c7b5ca12fe9cdfc63662990c309431472731b4af3f8a01a769a2396c6a34b7d9`。该结果证明当前展示的制作配方可按锁定 DE 导出复现，不验证物品在任务中的获取方式，也不补充 Wiki 正文。
-
-仓库继续以 `main` / `origin/main`=`03b770f82645dd24202f8b3badc8211fbe58b412` 为基线，保护本地差异，未暂存、提交、推送或部署。下一步继续核对能由官方导出直接检验的公开字段，遇到来源只给名称而无获取事实时保持边界，不把制作配方描述成任务获取途径。
 
 ## 核心事实反例与来源观察器复验（阶段 136，2026-12-19 北京时间）
 
@@ -95,7 +83,7 @@ Wiki 工作区仍以 `main` / `origin/main`=`03b770f82645dd24202f8b3badc8211fbe5
 
 刷新既有只读 watcher：`snapshot`、`modules`、`publicExport`、`patches`、`zh` 五项均为 `unchanged`；`420gaming420/wf-wiki-module-data` 模块镜像提交仍为 `4d8a016e1855d776999d695d718d51e3840d6d1f`（该镜像不是 WFCD/warframe-items），DE 热修目录路由仍为 `45-0-5`。4 条旧 PublicExport 候选已被较新的锁定索引覆盖；4 条旧模块候选为当前锁定提交的祖先或重复观测，23 个选定模块通过 `signals.py check`。以上仅为队列分流，不代表批准游戏事实。14 项队列现为 10 项 acknowledged、4 项 open（均为公告候选）。归档仍指向 `2026-04-09T17:39:11Z`、171,466 行旧快照；不能据此宣称 Wiki 全文与当前同步。
 
-默认离线套件 199 项通过、20 项按条件跳过；完整输入 Atlas 7 项通过。审计 `.local/desk-review/goal-136-source-refresh-core-regressions.json`，SHA-256 `dec1c37ba27ba109a43ac33038381a968890e4e82d35369218abf82bc7cc12f3`。来源观察和候选分流只写本机 `.local`。四条公告候选的旧观测只记录受影响版本及状态，缺少当时可复现的完整前后差异，继续保留 open。工作区仍在 `main` / `origin/main`=`03b770f82645dd24202f8b3badc8211fbe58b412` 原位开发，未暂存、提交、推送或部署。
+默认离线套件 199 项通过、20 项按条件跳过；完整输入 Atlas 7 项通过。来源观察和候选分流只写本机 `.local`。四条公告候选的旧观测只记录受影响版本及状态，缺少当时可复现的完整前后差异，继续保留 open。
 
 正式更新前，在 .local 中核对候选差异，保留原有快照。检查 module 中的 page、wiki_timestamp、原始链接、许可与稳定 ID，尤其注意同名地图、任务和跨据点奖励。旧模块不能自动降级较新的引用。授权维护者审核后才更新来源锁和中文说明，执行 `python tools/companion.py --write` 并检查整个版本。未改变的 v1、v2、v3 保持兼容。继续采用第一版定稿后再开启每天两次检查的约定。
 

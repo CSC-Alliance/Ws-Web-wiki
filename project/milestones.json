@@ -1,0 +1,185 @@
+[
+  {
+    "id": "P0-M01",
+    "name": "盘点正式仓库和私人资料",
+    "status": "verified",
+    "evidence": "docs/P0.md"
+  },
+  {
+    "id": "P0-M02",
+    "name": "旧成果分类与保护",
+    "status": "verified",
+    "evidence": "docs/RECOVERY.md"
+  },
+  {
+    "id": "P0-M03",
+    "name": "确认决定与待决项分离",
+    "status": "verified",
+    "evidence": "docs/DECISIONS.md"
+  },
+  {
+    "id": "P0-M04",
+    "name": "项目级协作规则",
+    "status": "verified",
+    "evidence": "AGENTS.md"
+  },
+  {
+    "id": "P0-M05",
+    "name": "生命周期和路线",
+    "status": "verified",
+    "evidence": "docs/LIFECYCLE.md"
+  },
+  {
+    "id": "P0-M06",
+    "name": "结构化进度与校验",
+    "status": "verified",
+    "evidence": "tools/project.py"
+  },
+  {
+    "id": "P0-M07",
+    "name": "交接入口",
+    "status": "verified",
+    "evidence": "docs/HANDOFF.md"
+  },
+  {
+    "id": "P0-M08",
+    "name": "技术证据归集",
+    "status": "verified",
+    "evidence": "docs/sources/warframe-wiki.md"
+  },
+  {
+    "id": "P0-M09",
+    "name": "清理已验证的无用内容",
+    "status": "verified",
+    "evidence": "docs/P0.md"
+  },
+  {
+    "id": "P0-M10",
+    "name": "回归和保护检查",
+    "status": "verified",
+    "evidence": "docs/P0.md"
+  },
+  {
+    "id": "P0-M11",
+    "name": "独立新会话接手验收",
+    "status": "review",
+    "evidence": "docs/ACCEPTANCE.md"
+  },
+  {
+    "id": "P0-M12",
+    "name": "Roc 确认 P0 并决定进入 P1",
+    "status": "planned"
+  },
+  {
+    "id": "P1-M01",
+    "name": "目录与命名空间核对",
+    "status": "sample",
+    "evidence": "docs/sources/warframe-wiki.md"
+  },
+  {
+    "id": "P1-M02",
+    "name": "原始修订及页面身份",
+    "status": "sample",
+    "evidence": "docs/sources/warframe-wiki.md"
+  },
+  {
+    "id": "P1-M03",
+    "name": "重定向目录和移动",
+    "status": "sample",
+    "evidence": "docs/sources/warframe-wiki.md"
+  },
+  {
+    "id": "P1-M04",
+    "name": "模板、Lua、CSS 与 JSON",
+    "status": "sample",
+    "evidence": "docs/sources/warframe-wiki.md"
+  },
+  {
+    "id": "P1-M05",
+    "name": "展开结构与实页对比",
+    "status": "sample",
+    "evidence": "docs/sources/warframe-wiki.md"
+  },
+  {
+    "id": "P1-M06",
+    "name": "媒体目录和元数据",
+    "status": "sample",
+    "evidence": "docs/sources/warframe-wiki.md"
+  },
+  {
+    "id": "P1-M07",
+    "name": "原件与 CDN 分发差异",
+    "status": "sample",
+    "evidence": "docs/sources/warframe-wiki.md"
+  },
+  {
+    "id": "P1-M08",
+    "name": "核实获准的机器读取通道及服务限制",
+    "status": "planned"
+  },
+  {
+    "id": "P1-M09",
+    "name": "复杂页面交互与动态依赖",
+    "status": "planned"
+  },
+  {
+    "id": "P1-M10",
+    "name": "媒体容量预算与原件抽验",
+    "status": "planned"
+  },
+  {
+    "id": "P1-M11",
+    "name": "有限分页、中断续读与事件补偿",
+    "status": "planned"
+  },
+  {
+    "id": "P1-M12",
+    "name": "取得 P1 方案验收及实施范围",
+    "status": "planned"
+  },
+  {
+    "id": "P2-M01",
+    "name": "英文来源数据库阶段验收",
+    "status": "planned"
+  },
+  {
+    "id": "P3-M01",
+    "name": "全站资料内化阶段验收",
+    "status": "planned"
+  },
+  {
+    "id": "P4-M01",
+    "name": "结构与媒体完整性阶段验收",
+    "status": "planned"
+  },
+  {
+    "id": "P5-M01",
+    "name": "增量更新与恢复阶段验收",
+    "status": "planned"
+  },
+  {
+    "id": "P6-M01",
+    "name": "官方双语术语阶段验收",
+    "status": "planned"
+  },
+  {
+    "id": "P7-M01",
+    "name": "正文翻译与人工校订阶段验收",
+    "status": "planned"
+  },
+  {
+    "id": "P8-M01",
+    "name": "中文阅读体验阶段验收",
+    "status": "planned"
+  },
+  {
+    "id": "P9-M01",
+    "name": "发布与长期运营阶段验收",
+    "status": "planned"
+  },
+  {
+    "id": "P10-M01",
+    "name": "跨项目协作阶段验收",
+    "status": "deferred"
+  }
+]
